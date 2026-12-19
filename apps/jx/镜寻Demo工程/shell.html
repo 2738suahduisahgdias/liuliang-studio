@@ -1,0 +1,275 @@
+<!doctype html><html lang="zh-CN" data-ll-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9"><title>镜寻 2.1 · 镜头工作台</title><link rel="icon" href="data:,"><style>/*CSS*/
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#f6f7f7;--ll-surface:#fff;--ll-raised:#eef1f0;
+  --ll-ink:#16191c;--ll-muted:#565e65;--ll-faint:#616b70;--ll-border:#dfe4e4;--ll-edge:#808984;
+  --ll-brand:#934300;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0dc;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #101a261a; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:0px;scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:inherit}
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 0px;height:0px;width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 刘量 Studio · 镜寻。置于 cleanup.css 及旧主题之后。
+   播放器、缩略图、关系图画布及封面颜色独立。仅调整周围面板和交互控件。 */
+html[data-ll-theme] {
+  --ink: var(--ll-ink);
+  --blue: var(--ll-brand);
+  --green: var(--ll-success);
+  --muted: var(--ll-muted);
+  --line: var(--ll-border);
+  --bg: var(--ll-canvas);
+  --tone: var(--blue);
+  --edge: var(--line);
+  --jx-ok: color-mix(in srgb, var(--green) 10%, var(--ll-surface));
+  --jx-warn: color-mix(in srgb, var(--ll-warning) 10%, var(--ll-surface));
+  --jx-risk: color-mix(in srgb, var(--ll-danger) 10%, var(--ll-surface));
+  --jx-track: color-mix(in srgb, var(--muted) 19%, var(--ll-surface));
+  --jx-keyline: color-mix(in srgb, var(--blue) 45%, var(--line));
+  scroll-padding-top: calc(0px + 14px);
+  color: var(--ink);
+  font-family: var(--ll-font);
+}
+body { min-width: 0; }
+.workspace, main { min-width: 0; }
+#jumpMain { top: calc(0px + 8px); background: var(--ll-surface); color: var(--blue); }
+#jumpMain:not(:focus) { transform: translateY(calc(-100% - 0px - 14px)); }
+#nav, .showmenu #shade { top: 0px; }
+#nav, #inspect, #modal, #vxRail, .outCard, .simgrid div, .vxHead, #anonTools, #rgTools, #cbCopies h4 {
+  background: var(--ll-surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+#nav .brand span { background: var(--ll-soft); color: var(--blue); }
+#nav .nav, #nav .group, #aiDirectory>.group, .aiDir, .aiDir>button:first-child,
+.aiDir>i, .oxNode, .oxPaths button, .field>span, .plain, .tool select, .portraitView span,
+#portraitStats, #writingState, .uxScope, .outLine span:first-child, .outInfo p, .vxLink svg { color: var(--muted); }
+#aiDirectory>.group { background: var(--ll-surface); }
+#nav .nav:hover, .oxNode:hover, .aiDir:hover, #aiTree .aiDir>button:first-child:hover {
+  background: var(--ll-raised);
+  color: var(--ink);
+}
+#nav .nav.on, #nav .nav[aria-current], .aiDir.on, .oxNode:is(.current, .dragOn) {
+  color: var(--blue);
+  background: var(--ll-soft);
+  font-weight: 620;
+}
+.aiDir.on :is(small, button), .oxNode.current small { color: inherit; }
+#nav .nav, #nav .aiDir, .oxNode, button:is(.primary, .line, .soft, .plain),
+.chips button, .pair, .pair button, input, textarea, select, .oxFind {
+  border-radius: var(--ll-radius-sm);
+}
+
+/* 工具栏与编辑面板。不重置各按钮宽度，保留鼠标标记、原有热键和精细选区。 */
+button.line, #cleanRoom select, .vxBar select, #cleanRoom .clFilter label:first-child,
+body :is(input, textarea, select):not([type=range], [type=checkbox], [type=radio]),
+.oxFind, .jxTop .oxFind {
+  color: var(--ink);
+  border-color: var(--line);
+  background-color: var(--ll-field);
+}
+body :is(input, textarea)::placeholder { color: var(--ll-faint); opacity: 1; }
+input:is([type=range], [type=checkbox], [type=radio]), #rgTools input, .rgCard input,
+.anonOptions input, .cbPick progress { accent-color: var(--blue); }
+#finder {
+  background: var(--ll-field);
+  border-color: var(--line);
+  border-radius: var(--ll-radius);
+  box-shadow: none;
+}
+#finder input, .oxFind input:not([type=checkbox]), #cleanRoom .clFilter input[type=search] {
+  background: transparent;
+  color: var(--ink);
+  min-width: 0;
+  border-radius: 0;
+}
+#finder:focus-within, .oxFind:focus-within, #cleanRoom .clFilter label:first-child:focus-within {
+  border-color: var(--ll-focus);
+  box-shadow: 0 0 0 3px var(--ll-soft);
+}
+/* 组合搜索控件只显示一圈焦点。 */
+html[data-ll-theme] :is(#finder, .oxFind, .clFilter label:first-child) input:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+body :is(button, input, select, textarea, a, [tabindex="0"]):focus-visible { box-shadow: none; }
+body button.line:not(.clTrash, :disabled):hover, body button.soft, body .chips button:hover,
+.jxItem .jxPlus, .pair button.on, .oxLink, .oxSuggestion, .personCard form button, .personCard .rgOpen,
+.personCard .portraitView:hover, .oxNow, .anonBase, .aiPill, #cbToggle,
+#jxStyle button:is(.accent, :hover), #cleanRoom .clGroup[aria-pressed=true], #cleanRoom .clStats button[aria-pressed=true] {
+  background: var(--ll-soft);
+  border-color: var(--jx-keyline);
+  color: var(--blue);
+}
+body button.soft:not(:disabled):hover, .plain:hover, .oxSuggestion p, .key, .why { color: var(--blue); }
+body button.primary, .vxGraphBar .aiModes button.on, .big:hover, .jxItem .jxPlus:hover {
+  background: var(--blue);
+  color: var(--ll-on-brand);
+  border-color: transparent;
+}
+body button.primary:not(:disabled):hover, .vxGraphBar .aiModes button.on:hover {
+  background: var(--ll-hover); color: var(--ll-on-brand);
+}
+body button:is(.line, .soft, .primary):disabled, .cbReview:disabled {
+  color: var(--muted); background: var(--jx-track); border-color: transparent; box-shadow: none;
+}
+body .chips button, .pair, #jxStyle button, .jxFmt, .notice, .alert, .clCheckFile,
+#cleanRoom .clStats, #cleanRoom #cbBar, #cleanRoom .clSelect b, #cleanRoom .clTrack b,
+.cbPaths section:nth-child(even) { background: var(--ll-raised); color: var(--muted); border-color: var(--line); }
+.pair .on { box-shadow: none; }
+.tabs button.on { color: var(--blue); border-color: var(--blue); }
+.vxLink, .jxResource, .cbFile, #cleanRoom .clClips button { border-color: var(--line); }
+.vxLink:hover, #cbToggle:hover, #cleanRoom.cbActive #cbToggle, .oxCard.checked,
+.rgCard:has(input:checked), .anonOptions label:has(input:checked) {
+  background: var(--ll-soft);
+  border-color: var(--blue);
+}
+
+/* 目录、选片、素材对比面板相对页面吸顶。弹窗与图谱侧栏保留各自滚动原点。 */
+#inspect, .outCard, #modal { border-radius: var(--ll-radius); }
+#inspect { box-shadow: none; }
+#inspect, #cleanRoom #cleanList { top: calc(0px + 12px); }
+.oxTree { top: calc(0px + 8px); }
+#musicDock, .jxTop { top: 0px; }
+@media (min-width:901px) {
+  #inspect { max-height: calc(100dvh - 0px - 24px); }
+  .oxTree { max-height: calc(100dvh - 0px - 90px); }
+}
+@media (min-width:981px) {
+  #cleanRoom #cleanList { height: clamp(250px, calc(100dvh - 0px - 266px), 820px); }
+}
+@media (min-width:1101px) {
+  .vxGrid { height: max(380px, calc(100dvh - 0px - 207px)); }
+}
+@media (min-width:851px) and (max-width:1100px) {
+  .vxGrid { height: max(350px, calc(100dvh - 0px - 245px)); }
+}
+#modal { overscroll-behavior: contain; box-shadow: var(--ll-shadow); }
+dialog::backdrop { background: rgb(6 9 11 / 55%); }
+/* content.js 的右键菜单由行内样式生成。 */
+#ruleMenu {
+  color: var(--ink);
+  background: var(--ll-surface) !important;
+  box-shadow: var(--ll-shadow) !important;
+}
+#ruleMenu button:hover { background: var(--ll-soft); color: var(--blue); }
+.uxToast, #vxTip { background: var(--ll-raised); color: var(--ink); box-shadow: var(--ll-shadow); }
+#hint { color: var(--bg); background: var(--ink); box-shadow: var(--ll-shadow); }
+.aiDup h3, .cbFile label, #cleanRoom .clTrack output, .clCheckFile p { color: var(--ink); }
+.tag, .aiPill.k2 { background: var(--jx-warn); color: var(--ll-warning); }
+.aiPill.k0, .tag.good, .hue1 { background: var(--jx-ok); color: var(--ll-success); }
+.state i { background: var(--ll-success); }
+.hueCover3 { background: radial-gradient(ellipse farthest-side at 78% 20%, #e4c6b2, #95502e 78%, #513732); }
+.aiPill.k3 { color: var(--ink); background: var(--ll-raised); }
+.cbPaths p { color: var(--muted); }
+.cbPaths p:first-child b, .cbFile small { color: var(--green); }
+.clWarning, .cbErrors { color: var(--ll-warning); }
+.clCheckFile:first-child, .jxAudio .songRemove:hover, button.line.clTrash:hover {
+  background: var(--jx-risk);
+  color: var(--ll-danger);
+}
+.clCheckFile:first-child p, .cbPaths p b, #clError, #cbFailure, #cleanRoom .clError, button.line.clTrash {
+  color: var(--ll-danger);
+}
+button.line.clTrash { border-color: color-mix(in srgb, var(--ll-danger) 50%, var(--line)); }
+.clDecision button.clTrash, button.cbReview:enabled { background: #ab2434; color: white; }
+.clDecision button.clTrash:hover, button.cbReview:enabled:hover { background: #8f1e2c; color: white; }
+
+/* 时间轴、波形和片段选择。维持图片、视频和音频波形的原始宽高、坐标和手势。 */
+.track, #cleanRoom .clRail, #cleanRoom .clToolbar i { background: var(--jx-track); }
+.track div { background: var(--blue); }
+.timeline .now, .picked .shot, .dropping, .oxCues button:hover div { outline-color: var(--blue); }
+.timeline, .reel, .jxNav, #inspect, .oxTree, #links .navs { scrollbar-color: var(--ll-edge) transparent; }
+.jxAudio {
+  --tone: var(--blue);
+  --edge: var(--line);
+  min-height: calc(100dvh - 0px - 82px);
+}
+.jxAudio .jxItem, .jxPlayer { border-color: var(--line); }
+.jxAudio #musicDock, .jxPlayer, .jxTop { background: var(--ll-surface); }
+.jxAudio #musicDock { top: auto; bottom: 0; }
+.jxPlayer { box-shadow: none; max-height: calc((100dvh - 0px) * .46); }
+.jxNav button, .jxItem .jxTime, .jxTitle p, .jxClock, .jxPlot { color: var(--muted); }
+.jxItem:hover, #cleanRoom .clStats button:hover { background: var(--ll-raised); }
+.jxItem.playing, .jxAudio .jxItem.songSelected, .oxTrack.playing { background: var(--ll-soft); }
+.jxPlot:hover, .playing .jxPlot, .jxNav button:is(.chosen, :hover) { color: var(--blue); }
+#jxTimeline { background: var(--bg); color: var(--muted); }
+#jxTimeline::before { background: var(--ll-soft); border-color: var(--jx-keyline); }
+#jxTimeline i, #jxTimeline i::after { background: var(--blue); }
+#cleanRoom {
+  --clean-accent: var(--green);
+  --clean-active: var(--green);
+  --clean-bg: var(--jx-ok);
+  --clean-bar: color-mix(in srgb, var(--green) 52%, var(--jx-track));
+}
+#cleanRoom .clPartial, #cleanRoom .clPartial~.clCompare {
+  --clean-accent: var(--blue);
+  --clean-active: var(--blue);
+  --clean-bg: var(--ll-soft);
+  --clean-bar: color-mix(in srgb, var(--blue) 52%, var(--jx-track));
+}
+#cleanRoom #cbStatus { background: var(--jx-ok); border-color: var(--line); }
+#cleanRoom .clEvidence p { color: var(--muted); }
+#cleanRoom .clRail em { background: var(--ink); box-shadow: 0 0 0 1px var(--ll-surface); }
+#cleanRoom #cleanList:focus-visible, #cleanRoom .clRail:focus-within { outline-color: var(--ll-focus); }
+
+@media (max-width:900px) {
+  #nav { max-width: calc(100vw - 40px); padding-bottom: env(safe-area-inset-bottom); }
+  #links .navs { overscroll-behavior-y: contain; }
+  #inspect { scroll-margin-top: 8px; }
+  .jxPlayer { max-height: calc((100dvh - 0px) * .47); }
+}
+@media (max-width:600px) {
+  #head { height: auto; min-height: 66px; padding-block: 9px; flex-wrap: wrap; }
+  #head .actions, .projectbar, .vxBar { flex-wrap: wrap; min-width: 0; }
+  #head h1 { min-width: 0; overflow-wrap: anywhere; }
+  #finder, .oxFind, #finder input, .oxFind input { min-width: 0; }
+  #finder input { font-size: 16px; }
+  .jxNav { overscroll-behavior-inline: contain; }
+  .jxAudio #musicDock:not(:empty) { padding-bottom: env(safe-area-inset-bottom); }
+  #hint { width: max-content; max-width: calc(100vw - 28px); }
+}
+@media (max-width:380px) {
+  #finder { gap: 4px; }
+  #finder .primary { padding-inline: 7px; }
+  .jxTrim { gap: 6px; }
+  .jxTrim button { min-height: 32px; }
+}
+</style></head>
+<body><button type="button" id="jumpMain">跳到主内容</button><aside id="nav"><div class="brand">LOGO_HERE 镜寻 <span>2.1 本机版</span></div><div id="links"></div></aside><div id="shade" data-do="menu"></div><div class="workspace"><header id="head"></header><main tabindex="-1"></main></div>
+<dialog aria-labelledby="modalTitle" id="modal"></dialog><div id="hint" hidden role="status"></div>
+<input hidden id="files" type="file" multiple accept="video/*,image/*,audio/*"><input hidden id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<script>const DATA=/*DATA*/;
+/*JS*/</script></body></html>

@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目纪实Vlog剪辑"
+  short_description: "先看懂真实素材，剪30秒开头确认，再制作音画对应的高清双语完整版"
+  default_prompt: "使用 $project-vlog-editor 分析我给的新素材，先剪30秒开头给我确认，确认后再剪完整版。"
+policy:
+  allow_implicit_invocation: true

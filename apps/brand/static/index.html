@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刘量 · 品牌洞察</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><h1>刘量 · 品牌洞察</h1><select aria-label="本地研究" id="studies"></select></header>
+<main><details open id="import-box" class="rx-panel"><summary>导入评论，新建品牌研究</summary>
+<p>请使用有权分析并已脱敏的 UTF-8 CSV。必填列为「帖子标题」「原评论」，可选填「用户」「角色」「主议题」「情绪」「表达性质」「沟通判断」。同名帖子将合并。用户列仅用于本批去重，建议使用匿名编号。</p>
+<form id="upload"><label>研究名称<input id="brand" maxlength="80" required></label><label>本地 CSV<input id="csv" type="file" accept=".csv" required></label><button type="submit">导入并统计</button></form>
+</details><p role="status" id="status"></p><section id="report"></section></main>
+<dialog id="editor" aria-label="标注原评论"><h2>原评论与标注</h2><p id="quote"></p><form id="labels"><div class="pair">
+<label>主议题<select id="primary_topic"></select></label><label>情绪<select id="emotion"></select></label>
+<label>表达性质<select id="expression"></select></label><label>沟通判断<select id="route"></select></label></div>
+<p id="editor-error" role="alert"></p><button type="button" id="cancel">取消</button> <button type="submit">保存标注</button>
+</form></dialog></body></html>

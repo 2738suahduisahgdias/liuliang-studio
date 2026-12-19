@@ -1,0 +1,25 @@
+.yx-shotlab{min-width:0;margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--panel);color:var(--ink);font-size:13px}
+.yx-shotlab [hidden]{display:none!important}
+.yx-shotlab-bar,.yx-shotlab-title,.yx-shotlab-progress{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.yx-shotlab-title{margin-right:auto;padding-right:8px}
+.yx-shotlab-title>svg,.yx-shotlab-info li b,.yx-shotlab-info p[role=status]{color:var(--accent-dark)}
+.yx-shotlab small,.yx-shotlab-info p{display:block;color:var(--muted);font-size:12px;line-height:1.7}
+.yx-shotlab-bar>.button{min-height:40px}
+.yx-shotlab-body{margin-top:15px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:22px;align-items:center}
+.yx-shotlab-stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#181816;border-radius:5px}
+.yx-shotlab-stage video,.yx-shotlab-stage canvas{width:100%;height:100%;display:block;object-fit:contain}
+.yx-shotlab-stage>span{position:absolute;inset:0;display:grid;place-items:center;background:#171711bc;color:#fff}
+.yx-shotlab-info{display:grid;gap:14px;min-width:0;justify-items:start}
+.yx-shotlab-info ol{margin:0;padding:0;width:100%;list-style:none}
+.yx-shotlab-info li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
+.yx-shotlab-progress{width:100%;font-variant-numeric:tabular-nums}
+.yx-shotlab-progress progress{flex:1;min-width:50px;height:6px;accent-color:var(--accent)}
+@media(max-width:850px){.yx-shotlab-body{grid-template-columns:minmax(0,1fr);gap:14px}.yx-shotlab-title{width:100%}.yx-shotlab-bar>.button{padding:8px 10px}}
+.yx-shotlab-modes{display:inline-flex;align-items:stretch;gap:2px;padding:3px;border-radius:6px;background:var(--surface-soft);border:1px solid var(--line)}
+.yx-shotlab-modes>button{min-height:32px;padding:5px 10px;border:0;border-radius:4px;color:var(--muted);background:transparent;font-size:12px;white-space:nowrap}
+.yx-shotlab-modes>button[aria-pressed=true]{color:var(--accent-dark);background:var(--panel);box-shadow:0 1px 2px #3524131f;font-weight:600}
+.yx-shotlab-modes>button:enabled:hover{color:var(--accent-dark)}
+.yx-shotlab .yx-shotlab-story li{padding:7px 9px;gap:12px;border-left:2px solid transparent}
+.yx-shotlab .yx-shotlab-story li[aria-current=step]{border-left-color:var(--accent);background:var(--accent-soft)}
+.yx-shotlab .yx-shotlab-story b{flex:none}
+@media(max-width:540px){.yx-shotlab-modes{width:100%}.yx-shotlab-modes>button{flex:1}}

@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN" data-ll-theme="dark" data-ll-frame><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机制作 · 刘量剪辑工作室</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="produce.css">
+<!-- LL_STUDIO_V2_START -->
+<link rel="stylesheet" href="./ll-studio.css">
+
+<!-- LL_STUDIO_V2_END -->
+</head>
+<body class="production">
+<header><div class="wrap bar"><a href="./" class="brand"><img src="mark.svg" alt="">刘量剪辑工作室</a><div class="row"><a href="./" class="home">返回创作台</a><span id="connection" class="pill">正在连接</span></div></div></header>
+<main class="wrap">
+<section id="connect" hidden><p id="connError"></p></section>
+<div id="app" hidden>
+<div class="phead"><div><div class="eyebrow"><b></b> PRODUCTION</div><h1>本机制作</h1></div><div class="row"><button class="btn compact border" id="new">＋ 新建制作</button></div></div>
+<div id="codes" hidden></div>
+<div class="board"><section class="column">
+<div id="create">
+<div class="tabs"><button id="upload">制作我的视频</button></div>
+<div id="own">
+<label class="file"><b id="filename">选择一个 MP4 或 MOV 文件</b><small>在本机读取 · 单路画面和原声 · 整数恒帧率 · 8 位 SDR</small><input id="original" type="file" accept="video/mp4,video/quicktime,.mov,.mp4"></label>
+<video id="sourceView" controls playsinline hidden></video>
+<div class="fields"><label>入点（秒）<input id="in" type="number" min="0" step=".001" value="0"></label><label>出点（秒）<input id="out" type="number" step=".001" min="0" placeholder="到片尾"></label><button id="addCut" class="btn border compact">添加选段</button></div>
+<div id="cutList"></div><small>按选段顺序合并。未添加选段时使用上方起止时间，默认整条。</small>
+<div class="fields"><label>开场片名（选填）<input id="headline" maxlength="48" placeholder="留空保留原画"></label><label>强调色<input type="color" id="accent" value="#ff6031"></label></div>
+<small>按源片画幅出片。映序案例用于选型，片名使用本机重做的动画，不嵌入参考原片。</small>
+</div>
+<div class="fieldline"><div><strong>映序参考</strong><span id="chosen">图文推入</span></div><button class="link" id="pick">查看映序</button></div>
+<div class="fieldline"><label for="modePick">执行方式</label><select id="modePick"><option value="agents">三个智能体复核 + 技能脚本</option><option selected value="scripts">仅执行技能脚本</option></select></div>
+<p id="notice">仅运行本地脚本及技术审片。</p>
+<button id="start" class="btn orange">按选段制作口播</button>
+</div>
+<div id="progress" hidden>
+<div class="cardtitle"><h2 id="jobTitle"></h2><span class="pill" id="state"></span></div>
+<div class="result" hidden id="result"><video id="master" playsinline controls preload="metadata"></video><div><h3>成片与复核</h3><p id="facts"></p><div class="row"><button id="compare" class="btn border compact">同刻切换 A / B</button><a class="btn orange compact" id="saveMovie">保存成片</a></div><div id="segments"></div><div class="row small"><a id="dlqc">下载交付记录</a><a id="dledl">剪辑表</a><a id="dlscan">初检数据</a></div></div></div>
+<div id="watchNotes" hidden></div><ol id="steps"></ol><p id="live" role="status"></p><div class="row"><button class="btn border compact" id="cancel">取消任务</button><button class="btn orange compact" id="resume">继续此任务</button></div>
+<div id="opinions"></div>
+<details><summary>任务日志</summary><div id="log"></div></details>
+</div>
+<div id="error" role="alert"></div></section>
+<aside>
+<section><div class="cardtitle"><h3>本机能力</h3><small id="space"></small></div><div id="health"></div></section>
+<section><div class="cardtitle"><h3>最近任务</h3><button class="link" id="reloadJobs">刷新</button></div><div id="history"></div></section>
+</aside></div>
+<section id="library"><div class="cardtitle"><div><h2>映序素材库</h2><small id="count"></small></div><form id="find"><input id="term" type="search" placeholder="搜索手法或场景" aria-label="搜索映序" maxlength="80"><button class="btn border compact">搜索</button></form></div>
+<div class="filters" id="suggest"></div><div id="matches"></div>
+<div class="row page"><button class="link" id="prev">上一页</button><small id="page"></small><button class="link" id="next">下一页</button></div><small>预览仅供内部选型。使用字体、音乐、模板和图像前需分别核实授权。</small></section>
+</div></main>
+<dialog id="detail"><button class="close" id="exit" aria-label="关闭">×</button><video id="demo" controls playsinline muted loop></video><article><h3 id="refTitle"></h3><p id="refDesc"></p><small id="refSource"></small><button class="btn orange compact" id="apply">用于我的口播</button></article></dialog>
+<script src="produce.js"></script></body></html>

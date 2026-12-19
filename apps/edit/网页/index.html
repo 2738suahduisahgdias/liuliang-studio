@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-ll-theme="dark" data-ll-frame>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>刘量剪辑工作室 · 视频创作台</title>
+<meta name="description" content="从想法、文稿、拍摄素材或一个剪辑版本开始。拆分镜、剪外拍、做口播和品牌短片，逐段对照审片。">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="desk.css">
+<!-- LL_STUDIO_V2_START -->
+<link rel="stylesheet" href="./ll-studio.css">
+
+<!-- LL_STUDIO_V2_END -->
+<link rel="stylesheet" href="work.css"><link rel="stylesheet" href="roles.css">
+</head>
+<body class="workshop">
+<header><div class="wrap bar">
+<a class="brand" href="./">刘量剪辑工作室</a>
+<nav id="nav"><a href="#scenes">开始创作</a><a href="#effects">映序动效</a><button data-review>对比审片</button></nav>
+<div class="row"><a class="btn border compact" id="machine" href="produce.html"><i data-icon="monitor"></i><span>本机制作</span></a><button id="menu" aria-label="导航菜单" aria-expanded="false"><i data-icon="menu"></i></button></div>
+</div></header>
+<main id="top">
+<section class="hero">
+<div class="wrap heroBody">
+<h1>今天想剪什么<span>？</span></h1>
+<p>有想法，先和 AI 导演拆分镜。有素材，直接开剪。</p>
+<form id="pitch"><textarea id="premise" rows="1" maxlength="1800" aria-label="想法或文稿" placeholder="写下你的想法，或粘贴一段文稿…"></textarea>
+<button class="btn compact orange" type="submit"><i data-icon="spark"></i>策划分镜</button></form>
+</div>
+</section>
+<section id="scenes" class="wrap">
+<div class="sectionHead"><h2>从素材开始</h2><div class="row"><button class="link" data-review><i data-icon="compare"></i>已有两个版本？对比审片</button></div></div>
+<div id="roles"></div>
+</section>
+<section class="wrap" id="queue" hidden aria-labelledby="recentTitle">
+<div class="sectionHead"><h2 id="recentTitle">最近制作</h2><a href="produce.html" class="link">全部本机任务</a></div>
+<div id="recent"></div>
+</section>
+<section id="effects" class="wrap section">
+<div class="sectionHead"><h2>动效手法精选</h2><div class="row"><button class="link" id="fav"><i data-icon="heart"></i>我的收藏 <span id="saved">0</span></button><a href="produce.html#library" class="link">搜索本机素材库</a></div></div>
+<div id="filters" class="filters"></div>
+<div id="gallery"></div>
+<button id="more" class="btn border"></button>
+</section>
+<section class="wrap compareInvite"><div><h2>改了哪里，原声还在吗？</h2><p>放入两个版本，同步回放和切换声音，按时间码写下修改意见。</p></div><button data-review class="btn border"><i data-icon="compare"></i>打开审片室</button></section>
+</main>
+<footer class="wrap"><div class="brand"><img src="mark.svg" width="32" alt="">刘量剪辑工作室</div><button id="info">素材与使用说明</button><a href="#top">回到顶部</a></footer>
+<dialog id="popup"><button class="close" aria-label="关闭" data-close><i data-icon="close"></i></button><div id="content"></div></dialog>
+<dialog id="desk">
+<div class="toolhead"><strong id="mode"></strong><span class="sub">文件在本机处理</span><button data-close class="close" aria-label="关闭工作台"><i data-icon="close"></i></button></div>
+<div id="workspace"></div>
+</dialog>
+<dialog id="board" aria-labelledby="boardtitle">
+<div class="toolhead"><strong id="boardtitle">AI 导演 · 分镜策划</strong><button data-close class="close" aria-label="关闭分镜" title="关闭分镜"><i data-icon="close"></i></button></div>
+<div class="briefbody">
+<div id="planfields">
+<div class="pickline"><label>项目类型<select id="projectKind"><option value="0">电影与精剪</option><option value="1">外拍与生活记录</option><option value="2">自媒体口播</option><option value="3">品牌短片</option></select></label><label>目标时长<select id="goal"><option value="15">15 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">1 分钟</option><option value="90">1 分半</option><option value="120">2 分钟</option><option value="180">3 分钟</option><option value="300">5 分钟</option></select></label></div>
+<label>想法或文稿<textarea id="scriptText" maxlength="1800" rows="4" placeholder="写下主角、故事或最想保留的一句原话…"></textarea></label>
+<div class="row"><button class="link" id="exampleBrief">填入示例</button><button class="link" id="demoPlan">查看 15 秒分镜示例</button><small id="wordcount"></small></div>
+</div>
+<div id="pairbox" hidden>
+<form id="planJoin"><button class="btn border compact">重新连接本机</button></form>
+</div>
+<div id="planActions" class="row"><button id="direct" class="btn compact orange"><i data-icon="spark"></i>发送文稿，生成分镜</button><button class="link" id="manual">按文稿进入剪辑台</button></div>
+<small id="planHint">生成分镜会将上方文字、类型与时长交给当前账号的 Codex，使用推理额度。不会读取视频。也可直接带着文稿剪辑。</small>
+<p id="planStatus" role="status"></p>
+<div id="shotPlan" hidden>
+<h3 id="shotTitle"></h3><p id="shotHook"></p><div id="shotList"></div><p id="reviewNote"></p>
+<div class="row"><button class="btn orange compact" id="useBoard">带分镜去剪辑</button><button class="btn border compact" id="saveBoard">下载分镜表</button><button class="link" id="rewrite">修改要求</button></div>
+<small>分镜会写入剪辑台的制作要求，品牌名请另填。导入一条长素材或按分镜顺序排列的多段素材后，可按建议时长组接。</small>
+</div>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script src="main.js"></script><script src="compare.js"></script><script src="edit.js"></script><script src="work.js"></script>
+</body></html>

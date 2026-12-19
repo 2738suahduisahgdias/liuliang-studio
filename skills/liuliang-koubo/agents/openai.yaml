@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量口播 · 老王四步法"
+  short_description: "用老王的选题、开头、观点和口语表达方法写稿，按实测语速排练和设计镜头"
+  default_prompt: "用 $liuliang-koubo 从我的选题、案例或定稿出发，制作口播稿并把表演建议单列。"

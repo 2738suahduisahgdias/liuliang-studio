@@ -1,0 +1,275 @@
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#f6f7f7;--ll-surface:#fff;--ll-raised:#eef1f0;
+  --ll-ink:#16191c;--ll-muted:#565e65;--ll-faint:#616b70;--ll-border:#dfe4e4;--ll-edge:#808984;
+  --ll-brand:#934300;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0dc;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #101a261a; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:inherit}
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 var(--ll-bar-h);height:var(--ll-bar-h);width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 刘量导演与动效素材库。弹窗由 Portal 挂到 body，沿用同一组设计变量。 */
+html[data-ll-theme] {
+  --font-ui: var(--ll-font);
+  --paper: var(--ll-canvas);
+  --panel: var(--ll-surface);
+  --ink: var(--ll-ink);
+  --muted: var(--ll-muted);
+  --line: var(--ll-border);
+  --line-strong: color-mix(in srgb, var(--ll-edge) 36%, var(--ll-border));
+  --surface-soft: var(--ll-raised);
+  --surface-hover: var(--ll-soft);
+  --accent: var(--ll-brand);
+  --accent-dark: var(--ll-hover);
+  --accent-soft: var(--ll-soft);
+  --focus-ring: color-mix(in srgb, var(--ll-focus) 24%, transparent);
+  --gold: var(--ll-brand);
+  --gold-soft: var(--ll-soft);
+  --yellow: color-mix(in srgb, var(--ll-warning) 12%, var(--ll-surface));
+  --red: var(--ll-danger);
+  --shadow: var(--ll-shadow);
+  --radius-card: var(--ll-radius);
+  --radius-control: var(--ll-radius-sm);
+  --yx-outline: color-mix(in srgb, var(--ll-brand) 40%, var(--ll-border));
+}
+.ll-gallery {
+  min-height: calc(100dvh - var(--ll-bar-h));
+  background: var(--ll-canvas);
+  color: var(--ll-ink);
+}
+.ll-mast { background: var(--ll-surface) }
+.ll-mast-in { gap: var(--ll-gap) }
+.ll-logo > span, .ll-util a.ll-mix { background: var(--ll-brand); color: var(--ll-on-brand) }
+.ll-util a.ll-mix { border-radius: var(--ll-radius-sm) }
+.ll-util a.ll-mix:hover { color: var(--ll-on-brand); background: var(--ll-hover) }
+.ll-mast-in nav a { color: var(--ll-muted); flex-shrink: 0 }
+.ll-mast-in nav a[aria-current]::after { border-radius: 3px 3px 0 0 }
+.ll-mast-in nav, .ll-quick .library-filter-group > div {
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 4px;
+}
+.ll-heading h1 { flex-wrap: wrap; row-gap: 8px }
+.ll-number { background: var(--ll-soft); color: var(--ll-brand) }
+.ll-tools { min-width: 0 }
+.ll-search, .ll-sort, .ll-filter {
+  color: var(--ll-ink);
+  background: var(--ll-surface);
+  border-radius: var(--ll-radius-sm);
+}
+.ll-search > svg, .ll-sort > svg { color: var(--ll-muted); flex-shrink: 0 }
+.ll-search input, .ll-sort select { color: var(--ll-ink) }
+.ll-search input::placeholder { color: var(--ll-faint) }
+.ll-sort option { background: var(--ll-surface); color: var(--ll-ink) }
+.ll-search:focus-within, .ll-sort:focus-within {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+  border-color: var(--ll-focus);
+}
+.ll-filter:hover, .ll-filter[aria-expanded=true] {
+  background: var(--ll-soft);
+  border-color: var(--yx-outline);
+  color: var(--ll-brand);
+}
+.ll-gallery .library-filters, .ll-mix-panel {
+  background: var(--ll-surface);
+  border-color: var(--ll-border);
+  border-radius: var(--ll-radius);
+}
+.ll-gallery .library-filters {
+  max-height: min(50dvh, calc(100dvh - var(--ll-bar-h) - 110px));
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ll-edge) transparent;
+}
+.ll-gallery .library-filter-group > legend { color: var(--ll-ink); font-weight: 600 }
+.ll-gallery .library-filters .library-filter-chip {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ll-gallery .library-filter-chip {
+  background: var(--ll-surface);
+  color: var(--ll-muted);
+  border-color: var(--ll-border);
+  border-radius: var(--ll-radius-sm);
+}
+.ll-gallery .library-filter-chip:hover {
+  background: var(--ll-raised);
+  color: var(--ll-ink);
+  border-color: var(--line-strong);
+}
+.ll-gallery .library-filter-chip[aria-pressed=true] {
+  background: var(--ll-brand);
+  color: var(--ll-on-brand);
+  border-color: var(--ll-brand);
+}
+
+/* 仅处理缩略图外框和操作按钮，原片、插画和预览动效保留原样。 */
+.ll-grid .ll-card { background: var(--ll-surface); color: var(--ll-ink) }
+.ll-grid .ll-card:is(:hover,:focus-within) {
+  border-color: var(--yx-outline);
+  box-shadow: 0 6px 20px #070b1010;
+}
+.ll-picture, .ll-preview { background: var(--ll-raised) }
+.ll-preview:focus-visible, .ll-copy h2 button:focus-visible { outline-offset: -3px }
+.ll-card .ll-star {
+  background: color-mix(in srgb, var(--ll-surface) 94%, transparent);
+  color: var(--ll-ink);
+  box-shadow: 0 1px 8px #0002;
+}
+.ll-card .ll-star:hover, .ll-card .ll-star[aria-pressed=true] {
+  color: var(--ll-brand);
+  background: var(--ll-soft);
+}
+.ll-card-meta { min-height: 30px; height: auto; gap: 8px }
+.ll-card-meta :is(span,small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ll-card-meta .ll-add {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  color: var(--ll-muted);
+  background: var(--ll-surface);
+  border-color: var(--ll-border);
+}
+.ll-card-meta .ll-add:hover, .ll-card-meta .ll-add[aria-pressed=true] {
+  color: var(--ll-brand);
+  border-color: var(--yx-outline);
+  background: var(--ll-soft);
+}
+.ll-copy > p, .ll-foot, .ll-mix-panel > p { color: var(--ll-muted) }
+.ll-copy h2 button { color: var(--ll-ink); max-width: 100%; overflow-wrap: anywhere }
+.ll-copy h2 button:hover { color: var(--ll-brand) }
+.ll-gallery .ll-spec, .ll-spec, .empty { color: var(--ll-muted); background: var(--ll-raised) }
+.ll-spec strong { color: var(--ll-ink) }
+.ll-foot > *, .ll-mix-panel > * { min-width: 0; overflow-wrap: anywhere }
+.ll-foot .library-source-status { margin-top: 12px }
+.ll-gallery .library-mixer-note { margin: 0; text-align: left }
+.yx-shotlab-modes > button[aria-pressed=true] { color: var(--ll-brand); background: var(--ll-soft) }
+.yx-shotlab-modes { flex-wrap: wrap }
+
+/* 公共控件与素材详情。 */
+.button { font-size: 14px; min-height: 39px }
+.button:hover:not(:disabled) { transform: none; border-color: var(--yx-outline); color: var(--ll-brand) }
+.button-primary, .button-primary:hover:not(:disabled) { color: var(--ll-on-brand) }
+.badge { font-size: 12px; border-radius: 6px; white-space: normal; overflow-wrap: anywhere }
+.badge-green { color: var(--ll-success); background: color-mix(in srgb,var(--ll-success) 11%,var(--panel)) }
+.badge-orange { color: var(--ll-warning); background: var(--yellow) }
+.error-box, .badge-red, .button-danger {
+  color: var(--ll-danger);
+  background: color-mix(in srgb,var(--ll-danger) 10%,var(--panel));
+  border-color: color-mix(in srgb,var(--ll-danger) 32%,var(--line));
+}
+.error-box > div { min-width: 0; overflow-wrap: anywhere }
+.input, .textarea { background: var(--ll-field); border-color: var(--line-strong); color: var(--ll-ink) }
+.modal-overlay { z-index: 2100; background: #070a0db8; backdrop-filter: blur(7px) }
+.modal {
+  z-index: 2101;
+  top: calc(50dvh + var(--ll-bar-h) / 2);
+  max-height: calc(100dvh - var(--ll-bar-h) - 32px);
+  border-radius: var(--ll-radius-lg);
+  color: var(--ll-ink);
+  background: var(--ll-surface);
+  box-shadow: var(--ll-shadow);
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ll-edge) transparent;
+}
+.modal-head {
+  background: var(--ll-surface);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  gap: 12px;
+  align-items: center;
+}
+.modal-head > div { min-width: 0; overflow-wrap: anywhere }
+.modal-head h2 { color: var(--ll-ink); line-height: 1.35 }
+.modal-head p { font-size: 13px; color: var(--ll-muted) }
+.modal-head .icon-button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  color: var(--ll-ink);
+  background: var(--ll-raised);
+  border-radius: 50%;
+}
+.modal-head .icon-button:hover { color: var(--ll-brand); background: var(--ll-soft) }
+.library-detail-layout, .library-white-model-grid { gap: var(--ll-gap) }
+.library-detail-layout :is(h3,dd,p,li,a), .library-official-names { overflow-wrap: anywhere }
+.library-official-details h3 { font-size: 15px }
+.library-official-details p, .library-detail-summary, .library-full-fields dd { font-size: 14px }
+.library-white-model-heading, .library-candidates .section-heading { flex-wrap: wrap }
+.library-motion-fields > label, .library-white-model-grid > div { min-width: 0 }
+@media (min-width: 961px) and (min-height: 700px) {
+  .ll-mast { position: sticky; top: var(--ll-bar-h); z-index: 8 }
+  html[data-ll-theme] { scroll-padding-top: calc(var(--ll-bar-h) + var(--ll-nav) + 12px) }
+}
+@media (max-width: 960px) {
+  .ll-util a { min-height: 38px }
+  .ll-mast-in nav { min-width: 0 }
+  .ll-mast-in nav a { min-height: 42px }
+  .ll-quick .library-filter-group > div { padding-block: 3px }
+}
+@media (max-width: 750px) {
+  .ll-mast-in { padding-top: 9px; gap: 5px }
+  .ll-logo { min-width: 0; white-space: normal; line-height: 1.32 }
+  .ll-logo > span { flex: none }
+  .ll-tools { display: grid; grid-template-columns: minmax(0,1fr) auto auto }
+  .ll-tools:not(:has(.ll-filter)) { grid-template-columns: minmax(0,1fr) auto }
+  .ll-filter, .ll-sort { white-space: nowrap }
+  .ll-gallery .library-filters, .ll-mix-panel { padding: 15px }
+  .ll-gallery .library-filter-chip { min-height: 38px }
+  .ll-card-meta .ll-add { width: 36px; height: 36px }
+  .modal-wide { width: calc(100vw - 20px); max-height: calc(100dvh - var(--ll-bar-h) - 20px) }
+  .modal-head, .modal-body { padding: 15px }
+  .library-detail-layout, .library-white-model-grid { grid-template-columns: minmax(0,1fr) }
+  .modal :is(.input,.textarea,select) { font-size: 16px }
+  .library-detail-layout .button-row > .button { min-width: 0; white-space: normal }
+}
+@media (max-width: 500px) {
+  .ll-mast-in nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px }
+  .ll-mast-in nav a { justify-content: center; font-size: clamp(13px,3.7vw,15px) }
+  .ll-tools:has(.ll-filter) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .ll-tools:has(.ll-filter) .ll-search { grid-column: 1/-1 }
+  .ll-tools:has(.ll-filter) .ll-filter { justify-content: center }
+  .ll-tools:has(.ll-filter) .ll-sort { width: 100% }
+  .ll-tools:has(.ll-filter) .ll-sort select { text-align: center; padding-inline: 22px }
+  .ll-tools:has(.ll-filter) .ll-sort > svg:first-child { display: none }
+  .ll-grid { row-gap: 16px }
+  .ll-gallery .library-filters { padding: 12px }
+  .ll-mix-panel { padding: 16px }
+  .library-motion-fields, .library-full-fields { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-height: 490px) {
+  .modal-head { position: static; padding-block: 10px }
+}

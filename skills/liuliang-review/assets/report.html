@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>刘量审片 · 回放单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#162e30;font:15px/1.58 system-ui,"PingFang SC",sans-serif;--muted:#536865;--jade:#096651;--line:#d5dcd6}
+main{margin:auto;width:min(1240px,93vw);padding:24px 0 38px}header,.row,nav,.actions,.tw{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.tw{justify-content:space-between}
+b{font-weight:600}button,a{font:inherit;cursor:pointer}a{color:var(--jade);text-underline-offset:4px}button{background:white;border:1px solid var(--line);color:#1c3b38;padding:8px 14px;border-radius:7px;font-size:14px;transition:background .13s}button:hover{border-color:#409986;background:#f1faf6}
+button[aria-pressed=true],.primary{background:var(--jade);color:#fff;border-color:var(--jade)}.primary:hover{background:#124e43}button:focus-visible{outline:3px solid #d6ad60}
+header b{font:700 23px/1.4 "Songti SC",STSong,serif;letter-spacing:2px}header i{display:inline-grid;place-items:center;background:#af4d34;color:#fff;border-radius:4px;width:32px;height:32px;font:700 20px serif;margin-right:10px}
+small,.small{color:var(--muted);font-size:13px}nav{margin:20px 0;border-block:1px solid var(--line);padding:10px 0}nav button{background:none;border-color:transparent;font-weight:600}
+#title{font:700 clamp(23px,2.5vw,33px)/1.35 "Songti SC",serif;letter-spacing:.02em;margin:0 0 7px;overflow-wrap:anywhere}#summary{margin:0 0 18px;color:#455d58}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}.left{min-width:0;position:sticky;top:12px}.right{min-width:0}
+.stage{position:relative;background:#101c1e;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #062c2e0a}video{display:block;width:100%;height:clamp(245px,29vw,415px);object-fit:contain}.vertical video{height:clamp(365px,54vh,615px)}[hidden]{display:none!important}
+#vstat{position:absolute;top:12px;left:12px;padding:4px 9px;color:#fff;background:#071917b8;font-size:12px;border-radius:4px;pointer-events:none}
+.actions{padding:12px 0 7px}.actions button{font-weight:600}.small{overflow-wrap:anywhere}.line{padding-bottom:11px;border-bottom:1px solid var(--line)}
+h2{font-size:17px;margin:0}p{margin:7px 0 11px}.entry{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);margin-top:10px;box-shadow:0 1px 2px #10332605}.entry.active{background:#eaf4ef;border-color:#39846c;box-shadow:inset 3px 0 #096651}
+.entry strong{display:block;font-size:16px;line-height:1.5;margin:5px 0 3px}.entry .detail{color:#435b57;font-size:14px}
+code,#counter{font:13px/1.6 ui-monospace,Menlo,monospace;color:#12654f;font-variant-numeric:tabular-nums}.badge{font-weight:600;color:#116348;font-size:12px}.warn{color:#a34929}
+.notes{border-top:1px solid var(--line);margin-top:19px;padding-top:14px;color:#334f4b;font-size:14px}.notes p{margin-bottom:16px}details{margin-top:18px;border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}summary{font-weight:600;cursor:pointer}#proof{font-size:14px}#error{color:#982f22}footer{margin-top:10px}#pbar{font-weight:600}
+@media(max-width:800px){main{padding:14px 0}.grid{display:block}.left{z-index:2;top:0;background:#f6f5f0;padding-top:5px;padding-bottom:5px}.left .small{display:none}.right{margin-top:12px}nav{gap:4px;margin:12px 0;flex-wrap:nowrap;overflow:auto}nav button{flex-shrink:0}button{padding:7px 10px}.actions{gap:6px}.actions button{font-size:13px}video,.vertical video{height:clamp(160px,32vh,355px)}#summary{font-size:14px;margin-bottom:6px}.actions{margin:0;padding:8px 0}header small{font-size:12px}#counter{display:none}.tw{gap:5px}.entry{padding:12px}}
+@media(max-width:650px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{white-space:normal;overflow-wrap:anywhere}#title{font-size:21px;text-wrap:balance}.actions{gap:5px}.actions button{padding-inline:8px}}
+</style>
+<main>
+<header><b><i>审</i>刘量审片</b><small id="totals"></small></header>
+<nav id="tabs" aria-label="影片"></nav>
+<h1 id="title"></h1><p id="summary"></p>
+<div class="grid">
+<section class="left">
+<div class="stage" id="stage"><video id="A" controls playsinline preload="metadata"></video><video id="B" controls playsinline hidden preload="metadata"></video><span id="vstat"></span></div>
+<div class="actions"><button id="pa">播 A</button><button id="pb">播 B</button><button id="ab">A → B 对照</button><button id="full">整片播放</button><span id="counter"></span></div>
+<div class="small" id="filename"></div><div id="error" role="alert"></div>
+</section>
+<section class="right">
+<div class="tw line"><h2 id="listtitle">回放清单</h2><button class="primary" id="all"></button></div>
+<div id="entries"></div>
+<div class="notes"><h2>审片意见</h2><p id="opinion"></p><h2>看听范围</h2><p id="coverage"></p></div>
+</section>
+</div>
+<details><summary>原片、技术数据与初检记录</summary><div id="proof"></div></details>
+<footer class="small">本机回放 · 时间码以原片为准，区间含入点、不含出点。点清单会多播前后接缝。回放需原片留在原位置。</footer>
+</main>
+<script>
+'use strict';
+const groups=/*REPORT_DATA*/;
+const $=id=>document.getElementById(id),vs=[$('A'),$('B')],label=['A','B'];
+const put=(id,str)=>$(id).textContent=str;
+function node(tag,text,cls){let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function tc(t){let v=Math.round(t*1000);return String(Math.floor(v/60000)).padStart(2,'0')+':'+String(Math.floor(v%60000/1000)).padStart(2,'0')+'.'+String(v%1000).padStart(3,'0')}
+let g,idx=0,side=0,queue=[],until=Infinity,cycle=0,active=false;
+function stop(){cycle++;active=false;until=Infinity;vs.forEach(v=>v.pause())}
+function focusOn(i,s){
+ idx=i;side=s;vs.forEach((v,n)=>v.hidden=n!==s);
+ [...$('entries').children].forEach((b,n)=>b.classList.toggle('active',i===n));
+ let f=g.films[s];put('vstat',(g.films.length>1?label[s]+'  ·  ':'')+(g.labels?.[s]||'原片')+'　'+(i+1)+' / '+g.items.length);
+ put('filename',f.name);put('counter',tc(vs[s].currentTime));
+ $('pa').setAttribute('aria-pressed',s===0);$('pb').setAttribute('aria-pressed',s===1)
+}
+function move(){
+ if(!queue.length)return;
+ stop();let [i,s,full]=queue.shift();let seq=cycle;focusOn(i,s);put('error','');
+ let v=vs[s],it=g.items[i],t=s&&it.b?it.b:it,pad=it.pad??.75;
+ let begin=full?0:Math.max(0,t.start-pad);
+ until=full?Infinity:Math.min(g.films[s].end,t.end+pad);
+ function start(){
+  if(seq!==cycle)return;
+  v.currentTime=begin;v.playbackRate=1;active=true;
+  v.play().catch(e=>{if(seq===cycle){active=false;put('error','浏览器暂停了回放，请点击播放器或对应版本重试。')}});
+ }
+ if(v.readyState>=1)start();else v.addEventListener('loadedmetadata',start,{once:true})
+}
+function play(q){queue=q;move()}
+function done(v){
+ if(!active||v!==vs[side])return;
+ stop();if(queue.length)move()
+}
+function tick(){
+ const v=vs[side];if(!v.paused){put('counter',tc(v.currentTime));if(active&&!v.seeking&&v.currentTime>=until)done(v)}
+ requestAnimationFrame(tick)
+}
+vs.forEach(v=>{
+ v.onended=()=>done(v);
+ v.onseeked=v.ontimeupdate=()=>{if(v===vs[side])put('counter',tc(v.currentTime))};
+ v.onplay=()=>{if(v!==vs[side])v.pause()};
+ v.onerror=()=>{if(v.hasAttribute('src'))put('error','无法加载原片，请检查挂载位置或改用支持该编码的本地浏览器。')}
+});
+function display(n){
+ stop();queue=[];g=groups[n];const pair=g.films.length>1;
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ for(let key of ['title','summary','opinion','coverage'])put(key,g[key]||'');
+ put('error','');$('pb').hidden=$('ab').hidden=!pair;
+ put('pa',pair?'播 A':'重播此段');let count=g.items.filter(x=>!x.skip).length;
+ put('all',pair?'连看 '+count+' 处 A → B':'连看 '+count+' 处');
+ $('all').hidden=!count;
+ $('stage').classList.toggle('vertical',g.films[0].size.split(' × ').map(Number)[0]<g.films[0].size.split(' × ').map(Number)[1]);
+ const proof=$('proof');proof.replaceChildren();
+ vs.forEach((v,i)=>{
+  const f=g.films[i];if(!f){v.removeAttribute('src');v.load();return}
+  v.src=f.src;v.load();
+  const link=node('a',(pair?label[i]+' · ':'')+f.name);link.href=f.src;
+  const p=node('p','');p.append(link,document.createElement('br'),node('span',f.size+'　'+f.fps+' fps　'+f.frames+' 帧　'+f.tracks+' 条音轨　近静止 '+f.holds+' 处　变间隔 '+f.variable+'　非递增 '+f.invalid+(f.other?'　另有 '+f.other+' 条视频轨未审':'')));proof.append(p)
+ });
+ if(g.compare){
+  let c=g.compare;
+  proof.append(node('p',c.alignment+'。视频包和配置'+(c.video_payload_equal?'相同':'存在差异')+'，视频时码'+(c.video_timing_equal?'相同':'有差异')+'。画面候选 '+c.changes.length+' 段，短时变化 '+c.short.length+' 段，未对齐 '+c.unaligned.length+' 段。'));
+  if(!c.audio_count_equal)proof.append(node('p','音轨数量有变化。','warn'));
+  c.audio.forEach(a=>proof.append(node('p','音轨 '+(a.track+1)+'　解码采样'+(a.pcm_equal?'相同':'不同')+'，时码'+(a.timing_equal?'相同':'不同')+'。')))
+ }
+ const link=node('a','打开初检 JSON');link.href=g.evidence;proof.append(link);
+ $('entries').replaceChildren();
+ g.items.forEach((it,i)=>{
+  let b=node('button','','entry'),u=node('div','','tw');
+  u.append(node('code',tc(it.start)+' – '+tc(it.end)),node('span',it.tag,it.tag==='按要求改动'?'badge':'badge warn'));
+  if(it.b&&(it.b.start!==it.start||it.b.end!==it.end))u.append(node('code','B  '+tc(it.b.start)+' – '+tc(it.b.end)));
+  b.append(u,node('strong',it.title),node('div',it.detail,'detail'));
+  b.onclick=()=>play([[i,side]]);$('entries').append(b)
+ });
+ focusOn(0,pair?1:0);
+ const v=vs[side],token=cycle,t=g.items[0];v.addEventListener('loadedmetadata',()=>{if(token===cycle)v.currentTime=Math.min((t.start+t.end)/2,g.films[side].end-.001)},{once:true});
+}
+$('pa').onclick=()=>play([[idx,0]]);$('pb').onclick=()=>play([[idx,1]]);
+$('ab').onclick=()=>play([[idx,0],[idx,1]]);
+$('full').onclick=()=>play([[idx,side,true]]);
+$('all').onclick=()=>play(g.items.flatMap((it,i)=>it.skip?[]:g.films.map((f,s)=>[i,s])));
+put('totals',groups.length+' 组　/　'+groups.reduce((n,g)=>n+g.films.length,0)+' 份原片　·　原速回放');
+groups.forEach((c,i)=>{let b=node('button',c.tab||c.title);b.onclick=()=>{if(location.hash==='#'+(i+1))display(i);else location.hash=String(i+1)};$('tabs').append(b)});
+function route(){
+ let [n,i]=location.hash.slice(1).split('-').map(Number);
+ if(!Number.isInteger(n)||!groups[n-1])n=1;
+ display(n-1);
+ if(Number.isInteger(i)&&i>1&&g.items[i-1]){
+   let t=g.items[i-1],v=vs[side],which=side&&t.b?t.b:t;focusOn(i-1,side);
+   const token=cycle;
+   v.addEventListener('loadedmetadata',()=>{if(token===cycle)v.currentTime=(which.start+which.end)/2},{once:true});
+ }
+}
+addEventListener('hashchange',route);route();tick();
+</script></html>

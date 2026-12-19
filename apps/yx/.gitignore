@@ -1,0 +1,6 @@
+node_modules/
+.local/
+素材/
+__pycache__/
+*.pyc
+.DS_Store

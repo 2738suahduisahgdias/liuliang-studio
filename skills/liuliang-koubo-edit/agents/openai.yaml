@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量口播剪辑"
+  short_description: "按真实语句整理原声净剪，反查原片时码，交接补画面并复核接缝"
+  default_prompt: "使用 $liuliang-koubo-edit 从这条真人原片剪一段有声样片，并列出各句原片位置和取舍。"

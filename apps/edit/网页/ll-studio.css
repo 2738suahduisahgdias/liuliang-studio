@@ -1,0 +1,289 @@
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#f6f7f7;--ll-surface:#fff;--ll-raised:#eef1f0;
+  --ll-ink:#16191c;--ll-muted:#565e65;--ll-faint:#616b70;--ll-border:#dfe4e4;--ll-edge:#808984;
+  --ll-brand:#934300;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0dc;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #101a261a; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:inherit}
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 var(--ll-bar-h);height:var(--ll-bar-h);width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 刘量剪辑工作室。主题只作用于界面，保留影片、画布与导出用的色值。 */
+html[data-ll-theme] {
+  --edit-nav-h: var(--ll-nav);
+  scroll-padding-top: calc(var(--ll-bar-h) + var(--edit-nav-h) + 12px);
+}
+body {
+  --orange: var(--ll-brand);
+  --bg: var(--ll-canvas);
+  --muted: var(--ll-muted);
+  --line: var(--ll-border);
+  --edit-accent: var(--ll-lime);
+  --edit-edge: color-mix(in srgb, var(--ll-brand) 45%, var(--ll-border));
+  color: var(--ll-ink);
+  background: var(--ll-canvas);
+  font-family: var(--ll-font);
+  accent-color: var(--ll-brand);
+}
+:focus-visible, .edbar label:focus-within {
+  outline: 2px solid var(--ll-focus);
+  outline-offset: 3px;
+}
+body > header {
+  top: var(--ll-bar-h);
+  height: var(--edit-nav-h);
+  background: color-mix(in srgb, var(--ll-surface) 94%, transparent);
+  border-color: var(--line);
+}
+.bar nav, .brand:hover, footer .brand { color: var(--ll-ink) }
+.bar nav.open { background: var(--ll-surface); box-shadow: var(--ll-shadow) }
+.bar nav :is(a,button) { padding-block: 9px }
+.bar nav :is(a,button):hover { color: var(--ll-brand) }
+.brand { white-space: nowrap }
+.brand img { display: none }
+.brand::before {
+  content: "";
+  flex: none;
+  width: 1.9em;
+  aspect-ratio: 46 / 38;
+  background: var(--ll-brand);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M0 33 12 5h8L8 33zm12 0L24 5h8L20 33zM34 9l12 10-22 14z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* 顶栏已有工作室标志，保留原有返回页首的文字链接。 */
+ll-studio-bar ~ header .brand::before { display: none }
+.bar .brand:hover { color: var(--ll-brand) }
+.btn, .compact { border-radius: var(--ll-radius-sm) }
+.btn.orange, .filters button.active {
+  background: var(--ll-brand);
+  border-color: var(--ll-brand);
+  color: var(--ll-on-brand);
+}
+.btn.orange:hover, #desk #reviewAB .btn.orange:enabled:hover {
+  background: var(--ll-hover);
+  color: var(--ll-on-brand);
+}
+.btn.border, .close {
+  background: var(--ll-raised);
+  border: 1px solid var(--line);
+  color: var(--ll-ink);
+}
+.btn.border:hover, .close:hover, .filters button:not(.active):hover {
+  color: var(--ll-brand);
+  border-color: var(--edit-edge);
+  background: var(--ll-soft);
+}
+.filters button:not(.active) { color: var(--ll-muted) }
+
+/* 图像上的字与时间线在两种主题中均保持高对比。 */
+.hero, .role, .tile .save, .thumb .time { color: #fff }
+.hero { --orange: var(--edit-accent) }
+.hero .eyebrow { color: #fff0dc }
+.hero .ghost { border-color: #ffffff78; background: #090b0c73 }
+.hero .ghost:hover { color: var(--edit-accent); border-color: currentColor }
+.hero .strip { padding-bottom: 16px }
+.filmmeta small { color: #e2e5eb }
+#stills button:focus-visible { outline-color: var(--edit-accent); outline-offset: -3px }
+.role, .story { border-radius: var(--ll-radius) }
+.role:focus-visible, .thumb:focus-visible { outline-offset: -3px }
+.role:hover .iconbox, .role:focus-visible .iconbox {
+  background: var(--edit-accent);
+  color: #191109;
+}
+.tile .save.active { color: var(--edit-accent) }
+.tile .save.active .heart { fill: currentColor }
+.tile .caption:hover, .chapter code, .trim button { color: var(--ll-brand) }
+.story { background: var(--ll-surface); border-color: var(--line) }
+article p, .descText, .compareInvite p, .intro { color: var(--ll-muted) }
+.chapter code, .counter, .controls code { font-variant-numeric: tabular-nums }
+footer .brand { flex-shrink: 0 }
+
+/* 原生对话框处于顶层，工具头固定在窗口内部。 */
+dialog, #desk {
+  inset-block-start: var(--ll-bar-h);
+  max-height: calc(100dvh - var(--ll-bar-h) - 24px);
+  background: var(--ll-surface);
+  color: var(--ll-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--ll-radius);
+  box-shadow: var(--ll-shadow);
+  scrollbar-color: var(--ll-border) transparent;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #070a0db8; backdrop-filter: blur(7px) }
+#popup > .close { box-shadow: 0 1px 8px #0003 }
+#popup video { max-height: min(55dvh, calc(100dvh - var(--ll-bar-h) - 96px)) }
+.toolhead {
+  background: color-mix(in srgb, var(--ll-surface) 96%, transparent);
+  color: var(--ll-ink);
+}
+#toast {
+  color: var(--ll-on-brand);
+  background: var(--ll-brand);
+  box-shadow: var(--ll-shadow);
+  min-width: 0;
+  width: max-content;
+  max-width: 90vw;
+}
+.cutgrid .monitor { border-radius: var(--ll-radius-sm) }
+#try { background: #191c1f; color: #fff; border-color: #ffffff57 }
+#try:hover { color: var(--edit-accent); border-color: currentColor }
+.controls code, .clip code, .clip button, .cutgrid label:not(.btn) { color: var(--ll-muted) }
+.controls input, #reviewAB input[type=range] { cursor: pointer }
+.controls button { color: var(--ll-brand) }
+.settings input:not([type=checkbox]), .settings select, .settings textarea, .trim input,
+#desk #reviewAB input[type=text] {
+  background: var(--ll-canvas);
+  border-color: var(--line);
+  border-radius: var(--ll-radius-sm);
+  color: var(--ll-ink);
+}
+.settings :is(input,select,textarea):focus, .trim input:focus { border-color: var(--edit-edge) }
+.settings ::placeholder, #desk #reviewAB ::placeholder { color: var(--ll-muted); opacity: .9 }
+.clip { background: var(--ll-raised); border-color: var(--line) }
+.clip.chosen { background: var(--ll-soft); border-color: var(--ll-brand) }
+.clip .pick span { color: var(--ll-ink) }
+.clip .pick:hover span, .chosen .pick code { color: var(--ll-brand) }
+#clips { scrollbar-color: var(--line) transparent }
+.trim button { padding: 0 5px; border-radius: var(--ll-radius-sm) }
+.trim button:hover { background: var(--ll-soft) }
+.settings { min-width: 0 }
+.settings details[open] summary { color: var(--ll-brand) }
+
+/* compare.js 在打开审片室时注入其原有样式。 */
+#desk #reviewAB { --edge: 1px solid var(--line); color: var(--ll-ink) }
+#desk #reviewAB .monitor[data-heard] { border-color: var(--ll-brand) }
+#desk #reviewAB [data-heard] .badge {
+  color: var(--ll-on-brand);
+  background: var(--ll-brand);
+}
+#desk #reviewAB .pick { background: var(--ll-canvas); color: var(--ll-ink) }
+#desk #reviewAB .pick:hover, #desk #reviewAB .smallbtn:enabled:hover {
+  color: var(--ll-ink);
+  background: var(--ll-soft);
+}
+#desk #reviewAB :is(.pick b,.under button,.light,.jump code) { color: var(--ll-brand) }
+#desk #reviewAB :is(.under,.hint,.disclaimer) { color: var(--ll-muted) }
+#desk #reviewAB :is(.counter,.jump) { color: var(--ll-ink) }
+#desk #reviewAB .smallbtn { color: var(--ll-ink); background: var(--ll-raised) }
+#desk #reviewAB .smallbtn[aria-pressed=true] {
+  color: var(--ll-brand);
+  background: var(--ll-soft);
+  border-color: var(--edit-edge);
+}
+#desk #reviewAB .btn.border:hover { color: var(--ll-brand) }
+#desk #reviewAB .marks i { background: var(--ll-warning) }
+#desk #reviewAB label:focus-within { outline-color: var(--ll-focus) }
+
+@media (min-width: 856px) and (max-height: 900px) {
+  #desk .toolhead { padding-block: 10px }
+  #workspace { padding-block: 16px }
+  .cutgrid .monitor { height: clamp(212px, calc(100dvh - var(--ll-bar-h) - 548px), 340px) }
+  .controls { padding-block: 8px }
+  .settings > label, .settings details, .settings .pair, .settings .titleline { margin-bottom: 10px }
+}
+@media (max-width: 855px) {
+  #workspace .cutgrid { grid-template-columns: minmax(0,1fr) }
+  .settings { padding-top: 16px; border-top: 1px solid var(--line) }
+  .trim label { flex: 1; min-width: 0 }
+  .clip .pick span { min-width: 0 }
+  .controls { gap: 6px }
+  .controls input { min-width: 24px }
+}
+@media (max-width: 600px) {
+  html[data-ll-theme] { --edit-nav-h: 58px }
+  .bar, .bar .row { gap: 6px; flex-wrap: nowrap }
+  #menu { align-items: center; justify-content: center; width: 34px; height: 38px }
+  .bar nav.open { gap: 6px 16px; padding-block: 10px }
+  .heroBody { padding-block: clamp(58px,12dvh,92px) 36px }
+  .heroBtns .btn { padding-inline: 14px }
+  .roles, #gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .filters button { min-height: 36px }
+  .toolhead strong { font-size: .94rem; overflow-wrap: anywhere }
+  .cutgrid .edbar { gap: 9px }
+  .cutgrid .edbar .link { margin-left: 0; min-height: 34px }
+  .trim { gap: 4px }
+  .trim button { padding-inline: 3px }
+  .settings :is(input, select, textarea), #desk #reviewAB input[type=text] { font-size: 16px }
+  #desk #reviewAB .pair { gap: 8px }
+  #desk #reviewAB .opinion input[type=text] { flex-basis: 100% }
+}
+@media (max-width: 375px) {
+  .bar .brand { font-size: .91rem }
+  .bar .compact { padding-inline: 8px }
+  .heroBtns { gap: 7px }
+  .heroBtns .btn { gap: 5px; padding-inline: 10px }
+  .filmmeta { gap: 4px }
+  .filmmeta small { font-size: .69rem }
+  #workspace { padding: 12px }
+  .cutgrid .edbar .compact { padding-inline: 9px }
+  .trim { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto }
+  #split { grid-column: 1/-1; background: var(--ll-soft) }
+}
+@media (max-height: 500px) {
+  body > header { position: static }
+  html[data-ll-theme] { scroll-padding-top: calc(var(--ll-bar-h) + 8px) }
+  .toolhead { padding-block: 5px }
+}
+
+/* 本机制作台。预览及渲染结果使用原片颜色。 */
+.bar nav a[href="produce.html"]{color:var(--ll-brand)!important}
+body.production{--chip:var(--ll-raised);--soft:var(--ll-muted);--rule:var(--ll-border);background:var(--ll-canvas);color:var(--ll-ink)}
+.production header a.home,.production .tabs button,.production .fieldline span,.production .fields label,.production :is(.result p,.small,#connect p,#opinions p,#notice,#log p){color:var(--ll-muted)}
+.production .pill{color:var(--ll-warning);background:color-mix(in srgb,var(--ll-warning) 11%,var(--ll-surface))}
+.production .pill.ready,.production #steps .passed b{color:var(--ll-success);background:color-mix(in srgb,var(--ll-success) 11%,var(--ll-surface))}
+.production .good{color:var(--ll-success)}
+.production :is(.warn,#error,#connError){color:var(--ll-danger)!important}
+.production :is(.column,aside section,#codes,.result,dialog){background:var(--ll-surface);border-color:var(--ll-border);border-radius:var(--ll-radius)}
+.production #codes{color:var(--ll-warning)}
+.production :is(.entry:hover,.small a:hover,.fieldline .link,.file b,#steps .now small,#segments button,.tabs .active){color:var(--ll-brand)}
+.production :is(input,select,textarea){background:var(--ll-field);color:var(--ll-ink);border-color:var(--ll-edge)}
+.production :is(.refPhoto,.file,#cutList button,#steps b,#live){background:var(--ll-raised);color:var(--ll-ink)}
+.production .file{border-color:var(--ll-edge)}
+.production :is(.refPhoto em,.feature,.feature h1,.statline b){color:white}
+.production .feature .eyebrow{color:var(--ll-lime)}
+.production #steps li{color:var(--ll-muted)}
+.production #steps li:is(.passed,.now){color:var(--ll-ink)}
+.production #steps .now b{background:var(--ll-brand);color:var(--ll-on-brand)}
+.production :is(#segments button,#cutList button):hover{background:var(--ll-soft);color:var(--ll-brand)}
+@media(max-width:620px){.heroBtns{flex-wrap:wrap}.production header .bar{gap:8px}.production header .row{gap:8px}.production header .brand{font-size:14px}.production header a.home{font-size:13px}.production #pair{flex-wrap:wrap}.production #pair input{max-width:100%}}
+@media(max-width:365px){.production header .brand{display:none}.production header .row{width:100%;justify-content:space-between}.heroBtns .btn{font-size:12px;padding-inline:7px}}
+
+.production .phead .eyebrow,.production #connect .eyebrow{color:var(--ll-brand)}
+
+.roleGlyph,.method {display:flex;align-items:center;justify-content:center;gap:.8rem;color:#ffbf79;background:radial-gradient(ellipse at 30% 0%,#7d431f 0%,#392820 42%,#17181b 90%);position:absolute;inset:0}
+.portal .roleGlyph svg.icon {width:55px;height:55px;transform:translateY(-12px)}
+.method svg.icon{width:30px;height:30px}
+.portal .enter{min-height:172px}
+#gallery .tile .thumb{position:relative}

@@ -1,0 +1,8 @@
+{
+  "name": "liuliang-graphic-local",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {"node": ">=20.9.0"},
+  "dependencies": {"sharp": "0.35.6"},
+  "scripts": {"start": "python3 server.py"}
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刘量 · 图文</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><h1>刘量 · 图文</h1><span>本地排版</span><label>打开稿件 <select id="saved"><option value="">新建稿件</option></select></label></header>
+<main><form id="edit">
+<section><h2>选题与排期</h2><div class="pair"><label>选题<input id="topic" maxlength="120" required></label><label>稿件日期<input type="date" id="date" required></label></div><p>每个日期保留一个当前稿件。修改原稿请先从右上角打开。</p></section>
+<section><h2>公众号长文</h2><label>标题<input id="wxTitle" maxlength="32" required></label><label>封面文字<input id="cover" maxlength="34" required></label><label>正文<textarea rows="5" id="wxBody" maxlength="18000" required></textarea></label></section>
+<section><h2>小红书笔记</h2><label>标题<input id="redTitle" maxlength="20" required></label><label>正文<textarea rows="4" id="redBody" maxlength="1000" required></textarea></label><div id="cards"></div><button type="button" id="add">添加图卡</button></section>
+<section><label class="toggle"><input id="picture" type="checkbox">另做公众号贴图</label><div id="extra" hidden><label>贴图标题<input id="picTitle" maxlength="32"></label><label>贴图说明<textarea rows="3" id="picBody" maxlength="18000"></textarea></label><div id="picCards"></div><button id="addPic" type="button">添加贴图页</button></div></section>
+<div class="actions"><button type="submit" id="make">保存并生成图片</button><p id="message" role="status"></p></div></form>
+<aside><h2>排版预览</h2><p id="hint">填写双平台文案和至少两张图卡。生成后可按平台下载，无需账号授权。</p><div id="links"></div><div id="preview"></div></aside></main></body></html>

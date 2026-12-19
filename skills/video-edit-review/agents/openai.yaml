@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频分镜与返修检查"
+  short_description: "从原稿与字幕生成逐句分镜，定位常见制作错误并限制返修范围"
+  default_prompt: "使用 $video-edit-review 对本次视频生成分镜和预检清单，区分机器发现与人工待查。"

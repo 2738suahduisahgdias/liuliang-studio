@@ -1,0 +1,327 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --line: #e6e4df;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --accent: #1f6f5c;
+  --accent-soft: #e7f2ee;
+  --warn: #b45309;
+  --danger: #b42318;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 420px;
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: 16px;
+}
+
+h2 {
+  font-size: 13px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c7c9cc;
+}
+
+.dot.running {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
+}
+
+.primary {
+  margin-bottom: 12px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: #cfccc4;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.btn-primary:hover {
+  background: #185d4d;
+}
+
+.btn.small {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.hint {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.platforms {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.platform {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.platform-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.platform-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.platform-title strong {
+  font-size: 13.5px;
+}
+
+.platform-meta {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 3px;
+}
+
+.platform-msg {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 3px;
+  min-height: 0;
+  word-break: break-all;
+}
+
+.platform-msg.error {
+  color: var(--danger);
+}
+
+.platform-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  background: #f1f0ec;
+  color: var(--muted);
+}
+
+.chip.running {
+  background: #fdf3e3;
+  color: var(--warn);
+}
+
+.chip.done {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chip.error {
+  background: #fdeceb;
+  color: var(--danger);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.exports,
+.preview {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.message {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  min-height: 16px;
+  word-break: break-all;
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.table-wrap {
+  max-height: 220px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid #f0efeb;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+
+td.title {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* LIULIANG_UI_THEME_START */
+/* 刘量内容营销中心 · Web UI 1.0 ｜ 在产品样式之前加载变量，按需为容器添加 data-ll-ui。 */
+:root {
+  --ll-font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --ll-canvas:#f7f8fc; --ll-surface:#ffffff; --ll-ink:#1d1c2a; --ll-muted:#606176;
+  --ll-border:#e5e6ee; --ll-brand:#6441df; --ll-hover:#5232c8; --ll-soft:#f1edff;
+  --ll-success:#087655; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
+  --ll-radius-sm:10px; --ll-radius:16px; --ll-radius-lg:20px;
+  --ll-control:42px; --ll-nav:76px; --ll-gap:20px;
+  --ll-shadow:0 8px 25px rgb(30 28 60 / 7%); --ll-ease:160ms ease;
+}
+[data-ll-ui] {font:1rem/1.6 var(--ll-font); color:var(--ll-ink); background:var(--ll-canvas)}
+[data-ll-ui] :focus-visible {outline:3px solid var(--ll-focus);outline-offset:3px}
+[data-ll-ui] .ll-panel {padding:var(--ll-gap);border-radius:var(--ll-radius);border:1px solid var(--ll-border);background:var(--ll-surface)}
+[data-ll-ui] .ll-action {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:var(--ll-control);border-radius:var(--ll-radius-sm);font:600 .9375rem/1.4 var(--ll-font);cursor:pointer;background:var(--ll-brand);color:white;border:1px solid transparent;transition:background-color var(--ll-ease)}
+[data-ll-ui] .ll-action:hover {background:var(--ll-hover)}
+[data-ll-ui] .ll-action[data-level="secondary"] {color:var(--ll-brand);background:var(--ll-soft)}
+[data-ll-ui] .ll-action[data-level="danger"] {background:var(--ll-danger)}
+[data-ll-ui] .ll-action:disabled {color:var(--ll-muted);background:var(--ll-border);cursor:not-allowed}
+@media(max-width:720px){:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){:root{--ll-ease:0s}}
+
+/* 插件窗口保持原宽，运行、警告和导出错误继续用语义色区分。 */
+:root {
+  --bg:var(--ll-canvas); --card:var(--ll-surface); --line:var(--ll-border);
+  --text:var(--ll-ink); --muted:var(--ll-muted); --accent:var(--ll-brand);
+  --accent-soft:var(--ll-soft); --warn:var(--ll-warning); --danger:var(--ll-danger);
+  --radius:var(--ll-radius-sm);
+}
+body{font-family:var(--ll-font)}
+.btn{transition:color var(--ll-ease),background-color var(--ll-ease),border-color var(--ll-ease)}
+.btn:not(.btn-primary,:disabled):hover{color:var(--ll-hover);background-color:var(--ll-soft);border-color:var(--ll-brand)}
+.btn-primary:not(:disabled):hover{background:var(--ll-hover);border-color:var(--ll-hover)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ll-focus);outline-offset:2px}
+
+/* LIULIANG_UI_THEME_END */
