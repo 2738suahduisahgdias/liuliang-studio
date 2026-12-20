@@ -55,6 +55,12 @@ class ReviewEvidence(unittest.TestCase):
   self.assertGreater(len(intervals),1)
   cover([(a,b) for a,b,_ in intervals],0,22.866667)
   self.assertTrue(all(len(points)<=6 for a,b,points in intervals))
+ def test_cut_grid(self):
+  from ll_av_gate import reader
+  for fps in [24,25,30,30000/1001,60]:
+   windows=list(reader._ranges(0,686/30,[1.67,3.33,3.45,4.11,4.72,5.4,6.03,7.3],fps))
+   cover([(a,b) for a,b,_ in windows],0,686/30)
+   for a,b,_ in windows[1:]:self.assertAlmostEqual(a*fps,round(a*fps))
  def test_no_implicit_consent(self):
   import tempfile
   from ll_av_gate import run,verified

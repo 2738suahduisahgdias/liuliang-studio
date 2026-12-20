@@ -9,9 +9,9 @@
     "scripts/koubo.py": "fbb1c11e51049fd22d6b7740db4db431c7d6abea85f2490e6378f47ffc34f696",
     "scripts/merge.py": "71685d3962e302fa8cdc8dac564b54b1458f9b6fb81a15ae11a55e4d2a213074",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-vlog": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -24,9 +24,9 @@
     "requirements.txt": "7312a51a34c1bfff7dcd6762537f1c7a78127edc9355712905b390f75af443ce",
     "scripts/film.py": "d8b3746255d0e32d474b8efaa34e01b742687c079f35b2f3ddae56c1ee7f9554",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-film": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -42,9 +42,9 @@
     "scripts/shot.py": "ac851adce1484e52cd69f9299dc90b27adcb2923786016ed82b5126d5e436bfb",
     "scripts/yingxu.py": "842053eec4879032f9e6f8de739625edf8a3068448080674139ae532c548bc8c",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-product-ad": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -62,9 +62,9 @@
     "scripts/packshot.py": "20f6527e2322174f9a21befeac3df11acbaa0924d938bce5d0edece4797130dc",
     "scripts/score.py": "d9ef3ae00df23ff15dea7e11232b052eb7a3c29f8348128f409ba94fc0df99e9",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-review": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -82,9 +82,9 @@
     "scripts/run.cjs": "930fcd5b9c32e7a92d6f84c701f6c08cddb3286e4ac55fca0569d00134b37d0a",
     "scripts/scan.py": "e8127d553a7a3f38307b3aa23f11aeb4205d6ba017838a4247d22a10bd312201",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-koubo": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -94,9 +94,9 @@
     "references/lesson.md": "d867e2cbd3fae1fd75211e5861b2a9405a75abd82571a09afb678cacfdee8f06",
     "scripts/koubo.py": "cb1b5a15347a474dc5adbba0939ed2cd59dcc4710021672b5647cffd24951a86",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "video-edit-review": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -108,9 +108,9 @@
     "scripts/engine.cjs": "0547c5308e15f7b6445b446ed8a440eefdfbc2c10cbdcc95a2cbba25e33e4145",
     "scripts/run.cjs": "930fcd5b9c32e7a92d6f84c701f6c08cddb3286e4ac55fca0569d00134b37d0a",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "project-vlog-editor": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
@@ -118,17 +118,17 @@
     "SKILL.md": "47e019726649a6ad67c9a83b63aff0b9e3b11154adb83b99c7e4fb736191ec66",
     "agents/openai.yaml": "2729b3613d2ec9243f6ecf9b57b91ef8b5d75876548fedb3a7d4cd1d5ec53e98",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   },
   "liuliang-video-direction": {
     "SKILL.md": "eac2170f6c79fe1c7cbccd4a212c283b0bb8000a66ca85b10933fef2c9508173",
     "agents/openai.yaml": "e3052b0527b735b655e40fd1e88de45d65664bc63fc4715c8f5d92311e9d7e09",
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
     "scripts/ll_av_gate.py": "68b8e0d7b455e5de311c0f3f3cf3d79adb47bd17067639f507756c6afe12255d",
-    "scripts/ll_av_reader.py": "2375d83f483e6b2a55ef4ad113535978f5fc99e795164867e0a50f01da6c22ef",
+    "scripts/ll_av_reader.py": "798528158671270ce5b8e74d977f72fd579f4bf42c0f9b7a16734cabdf3bbd6f",
     "scripts/check_direction.py": "aa259b1c49f545d316c814aba9b79087489d623a5c0f69168f2d38443945e7a8",
-    "scripts/ll_av_six.py": "2528afc4b155c5ebad903bc3b6203f2e2f72d061b18a92779efb219dc70dd7aa"
+    "scripts/ll_av_six.py": "41cab527d16259e480c9b66113e761aad81b3efa6316410112c20a0e864f5e04"
   }
 }
