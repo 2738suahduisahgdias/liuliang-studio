@@ -1,20 +1,31 @@
-[![刘量 Studio · 免费开源的 AI 内容创作工作台 · 喵游汴京](docs/bianjing.jpg)](https://llmseeding.cn/)
+# 刘量 Studio · 内容创作与运营
 
-<p align="center"><a href="https://github.com/2738suahduisahgdias/liuliang-studio/archive/refs/heads/main.zip"><b>免费下载源码</b></a>　 ·　 <a href="https://llmseeding.cn/studio/desk/edit/">看剪辑室实录</a>　 ·　 <a href="https://llmseeding.cn/studio/works/">看作品</a>　 ·　 <a href="#合作咨询">微信咨询</a></p>
+从顾客的问题出发，做图文、拍视频、运营账号。品牌看哪些内容让人记住产品，门店看哪些咨询带来了预约和到店。两边的反馈，一起决定下一轮选题。
+
+[![内容创作与运营双环 · 点击查看交互版](docs/loop.gif)](https://2738suahduisahgdias.github.io/liuliang-studio/)
+
+<p align="center"><sub>点击双环动图，可以逐步查看工作台、技能和作品。</sub></p>
 
 ## 从一个选题，做出视频和图文
 
-《喵游汴京》的六秒片头，用了三段素材。在[剪辑室实录](https://llmseeding.cn/studio/desk/edit/)里，可以看到这三段镜头怎么拼到一起。
+<img src="docs/home/timeline.jpg" width="100%" alt="剪辑室实景 · 喵游汴京片头的素材与时间线">
 
-刘量 Studio 把选题、素材检索、视频剪辑和图文制作放进同一套创作流程。发布后，运营团队可以对照作品表现、顾客提问和到店记录，决定下一篇写什么、下一条拍什么。
+**《喵游汴京》的六秒片头，用了三段素材。** 剪辑时按分镜选出镜头，在时间线上调整节奏。做图文时，同一个选题可以分别写成小红书笔记、公众号贴图和长文。发布后逐个平台核对，再把评论里的新问题收进选题库。
 
-**[浏览工作台](https://llmseeding.cn/studio/tools/)　 ·　 [查看创作技能](https://llmseeding.cn/studio/skills/)　 ·　 [打开双环交互版](https://2738suahduisahgdias.github.io/liuliang-studio/)**
+<p><img src="docs/home/jx.svg" width="49%" alt="镜寻 · 按文案找镜头"> <img src="docs/home/yx.svg" width="49%" alt="导演与动效素材库 · 从创意到分镜"></p>
+<p><img src="docs/home/edit.svg" width="49%" alt="剪辑室 · 按分镜剪片"> <img src="docs/home/tw.svg" width="49%" alt="图文运营台 · 写稿、发布与复盘"></p>
 
-## 用内容带动品牌增长和门店获客
+## 品牌增长与门店获客
 
-| [品牌增长 ↗](https://llmseeding.cn/studio/brand/) | [门店获客 ↗](https://llmseeding.cn/studio/store/) |
-| --- | --- |
-| 从产品资料和顾客评价里提炼卖点，做成风格统一的广告短片和图文，再看顾客记住了什么。 | 从同城讨论里找到顾客关心的问题，用内容讲清服务和价格，再跟进咨询、预约和到店。 |
+**品牌想知道，顾客记住了什么？** 做喜纯玉灵膏的 24 秒创意演示时，镜头从包装转向冲饮，配上拟音，把产品怎么用拍给顾客看。运营团队可以对照同类产品的评论，找出需要补充解释的地方。
+
+**门店想知道，顾客为什么还没预约？** 在医馆调研里，三批搜索去重后留下 14 篇笔记。其中一篇的讨论提到了预约和挂号。把初诊流程写清楚后，门店可以分别记录咨询、预约和实际到店，看看顾客在哪一步停了下来。
+
+## 作品选集
+
+| ![喵游汴京](docs/home/bianjing.jpg) | ![千里江山图](docs/home/qinglu.jpg) | ![冲绳旅行](docs/home/okinawa.jpg) |
+| :--- | :--- | :--- |
+| **喵游汴京**<br>城市故事动画 | **千里江山图**<br>AI 电影短片 | **冲绳旅行**<br>实拍 Vlog |
 
 ## 合作咨询
 
@@ -56,8 +67,10 @@ python3 -B studio.py
 
 </details>
 
-## 授权和反馈
+<details><summary>开源授权与问题反馈</summary>
 
 工作台、本机助手、插件和配套程序由刘量提供，采用 [AGPL-3.0-only](https://github.com/2738suahduisahgdias/liuliang-studio/blob/main/LICENSE)。[skills](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills) 中独立发布的自有技能采用 [MIT](https://github.com/2738suahduisahgdias/liuliang-studio/blob/main/skills/LICENSE)。封面及作品素材的权利归原作者所有。外链接项目、使用者提供的媒体及第三方依赖按各自授权使用。
 
 欢迎通过 [Issues](https://github.com/2738suahduisahgdias/liuliang-studio/issues) 反馈可以复现的问题。请勿公开账号、密钥、原片或客户记录。业务合作请[扫码咨询](#合作咨询)。
+
+</details>

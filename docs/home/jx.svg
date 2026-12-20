@@ -1,0 +1,13 @@
+<svg class="ll-poster" role="img" aria-label="镜寻，素材检索与选片，按文案找旧镜头从旅拍中挑好片段" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="llp1-BG" x2="1" y2="1"><stop stop-color="#fff5e7"/><stop offset="1" stop-color="#ffdfbb"/></linearGradient>
+  <radialGradient id="llp1-LIGHT" cx=".78" cy=".59" r=".72"><stop stop-color="#f68d36" stop-opacity=".40"/><stop offset=".52" stop-color="#db5b1f" stop-opacity=".13"/><stop offset="1" stop-color="#fff5e7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="llp1-ACC" x1=".15" y1=".06" x2=".86" y2=".96"><stop stop-color="#ffdbad"/><stop offset=".42" stop-color="#f68d36"/><stop offset="1" stop-color="#db5b1f"/></linearGradient>
+  <linearGradient id="llp1-GLASS" x2=".86" y2=".94"><stop stop-color="#fff" stop-opacity=".52"/><stop offset=".56" stop-color="#f68d36" stop-opacity=".14"/><stop offset="1" stop-color="#f68d36" stop-opacity=".63"/></linearGradient></defs>
+  <rect fill="url(#llp1-BG)" width="800" height="450"/><rect fill="url(#llp1-LIGHT)" width="800" height="450"/>
+  <g fill="none" stroke="#91420f" opacity=".13" stroke-width="1.5"><circle cx="630" cy="238" r="187"/><circle cx="630" cy="238" r="222"/></g>
+  <g fill="none" stroke="#91420f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(480 93) scale(1.45)"><g transform="rotate(-12 95 90) translate(-2 -3)" stroke-width="2"><rect x="8" y="35" width="179" height="131" rx="16" fill="url(#llp1-ACC)"/><path d="M8 133 56 81 99 120 124 97 187 145v6q0 15-16 15H24Q8 166 8 150Z" fill="#26162e" opacity=".68" stroke="none"/><circle cx="126" cy="70" r="16" fill="#fff2de" stroke="none"/></g>
+   <path d="m143 141 43 45" stroke="#241422" stroke-width="22"/><path d="m143 141 43 45" stroke="url(#llp1-ACC)" stroke-width="14"/>
+   <circle cx="116" cy="113" r="49" stroke="#83421e" stroke-width="10" fill="url(#llp1-GLASS)"/><circle cx="116" cy="113" r="50" stroke="white" stroke-width="6"/><path d="M83 108q5-21 25-27" opacity=".85"/></g>
+  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start"><text x="50" y="94" fill="#91420f" font-size="31" font-weight="550">素材检索与选片</text>
+  <text x="48" y="209" fill="#23212c" font-size="76.0" font-weight="680">镜寻</text>
+  <text x="51" y="307" font-size="37" font-weight="460" fill="#393542">按文案找旧镜头</text><text x="51" y="357" font-size="37" font-weight="460" fill="#393542">从旅拍中挑好片段</text></g></svg>
