@@ -1,4 +1,9 @@
-<a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><picture><source media="(max-width: 700px)" srcset="docs/catalog/loop-m.jpg"><img width="100%" src="docs/catalog/loop.jpg" alt="刘量 Studio · 内容创作与运营双环 · 打开交互版"></picture></a>
+<a href="https://2738suahduisahgdias.github.io/liuliang-studio/effects.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/craft.jpg"><img width="100%" src="docs/catalog/craft.webp" alt="纵深字阵、撕纸显色、刘老师猫、浮世绘等 12 段动态演示"></picture></a>
+
+**刘量 · AI 导演工作台与视频特效动效素材库**<br>
+[看 60 项特效目录与有声演示 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/effects.html)　·　[进入创作与运营双环 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/#loop)
+
+<a href="https://2738suahduisahgdias.github.io/liuliang-studio/#loop"><picture><source media="(max-width: 700px)" srcset="docs/catalog/loop-m.jpg"><img width="100%" src="docs/catalog/loop.jpg" alt="刘量 Studio · 内容创作与运营双环 · 打开交互版"></picture></a>
 
 <picture><source media="(max-width: 700px)" srcset="docs/catalog/desks-m.jpg"><img width="100%" src="docs/catalog/desks.jpg" alt="创作与运营工作台 01 刘量 · 镜寻 AI 视频素材管理与智能选片系统 按画面或对白找镜头，导出带时间码的选片单 02 刘量 · AI 导演工作台与视频特效动效素材库 把创意拆成分镜，预览运镜、光影和特效 03 刘量 · AI 智能视频剪辑工作台 组接镜头、精剪口播、对照版本审片 04 刘量 · 图文运营工作台 一题三稿，校稿排版后导出图卡 05 刘量 · AI 视频制作与场景化剪辑技能库 按片型组合脚本、剪辑和审片技能 06 刘量 · 品牌声量监测与竞争对手洞察系统 比较品牌与竞品评论，找出购买顾虑 07 刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具 搜同城笔记，整理评论，导出需求记录 08 刘量 · 获客雷达专业版｜商机地图、AI 客服与私域客户管理系统 单独提供 · 查看商机地图，跟进客户"></picture>
 
