@@ -5,8 +5,8 @@
   --line: #e6e4df;
   --text: #1f2328;
   --muted: #6b7280;
-  --accent: #1f6f5c;
-  --accent-soft: #e7f2ee;
+  --accent: #984400;
+  --accent-soft: #fff0e1;
   --warn: #b45309;
   --danger: #b42318;
   --radius: 10px;
@@ -98,7 +98,7 @@ h2 {
 }
 
 .btn-primary:hover {
-  background: #185d4d;
+  background: #773700;
 }
 
 .btn.small {
@@ -295,7 +295,7 @@ td.num {
   --ll-font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
   --ll-canvas:#f7f8fc; --ll-surface:#ffffff; --ll-ink:#1d1c2a; --ll-muted:#606176;
   --ll-border:#e5e6ee; --ll-brand:#6441df; --ll-hover:#5232c8; --ll-soft:#f1edff;
-  --ll-success:#087655; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
+  --ll-success:#275a99; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
   --ll-radius-sm:10px; --ll-radius:16px; --ll-radius-lg:20px;
   --ll-control:42px; --ll-nav:76px; --ll-gap:20px;
   --ll-shadow:0 8px 25px rgb(30 28 60 / 7%); --ll-ease:160ms ease;

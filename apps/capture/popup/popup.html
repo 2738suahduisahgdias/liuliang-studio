@@ -12,24 +12,26 @@
 <!-- LL_STUDIO_V2_END -->
 </head>
 <body>
+  <main>
   <header class="header">
     <div>
-      <h1>刘量 · 采集器</h1>
-      <p class="subtitle">抖音 · 视频号 · 小红书 · 公众号</p>
+      <h1>创作数据采集</h1>
+      <p class="subtitle">先登录需要采集的创作者后台，再按平台抓取作品。</p>
     </div>
+    <a class="expand" href="popup.html" target="_blank" rel="noopener">展开工作台 ↗</a>
     <span id="busyDot" class="dot" title="空闲"></span>
   </header>
 
   <section class="primary">
     <button id="collectAll" class="btn btn-primary">一键抓取全部平台</button>
-    <p class="hint">需先登录四个后台。采集全程在后台标签页进行，不会切换或抢走当前页面。</p>
+    <p class="hint">批量采集需要登录全部四个平台。</p>
   </section>
 
   <section id="platformList" class="platforms" aria-label="平台列表"></section>
 
   <section class="exports">
     <div class="section-head">
-      <h2>导出</h2>
+      <h2>导出数据</h2>
       <span id="exportHint" class="muted"></span>
     </div>
     <div class="export-grid">
@@ -39,13 +41,14 @@
       <button class="btn" data-export="agent">给 Agent</button>
       <button class="btn" data-export="json">全部 JSON</button>
     </div>
-    <p id="exportMsg" class="message"></p>
+    <p id="exportMsg" class="message" role="status"></p>
   </section>
 
   <section class="preview">
     <div class="section-head">
       <h2>最近采集</h2>
       <span id="previewMeta" class="muted"></span>
+      <label class="sort">排序<select id="sort"><option value="default">原始顺序</option><option value="views">播放或阅读最高</option><option value="likes">点赞最高</option></select></label>
     </div>
     <div id="previewTable" class="table-wrap">
       <p class="empty">还没有采集数据</p>
@@ -56,6 +59,7 @@
     数据仅保存在本机浏览器，导出后自动下载到默认下载目录。
   </footer>
 
+  </main>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -23,7 +23,8 @@ def read(key, name):
     return data
 INDEX=json.loads((BASE/'manifest.json').read_text())
 def get(path):
-    static={'/':('index.html','text/html'),'/cuts.js':('cuts.js','text/javascript'),'/cuts.css':('cuts.css','text/css')}
+    static={'/':('index.html','text/html'),'/cuts.js':('cuts.js','text/javascript'),'/cuts.css':('cuts.css','text/css'),
+            '/ll-studio.css':('ll-studio.css','text/css'),'/ll-studio.js':('ll-studio.js','text/javascript')}
     if path in static:
         file,mime=static[path]
         return (BASE/file).read_bytes(),mime,None

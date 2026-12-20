@@ -3,10 +3,10 @@ html:root {
   --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
   --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
-  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f; --ll-action:#ffb46a; --ll-action-ink:#2a190c; --ll-action-hover:#ffa04b; --ll-mark:#f58b26;
 }
 html:root[data-ll-theme="dark"]{
-  color-scheme:dark;
+  color-scheme:dark; --ll-mark:#ffb45f; --ll-action-hover:#ffc887;
   --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
   --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
   --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
@@ -15,18 +15,24 @@ html:root[data-ll-theme="dark"]{
 }
 html:root[data-ll-theme="light"]{
   color-scheme:light;
-  --ll-canvas:#f6f7f7;--ll-surface:#fff;--ll-raised:#eef1f0;
-  --ll-ink:#16191c;--ll-muted:#565e65;--ll-faint:#616b70;--ll-border:#dfe4e4;--ll-edge:#808984;
-  --ll-brand:#934300;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0dc;
+  --ll-canvas:#faf9f7;--ll-surface:#fff;--ll-raised:#f4f1ed;
+  --ll-ink:#232126;--ll-muted:#615e64;--ll-faint:#706c70;--ll-border:#e8e5e1;--ll-edge:#928c87;
+  --ll-brand:#984400;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0df;
   --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
-  --ll-shadow:0 14px 42px #101a261a; --ll-field:#fff;
+  --ll-shadow:0 14px 42px #31200f13; --ll-field:#fff;
 }
 html:root[data-ll-frame]{--ll-bar-h:0px}
 html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
 html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
 html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
 html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
-html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:inherit}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:var(--ll-font)}
+html[data-ll-theme] :where(input,select,textarea){caret-color:var(--ll-brand)}
+html[data-ll-theme] :where(button:not(:disabled),a[href]):active {transition-duration:60ms}
+html[data-ll-theme] :where(input[type=checkbox],input[type=radio]){accent-color:var(--ll-brand)}
+html[data-ll-theme] :where(th,td,time,.metric,.value){font-variant-numeric:tabular-nums}
+html[data-ll-theme] :where(h1,h2,h3){letter-spacing:-.02em;text-wrap:balance}
+html[data-ll-theme] :where(button:not(:disabled),a[href]){ -webkit-tap-highlight-color:transparent }
 html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
 html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
 html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
@@ -282,8 +288,84 @@ body.production{--chip:var(--ll-raised);--soft:var(--ll-muted);--rule:var(--ll-b
 
 .production .phead .eyebrow,.production #connect .eyebrow{color:var(--ll-brand)}
 
-.roleGlyph,.method {display:flex;align-items:center;justify-content:center;gap:.8rem;color:#ffbf79;background:radial-gradient(ellipse at 30% 0%,#7d431f 0%,#392820 42%,#17181b 90%);position:absolute;inset:0}
-.portal .roleGlyph svg.icon {width:55px;height:55px;transform:translateY(-12px)}
-.method svg.icon{width:30px;height:30px}
-.portal .enter{min-height:172px}
-#gallery .tile .thumb{position:relative}
+/* 3.0 — 将浏览器剪辑、审片及本机制作统一到同一套明暗主题。 */
+html[data-ll-theme] body .btn.orange,
+html[data-ll-theme] body .filters button.active,
+html[data-ll-theme] #pitch .btn,
+html[data-ll-theme] #workspace #draft {
+ background:var(--ll-action);border-color:transparent;color:var(--ll-action-ink);font-weight:630;border-radius:999px
+}
+html[data-ll-theme] body .btn.orange:enabled:hover,
+html[data-ll-theme] #workspace #draft:enabled:hover {background:var(--ll-action-hover);color:var(--ll-action-ink)}
+html[data-ll-theme] body .btn.border{border-radius:999px}
+html[data-ll-theme] .workshop #machine{background:var(--ll-soft);color:var(--ll-brand);border:none}
+html[data-ll-theme] .workshop #machine:hover{background:var(--ll-action);color:var(--ll-action-ink)}
+html[data-ll-theme] :is(header,footer) .brand{color:var(--ll-ink)}
+html[data-ll-theme] .bar nav{color:var(--ll-muted)}
+html[data-ll-theme] body.workshop .heroBody{padding-block:clamp(29px,4.3vh,52px)}
+html[data-ll-theme=light] .workshop .hero{
+ color:var(--ll-ink);background:radial-gradient(ellipse at 94% 20%,#f4eafe,transparent 48%),linear-gradient(106deg,#fffbf6,#ffe8cf);
+ border-bottom:1px solid var(--ll-border)
+}
+html[data-ll-theme=light] .workshop .hero::before{
+ background:repeating-linear-gradient(22deg,transparent 0 11px,#e1813a25 11px 12px);
+ mask-image:linear-gradient(80deg,transparent 53%,#000 98%);
+ transform:skewY(-7deg);inset:-10% 0 -7%
+}
+html[data-ll-theme=light] .workshop .hero::after{background:none}
+html[data-ll-theme=light] .workshop .hero h1 span{color:var(--ll-mark)}
+html[data-ll-theme=light] .workshop .hero p,
+html[data-ll-theme=light] .workshop #pitch textarea::placeholder{color:var(--ll-muted)}
+html[data-ll-theme=light] .workshop #pitch{background:var(--ll-surface);box-shadow:var(--ll-shadow);border:1px solid var(--ll-border)}
+html[data-ll-theme=light] .workshop #pitch:focus-within{border-color:var(--ll-brand)}
+html[data-ll-theme=light] .workshop #pitch textarea{color:var(--ll-ink)}
+html[data-ll-theme=light] .workshop #reel{background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border)}
+html[data-ll-theme=light] .workshop #reel small{color:var(--ll-muted)}
+html[data-ll-theme] .portal{border-radius:var(--ll-radius)}
+html[data-ll-theme] .portal .enter:has(.roleGlyph){color:var(--ll-ink);background:var(--ll-raised)}
+html[data-ll-theme] .portal .enter:has(.roleGlyph)::after{display:none}
+html[data-ll-theme] .portal .enter:has(.roleGlyph) .persona{color:var(--ll-muted);background:var(--ll-surface);border-color:transparent}
+html[data-ll-theme] .roleGlyph{
+ position:absolute;right:-9px;bottom:-16px;transform:rotate(-17deg);opacity:.47;pointer-events:none;
+ color:var(--ll-mark);z-index:-1;transition:transform .18s
+}
+html[data-ll-theme] .roleGlyph .icon{width:clamp(90px,9.6vw,150px);height:auto;stroke-width:1}
+html[data-ll-theme] .portal:hover .roleGlyph{transform:rotate(-9deg) translateY(-5px)}
+html[data-ll-theme=light] .portal .enter:has(.roleGlyph){background:linear-gradient(120deg,#fff4e7,#ffdfb6)}
+html[data-ll-theme=light] .portal:nth-child(2) .enter:has(.roleGlyph){background:linear-gradient(120deg,#f5f1ff,#e6dafe)}
+html[data-ll-theme=light] .portal:nth-child(2) .roleGlyph{color:#9374d9}
+html[data-ll-theme=light] .portal:nth-child(3) .enter:has(.roleGlyph){background:linear-gradient(120deg,#fff4f2,#ffd7d1)}
+html[data-ll-theme=light] .portal:nth-child(3) .roleGlyph{color:#df7261}
+html[data-ll-theme=light] .portal:nth-child(4) .enter:has(.roleGlyph){background:linear-gradient(120deg,#edf6ff,#cedffd)}
+html[data-ll-theme=light] .portal:nth-child(4) .roleGlyph{color:#588cf1}
+html[data-ll-theme=light] dialog::backdrop{background:#efece6d4;backdrop-filter:blur(8px)}
+html[data-ll-theme] #desk{width:min(1320px,96vw);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+#desk .toolhead .sub{color:var(--ll-muted)}
+#desk .toolhead strong{font-weight:650}
+#desk .toolhead .close{background:var(--ll-raised);border-color:var(--ll-border);color:var(--ll-ink)}
+#workspace .cutgrid .monitor{background:var(--ll-raised);border-radius:var(--ll-radius);isolation:isolate}
+#workspace .clip.chosen{border-color:var(--ll-action)}
+#workspace :is(#playCut,#seek){accent-color:var(--ll-mark)}
+#workspace #try{background:var(--ll-action);color:var(--ll-action-ink);border:none}
+#workspace .roleTools{background:var(--ll-canvas);border:1px solid var(--ll-border);border-radius:var(--ll-radius)}
+#workspace .roleTools select{background-color:var(--ll-surface)}
+@media(min-width:980px){
+ #desk #workspace{padding:16px 22px 22px}
+ #workspace .intro{font-size:14px;margin-bottom:12px}
+ #workspace .cutgrid{gap:24px;grid-template-columns:minmax(0,1.55fr) minmax(365px,1fr)}
+ #workspace .cutgrid .monitor{height:clamp(265px,calc(100dvh - 456px),530px)}
+ #workspace .controls{padding:4px 0}
+ #workspace .cutgrid .edbar{margin:3px 0 10px}
+ #workspace .clip{padding-block:1px}
+ #workspace .settings>.edbar{gap:8px}
+ #workspace .settings>.edbar .btn{font-size:.9rem;padding-inline:14px}
+ #workspace .settings details{padding-block:10px}
+ #workspace .settings>.titleline{margin-bottom:10px}
+}
+@media(max-width:620px){
+ html[data-ll-theme] .roleGlyph{opacity:.29}
+ html[data-ll-theme] .workshop .bar .brand{font-size:15px}
+ html[data-ll-theme] .workshop .bar .row{gap:3px}
+ html[data-ll-theme] #pitch{padding:6px;gap:3px}
+ html[data-ll-theme] #pitch .btn{font-size:14px;padding-inline:11px}
+}

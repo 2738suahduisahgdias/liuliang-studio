@@ -216,7 +216,8 @@ function openEditor(role,preset,options={}){
   }
   seek.max=total();seek.value=clock;if(!recording&&run)statusMsg('第 '+(idx+1)+' 段 · 源片 '+v.duration.toFixed(2)+' 秒 · 源片位置 '+v.currentTime.toFixed(2)+' 秒');$('#stamp').textContent= clock.toFixed(2)+' / '+total().toFixed(2)+' s';
  }
- function pause(){run=false;until=Infinity;gen++;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());play.innerHTML=ico('play')}
+ let cutClock=0,cutTimer=0;
+ function pause(){clearTimeout(cutTimer);cutClock=0;run=false;until=Infinity;gen++;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());play.innerHTML=ico('play')}
  function release(){
   undoShots=null;
   pause();for(const v of videos){v.removeAttribute('src');v.load()}for(const u of urls)URL.revokeObjectURL(u);
@@ -273,7 +274,7 @@ function openEditor(role,preset,options={}){
   if(current()){const c=current();$('#start').value=+c.a.toFixed(3);$('#end').value=+c.b.toFixed(3);$('#end').max=$('#start').max=c.v.duration;statusMsg(`第 ${idx+1} 段 · 源片 ${c.v.duration.toFixed(2)} 秒 · 源片位置 ${c.v.currentTime.toFixed(2)} 秒`)}
   else{seek.value=0;$('#stamp').textContent='0.00 / 0.00 s';statusMsg('支持浏览器能播放的视频。请选择本机视频。')}
  }
- function position(i,t){idx=i;const c=current();c.v.preload='auto';const dest=Math.min(c.b,Math.max(c.a,t??c.a));if(Math.abs(c.v.currentTime-dest)>.0001)c.v.currentTime=dest;refresh();draw()}
+ function position(i,t){idx=i;const c=current();c.v.preload='auto';const dest=Math.min(c.b,Math.max(c.a,t??c.a));if(Math.abs(c.v.currentTime-dest)>.0001)c.v.currentTime=dest;refresh();if(!cutClock)draw()}
  function select(i,t){pause();position(i,t)}
  function wait(v,event){return new Promise((resolve,reject)=>{
   const ok=()=>finish(true),fail=()=>finish(false),tm=setTimeout(fail,15000);
@@ -376,16 +377,59 @@ function openEditor(role,preset,options={}){
  }
  function stop(recCancel){pause();if(recording){abort=recCancel;if(rc?.state==='recording')rc.stop();else{unlock();hint.textContent='未保存本次录制。'}}}
  function unlock(){recording=false;box.classList.remove('writing');for(const x of $$('input,select,textarea,button'))x.disabled=false;record.innerHTML=ico('save')+' 导出样片';refresh()}
+ // Batch exports use one time origin. Do not seek a shared element away
+ // from a playing segment. Only stage a small window of distinct decoders.
+ function stage(i){
+  const c=seq[i],v=c.v;
+  v.preload='auto';
+  if(Math.abs(v.currentTime-c.a)>.0001)v.currentTime=c.a
+ }
+ async function primeCuts(){
+  const ready=seq.slice(0,3);
+  await Promise.all(ready.map(async(c,i)=>{
+   stage(i);
+   if(c.v.seeking)await wait(c.v,'seeked');
+   if(c.v.readyState<3)await wait(c.v,'canplay')
+  }))
+ }
+ function advanceCut(stamp){
+  if(!cutClock||!recording||done||stamp!==gen)return;
+  cancelAnimationFrame(raf);
+  const c=current();
+  c.v.pause();
+  if(idx+1===seq.length){
+   stop(false);seek.value=total();$('#stamp').textContent=total().toFixed(2)+' / '+total().toFixed(2)+' s'
+  }else{
+   position(idx+1);go()
+  }
+ }
  function tick(){
   if(!run||done)return;
-  const c=current();draw();
+  const c=current();
+  if(cutClock){
+   if(c.v.currentTime>=c.b-.005||c.v.ended){clearTimeout(cutTimer);advanceCut(gen);return}
+   draw();raf=requestAnimationFrame(tick);return
+  }
+  draw();
   if(time()>=until){pause();return}
   if(c.v.currentTime>=c.b-.009||c.v.ended){c.v.pause();if(idx+1<seq.length){position(idx+1);go()}else{stop(false);seek.value=total();$('#stamp').textContent=total().toFixed(2)+' / '+total().toFixed(2)+' s'}return}
   raf=requestAnimationFrame(tick)
  }
  async function go(){
   const stamp=++gen;run=true;play.innerHTML=ico('pause');
-  try{const v=current().v;await v.play();if(done||stamp!==gen)return;tick()}
+  try{
+   const v=current().v;await v.play();if(done||stamp!==gen)return;
+   if(cutClock){
+    const remaining=(current().b-v.currentTime)*1000;
+    const target=cutClock+total(idx+1)*1000-performance.now();
+    // Avoid accumulating scheduler latency at each seam. Never hide a
+    // stalled decoder by silently dropping a substantial part of a shot.
+    const lag=Math.min(80,length(current())*50);
+    cutTimer=setTimeout(()=>advanceCut(stamp),Math.min(remaining,Math.max(remaining-lag,target)));
+    if(idx>0&&idx+2<seq.length)stage(idx+2)
+   }
+   tick()
+  }
   catch{if(stamp===gen){stop(true);statusMsg('该片段无法播放，请更换素材或检查浏览器支持。')}}
  }
  play.onclick=()=>{if(run)return pause();if(current().v.currentTime>=current().b-.02)select(idx+1<seq.length?idx+1:0);go()};
@@ -398,10 +442,15 @@ function openEditor(role,preset,options={}){
   if(before)showBefore(false);
   invalidate();select(0);recording=true;abort=false;rc=null;box.classList.add('writing');for(const x of $$('input,select,textarea,button'))if(x!==record)x.disabled=true;
   record.textContent='取消录制';hint.textContent='正在按原速录制，请保持窗口在前台。';
+  const generation=gen;
+  const batch=role===1&&seq.length>1&&new Set(seq.map(c=>c.v)).size===seq.length;
   try{
-   const sound=seq.some(c=>!c.demo||c.sound);if(sound)await startAudio();const v=current().v;
-   if(v.readyState<2||v.seeking){v.preload='auto';if(v.readyState<2&&!v.seeking)await wait(v,'loadeddata');if(v.seeking)await wait(v,'seeked')}
-   if(done||abort||!recording)return;draw();
+   const sound=seq.some(c=>!c.demo||c.sound);if(sound)await startAudio();
+   if(done||abort||!recording||generation!==gen)return;
+   const v=current().v;
+   if(batch)await primeCuts();
+   else if(v.readyState<2||v.seeking){v.preload='auto';if(v.readyState<2&&!v.seeking)await wait(v,'loadeddata');if(v.seeking)await wait(v,'seeked')}
+   if(done||abort||!recording||generation!==gen)return;draw();
    const out=canvas.captureStream(30);if(sound)out.addTrack(bus.stream.getAudioTracks()[0].clone());
    const chunks=[];rc=new MediaRecorder(out,{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000});
    rc.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
@@ -412,8 +461,8 @@ function openEditor(role,preset,options={}){
     const blob=new Blob(chunks,{type:mime});exportUrl=URL.createObjectURL(blob);get.href=exportUrl;get.download='刘量试剪.'+(mime.includes('mp4')?'mp4':'webm');get.hidden=false;
     hint.textContent='样片已录好，点击保存到本机。修改后请重新导出。';get.focus()
    };
-   rc.start(800);go()
-  }catch(e){if(done||abort)return;stop(true);hint.textContent='录制未完成（'+e.message+'）。请尝试 Chrome 或下载交接单。'}
+   rc.start(800);if(batch)cutClock=performance.now();go()
+  }catch(e){if(done||abort||generation!==gen)return;stop(true);hint.textContent='录制未完成（'+e.message+'）。请尝试 Chrome 或下载交接单。'}
  };
  $('#bridge').onclick=()=>{
   const original=seq[0]?.file;

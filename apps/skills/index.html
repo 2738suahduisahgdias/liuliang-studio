@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刘量 · Skills</title>
-<link rel="stylesheet" href="/cuts.css"><script src="/cuts.js" defer></script></head>
-<body><header><div><span class="brand"><svg viewBox="0 0 44 32"><path d="M0 31L10 1H18L8 31ZM13 31L23 1H31L21 31ZM26 31L34 6L44 16Z"/></svg>刘量 Studio</span><span class="loc">剪辑技能库</span></div><div><a href="https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="theme">深色模式</button></div></header>
-<main><aside><h1>刘量 · Skills</h1><p>按剪辑任务选技能</p><nav></nav></aside>
+<link rel="stylesheet" href="/ll-studio.css"><script src="/ll-studio.js"></script><link rel="stylesheet" href="/cuts.css"><script src="/cuts.js" defer></script></head>
+<body>
+<main><aside><h1>剪辑技能库</h1><p>按制作任务选择剪辑方法</p><nav aria-label="选择剪辑技能"></nav>
+<details id="legacy" hidden><summary>旧项目兼容</summary><nav aria-label="旧版技能"></nav></details>
+<a class="github" href="https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a></aside>
 <section id="detail" hidden>
 <div class="caption"><b id="type"></b><small id="count"></small></div><h2></h2><p id="intro"></p>
 <div class="panel"><div class="tabs"><button data-tab="guide">剪辑方法</button><button data-tab="prompt">编写任务</button><button data-tab="source">技能原文</button></div>
 <div id="guide"><canvas width="1440" height="340" aria-label="剪辑节奏示意图"></canvas><ol></ol></div>
-<div id="prompt" hidden><label>素材名称或项目目录<input id="clip" maxlength="140" placeholder="例如  周末旅行原片"></label><label>剪辑要求<textarea id="brief" rows="4" maxlength="1000"></textarea></label><p>复制任务后，在已安装技能的 AI 客户端中打开素材项目并粘贴。此处仅准备指令。</p><button id="copy">复制剪辑任务</button><small id="msg" role="status"></small></div>
-<pre id="source" hidden></pre></div>
-<div class="actions"><a id="get" download>下载技能包 ↓</a><button id="help">安装方法</button></div>
+<div id="prompt" hidden><label>素材名称或项目目录<input id="clip" maxlength="140" placeholder="例如  周末旅行原片"></label><label>剪辑要求<textarea id="brief" rows="4" maxlength="1000"></textarea></label><p>复制任务后，在已安装技能的 AI 客户端中打开素材项目并粘贴。</p><button id="copy">复制剪辑任务</button><small id="msg" role="status"></small></div>
+<pre id="source" tabindex="0" hidden></pre></div>
+<div class="actions"><a id="get" download>下载技能包 ↓</a><button id="help" aria-expanded="false" aria-controls="install">安装方法</button><small id="package" role="status"></small></div>
 <div id="install" hidden><p>解压后，将包含 SKILL.md 的整个技能目录复制到 Codex 用户目录下的 skills 文件夹。若已存在同名文件夹，请先备份。</p><code id="where"></code><p>按技能原文准备外部依赖。新建会话，用「编写任务」生成的指令开始。</p></div>
 </section><p id="error" role="alert"></p></main></body></html>

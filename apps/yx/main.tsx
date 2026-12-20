@@ -1,3 +1,4 @@
+import './studio-ui.js'
 import '@/styles.css'
 import '@/design-system.css'
 import {createRoot} from 'react-dom/client'

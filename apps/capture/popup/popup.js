@@ -66,11 +66,17 @@ function buildPlatformCards() {
     time.dataset.role = 'time';
     meta.append(count, time);
 
+    const meter = document.createElement('meter');
+    meter.className = 'volume';
+    meter.min = 0;
+    meter.max = 1;
+    meter.value = 0;
+    meter.setAttribute('aria-label', platform.name + '的作品数，相对本次最多作品数');
     const message = document.createElement('div');
     message.className = 'platform-msg';
     message.dataset.role = 'message';
 
-    main.append(titleRow, meta, message);
+    main.append(titleRow, meta, meter, message);
 
     const actions = document.createElement('div');
     actions.className = 'platform-actions';
@@ -86,11 +92,12 @@ function buildPlatformCards() {
 
     card.append(main, actions);
     container.appendChild(card);
-    cards[platform.key] = { card, chip, count, time, message, collectButton };
+    cards[platform.key] = { card, chip, count, time, message, meter, collectButton };
   }
 }
 
 function renderPlatforms(state) {
+  const high = Math.max(1, ...Object.values(state.platforms || {}).map(s => s.count || 0));
   for (const platform of PLATFORM_LIST) {
     const refs = cards[platform.key];
     const summary = (state.platforms && state.platforms[platform.key]) || {};
@@ -101,15 +108,20 @@ function renderPlatforms(state) {
     refs.chip.textContent = statusLabel(job.status, count);
     refs.chip.className = `chip ${status === 'idle' ? '' : status}`;
     refs.count.textContent = `${count} 条${(summary.extras || []).length ? ' + 账号数据' : ''}`;
+    refs.meter.max = high;
+    refs.meter.value = count;
+    refs.meter.title = count + ' 条，四个平台中最多 ' + high + ' 条';
     refs.time.textContent = summary.collected_at ? `采集于 ${formatTime(summary.collected_at)}` : '未采集';
 
     const detail = job.message || (summary.account ? `账号：${summary.account}` : '');
-    refs.message.textContent = detail;
+    refs.message.textContent = job.status === 'done' && detail.startsWith('完成：') ? '' : detail;
+    refs.card.classList.toggle('running', status === 'running');
     refs.message.className = `platform-msg${job.status === 'error' ? ' error' : ''}`;
     refs.collectButton.disabled = job.status === 'running' || !!state.busy;
   }
 
   document.getElementById('collectAll').disabled = !!state.busy;
+  document.getElementById('busyDot').title = state.busy ? '采集中' : '空闲';
   document.getElementById('busyDot').className = `dot${state.busy ? ' running' : ''}`;
 }
 
@@ -140,7 +152,12 @@ function renderPreview(preview) {
   thead.appendChild(headRow);
 
   const tbody = document.createElement('tbody');
-  for (const item of preview.items) {
+  const sort = document.getElementById('sort').value;
+  const items = [...preview.items];
+  if (sort === 'views' || sort === 'likes') {
+    items.sort((a, b) => Number(b.metrics?.[sort] ?? -1) - Number(a.metrics?.[sort] ?? -1));
+  }
+  for (const item of items) {
     const row = document.createElement('tr');
     const titleCell = document.createElement('td');
     titleCell.className = 'title';
@@ -168,6 +185,7 @@ function render(state) {
   renderPreview(state.preview);
   const exportHint = document.getElementById('exportHint');
   const total = Object.values(state.platforms || {}).reduce((sum, item) => sum + (item.count || 0), 0);
+  document.getElementById('sort').disabled = !state.preview?.items?.length;
   exportHint.textContent = total ? `共 ${total} 条` : '';
 }
 
@@ -202,6 +220,7 @@ async function exportData(kind) {
 }
 
 function bindEvents() {
+  document.getElementById('sort').addEventListener('change', () => renderPreview(latestState?.preview));
   document.getElementById('collectAll').addEventListener('click', async () => {
     const button = document.getElementById('collectAll');
     button.disabled = true;

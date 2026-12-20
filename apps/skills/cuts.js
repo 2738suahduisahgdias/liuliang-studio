@@ -13,9 +13,10 @@ let current='',counts={},version=0
 function draw(){
  const c=$('canvas'),g=c.getContext('2d')
  const mode=Object.keys(tasks).indexOf(current)
- g.fillStyle='#f3f1ed';g.fillRect(0,0,1440,340)
+ const dark=document.documentElement.dataset.llTheme==='dark'
+ g.fillStyle=dark?'#292727':'#f4f1ed';g.fillRect(0,0,1440,340)
  const labels=['原声净剪','旅行叙事','分镜节奏','版本对照','口播短句','交片预检','纪实段落']
- g.fillStyle='#413c37';g.font='600 28px sans-serif';g.fillText(labels[mode]+'  /  节奏示意',34,48)
+ g.fillStyle=dark?'#eee9e4':'#413c37';g.font='600 28px sans-serif';g.fillText(labels[mode]+'  /  节奏示意',34,48)
  const blocks=[['原声','停顿','保留对白','口误','下一句'],['出发','环境','人物反应','细节','到达'],['远景','推进','特写','反应','空镜'],['原片','剪口','保留','补画面','复核'],['开头','停顿','例子','解释','收尾'],['画幅','音轨','字幕','时长','片尾'],['开始','过程','变化','结果','回看']][mode]
  let x=36
  const lengths=[[340,150,410,142,296],[182,246,390,284,236],[328,272,151,251,336],[317,150,386,265,220]][mode%4]
@@ -28,11 +29,11 @@ function draw(){
   if(mark){g.strokeStyle='#a54013';g.lineWidth=3;g.beginPath();g.moveTo(x+12,127);g.lineTo(x+w-12,127);g.stroke()}
   for(let j=0;j<w/7;j++){
    const h=mark?5:14+Math.abs(Math.sin(j*.8)*Math.sin(.21*j+mode)*81)
-   g.fillStyle=mark?'#a49993':'#77628e';g.fillRect(x+j*7,248-h/2,4,h)
+   g.fillStyle=mark?'#a49993':dark?'#c9acd9':'#77628e';g.fillRect(x+j*7,248-h/2,4,h)
   }
   x+=w+8
  }
- g.fillStyle='#bf5216';g.fillRect(38+lengths[0],62,4,250)
+ g.fillStyle=dark?'#ffb46a':'#bf5216';g.fillRect(38+lengths[0],62,4,250)
 }
 function tab(t){
  document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t);$('#'+b.dataset.tab).hidden=b.dataset.tab!==t})
@@ -52,7 +53,11 @@ async function select(k){
  $('#where').textContent='~/.agents/skills/'+k+'/SKILL.md'
  $('#source').textContent='正在读取…'
  $('#install').hidden=true
+ $('#help').setAttribute('aria-expanded','false')
+ $('#package').textContent=''
+ $('#legacy').open=k==='video-edit-review'
  $('#msg').textContent=''
+ $('#source').scrollTop=0
  for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.key===k);b.setAttribute('aria-pressed',b.dataset.key===k)}
  tab('guide');draw()
  const r=await fetch('/source/'+k)
@@ -63,21 +68,24 @@ $('#copy').onclick=async()=>{
  const prompt='$'+current+' '+($('#clip').value.trim()||'当前项目')+'\n'+$('#brief').value
  try{await navigator.clipboard.writeText(prompt);$('#msg').textContent='已复制'}catch{window.prompt('请复制下方任务',prompt)}
 }
-$('#help').onclick=()=>{$('#install').hidden=!$('#install').hidden;if(!$('#install').hidden)$('#install').scrollIntoView({block:'nearest'})}
+$('#get').onclick=()=>{$('#package').textContent='已请求下载 '+current+'.zip'}
+$('#help').onclick=()=>{$('#install').hidden=!$('#install').hidden;$('#help').setAttribute('aria-expanded',String(!$('#install').hidden));if(!$('#install').hidden)$('#install').scrollIntoView({block:'nearest'})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
-function theme(d){document.documentElement.classList.toggle('dark',d);$('#theme').textContent=d?'浅色模式':'深色模式'}
-try{theme(localStorage.getItem('cuts.appearance')==='dark')}catch{}
-$('#theme').onclick=()=>{const d=!document.documentElement.classList.contains('dark');theme(d);try{localStorage.setItem('cuts.appearance',d?'dark':'light')}catch{}}
+document.addEventListener('llstudio:theme',()=>{if(current)draw()})
 async function boot(){
  counts=await (await fetch('/skills')).json()
- const ids=Object.keys(tasks).filter(id=>counts[id])
+ const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-review','video-edit-review'].filter(id=>counts[id])
+ $('#legacy').hidden=!ids.includes('video-edit-review')
  ids.forEach((id,i)=>{
   const b=document.createElement('button')
   b.dataset.key=id;b.innerHTML='<small>0'+(i+1)+'</small>'+tasks[id][0]
   b.onclick=()=>{history.replaceState(null,'','#'+id);select(id)}
-  $('nav').append(b)
+  if(id==='video-edit-review'){
+   b.textContent='旧版剪辑预检'
+   $('#legacy nav').append(b)
+  }else $('nav').append(b)
  })
  if(!ids.length)throw Error()
- await select(ids.includes(location.hash.slice(1))?location.hash.slice(1):ids[0])
+ await select(ids.includes(location.hash.slice(1))?location.hash.slice(1):ids.includes('liuliang-koubo-edit')?'liuliang-koubo-edit':ids[0])
 }
 boot().catch(()=>$('#error').textContent='读取失败，请确认本机服务已运行并保留完整技能目录。')
