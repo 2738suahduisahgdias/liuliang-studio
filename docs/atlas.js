@@ -56,17 +56,6 @@ const atlas=[
    ]
   ],
   [
-   "刘量 · 自媒体账号后台数据采集与 AI 复盘浏览器插件",
-   "Chrome 扩展",
-   "从获授权的抖音、视频号、小红书和公众号后台导出作品及账号数据，交给 AI 对照同类作品复盘。",
-   [
-    [
-     "项目与安装",
-     "https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/capture"
-    ]
-   ]
-  ],
-  [
    "刘量 · 品牌声量监测与竞争对手洞察系统",
    "主仓库应用",
    "导入品牌与竞品的评论，比较讨论量、顾客顾虑和产品反馈，追溯原话找选题。",
@@ -113,39 +102,6 @@ const atlas=[
    ]
   ],
   [
-   "抖音作品查询",
-   "配套",
-   "查看已授权的作品与收藏。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/douyin-open-cli"
-    ]
-   ]
-  ],
-  [
-   "刘量 RED 调研",
-   "独立项目",
-   "搭配「刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具」，回看小红书笔记和公开评论。把预约、挂号等反复出现的问题整理成到店指南选题，保留原帖供核对。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/2738suahduisahgdias/LLredenot-rader-free"
-    ]
-   ]
-  ],
-  [
-   "A 股数据",
-   "配套",
-   "查询内容研究所需的行情数据。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/simonlin1212/a-stock-data"
-    ]
-   ]
-  ],
-  [
    "刘量口播",
    "主仓库",
    "开场第一句说什么，才不用铺垫半分钟？录制前确定选题，用实测语速核对开场、观点和停顿。已经拍好原片时，用口播精剪。",
@@ -179,28 +135,6 @@ const atlas=[
    ]
   ],
   [
-   "小红书写作",
-   "配套",
-   "把灵感和草稿整理成完整笔记。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/aislinn-yang/rednote-writing-skill"
-    ]
-   ]
-  ],
-  [
-   "探店与好物推荐",
-   "配套",
-   "撰写种草、体验分享与探店笔记。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/1-SKILL/zhongcao"
-    ]
-   ]
-  ],
-  [
    "刘量图文运营官",
    "主仓库",
    "从选题库挑一个问题，写成小红书笔记、公众号贴图和长文。结合已授权的报表与「刘量 · 图文运营工作台」的单篇诊断，安排下一轮封面或开篇测试。",
@@ -208,50 +142,6 @@ const atlas=[
     [
      "项目与说明",
      "https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills/liuliang-graphic"
-    ]
-   ]
-  ],
-  [
-   "抖音素材下载",
-   "配套",
-   "从抖音分享链接整理获准保存的作品和来源记录。按上游项目说明安装，下载结果取决于内容与账号权限。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/amibaren/douyin-DL-skills"
-    ]
-   ]
-  ],
-  [
-   "多平台素材下载",
-   "配套",
-   "用乔木下载工具保存有权使用的音视频，按来源归档，为后续拆解准备原件。支持的站点和依赖见上游文档。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/joeseesun/qiaomu-download"
-    ]
-   ]
-  ],
-  [
-   "视频与音轨下载",
-   "配套",
-   "按项目需要选择清晰度和音轨，归档自有或获授权的素材。具体格式与站点支持见上游项目。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/zyipeng/video-downloader"
-    ]
-   ]
-  ],
-  [
-   "即梦画布",
-   "配套",
-   "在即梦画布中组织图像和视频素材。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/dreamina-canvas-cli"
     ]
    ]
   ],
@@ -311,116 +201,6 @@ const atlas=[
    ]
   ],
   [
-   "镜头与动效设计",
-   "配套",
-   "为视频选择镜头、版式和动效。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/Vincentwei1021/video-shotcraft"
-    ]
-   ]
-  ],
-  [
-   "即梦短剧",
-   "配套",
-   "梳理角色、场次和短剧分镜。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/jimeng-drama"
-    ]
-   ]
-  ],
-  [
-   "Breeze 配音",
-   "配套",
-   "为口播设计语气、音色和节奏。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-audio"
-    ]
-   ]
-  ],
-  [
-   "Breeze 音频制作",
-   "配套",
-   "制作旁白、对话与多角色音频。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-audio-studio"
-    ]
-   ]
-  ],
-  [
-   "Breeze 讲解视频",
-   "配套",
-   "编排有旁白的短片和讲解视频。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-video-lab"
-    ]
-   ]
-  ],
-  [
-   "Breeze 视频策划",
-   "配套",
-   "检查叙事、画面节奏和风格。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-video-craft"
-    ]
-   ]
-  ],
-  [
-   "Breeze 画面编排",
-   "配套",
-   "设计场景内的元素布局和动线。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-video-composition"
-    ]
-   ]
-  ],
-  [
-   "Breeze 动效",
-   "配套",
-   "用 GSAP 规划时间轴动画。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-video-gsap"
-    ]
-   ]
-  ],
-  [
-   "网页转视频",
-   "配套",
-   "把网页内容整理成产品演示。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/website-to-breeze-video"
-    ]
-   ]
-  ],
-  [
-   "Breeze 工具箱",
-   "配套",
-   "检查本地音视频工具的使用方式。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/breeze-cli"
-    ]
-   ]
-  ],
-  [
    "剪辑预检",
    "主仓库",
    "供旧项目继续使用的九步制作与字幕预检。新项目用逐帧审片，已包含逐句预检。",
@@ -443,17 +223,6 @@ const atlas=[
    ]
   ],
   [
-   "刘量发布",
-   "独立项目",
-   "授权后自动准备封面和文案，按计划发布到抖音、小红书、视频号，逐平台查询回执。公众号可单独安排。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/2738suahduisahgdias/liuliang-publish"
-    ]
-   ]
-  ],
-  [
    "创作报表导入",
    "主仓库",
    "先用「刘量 · 自媒体账号后台数据采集与 AI 复盘浏览器插件」从自己的创作后台导出数据。这个技能负责整理抖音、视频号、小红书和公众号的报表，按平台核对指标，再交给刘量图文运营官做 AI 复盘。在线取数需要另装插件。",
@@ -461,94 +230,6 @@ const atlas=[
     [
      "项目与说明",
      "https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills/creator-data-import"
-    ]
-   ]
-  ],
-  [
-   "前端界面设计",
-   "配套",
-   "设计有辨识度的网页与组件。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
-    ]
-   ]
-  ],
-  [
-   "页面视觉设计",
-   "配套",
-   "调整界面比例、留白和动效。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/Leonxlnx/taste-skill"
-    ]
-   ]
-  ],
-  [
-   "界面体验设计",
-   "配套",
-   "规划设计风格与交互体验。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-    ]
-   ]
-  ],
-  [
-   "网页设计检查",
-   "配套",
-   "检查可访问性和常用交互规范。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
-    ]
-   ]
-  ],
-  [
-   "界面精修",
-   "配套",
-   "优化排版、颜色与图标细节。",
-   [
-    [
-     "项目与说明",
-     "https://github.com/heydamir/unslop/tree/main/skills/unslop"
-    ]
-   ]
-  ],
-  [
-   "小红书小工具打包",
-   "配套",
-   "把 H5 项目整理为离线包。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/minitool-zip-builder"
-    ]
-   ]
-  ],
-  [
-   "小红书小工具调试",
-   "配套",
-   "本地预览和检查小工具配置。",
-   [
-    [
-     "查看技能演示",
-     "https://llmseeding.cn/studio/skills/#skill/redapp-cli"
-    ]
-   ]
-  ],
-  [
-   "刘量数字人",
-   "本机工程",
-   "为口播设计形象与表演。",
-   [
-    [
-     "查看数字人口播制作说明",
-     "digital.html"
     ]
    ]
   ]
@@ -898,6 +579,52 @@ const atlas=[
     ]
    ]
   ]
+ ],
+ [
+  [
+   "刘量 · 自媒体账号后台数据采集与 AI 复盘浏览器插件",
+   "主仓库 · 独立扩展",
+   "从获授权的抖音、视频号、小红书和公众号后台导出报表，供 AI 复盘。扩展管理页显示“刘量 · 账号数据采集器”。",
+   [
+    [
+     "项目与安装",
+     "https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/capture"
+    ]
+   ]
+  ],
+  [
+   "收藏到镜寻素材库",
+   "主仓库 · 配套扩展",
+   "将网页标题和链接交给「刘量 · 镜寻 AI 视频素材管理与智能选片系统」保存为素材书签。",
+   [
+    [
+     "扩展源码",
+     "https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/jx/extension"
+    ]
+   ]
+  ],
+  [
+   "刘量RED获客Agent(免费版)",
+   "独立仓库 · 配套扩展",
+   "连接「刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具」，读取小红书搜索结果与公开评论。",
+   [
+    [
+     "扩展源码",
+     "https://github.com/2738suahduisahgdias/LLredenot-rader-free/tree/main/extension"
+    ]
+   ]
+  ],
+  [
+   "刘量获客雷达执行器",
+   "专业版 · 配套扩展",
+   "连接「刘量 · 获客雷达专业版｜商机地图、AI 客服与私域客户管理系统」，读取笔记评论，执行工作台逐条批准的回复。专业版单独提供。",
+   [
+    [
+     "专业版介绍",
+     "https://llmseeding.cn/studio/desk/pro/"
+    ]
+   ]
+  ]
  ]
 ];
 const stages=[
@@ -907,15 +634,14 @@ const stages=[
   "对照喜纯、东阿阿胶和福牌的公开内容，拆解三个品牌如何讲产品。",
   "《阿胶之战》正片节选",
   [
-   6
+   5
   ],
-  [
-   2
-  ],
+  [],
   [
    0,
    4
-  ]
+  ],
+  []
  ],
  [
   "内容策略",
@@ -926,13 +652,14 @@ const stages=[
    2
   ],
   [
-   5,
-   4
+   2,
+   1
   ],
   [
    5,
    12
-  ]
+  ],
+  []
  ],
  [
   "内容创作",
@@ -944,12 +671,14 @@ const stages=[
    1
   ],
   [
-   15,
-   19
+   6
   ],
   [
    19,
    18
+  ],
+  [
+   1
   ]
  ],
  [
@@ -958,14 +687,13 @@ const stages=[
   "《一笔滑雪》重发版在抖音和小红书有提交记录。视频号备好了材料，这一版没有投稿。",
   "《一笔滑雪》作品节选",
   [],
-  [
-   31
-  ],
+  [],
   [
    21,
    2,
    22
-  ]
+  ],
+  []
  ],
  [
   "账号运营",
@@ -976,13 +704,13 @@ const stages=[
    0
   ],
   [
-   9,
-   7
+   4
   ],
   [
    1,
    10
-  ]
+  ],
+  []
  ],
  [
   "品牌增长",
@@ -990,30 +718,30 @@ const stages=[
   "回看喜纯评论里有关规格和渠道的问题，把产品讲清楚。下方为独立广告创意演示。",
   "《一盏喜悦》AI 创意演示",
   [
-   6
+   5
   ],
   [
-   16
+   7
   ],
   [
    4,
    16
-  ]
+  ],
+  []
  ],
  [
   "用户积累",
   "哪些选题让人愿意再看？",
   "看每篇作品带来的关注、收藏和分享，再决定要不要继续做成系列。",
   "《桃源跃迁》作品节选",
-  [
-   5
-  ],
-  [
-   1
-  ],
+  [],
+  [],
   [
    18,
    1
+  ],
+  [
+   0
   ]
  ],
  [
@@ -1022,14 +750,15 @@ const stages=[
   "《圣爱中医馆 武成大街馆》读到 7 条评论与回复，顾客问“可以医保吗”“哪里预约呀”。",
   "刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具 · 调研记录",
   [
-   7
+   6
   ],
-  [
-   2
-  ],
+  [],
   [
    27,
    8
+  ],
+  [
+   2
   ]
  ],
  [
@@ -1038,11 +767,14 @@ const stages=[
   "门店分别记录询价、预约、到店和实收。图卡展示怎样登记预约，不代表实际成交。",
   "养生馆系列 · 表格示范，无订单数据",
   [
-   8
+   7
   ],
   [],
   [
    1
+  ],
+  [
+   3
   ]
  ],
  [
@@ -1050,15 +782,16 @@ const stages=[
   "把作品表现和生意分开看",
   "作品报表按平台、时间和口径核对。咨询、到店与成交还要回到门店记录。",
   "刘量 · 自媒体账号后台数据采集与 AI 复盘浏览器插件 · 历史版本实录",
+  [],
   [
-   5
-  ],
-  [
-   32
+   12
   ],
   [
    0,
    3
+  ],
+  [
+   0
   ]
  ],
  [
@@ -1070,10 +803,11 @@ const stages=[
    0
   ],
   [
-   9
+   4
   ],
   [
    3
-  ]
+  ],
+  []
  ]
 ];
