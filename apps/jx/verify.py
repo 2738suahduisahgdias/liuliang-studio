@@ -12,8 +12,12 @@ for directory in [root, app, root / '镜寻']:
 subprocess.run([sys.executable, '-B', 'bundle.py', '--preview'], cwd=app, check=True)
 page = (app / 'preview.html').read_text()
 assert '2.1 本机版' in page and '/*ORGANIZE*/' not in page
-script = page.split('<script>', 1)[1].rsplit('</script>', 1)[0]
-subprocess.run(['node', '--check', '-'], input=script, text=True, check=True)
+import re
+scripts = re.findall(r'<script>(.*?)</script>', page, re.S)
+for script in scripts:
+    subprocess.run(['node', '--check', '-'], input=script, text=True, check=True)
+script = next(s for s in scripts if 'const DATA=' in s)
+assert 'function reviewedCuts(' in script and 'avConsent' in script
 (app / 'preview.html').unlink()
 print('Source and offline build OK')
 import ast,json,re

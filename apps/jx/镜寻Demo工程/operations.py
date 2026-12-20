@@ -43,6 +43,46 @@ def evidence(q=None,v=None):
   if not c.execute("select 1 from sqlite_master where name='evidence'").fetchone():return []
   clause,args=('v=?',(v,)) if v is not None else ('instr(lower(body),lower(?))>0',(q,))
   return [dict(r) for r in c.execute('select v,t,kind,body from evidence where '+clause+' order by v,t limit 500',args)]
+def _review(path,folder,stage,data,**interval):
+ if data.get('avConsent') is not True:
+  raise ValueError('未审核。请先允许本次向模型发送所选片段的画面与声音。')
+ try:
+  import ll_av_gate as av
+ except ImportError as e:
+  raise ValueError('未安装视听核验组件，不能交付选片') from e
+ folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+ report=av.run(Path(path),folder,stage=stage,consent=True,**interval)
+ if not report or report.get('issues'):
+  raise ValueError('视听核验未通过，请调整选区后重试。'+str((report or {}).get('summary',''))[:110])
+ if not av.verified(Path(path),folder,stage=stage,**interval):
+  raise ValueError('交付文件与验收记录不符，已停止导出。')
+ return report
+
+def _release(p,a,b,data,export):
+ import hashlib
+ root=Path(os.environ.get('JX_EXPORT_ROOT',Path.home()/'Movies'/'镜寻导出'))
+ if data.get('avConsent') is not True:
+  raise ValueError('未授权视听核验，仍可检索、预览或导出研究清单。')
+ ref=hashlib.sha256(json.dumps([data['v'],str(p),a,b]).encode()).hexdigest()
+ evidence=Path(tempfile.mkdtemp(prefix='run-',dir=_review_root(root,ref)))
+ source_report=_review(p,evidence/'source','source',data,start=a,seconds=b-a)
+ if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+ if not export:return dict(reviewed=True,summary=source_report.get('summary',''))
+ # The delivery folder is created only after the exact encoded bytes have passed.
+ with tempfile.TemporaryDirectory(dir=evidence) as cache:
+  staged=Path(cache)/'clip.mp4'
+  ff(p,a,b,'-map','0:v:0','-map','0:a:0?','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(staged))
+  final=_review(staged,evidence/'final','final',data)
+  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+  dest=Path(tempfile.mkdtemp(prefix='cut-',dir=root))/'clip.mp4'
+  os.replace(staged,dest)
+ return dict(path=str(dest),reviewed=True,summary=final.get('summary',''))
+
+def _review_root(root,ref):
+ folder=root/'.av-reviews'/ref
+ folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+ return folder
+
 def perform(op,data):
  if op=='checkurl':return check_url(data['url'])
  if op=='cache':return cache(data['v'])
@@ -74,14 +114,11 @@ def perform(op,data):
  if op=='list':return dict(rows=evidence(v=data['v']))
  if op=='sub':
   p,dur=source(data['v']);rows=parse(data['text'],dur);save(data['v'],'字幕',rows,0,dur);return dict(rows=rows)
+ if op in ('review','export') and data.get('avConsent') is not True:
+  raise ValueError('未授权视听核验，仍可检索、预览或导出研究清单。')
  p,a,b=segment(data)
  if op=='refine':return refine(data['v'],p,a,b)
- if op=='export':
-  folder=Path(os.environ.get('JX_EXPORT_ROOT',Path.home()/'Movies'/'镜寻导出'))
-  folder.mkdir(parents=True,exist_ok=True)
-  dest=Path(tempfile.mkdtemp(prefix='cut-',dir=folder))/'clip.mp4'
-  ff(p,a,b,'-map','0:v:0','-map','0:a:0?','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(dest))
-  return dict(path=str(dest))
+ if op in ('review','export'):return _release(p,a,b,data,op=='export')
  if op=='ocr':
   rows=json.loads(subprocess.check_output([str(D/'D07/vision'),p,str(a),str(b),str(max(1,(b-a)/180))],timeout=900))
   save(data['v'],'画面文字',rows,a,b)

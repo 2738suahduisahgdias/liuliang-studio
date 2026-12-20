@@ -135,6 +135,19 @@ def main():
     report.add_argument('--out',type=Path,required=True,help='新的 HTML 文件')
     a=p.parse_args()
     if a.cmd=='report':
+        import sys as _sys
+        from pathlib import Path as _Path
+        _sys.path.insert(0,str(_Path(__file__).resolve().parent))
+        from ll_av_gate import require_output
+        for source in a.sources:
+            r=read(source)
+            check_evidence(r)
+            if not r['media']:raise ValueError('缺少待核对媒体')
+            for media in r['media']:
+                f=Path(media['file'])
+                if f.stat().st_size!=media['size'] or str(f.stat().st_mtime_ns)!=media['mtime_ns']:
+                    raise ValueError('初检后文件已更改')
+                require_output(f,stage='source')
         render(a.sources,a.out,a.notes)
         print(a.out.resolve());return
     if len(a.movies)>2 or a.anchors and len(a.movies)!=2: p.error('请输入一条片，或 A、B 两条片')

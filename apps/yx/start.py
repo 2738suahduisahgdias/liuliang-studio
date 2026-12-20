@@ -1,5 +1,6 @@
 """Local-only director's library. No private indexes or credentials are imported."""
 import argparse
+import travel_review
 import hashlib
 import json
 import os
@@ -78,6 +79,15 @@ class App(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def do_POST(self):
+        if self.path != travel_review.REVIEW or self.headers.get('Host') != host:
+            return self.send_error(403)
+        try:
+            license_service.require_active()
+        except DomainError as error:
+            return self.send_error(error.status)
+        return travel_review.handle(self, args.port, LOCAL, travel_review.TOKEN)
+
     def do_GET(self):
         path=unquote(urlsplit(self.path).path)
         landing = (self.command == 'GET' and self.path == '/library/director' and
@@ -90,6 +100,8 @@ class App(BaseHTTPRequestHandler):
             self.send_header('Location','/library/director')
             self.end_headers()
             return
+        if path==travel_review.ROOT:
+            return self.send_data(json.dumps({'csrf':travel_review.TOKEN}).encode(),'application/json')
         if path=='/session-bootstrap':
             return self.send_data(b'{}','application/json')
         if path=='/api/v2/license':

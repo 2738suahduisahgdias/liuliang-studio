@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>本机制作 · 刘量 · 剪辑室</title>
+<title>本机制作 · 刘量 · AI 智能视频剪辑工作台</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="produce.css">
 <!-- LL_STUDIO_V2_START -->
 <link rel="stylesheet" href="./ll-studio.css">
@@ -27,14 +27,15 @@
 <small>按源片画幅出片。导演与动效素材库中的案例用于选型，片名使用本机重做的动画，不嵌入参考原片。</small>
 </div>
 <div class="fieldline"><div><strong>动效参考</strong><span id="chosen">图文推入</span></div><button class="link" id="pick">查看导演与动效素材库</button></div>
-<div class="fieldline"><label for="modePick">执行方式</label><select id="modePick"><option value="agents">三个智能体复核 + 技能脚本</option><option selected value="scripts">仅执行技能脚本</option></select></div>
-<p id="notice">仅运行本地脚本及技术审片。</p>
+<div class="fieldline"><label for="modePick">执行方式</label><select id="modePick"><option value="agents">三个智能体复核 + 技能脚本</option><option selected value="scripts">技能脚本与视听验收</option></select></div>
+<p id="notice">制作成片必须通过视频理解与音频理解。未授权可在剪辑页保存未审草稿。</p>
+<label><input type="checkbox" autocomplete="off" id="avStart"> 允许本次向 Codex 视频理解服务发送原片和待审片的压缩画面及原声，使用当前账户额度。</label>
 <button id="start" class="btn orange">按选段制作口播</button>
 </div>
 <div id="progress" hidden>
 <div class="cardtitle"><h2 id="jobTitle"></h2><span class="pill" id="state"></span></div>
 <div class="result" hidden id="result"><video id="master" playsinline controls preload="metadata"></video><div><h3>成片与复核</h3><p id="facts"></p><div class="row"><button id="compare" class="btn border compact">同刻切换 A / B</button><a class="btn orange compact" id="saveMovie">保存成片</a></div><div id="segments"></div><div class="row small"><a id="dlqc">下载交付记录</a><a id="dledl">剪辑表</a><a id="dlscan">初检数据</a></div></div></div>
-<div id="watchNotes" hidden></div><ol id="steps"></ol><p id="live" role="status"></p><div class="row"><button class="btn border compact" id="cancel">取消任务</button><button class="btn orange compact" id="resume">继续此任务</button></div>
+<div id="watchNotes" hidden></div><ol id="steps"></ol><p id="live" role="status"></p><div class="row"><button class="btn border compact" id="cancel">取消任务</button><label id="avAgain" hidden><input type="checkbox" autocomplete="off" id="avResume"> 允许本次向 Codex 视频理解服务发送原片和待审片的压缩画面及原声，使用当前账户额度。</label><button class="btn orange compact" id="resume">继续此任务</button></div>
 <div id="opinions"></div>
 <details><summary>任务日志</summary><div id="log"></div></details>
 </div>

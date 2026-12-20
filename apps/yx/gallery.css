@@ -124,3 +124,5 @@ body {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHe
   .ll-heading h1:has(.ll-local-ready){gap:7px;font-size:23px}
   .ll-local-ready {font-size:13px;gap:2px}
 }
+
+.yx-shotlab-review{display:flex;align-items:baseline;gap:9px;padding:10px 14px;font:inherit;font-size:14px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}.yx-shotlab-review input{flex:none;width:16px;height:16px;accent-color:currentColor}

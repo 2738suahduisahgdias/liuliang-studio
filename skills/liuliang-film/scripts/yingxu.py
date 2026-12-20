@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在「刘量 · 导演与动效素材库」中只读检索本地索引。可运行 python3 yingxu.py 口播 --limit 3 --json"""
+"""在「刘量 · AI 导演工作台与视频特效动效素材库」中只读检索本地索引。可运行 python3 yingxu.py 口播 --limit 3 --json"""
 import argparse
 import os
 import html
@@ -15,7 +15,7 @@ INDEX = {
 }
 PURPOSE = dict(product="产品宣传", talk="口播视频", explainer="动画解说",
                industry="行业模板", art="视觉艺术", life="生活记录")
-NOTICE = "仅供内部选型。许可取自本地索引，预览、字体、音乐等素材的对外使用权未核实。"
+NOTICE = "仅查所选本机子目录，命中数与预览数均不可用作全库统计。原片参考与成片不得直接入镜。仅供内部选型。许可取自本地索引，预览、字体、音乐等素材的对外使用权未核实。"
 
 
 def asset(root, url):
@@ -60,7 +60,7 @@ def card(root, lib, row):
                 usage=usage, restrictions=rights or "授权未知")
 
 
-def search(root, terms, library=None, limit=8):
+def search(root, terms, library=None, limit=None):
     counts, errors, hits = {}, [], []
     for lib, relative in INDEX.items():
         if library and lib != library:
@@ -88,7 +88,10 @@ def search(root, terms, library=None, limit=8):
                 stats["matched"] += 1
                 hits.append(item)
     hits.sort(key=lambda x: (not x["preview"], -sum(t in x["name"].casefold() for t in terms)))
-    return dict(counts=counts, matched=len(hits), items=hits[:limit], errors=errors, notice=NOTICE)
+    displayed = hits[:limit]
+    return dict(scope="本机子目录", complete_catalog=False, counts=counts, matched=len(hits),
+                displayed=len(displayed), truncated=len(displayed)<len(hits), items=displayed,
+                errors=errors, notice=NOTICE)
 
 
 def main():
@@ -96,10 +99,10 @@ def main():
     parser.add_argument("keywords", nargs="*", help="多个关键词同时匹配，留空查全部")
     parser.add_argument("--root", type=Path, default=DEFAULT, help="导演与动效素材库的 webapp 目录")
     parser.add_argument("--library", choices=INDEX)
-    parser.add_argument("--limit", "-n", type=int, default=8, help="最多列出几条，0 仅统计")
+    parser.add_argument("--limit", "-n", type=int, default=None, help="默认显示全部命中。指定上限时截断，0 仅统计")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if args.limit < 0:
+    if args.limit is not None and args.limit < 0:
         parser.error("--limit 不能为负数")
     root = args.root.expanduser().resolve()
     if (root / "webapp").is_dir():

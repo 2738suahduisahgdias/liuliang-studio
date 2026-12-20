@@ -72,7 +72,11 @@ function openEditor(role,preset,options={}){
  <div class="edbar"><button class="btn orange compact" id="record">${ico('save')} 导出样片</button><button class="btn border compact" id="job">下载交接单</button><button class="btn border compact" id="bridge">交给本机制作</button></div>
  <small id="bridgeInfo"></small>
  <small id="hint">实时样片短边 720 像素，帧率和时长随设备略有浮动。精剪请用交接单。关闭会清空本次编辑。</small>
- <a class="btn orange compact" id="get" hidden>保存样片</a>
+ <a class="btn orange compact" id="get" hidden>保存未审草稿</a>
+ <div id="reviewDraft" hidden>
+  <label><input id="allowReview" type="checkbox" autocomplete="off"> 允许本次向 Codex 视频理解服务发送导出稿的压缩画面及声音，使用当前账户额度。</label>
+  <button class="btn border compact" id="runReview">检查画面和声音</button><small role="status" id="reviewMessage"></small>
+ </div>
  </aside></div>`;
  $('.intro').textContent=intro;
  desk.showModal();desk.scrollTop=0;
@@ -666,7 +670,30 @@ function openEditor(role,preset,options={}){
    if(audio&&audio.state!=='closed')audio.close()
   }
  }
- function invalidate(){if(exportUrl){URL.revokeObjectURL(exportUrl);exportUrl=null}get.hidden=true}
+ function showExportDraft(blob,ext){
+  const url=exportUrl=URL.createObjectURL(blob),cuts=seq.slice(1).map((_,i)=>Number(total(i+1).toFixed(5)));
+  get.href=url;get.download='未审草稿-不可发布.'+ext;get.textContent='保存未审草稿 · 不可发布';get.hidden=false;
+  const allow=$('#allowReview'),button=$('#runReview'),message=$('#reviewMessage');
+  $('#reviewDraft').hidden=false;allow.checked=false;button.disabled=false;message.textContent='';
+  button.onclick=async()=>{
+   if(!allow.checked){message.textContent='请先授权本次检查。';return}
+   allow.checked=false;button.disabled=true;message.textContent='正在核对本次导出稿的画面与声音…';
+   try{
+    const session=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','X-LL-Session':'open'},body:'{}'});
+    const {token}=await session.json();
+    if(!token||url!==exportUrl)throw Error();
+    const response=await fetch('/api/av-file',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LL-Session':token,'X-LL-AV-Consent':'1','X-LL-Cuts':JSON.stringify(cuts)},body:blob});
+    const r=await response.json();
+    if(!response.ok||r.passed!==true||!r.sha256)throw Error();
+    if(exportUrl!==url||done)return;
+    get.download='刘量试剪.'+ext;get.textContent='保存已验收样片';
+    message.textContent='本次导出稿通过视听验收。文件指纹 '+r.sha256.slice(0,12);
+   }catch{
+    if(url===exportUrl&&!done){button.disabled=false;message.textContent='视听验收未通过或服务不可用，仅可保存未审草稿。'}
+   }
+  }
+ }
+ function invalidate(){$('#reviewDraft').hidden=true;$('#runReview').onclick=null;if(exportUrl){URL.revokeObjectURL(exportUrl);exportUrl=null}get.hidden=true}
  record.onclick=async()=>{
   if(recording){stop(true);return}
   const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
@@ -685,7 +712,7 @@ function openEditor(role,preset,options={}){
     try{movie=await frameExport(valid)}catch(err){if(valid())console.warn('逐帧导出不可用，切换实时导出',err)}
     if(!valid())return;
     if(movie){
-     pause();unlock();exportUrl=URL.createObjectURL(movie);get.href=exportUrl;get.download='刘量试剪.mp4';get.hidden=false;
+     pause();unlock();showExportDraft(movie,'mp4');
      seek.value=total();$('#stamp').textContent=total().toFixed(2)+' / '+total().toFixed(2)+' s';
      hint.textContent='样片已逐帧导出，点击保存到本机。';get.focus();return
     }
@@ -706,7 +733,7 @@ function openEditor(role,preset,options={}){
    rc.onstop=()=>{
     out.getTracks().forEach(t=>t.stop());if(done)return;unlock();
     if(abort||!chunks.length){hint.textContent='未保存本次录制。';return}
-    const blob=new Blob(chunks,{type:mime});exportUrl=URL.createObjectURL(blob);get.href=exportUrl;get.download='刘量试剪.'+(mime.includes('mp4')?'mp4':'webm');get.hidden=false;
+    const blob=new Blob(chunks,{type:mime});showExportDraft(blob,mime.includes('mp4')?'mp4':'webm');
     hint.textContent='样片已录好，点击保存到本机。修改后请重新导出。';get.focus()
    };
    rc.start(800);if(batch)cutClock=performance.now();go()

@@ -2,6 +2,7 @@
 from pathlib import Path
 import os,sys,json,subprocess as sp,time,datetime,hashlib,shutil,signal,threading,re,secrets,math
 from fractions import Fraction
+import ll_av_gate as av
 from concurrent.futures import ThreadPoolExecutor
 from importlib.util import spec_from_file_location,module_from_spec
 HERE=Path(__file__).resolve().parent
@@ -63,6 +64,7 @@ def clean_error(e):
  return str(e).replace(str(WORK),'项目').replace(str(Path.home()),'本机')[:260]
 class Job:
  def __init__(self,d,options=None):
+  self.av_consent=False
   self.d=d; self.path=d/'任务.json';self.cancelled=threading.Event()
   self.lock=threading.RLock(); self.procs=set()
   if options is not None:
@@ -135,6 +137,10 @@ class Job:
    need(all(summary()['skills']),'本机缺少刘量技能或必要脚本。')
    need(summary()['storage']>=6,'磁盘剩余空间不足 6 GB。')
    media=probe(src);fps=media['fps']
+   gate=d/'视听验收'
+   gate.mkdir(exist_ok=True)
+   self.event(1,'检查原片画面、原声与剪辑风险',review=False)
+   av.run(src,gate/'原片',stage='source',consent=self.av_consent,check=self.check)
    refs=[src]
    manifest=[dict(name=p.name,bytes=p.stat().st_size,mtime=p.stat().st_mtime_ns,sha256=sha(p)) for p in refs]
    if (d/'导入.json').exists():need(manifest==load(d/'导入.json')['files'],'任务文件发生变动，请新建任务。')
@@ -192,8 +198,10 @@ class Job:
    self.archive('审片','审片结果.json','审片结果.json.part','初检.log','解码复核.log','视频包A.log','视频包B.log')
    self.cmd('独立技术审片',*args)
    qc=load(d/'审片结果.json')
-   self.event(5,str(qc['summary'])[:200],review=bool(qc['passed']))
+   self.event(5,str(qc['summary'])[:200],review=False,technical_review=bool(qc['passed']))
    need(qc['passed'],'技术审片未通过，保留待审文件。')
+   self.event(5,'核对待审视频画面、声音与剪点')
+   av.run(candidate,gate,consent=self.av_consent,cuts=[r['end_frame']/fps for r in rows[:-1]],check=self.check)
    self.advice('liuliang-review',dict(frames=n,fps=fps,clips=len(rows),round_trip=n,passed=True,technical_checks_passed=True,source_has_audio=True,full_decode=True,baseline_compared=False,audio_locked=True),'审片')
    self.check()
    self.event(6,'验证导出文件及版本指纹')
@@ -202,9 +210,11 @@ class Job:
    need(not target.exists(),'成片已存在。')
    shutil.copyfile(candidate,part);digest=sha(candidate);need(sha(part)==digest,'文件复制后指纹不一致。')
    self.check()
-   save(d/'交付.json',dict(finished=stamp(),sha256=digest,frames=n,fps=fps,bytes=part.stat().st_size,review=qc,agents=self.s['agents'],reference=self.s['reference'],coverage='技术审片及机器检查。主观看听另行标注。'))
+   need(av.verified(src,gate/'原片',stage='source'),'原片已改变，需要重新核验。')
+   need(av.verified(part,gate) and sha(part)==sha(candidate),'视听验收记录已失效，请重新执行。')
+   save(d/'交付.json',dict(finished=stamp(),sha256=digest,frames=n,fps=fps,bytes=part.stat().st_size,review=qc,agents=self.s['agents'],reference=self.s['reference'],coverage='技术审片与模型分窗视听验收。人工审片另行记录。'))
    os.rename(part,target)
-   self.event(6,'成片已保存 · %d 帧，%.3f 秒'%(n,n/fps),state='done',digest=digest)
+   self.event(6,'成片已保存 · %d 帧，%.3f 秒'%(n,n/fps),state='done',review=True,digest=digest)
   except Exception as e:
    import traceback
    with (d/'执行.log').open('a') as log:traceback.print_exc(file=log)

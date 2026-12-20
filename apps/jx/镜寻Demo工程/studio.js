@@ -6,10 +6,49 @@ function textHit(r){
  const [id]=a.frames.reduce((b,x)=>Math.abs(x[1]-r.t)<Math.abs(b[1]-r.t)?x:b)
  return {...a,id,t:r.t,evidenceTime:r.t,why:r.kind+' · '+r.body}
 }
+function reviewControls(clip=false){
+ return '<div class="av-review"><label class="check"><input type="checkbox" id="avOnce'+(clip?'Clip':'')+'" autocomplete="off">允许本次把所选视频区间的画面和声音发送至 AI 模型核验。导出片段时也会核验生成文件，可能消耗额度。</label><p id="avStatus'+(clip?'Clip':'')+'" role="status">未授权时仅供预览和研究。仅限本人有权处理的素材。</p></div>'
+}
+function takeConsent(clip=false){
+ const suffix=clip?'Clip':'',el=$('#avOnce'+suffix),status=$('#avStatus'+suffix)
+ if(!live||!el?.checked){
+  const message='尚未审核。请在本机勾选本次视听核验授权后重试。'
+  if(status)status.textContent=message
+  flash(message);el?.focus();return false
+ }
+ el.checked=false
+ return true
+}
+let reviewingCuts=false
+async function reviewedCuts(cuts,done){
+ const videos=cuts.filter(c=>!trackMap.has(c.v))
+ if(!videos.length)return done()
+ if(reviewingCuts)return flash('正在核验当前选片')
+ if(!takeConsent())return
+ const status=$('#avStatus'),stamp=()=>JSON.stringify([S.project,project(),S.rights])
+ const initial=stamp(),ranges=videos.map(({v,a,b})=>({v,a,b}))
+ const unchanged=()=>{if(!status?.isConnected||initial!==stamp())throw Error('选片或项目已变化，请重新核验')}
+ reviewingCuts=true
+ try{
+  for(const [i,segment] of ranges.entries()){
+   unchanged()
+   status.textContent='正在核对画面与原声，片段 '+(i+1)+' / '+ranges.length
+   const result=await opRequest('review',{...segment,avConsent:true})
+   if(result.reviewed!==true)throw Error('没有取得有效视听核验记录')
+  }
+  unchanged()
+  status.textContent='本次 '+ranges.length+' 段视频的画面与声音已核验。'
+  done()
+ }catch(e){
+  const msg='未交付。'+(e.data?.error||e.message||'视听核验失败')
+  if(status)status.textContent=msg
+  flash(msg)
+ }finally{reviewingCuts=false}
+}
 function analysisPanel(a){
  if(a.local||!live)return banner('请先将原片加入本机视频库')
  return block('分析当前选区',tm(range[0])+' – '+tm(range[1])+' · 可调整上方入点和出点。单次最长 30 分钟。')+
- '<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果'],['export','导出所选片段']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
+ reviewControls(true)+'<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果'],['export','导出所选片段']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
  btn('核对人物与标签','aiManage:'+a.v,'','line')+'</div><p>分镜按每秒两帧估计，文字每次最多抽取 180 帧。转写和识别结果可搜索，错误请对照原片。</p><div id="evidence" role="status"></div>'+
  block('离线预览','在库所在硬盘生成低分辨率副本，原片不变。',btn('生成预览','extra:cache','','line')+btn('播放预览','extra:playCache','','line'))+
  (a.path?block('文件重连','原片在线时先计算指纹，离线后可指定同内容副本。',btn('计算指纹','extra:fingerprint','','line'))+pickList('replacement','选择已入库副本',base.filter(b=>b.path&&b.v!==a.v&&b.size===a.size).map(b=>[b.v,b.path+'/'+b.file]),'')+btn('验证并重连','extra:relink','','line'):'')
@@ -29,10 +68,12 @@ async function runTool(kind,text){
  const node=$('#evidence'),v=sel.v
  const [a,b]=range
  if(!node||node.ariaBusy==='true')return
- if(kind==='export'&&!confirm('导出 '+a+' 至 '+b+' 秒到影片文件夹？将生成独立 MP4，原片不变。'))return
+ if(kind==='export'&&!takeConsent(true))return
  node.ariaBusy='true';node.textContent='正在本机处理…'
  try{
-  const data=await opRequest(kind,{v,a,b,text})
+  if(kind==='export')node.textContent='正在核验源片画面、原声与导出结果…'
+  const data=await opRequest(kind,{v,a,b,text,avConsent:kind==='export'})
+  if(kind==='export'&&data.reviewed!==true)throw Error('未取得有效视听核验记录')
   if(data.path){node.textContent='已导出到 '+data.path;return}
   node.innerHTML=data.rows.map(r=>block(tm(r.t)+'　'+(r.kind||''),r.body||r.text,btn('播放','cueAt:'+r.t,'play','line'))).join('')||blank(data.message||'此范围没有识别到内容')
  }catch(e){node.textContent=e.data?.error||'处理失败，请检查服务及文件权限'}
@@ -105,20 +146,22 @@ function handoff(){
   lines.push(String(i+1).padStart(3,'0')+'  AX       '+(a.audio?'A':'V')+'     C        '+[start,end,cursor,cursor+count].map(tc).join(' '),'* FROM CLIP NAME: '+name,'* SOURCE FILE: '+(path+'/'+name).replace(/[\r\n]/g,' '),'')
   cursor+=count
  }
- download('刘量 · 镜寻素材库-25fps.edl',lines.join('\r\n'))
+ return reviewedCuts(list,()=>download('刘量 · 镜寻素材库-25fps.edl',lines.join('\r\n')))
 }
 async function systemStatus(){
  try{
   const s=await opRequest('status')
-  popup('本机任务与容量',block('剩余空间',(s.free/1024**3).toFixed(1)+' GB · 少于 10 GB 时暂停新增画面索引')+block('分析失败',s.failed+' 条',s.failed?btn('重新排队','retryJobs','','line'):'')+block('已安装模型',s.models.join('、'))+block('本地边界','服务仅监听此 Mac，原片与模型推理结果留在本机。'))
+  popup('本机任务与容量',block('剩余空间',(s.free/1024**3).toFixed(1)+' GB · 少于 10 GB 时暂停新增画面索引')+block('分析失败',s.failed+' 条',s.failed?btn('重新排队','retryJobs','','line'):'')+block('已安装模型',s.models.join('、'))+block('本地边界','检索在本机完成。正式视频选片经你逐次授权后，将对应区间的画面与音频发送至模型核验。'))
  }catch{flash('无法读取本机服务状态')}
 }
 function checkProject(){
  const cuts=project()
- popup('制作检查',block('选片',cuts.length+' 段，'+cuts.filter(c=>find(c.v)&&eligible(c)).length+' 段已确认可用')+
+ const box=$('#avProject');if(!box)return
+ box.innerHTML=block('选片',cuts.length+' 段，'+cuts.filter(c=>find(c.v)&&eligible(c)).length+' 段已确认使用依据')+
  block('原稿',S.draft?'共 '+S.draft.split('\n').filter(l=>l.trim()).length+' 行':'尚未录入')+
  block('缺少镜头',S.draft.split('\n').filter((l,i)=>l.trim()&&!/^[（(]/.test(l.trim())&&!S.locked[i]&&!draftRows[i]?.length).join(' / ')||'没有缺口')+
- block('交接','按 25 fps 导出剪辑决定列表。请在剪辑软件中核对素材、音频、授权和时间码。',btn('导出 EDL','handoff','','line')))
+ block('交接','按 25 fps 导出剪辑决定列表。请在剪辑软件中核对素材、音频、授权和时间码。',btn('核验并导出 EDL','handoff','','line'))
+ box.scrollIntoView({block:'nearest'})
 }
 async function extraTools(task,x){
  try{

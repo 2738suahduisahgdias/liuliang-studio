@@ -192,14 +192,14 @@ function eligible(c){let a=find(c.v);return !offline(a)&&rights(a)==='已确认�
 const projectSwitch=()=>'<select aria-label="选片项目" id="project">'+opts(S.projects,S.project)+'</select>'+btn('新项目','project','plus','line')
 function basket(){
  let cuts=project(),ok=cuts.filter(eligible)
- draw(stepTitle(S.project,cuts.length+' 段 · 共 '+cuts.reduce((n,c)=>n+c.b-c.a,0).toFixed(2)+' 秒 · '+ok.length+' 段已确认可用',projectSwitch())+
- '<div class="projectbar">'+btn('继续找镜头','go:all','search','line')+btn('研究清单','export:all','down','line')+btn('可用清单','export:ok','down','primary')+btn('剪辑交接','checkProject','film','line')+'</div>'+
- (cuts.length?'<div class="reel">'+cuts.map((c,i)=>'<button data-do="recut:'+i+'">'+(trackMap.has(c.v)?icon('music'):media(c.key.split('-')[1]))+'<span>'+esc((c.b-c.a).toFixed(1))+'s</span></button>').join('')+'</div>'+cuts.map((c,i)=>'<div class="cut"><button class="mini" data-do="recut:'+i+'">'+(trackMap.has(c.v)?icon('music'):media(c.key.split('-')[1]))+'</button><div><h3>'+esc(c.title)+'</h3><p>'+tm(c.a)+' — '+tm(c.b)+'　'+esc(c.file)+'</p>'+tag(offline(find(c.v))?'离线':rights(find(c.v)),eligible(c)?'good':'')+'</div><div class="actions">'+(i?btn('上移','up:'+i,'','plain'):'')+btn('核对依据','cright:'+i,'','line')+btn('确认已用','used:'+i,'','line')+btn('','uncut:'+i,'close','plain','移出项目')+'</div></div>').join(''):blank('还没有片段。可从素材详情标出入点和出点。',btn('选择素材','go:all','','primary')))+banner('可用清单仅包含本项目中已人工确认且未离线的有效区间。剪辑交接可以导出 EDL。')+block('项目版本','保存当前清单快照，后续调整不影响快照。',btn('记录版本','archive','','line'))+S.archives.filter(a=>a.project===S.project).map((a,i)=>block(a.time,a.items.length+' 段',btn('查看','archiveview:'+i,'','text'))).join(''))
+ draw(stepTitle(S.project,cuts.length+' 段 · 共 '+cuts.reduce((n,c)=>n+c.b-c.a,0).toFixed(2)+' 秒 · '+ok.length+' 段已确认使用依据',projectSwitch())+
+ '<div class="projectbar">'+btn('继续找镜头','go:all','search','line')+btn('研究清单','export:all','down','line')+btn('核验并导出可用清单','export:ok','down','primary')+btn('剪辑交接','checkProject','film','line')+'</div>'+reviewControls()+'<div id="avProject"></div>'+
+ (cuts.length?'<div class="reel">'+cuts.map((c,i)=>'<button data-do="recut:'+i+'">'+(trackMap.has(c.v)?icon('music'):media(c.key.split('-')[1]))+'<span>'+esc((c.b-c.a).toFixed(1))+'s</span></button>').join('')+'</div>'+cuts.map((c,i)=>'<div class="cut"><button class="mini" data-do="recut:'+i+'">'+(trackMap.has(c.v)?icon('music'):media(c.key.split('-')[1]))+'</button><div><h3>'+esc(c.title)+'</h3><p>'+tm(c.a)+' — '+tm(c.b)+'　'+esc(c.file)+'</p>'+tag(offline(find(c.v))?'离线':rights(find(c.v)),eligible(c)?'good':'')+'</div><div class="actions">'+(i?btn('上移','up:'+i,'','plain'):'')+btn('核对依据','cright:'+i,'','line')+btn('确认已用','used:'+i,'','line')+btn('','uncut:'+i,'close','plain','移出项目')+'</div></div>').join(''):blank('还没有片段。可从素材详情标出入点和出点。',btn('选择素材','go:all','','primary')))+banner('使用依据与视听验收分别核对。正式清单、剪辑交接与确认已用都须逐段核验视频画面及声音。')+block('项目版本','保存当前清单快照，后续调整不影响快照。',btn('记录版本','archive','','line'))+S.archives.filter(a=>a.project===S.project).map((a,i)=>block(a.time,a.items.length+' 段',btn('查看','archiveview:'+i,'','text'))).join(''))
 }
 function script(){
  recommend()
  draw(stepTitle('按原稿选片','逐行检索本机视频和已识别文字。结果为候选，请核对事实和出处。',btn('制作检查','checkProject','check','line')+btn('Codex 调用','cliHelp','spark','line'))+
- '<div class="script"><div><h3>原稿</h3><textarea aria-label="原稿" id="draft" placeholder="粘贴原稿，每行一段。独立括号行只作导演说明。">'+esc(S.draft)+'</textarea><label class="check"><input type="checkbox" id="noweb" '+(S.noWeb?'checked':'')+'>排除已标记的网络素材</label><div class="actions">'+btn('填入示例','example','','line')+btn('匹配镜头','match','spark','primary')+'</div><p class="quiet">尚未关联实际配音。片段时长为选片建议。锁定后保留该段，修改原文会要求确认。</p></div><div><h3>逐段建议</h3>'+
+ reviewControls()+'<div id="avProject"></div><div class="script"><div><h3>原稿</h3><textarea aria-label="原稿" id="draft" placeholder="粘贴原稿，每行一段。独立括号行只作导演说明。">'+esc(S.draft)+'</textarea><label class="check"><input type="checkbox" id="noweb" '+(S.noWeb?'checked':'')+'>排除已标记的网络素材</label><div class="actions">'+btn('填入示例','example','','line')+btn('匹配镜头','match','spark','primary')+'</div><p class="quiet">尚未关联实际配音。片段时长为选片建议。锁定后保留该段，修改原文会要求确认。</p></div><div><h3>逐段建议</h3>'+
  (!S.draft?blank('填入示例，查看匹配、锁定与缺镜头的处理。'):draftRows.map((list,i)=>{
  const line=S.draft.split('\n')[i];if(!line.trim())return ''
  let k=S.locked[i]||list.includes(S.picks[i])&&S.picks[i]||list[0],a=k&&getByKey(k)
@@ -216,9 +216,12 @@ function download(name,data,type='text/plain'){
 }
 function exportList(ok){
  let cuts=project().filter(c=>!ok||eligible(c));if(!cuts.length)return flash('暂无符合条件的区间，请先核对项目使用依据')
- let grid=[['项目','文件','入点秒','出点秒','来源','网址','状态','范围与依据'],...cuts.map(c=>[S.project,c.file,c.a,c.b,find(c.v).origin,find(c.v).url||S.links.find(l=>l.bound==c.v)?.url||'',offline(find(c.v))?'离线':rights(find(c.v)),S.rights[S.project+'|'+c.v]?.basis||''])]
+ const finish=()=>{
+ let grid=[['项目','文件','入点秒','出点秒','来源','网址','使用依据状态','范围与依据','视听核验'],...cuts.map(c=>[S.project,c.file,c.a,c.b,find(c.v).origin,find(c.v).url||S.links.find(l=>l.bound==c.v)?.url||'',offline(find(c.v))?'离线':rights(find(c.v)),S.rights[S.project+'|'+c.v]?.basis||'',trackMap.has(c.v)?'音频素材':ok?'已核验':'研究候选，未经核验'])]
  download(S.project+(ok?'-可用':'-研究')+'.csv','\ufeff'+grid.map(r=>r.map(s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')
  save('导出清单 '+cuts.length+' 段');flash('已导出 '+cuts.length+' 段，未标记为已用')
+ }
+ return ok?reviewedCuts(cuts,finish):finish()
 }
 const routes={}
 for(const [action,ids] of Object.entries({
@@ -414,7 +417,7 @@ function handle(action){
  case 'recut':return openAsset(getByKey(c.key),c.a,c.b)
  case 'uncut':S.cuts.splice(S.cuts.indexOf(c),1);save('移出 '+c.title);return render()
  case 'up':{let ix=S.cuts.indexOf(c),iy=S.cuts.indexOf(project()[i-1]);[S.cuts[ix],S.cuts[iy]]=[S.cuts[iy],S.cuts[ix]];save();return basket()}
- case 'used':if(!eligible(c))return flash('请先核对依据与在线状态');if(!S.used.some(u=>u.uid===c.uid))S.used.push({...c});audioCache=null;save('确认已用 '+c.title);flash('已写入专题使用记录');return
+ case 'used':if(!eligible(c))return flash('请先核对依据与在线状态');return reviewedCuts([c],()=>{if(!S.used.some(u=>u.uid===c.uid))S.used.push({...c});audioCache=null;save('确认已用 '+c.title);flash('已写入专题使用记录')})
  case 'export':return exportList(x==='ok')
  case 'archive':if(!project().length)return flash('请先选片');S.archives.push({time:new Date().toLocaleString('zh-CN'),project:S.project,items:project().map(c=>({...c}))});save('保存版本');return basket()
  case 'archiveview':return popup('选片版本',S.archives.filter(a=>a.project===S.project)[i].items.map(j=>block(j.title,j.file+' · '+tm(j.a)+' — '+tm(j.b))).join(''))

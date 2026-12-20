@@ -28,7 +28,7 @@ def inspect(p,count,w,h,fps,track):
         audio=audios[0]
         times=[(r.get('pts'),r.get('dts'),r.get('duration')) for r in src['packets'] if r['stream_index']==audio['index']]
         return (audio['time_base'],times,sp.check_output(['ffmpeg','-v','error','-protocol_whitelist','file','-i',str(p),'-map','0:a:0','-c','copy','-f','hash','-']))
-def merge(job,plan,verified,out):
+def merge(job,plan,verified,out,draft_only=False):
     j=load(job); m=load(plan); v=load(verified)
     need(j['schema']=='liuliang.shot.v1' and j['shot_id']==m['shot_id']==v['shot_id'],'交接版本不符')
     need(j['editable']==['overlay'] and m['layer']==v['layer']=='overlay','未授权叠加')
@@ -48,10 +48,16 @@ def merge(job,plan,verified,out):
             '-protocol_whitelist','file','-i',str(fx),'-filter_complex',graph,'-map','[v]','-map','0:a:0',
             '-c:v','libx264','-preset','veryfast','-threads','4','-crf','13','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',str(out)],check=True)
     need(inspect(out,n+2*k,*wh,1)==orig,'原声或音频时间戳改变，不能交付')
-    print(json.dumps(dict(shot=j['shot_id'],frames=n+2*k,locked_audio=True,file=str(out),sha256=digest(out)),ensure_ascii=False))
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0,str(_Path(__file__).resolve().parent))
+    from ll_av_gate import require_output
+    if not draft_only:require_output(out,cuts=[k/fps,(k+n)/fps] if k else [])
+    print(json.dumps(dict(status='未审草稿' if draft_only else '已核验',shot=j['shot_id'],frames=n+2*k,locked_audio=True,file=str(out),sha256=digest(out)),ensure_ascii=False))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('job','plan','verified','out'):p.add_argument(name,type=Path)
+    p.add_argument("--draft-only",action="store_true",help="仅限未审的中间合成")
     try:merge(**vars(p.parse_args()))
     except (KeyError,TypeError,ValueError,OSError,sp.CalledProcessError) as e:sys.exit('未完成合入，'+str(e))

@@ -49,11 +49,16 @@ try:
  assert call('/ops/sub',dict(v=v,text='1\n00:00:01,500 --> 00:00:03,000\nTestCaption'))['rows'][0]['t']==1.5
  assert call('/search?q=TestCaption')['evidence'][0]['v']==v
  assert call('/ops/shots',dict(v=v))['rows']
- path=Path(call('/ops/export',dict(v=v,a=.5,b=2.5))['path'])
- dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path]))
- assert abs(dur-2)<.12 and digest==hashlib.sha256(p.read_bytes()).digest()
+ for op in ('export','review'):
+  for value in (None,False,1,'true'):
+   try:call('/ops/'+op,dict(v=v,a=.5,b=2.5,avConsent=value))
+   except urllib.error.HTTPError as e:
+    assert e.code==400 and '未授权' in json.load(e)['error']
+   else:raise AssertionError('Unexpected consent-free video handoff')
+ assert not list((root/'clips').rglob('*.mp4'))
+ assert digest==hashlib.sha256(p.read_bytes()).digest()
  assert call('/ai') is not None and call('/compare') is not None
- print('ingest, semantic search, playback bytes, notes, timed subtitle, shot detection, clip export, graph and cleanup OK',flush=True)
+ print('ingest, semantic search, playback bytes, notes, timed subtitle, shot detection, fail-closed video handoff, graph and cleanup OK',flush=True)
  assert call('/ops/preflight',{'path':str(media)})['files']==1
  assert call('/ops/fingerprint',{'v':v})['hash']==digest.hex()
  assert call('/ops/cache',{'v':v})['ok']

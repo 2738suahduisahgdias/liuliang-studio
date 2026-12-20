@@ -10,7 +10,7 @@ async function call(action,data={},raw=false){
  const o=await res.json();if(!res.ok)throw Error(o.error||'本机请求未完成。');return o
 }
 const labels=['原片导入','动效选材','口播净剪','电影制作','独立审片','导出成片'];
-const states={queued:'排队中',running:'制作中',held:'需要复核',cancelled:'已取消',done:'已出片'};
+const states={queued:'排队中',running:'制作中',held:'需要复核',cancelled:'已取消',done:'已出片',draft:'未审草稿 · 不可发布'};
 function refreshButton(){$('start').disabled=busy||!file||!details?.skills.every(Boolean);put('start',busy?'已有任务运行中':'按选段制作口播')}
 function mode(){put('chosen',chosen?.name||'图文推入');refreshButton()}
 async function info(){
@@ -33,7 +33,7 @@ function timestamp(n){const t=Math.round(n*1000);return String(Math.floor(t/6000
 function finalView(job){
  const j=job.qc,v=$('master'),links=job.links;
  hide('result',false);
- put('facts',`${j.width} × ${j.height}　·　${job.fps} fps　·　${job.frames} 帧\n${job.seconds} 秒　·　技术审片通过\n${'完整解码与时间戳已检查'}`);
+ put('facts',`${j.width} × ${j.height}　·　${job.fps} fps　·　${job.frames} 帧\n${job.seconds} 秒　·　技术检查与视听验收通过\n${'完整解码与时间戳已检查'}`);
  const link=(id,k)=>{$(id).href=base+links[k]+'?download=1';$(id).download='liuliang'};link('saveMovie','film');link('dlqc','data');link('dledl','edl');link('dlscan','scan');
  let version='film';v.src=base+links.film;put('compare','看 A · 基准版');
  $('compare').onclick=()=>{
@@ -66,11 +66,11 @@ function render(j){
  $('steps').replaceChildren();labels.forEach((name,i)=>{
   const passed=i+1<j.stage||j.state==='done',now=i+1===j.stage&&!passed;
   const row=el('li','',passed?'passed':now?'now':'');row.append(el('b',passed?'✓':String(i+1).padStart(2,'0')),el('span',name));
-  const description=[j.source?j.source.frames+' 帧':'',j.reference?.name,j.clips?j.clips+' 段　'+j.frames+' 帧':'','原声合成',j.review?'技术审片通过':'全片复核',j.digest?'原尺寸输出':''][i]||'';
+  const description=[j.source?j.source.frames+' 帧':'',j.reference?.name,j.clips?j.clips+' 段　'+j.frames+' 帧':'','原声合成',j.review?'技术检查与视听验收通过':'全片复核',j.digest?'原尺寸输出':''][i]||'';
   row.append(el('small',passed?description:now?(stop?'暂停':j.written?'已写入 '+j.written+' MB':'进行中'):'等待'));$('steps').append(row)
  });
  put('live',j.message);
- hide('cancel',stop);hide('resume',!['held','cancelled'].includes(j.state));
+ hide('cancel',stop);hide('avAgain',!['held','cancelled'].includes(j.state));hide('resume',!['held','cancelled'].includes(j.state));
  const opinions=$('opinions');opinions.replaceChildren();
  for(let [name,data] of Object.entries(j.agents)){
   const c=el('section',''),count=data.tokens!=null?data.tokens.toLocaleString('zh-CN')+' tokens':'用量未核实';
@@ -80,7 +80,7 @@ function render(j){
  if(j.state==='done')finalView(j);return stop
 }
 async function openJob(id){
- clearTimeout(timer);current=id;history.replaceState(null,'','#'+id);$('master').pause();$('sourceView').pause();
+ clearTimeout(timer);$('avResume').checked=false;current=id;history.replaceState(null,'','#'+id);$('master').pause();$('sourceView').pause();
  window.scrollTo({top:0,behavior:'smooth'});
  async function poll(){
   if(id!==current)return;
@@ -92,7 +92,7 @@ async function openJob(id){
 }
 $('upload').onclick=()=>mode(false);$('new').onclick=selectNew;$('reloadJobs').onclick=guarded(info);
 $('original').onchange=e=>{
- file=e.target.files[0];cuts=[];paintCuts();refreshButton();if(clipUrl)URL.revokeObjectURL(clipUrl);
+ $('avStart').checked=false;file=e.target.files[0];cuts=[];paintCuts();refreshButton();if(clipUrl)URL.revokeObjectURL(clipUrl);
  if(!file)return;put('filename',file.name);clipUrl=URL.createObjectURL(file);$('sourceView').src=clipUrl;hide('sourceView',false);$('in').value=0;$('out').value=''
 };
 function range(){
@@ -104,9 +104,13 @@ function paintCuts(){
  $('cutList').replaceChildren();cuts.forEach(([a,b],i)=>{let k=el('button',`${i+1}　${a.toFixed(3)} – ${b.toFixed(3)} 秒　×`);k.onclick=()=>{cuts.splice(i,1);paintCuts()};$('cutList').append(k)})
 }
 $('addCut').onclick=guarded(()=>{cuts.push(range());paintCuts()});
-$('modePick').onchange=()=>put('notice',$('modePick').value==='agents'?'本机 Codex 将技术统计交给模型复核，使用当前账号额度。视频、原声、标题与路径留在本机。技术检查不能代替主观看听。':'只执行本机技能脚本，跳过三个模型复核步骤。技术审片仍会执行。');
+function consent(id){
+ if(!$(id).checked)throw Error('需要本次视听验收授权。未授权可在剪辑页保存未审草稿。');
+ $(id).checked=false;return true
+}
+$('modePick').onchange=()=>put('notice',($('modePick').value==='agents'?'另由三个智能体复核技术统计。':'')+'制作成片必须通过视频理解与音频理解。');
 $('start').onclick=guarded(async()=>{
- const opts={kind:'upload',mode:$('modePick').value};
+ const opts={avConsent:consent('avStart'),kind:'upload',mode:$('modePick').value};
  $('start').disabled=true;
  try{
   {
@@ -117,7 +121,7 @@ $('start').onclick=guarded(async()=>{
   const j=await call('start',opts);busy=true;await openJob(j.id);await info()
  }finally{refreshButton()}
 });
-$('resume').onclick=guarded(async()=>{const r=await call('resume',{id:current});await openJob(r.id)});
+$('resume').onclick=guarded(async()=>{const r=await call('resume',{id:current,avConsent:consent('avResume')});await openJob(r.id)});
 $('cancel').onclick=guarded(async()=>{await call('cancel',{id:current});put('live','正在停止任务…')});
 $('pick').onclick=()=>{$('library').scrollIntoView();};
 const pop=$('detail');
@@ -155,7 +159,7 @@ async function connect(){
   mode(false);
   const loadCuts=e=>{
    if(e.origin!==location.origin||e.source!==window.opener||e.data?.kind!=='ll.cuts'||!(e.data.media instanceof File))return;
-   window.removeEventListener('message',loadCuts);file=e.data.media;cuts=e.data.cuts;paintCuts();
+   window.removeEventListener('message',loadCuts);$('avStart').checked=false;file=e.data.media;cuts=e.data.cuts;paintCuts();
    put('filename',file.name);clipUrl=URL.createObjectURL(file);$('sourceView').src=clipUrl;hide('sourceView',false);
    $('headline').value=e.data.title;$('accent').value=e.data.accent;refreshButton()
   };

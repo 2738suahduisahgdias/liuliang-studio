@@ -8,7 +8,8 @@ const tasks={
  'liuliang-review':['独立审片','交付 · 复核','按时间码定位返修点','对照原片和交付要求，从声音、画面和字幕三个方向检查。',['先记录锁定轨、目标画幅和本次要求修改的范围。','沿时间线对照新版和旧版，回听每处剪口，确认没有改动其他段落。','按严重程度列出时间码、证据与建议，标明尚未核实的部分。'],'请独立审片，按时间码列出对白、剪口、字幕和画面问题，给出证据与复核结论。不要修改文件。'],
  'liuliang-koubo':['口播脚本','前期 · 脚本','把观点写成能说出口的话','先找观众在意的问题，再把观点写成短句和能拍的动作。',['从观众的问题切入，开头先安排一个可见的动作。','按呼吸拆短句，把抽象判断换成例子。','逐句朗读，检查用词、数字、字幕和停顿位置。'],'为这段内容写一份可录制的真人口播稿。先给开场，再按短句标注停顿和可拍画面。'],
  'video-edit-review':['剪辑预检','交付 · 预检','交片前先查漏项','按交付清单核对文件、时长和音画规格，疑问留给人工复核。',['对照约定，列出需要交付的版本和素材。','核对轨道、画幅、字幕和时长，定位待检查片段。','区分可直接验证的结果与需要人工回看的判断。'],'请先预检交付规格和声画轨道，再整理需要逐帧检查的时间段。保留原片。'],
- 'project-vlog-editor':['项目纪实','叙事 · 纪实','用现场镜头讲清项目过程','保留现场证据和关键进度，让观众看清发生了什么。',['按阶段梳理素材和真实发生顺序。','优先保留关键变化和参与者的现场反应。','复核事实、时间顺序与说明文字。'],'按项目推进过程编排一版纪实剪辑，列出素材缺口和时间码。']
+ 'project-vlog-editor':['项目纪实','叙事 · 纪实','用现场镜头讲清项目过程','保留现场证据和关键进度，让观众看清发生了什么。',['按阶段梳理素材和真实发生顺序。','优先保留关键变化和参与者的现场反应。','复核事实、时间顺序与说明文字。'],'按项目推进过程编排一版纪实剪辑，列出素材缺口和时间码。'],
+ 'liuliang-video-direction':['导演与独立审片','选镜 · 视听验收','找出动作没落稳、声音突然变响的那一秒','对照本次文件的画面和原声，按时码列出要重剪的片段。文件变化后重新验收。',['检查选段中主体动作、环境声和台词。','在剪口前后加密复看，核对动作与声音的落点。','核验整片的画面和声音是否有遗漏，保留本版审片记录。'],'请按原速审片，逐项指出具体时码、实际所见所听和修正建议。只审片，不发布。']
 }
 let current='',counts={},version=0
 const compact=matchMedia('(max-width:560px)')
@@ -74,9 +75,9 @@ function draw(){
  g.fillStyle=dark?'#292727':'#f4f1ed';g.fillRect(0,0,c.width,c.height)
  if(product)return drawProduct(g,dark,stacked)
  const mode=Object.keys(tasks).filter(k=>k!=='liuliang-product-ad').indexOf(current)
- const labels=['原声净剪','旅行叙事','分镜节奏','版本对照','口播短句','交片预检','纪实段落']
+ const labels=['原声净剪','旅行叙事','分镜节奏','版本对照','口播短句','交片预检','纪实段落','视听复查']
  g.fillStyle=dark?'#eee9e4':'#413c37';g.font='600 28px sans-serif';g.fillText(labels[mode]+'  /  节奏示意',34,48)
- const blocks=[['原声','停顿','保留对白','口误','下一句'],['出发','环境','人物反应','细节','到达'],['远景','推进','特写','反应','空镜'],['原片','剪口','保留','补画面','复核'],['开头','停顿','例子','解释','收尾'],['画幅','音轨','字幕','时长','片尾'],['开始','过程','变化','结果','回看']][mode]
+ const blocks=[['原声','停顿','保留对白','口误','下一句'],['出发','环境','人物反应','细节','到达'],['远景','推进','特写','反应','空镜'],['原片','剪口','保留','补画面','复核'],['开头','停顿','例子','解释','收尾'],['画幅','音轨','字幕','时长','片尾'],['开始','过程','变化','结果','回看'],['原片','动作','剪口','原声','复查']][mode]
  let x=36
  const lengths=[[340,150,410,142,296],[182,246,390,284,236],[328,272,151,251,336],[317,150,386,265,220]][mode%4]
  for(let i=0;i<5;i++){
@@ -107,7 +108,7 @@ async function select(k){
  $('#intro').textContent=intro
  $('#count').textContent=counts[k]+' 个文件 · MIT'
  $('ol').replaceChildren(...points.map(t=>{const li=document.createElement('li');li.textContent=t;return li}))
- $('#brief').value=brief
+ $('#brief').value=brief+'\n涉及实际媒体时，先核实本次授权，执行技能附带的 scripts/ll_av_gate.py。选段、成片和发布分别验收。未通过时仅保留未审稿，不发布。'
  $('#get').href='/download/'+k
  $('#where').textContent='~/.agents/skills/'+k+'/SKILL.md'
  $('#source').textContent='正在读取…'
@@ -138,7 +139,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.t
 document.addEventListener('llstudio:theme',()=>{if(current)draw()})
 async function boot(){
  counts=await (await fetch('/skills')).json()
- const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-review','video-edit-review'].filter(id=>counts[id])
+ const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])
  $('#legacy').hidden=!ids.includes('video-edit-review')
  ids.forEach((id,i)=>{
   const b=document.createElement('button')

@@ -258,6 +258,11 @@ def render(data,output):
         finally:
             proc.stdin.close();ret=proc.wait()
         if ret or f!=count:raise RuntimeError(f'encode stopped at {f}/{count}')
+        import sys as _sys
+        from pathlib import Path as _Path
+        _sys.path.insert(0,str(_Path(__file__).resolve().parent))
+        from ll_av_gate import require_output
+        require_output(output,cuts=[sum(q['frames'] for q in parts[:i])/30 for i in range(1,len(parts))])
         print(output.name,count,round(count/30,3))
 if __name__=='__main__':
     if sys.argv[1]=='--check':

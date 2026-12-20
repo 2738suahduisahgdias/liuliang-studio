@@ -4,6 +4,8 @@ from urllib.parse import urlsplit,unquote,parse_qs
 from pathlib import Path
 import mimetypes,os,re,secrets,time,threading,shutil,json,hmac,datetime,sys,subprocess,signal
 import workflow as w
+import ll_av_gate as av
+import tempfile
 from workflow import HERE,RUNS,save,load,need,Job
 WEB=HERE/'网页'
 PORT=int(os.getenv('EDIT_PORT','8867'))
@@ -22,7 +24,11 @@ def safe_dir(id):
  d=RUNS/id
  need(d.is_dir() and not d.is_symlink(),'找不到任务。')
  return d
-def record(id):return load(safe_dir(id)/'任务.json')
+def record(id):
+ d=safe_dir(id);j=load(d/'任务.json')
+ if j['state']=='done' and not av.verified(d/'成片.mp4',d/'视听验收'):
+  j.update(state='draft',review=False,message='缺少当前文件的视听验收记录，仅作未审草稿，不可发布。')
+ return j
 def jobs():
  result=[]
  for d in sorted(RUNS.iterdir(),reverse=True):
@@ -101,6 +107,8 @@ class Api(BaseHTTPRequestHandler):
   if self.headers.get('Host')!=HOST or (not landing and self.headers.get('Sec-Fetch-Site','none') not in ('none','same-origin')):return self.reply({},403)
   if target.startswith('/stream/'):
    p,expires=streams.get(target[8:],(None,0))
+   if p and p.name=='成片.mp4' and not av.verified(p,p.parent/'视听验收'):
+    return self.reply({'error':'文件已改变，请重新验收。'},409)
    if not p or expires<time.time():return self.reply({'error':'请刷新预览。'},410)
   else:
    name=target.lstrip('/') or 'index.html'
@@ -150,6 +158,23 @@ class Api(BaseHTTPRequestHandler):
   if route=='/api/session' and local and token=='open' and size<=8 and self.headers.get('Content-Type')=='application/json':
    return self.reply({'token':LOCAL})
   if not hmac.compare_digest(token,LOCAL):return self.reply({'error':'请重新连接本机。'},403)
+  if route=='/api/av-file':
+   if self.headers.get('X-LL-AV-Consent')!='1':return self.reply({'error':'需要本次明确授权。'},403)
+   need(self.headers.get('Content-Type')=='application/octet-stream' and 0<size<=2*1024**3,'请提交小于 2 GB 的本次导出文件。')
+   cuts=json.loads(self.headers.get('X-LL-Cuts','[]'))
+   need(type(cuts) is list and len(cuts)<=512,'剪点格式无效。')
+   with tempfile.TemporaryDirectory(prefix='ll-edit-') as tmp:
+    path=Path(tmp)/'export.mp4'
+    with path.open('xb') as f:
+     while size:
+      buf=self.rfile.read(min(size,1<<20));need(buf,'导出文件传输中断。')
+      size-=len(buf);f.write(buf)
+    try:
+     av.run(path,Path(tmp),consent=True,cuts=cuts)
+     need(av.verified(path,Path(tmp)),'视听验收记录无效。')
+    except (ValueError,OSError):
+     return self.reply({'error':'未通过视听验收，请核对画面、原声与本机模型环境。仅可保存未审草稿。'},422)
+    return self.reply({'passed':True,'sha256':w.sha(path)})
   if route=='/api/upload':
    need(self.headers.get('Content-Type')=='application/octet-stream' and 0<size<=12*1024**3 and shutil.disk_usage(HERE).free>size+6*10**9,'文件为空、超过 12 GB 或磁盘空间不足。')
    identifier=key();d=RUNS/identifier;d.mkdir()
@@ -188,6 +213,7 @@ class Api(BaseHTTPRequestHandler):
     need(active and active.d.name==o.get('id') and active.s['state'] in ARMED,'找不到执行中的任务。')
     active.cancel();return self.reply({'ok':True})
    if route in ('/api/start','/api/resume'):
+    need(o.get('avConsent') is True,'请为本次任务授权视听验收，否则只能保存浏览器未审草稿。')
     need(not active or active.s['state'] not in ARMED,'已有任务在进行中。')
     if route=='/api/resume':
      d=safe_dir(o['id']);j=Job(d)
@@ -198,6 +224,7 @@ class Api(BaseHTTPRequestHandler):
      d=safe_dir(o['id']);auth=pending.get(d.name)
      need(auth and auth[0]==token and auth[1]>time.time(),'请重新导入素材。');pending.pop(d.name)
      j=Job(d,opts)
+    j.av_consent=True
     return self.reply(begin(j))
   return self.reply({},404)
 def serve():
@@ -207,7 +234,7 @@ def serve():
   for old in jobs():
    if old['state'] in ARMED:
     j=Job(safe_dir(old['id']));j.event(j.s['stage'],'本机服务曾中断，可从已完成阶段继续。',state='held')
-  print('刘量 · 剪辑室 '+ORIGIN+'/',flush=True)
+  print('刘量 · AI 智能视频剪辑工作台 '+ORIGIN+'/',flush=True)
   try:server.serve_forever()
   finally:
    if active:active.cancel()

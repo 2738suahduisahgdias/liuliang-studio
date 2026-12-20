@@ -1,3 +1,4 @@
+import {inspectSources, downloadVerified} from "./travelCheck";
 import { useEffect, useRef, useState } from "react";
 import { Download, Film, FolderOpen, Pause, Play, Shuffle, X } from "lucide-react";
 import { Button } from "@/components/ui";
@@ -87,19 +88,12 @@ function sync(shot: Shot, i: number, t: number, playing: boolean, atTime: typeof
   } else if (!shot.paused) shot.pause();
 }
 
-function save(url: string, filename: string) {
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
 type TripProps = { okinawa: boolean; onTripChange: (okinawa: boolean) => void };
 
 export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
   const sample = "/liuliang/beat.m4a";
+  const [consent,setConsent]=useState(false);
+  const [checking,setChecking]=useState(false);
   const filename = okinawa ? "海岸篇-" : "旅行镜头-";
   const paint = okinawa ? paintOkinawa : paintTravel;
   const atTime = okinawa ? okiTime : shotTime;
@@ -183,6 +177,7 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
       offline.current.abort();
       offline.current=null;
       setEncoding(false);
+      setChecking(false);
       setRecording(false);
       return;
     }
@@ -226,10 +221,12 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
           setRecording(false);
           if (!chunks.length) { setNotice("没有录到画面，请重试。"); return; }
           const blob = new Blob(chunks, { type: rec.mimeType || mimeType });
-          const url = URL.createObjectURL(blob);
-          save(url, filename + Date.now() + (blob.type.startsWith("video/mp4") ? ".mp4" : ".webm"));
-          window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-          setNotice("已生成有声视频，请查看浏览器下载。");
+          const task=new AbortController();
+          offline.current=task;
+          setRecording(true);
+          void reviewAndSave(blob,task).finally(()=>{
+            if(offline.current===task){offline.current=null;setRecording(false)}
+          });
         };
         setRecording(true);
       } catch {
@@ -258,39 +255,56 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
     }).catch(error => { if (error.name !== "AbortError") fail(); });
   }
 
+  async function reviewAndSave(file:Blob,task:AbortController) {
+    setChecking(true);
+    setNotice("逐段核对组合画面、声音和剪口…");
+    try {
+      await downloadVerified(file,filename,okinawa,task.signal);
+      setNotice("视听核验通过，已开始下载当前版本。");
+    } catch(error) {
+      if(!task.signal.aborted)setNotice(error instanceof Error ? error.message : "视听核验未完成，仅保留本机预览。");
+    } finally {
+      if(offline.current===task)setChecking(false);
+    }
+  }
+
   async function exportCut() {
-    const host=canvas.current;
-    const current=cut.current;
-    if(!host || !current || recording) return;
-    if(typeof VideoEncoder === "undefined") { start(0,true); return; }
-    pause();setTime(0);setNotice("");setEncoding(true);setRecording(true);
+    const host=canvas.current, current=cut.current;
+    if(!host || !current || recording || offline.current || !consent) return;
+    pause();setTime(0);setConsent(false);setRecording(true);setChecking(true);
     const task=new AbortController();
     offline.current=task;
     try {
-      const file=await renderTravel(host,current.shots,current.seed,sample,task.signal,setTime,okinawa);
-      if(task.signal.aborted) return;
-      const url=URL.createObjectURL(file);
-      save(url,filename+Date.now()+".mp4");
-      window.setTimeout(()=>URL.revokeObjectURL(url),60000);
-      setNotice("已生成 10 秒有声 MP4，请查看浏览器下载。");
+      await inspectSources(current.sources,current.shots,task.signal,setNotice);
+      task.signal.throwIfAborted();
+      setChecking(false);setEncoding(true);
+      let file:Blob;
+      try {
+        file=await renderTravel(host,current.shots,current.seed,sample,task.signal,setTime,okinawa);
+      } catch {
+        if(task.signal.aborted)return;
+        // Only an encoder failure can use the recorder. Rejections never trigger a fallback.
+        offline.current=null;
+        setEncoding(false);setRecording(false);
+        start(0,true);
+        return;
+      }
+      if(!task.signal.aborted){
+        setEncoding(false);
+        await reviewAndSave(file,task);
+      }
     } catch(error){
-      if(task.signal.aborted) return;
-      console.warn("逐帧导出不可用",error);
-      offline.current=null;
-      setEncoding(false);
-      setRecording(false);
-      start(0,true);
-      return;
+      if(!task.signal.aborted)setNotice(error instanceof Error ? error.message : "镜头核验未通过，未开放下载。");
     } finally {
       if(offline.current===task){
         offline.current=null;
-        setRecording(false);
-        setEncoding(false);
+        setRecording(false);setEncoding(false);setChecking(false);
       }
     }
   }
 
   async function generate(selection = files) {
+    setConsent(false);
     if (!selection.length) { input.current?.click(); return; }
     pause();
     setNotice("");
@@ -338,9 +352,13 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
       }} />
       <Button disabled={busy} onClick={() => input.current?.click()}><FolderOpen size={15} />选本地素材</Button>
       </>
-      <Button disabled={busy || !mixed} onClick={() => void exportCut()}><Download size={15}/>{recording ? "导出中…" : "导出组合"}</Button>
+      <Button disabled={busy || !mixed || !consent} onClick={() => void exportCut()}><Download size={15}/>{checking ? "核验中…" : recording ? "导出中…" : "核验并下载组合"}</Button>
       {view !== "closed" && <Button variant="ghost" aria-label="收起播放器" disabled={busy} onClick={() => { pause(); setView("closed"); setNotice(""); }}><X size={16} /></Button>}
     </div>
+    {mixed && <label className="yx-shotlab-review">
+      <input type="checkbox" disabled={busy} checked={consent} onChange={e=>setConsent(e.target.checked)} />
+      仅授权本次将入选视频开头最多 3.2 秒及整条组合的画面与实际音轨代理提交给视频理解服务，使用当前账号额度。无声原片仅看画面。未授权或未通过只能本机预览。
+    </label>}
     <div className="yx-shotlab-body" hidden={view === "closed"}>
       <div className="yx-shotlab-stage">
         <canvas hidden={view !== "mix"} ref={canvas} width={1440} height={1080} aria-label={okinawa ? "海岸篇组合动态预览" : "旅行组合动态预览"} />
@@ -363,7 +381,7 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
           {!okinawa && <ol>{[0, 2, 4, 6].map(i => <li key={i}><b>0{i / 2 + 1}</b><span>{order[i].name} → {order[i + 1].name}</span></li>)}</ol>}
           <div className="yx-shotlab-progress">
             <Button size="small" disabled={loading} onClick={() => {
-              if (recording) { stopRecording(true); pause(); setNotice("已取消导出。"); }
+              if (recording) { stopRecording(true); pause(); setNotice("已取消下载。已提交的核验可能仍会完成。"); }
               else if (playing) pause(); else start(time);
             }}>{playing ? <Pause size={14} /> : <Play size={14} />}{recording ? "取消导出" : playing ? "暂停" : time >= 9.98 ? "重播" : "播放"}</Button>
             <progress max={10} value={time} aria-label="组合播放进度" /><small>{time.toFixed(1)} / 10 秒</small>

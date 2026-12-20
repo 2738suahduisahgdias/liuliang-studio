@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--seconds", type=positive)
     ap.add_argument("--size", help="编码尺寸，如 1080x1920")
     ap.add_argument("--require-audio", action="store_true")
+    ap.add_argument('--final',action='store_true',help='合并检查文件与实际审片回执。默认仅作技术初检。')
     a = ap.parse_args()
     if not a.movie.is_file():
         ap.error("请提供本地视频文件")
@@ -111,7 +112,12 @@ def main():
         "-f", "null", "-"], stdin=subprocess.DEVNULL).returncode == 0
     if not decoded:
         issues.append("解码出错")
-    print(json.dumps({"file": file, "video": video, "audio": audios, "frames": total,
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0,str(_Path(__file__).resolve().parent))
+    from ll_av_gate import require_output
+    if a.final and not issues:require_output(a.movie)
+    print(json.dumps({"visual_audio_approved":bool(a.final and not issues),"file": file, "video": video, "audio": audios, "frames": total,
         "seconds": round(video_seconds, 6), "last_duration_estimated": duration is None,
         "min_ms": None if minimum is None else round(1000*minimum, 4),
         "max_ms": None if maximum is None else round(1000*maximum, 4),

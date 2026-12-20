@@ -136,6 +136,7 @@ def main():
     p.add_argument("--scan",action="store_true",help="另跑本机刘量审片初检")
     p.add_argument("--review-root",type=Path,help="可信的 liuliang-review 技能目录，默认从同级目录查找")
     p.add_argument("--out",required=True,type=Path,help="新目录")
+    p.add_argument("--draft-only",action="store_true",help="仅生成工作台内部未审稿，不能交付")
     a=p.parse_args()
     check(not a.master or not a.audio,"已有成片不另换音轨")
     check(a.master or a.audio or a.silent,"有声片需提供 --audio")
@@ -171,7 +172,15 @@ def main():
         env={**os.environ,"REVIEW_PYTHON":os.environ.get("REVIEW_PYTHON") or sys.executable}
         subprocess.run(["bash",review,"scan",movie,"--out",out/"qc"],check=True,env=env,
                        stdin=subprocess.DEVNULL,stdout=subprocess.PIPE)
-    print(movie, size, t["frames"],"帧。技术核验通过，观感和听感另审。")
+    if a.draft_only:
+        print(movie, "未审草稿，等待工作台实际视听验收")
+        return
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0,str(_Path(__file__).resolve().parent))
+    from ll_av_gate import require_output
+    require_output(movie,cuts=[x["startFrame"]/t["fps"] for x in t["shots"][1:]],allow_silent=a.silent)
+    print(movie, size, t["frames"], "帧，视听和技术检查均已通过。")
 
 
 if __name__=="__main__":

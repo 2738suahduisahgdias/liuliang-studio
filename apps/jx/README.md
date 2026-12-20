@@ -25,3 +25,9 @@ python3 -B start.py --videos "$HOME/Movies/拍摄"
 - 数据、特征向量、人物聚类、语音文本、缓存和路径保存在应用目录，浏览器记录保存在当前浏览器。停止后单独备份，运行过的目录请勿整体分享。仅用于本机，请勿公网转发。
 - 可选源码自检需要 Node.js，执行 `python3.12 -B verify.py`。smoke.py 是开发用集成测试，需要单独的临时安装、空库和 Samantha 系统语音。
 - 原创程序按仓库 AGPL-3.0 发布。Python 依赖、Apple SDK、Homebrew、FFmpeg、模型权重均未随附。构建和运行需要遵循各自许可。模型下载来源和 SHA-256 固定在 镜寻Demo工程/models.py，包含 [Chinese CLIP](https://huggingface.co/Xenova/chinese-clip-vit-base-patch16)、[OpenCV Zoo 的 YuNet 及 SFace](https://github.com/opencv/opencv_zoo) 和 [Whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp)。请先核对各自使用范围。
+
+## 视频选段与交接的视听核验
+
+正式导出片段、可用清单、EDL 或确认已用前，须在本次操作勾选允许核验。需要能运行的 ffmpeg、ffprobe 和已登录且可调用 Video Understanding 的 Codex CLI。选定区间的画面和声音将通过临时代理交给模型分析，可能消耗额度。请只处理获准外传的内容。MP4 还会对实际编码后的文件再核验一次。
+
+未授权、缺失音轨、核验服务不可用、回执不完整或文件变化时，不能作为已审视频交接。仍可本机检索、预览、备份、导出研究清单或处理纯音频素材。核验记录保存在导出目录下的隐藏目录 `.av-reviews`，包含对原片的描述，切勿随项目公开。视听核验不代替版权授权或人工复核。
