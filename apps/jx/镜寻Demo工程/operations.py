@@ -58,25 +58,74 @@ def _review(path,folder,stage,data,**interval):
   raise ValueError('交付文件与验收记录不符，已停止导出。')
  return report
 
+def _clip_project(p,a,b,data):
+ # Never take paths, manifests, track names or reports from the browser.
+ if data.get('singleTake') is not True:
+  raise ValueError('仅支持未经混音的单段原声直剪。混音项目请在技能库命令行补录原片和独立分轨。')
+ goal=data.get('avGoal')
+ if not isinstance(goal,str) or not 4<=len(goal.strip())<=360:
+  raise ValueError('请说明观众应从这个镜头看到什么动作或结果（4 到 360 字）。')
+ events=data.get('avEvents',[])
+ if not isinstance(events,list) or len(events)>100 or any(type(t) not in (int,float) or not math.isfinite(t) or not 0<t<b-a for t in events):
+  raise ValueError('请按所选片段内的秒数标出需要复看的动作位置。')
+ path=Path(p).resolve(strict=True)
+ try:
+  probe=subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file','-select_streams','a',
+    '-show_entries','stream=index','-of','json',str(path)],stderr=subprocess.DEVNULL,timeout=30)
+  tracks=json.loads(probe)['streams']
+ except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as e:
+  raise ValueError('无法读取原声轨道，请先检查原片。') from e
+ if len(tracks)!=1:
+  raise ValueError('未取得唯一原声音轨。请从原项目补录真实分轨，明确要求无声的项目请在技能库单独核验。')
+ original=dict(path=str(path),start=a,seconds=b-a)
+ return dict(genre='原声直剪',goal=goal.strip(),script=goal.strip(),cuts=[],
+             sources=[dict(original,at=0,intent=goal.strip())],tracks={'original':original},
+             singleTake=True,regions=[[0,0,1,1]],events=sorted(set(events)))
+
 def _release(p,a,b,data,export):
  import hashlib
  root=Path(os.environ.get('JX_EXPORT_ROOT',Path.home()/'Movies'/'镜寻导出'))
  if data.get('avConsent') is not True:
   raise ValueError('未授权视听核验，仍可检索、预览或导出研究清单。')
+ project=_clip_project(p,a,b,data) if export else None
  ref=hashlib.sha256(json.dumps([data['v'],str(p),a,b]).encode()).hexdigest()
  evidence=Path(tempfile.mkdtemp(prefix='run-',dir=_review_root(root,ref)))
- source_report=_review(p,evidence/'source','source',data,start=a,seconds=b-a)
- if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
- if not export:return dict(reviewed=True,summary=source_report.get('summary',''))
- # The delivery folder is created only after the exact encoded bytes have passed.
+ if not export:
+  source_report=_review(p,evidence/'source','source',data,start=a,seconds=b-a)
+  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+  return dict(reviewed=True,stage='source',summary=source_report.get('summary',''))
+ try:
+  import ll_av_gate as av
+ except ImportError as e:
+  raise ValueError('缺少六项验收组件，不能交付片段。') from e
  with tempfile.TemporaryDirectory(dir=evidence) as cache:
   staged=Path(cache)/'clip.mp4'
-  ff(p,a,b,'-map','0:v:0','-map','0:a:0?','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(staged))
-  final=_review(staged,evidence/'final','final',data)
+  repaired=Path(cache)/'repair.mp4' if data.get('avRepair') is True else None
+  ff(p,a,b,'-map','0:v:0','-map','0:a:0','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(staged))
+  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+  store=evidence/'final'
+  store.mkdir(mode=0o700,parents=True,exist_ok=True)
+  # The full review includes actual original-window inspection and independent track listening.
+  try:
+   result=av.run(staged,store,stage='final',consent=True,cuts=[],project=project,repair_to=repaired)
+  except ValueError as e:
+   evidence_file=store/'six'/'result.json'
+   if not evidence_file.is_file():raise
+   raise ValueError('未交付。'+str(e)[:160]+'　复核记录 '+str(evidence_file)) from e
+  if not isinstance(result,dict) or result.get('issues'):
+   raise ValueError('片段尚未通过六项检查，已停止交付。')
+  selected=staged
+  if result.get('repaired'):
+   if not repaired or repaired.is_symlink() or Path(result['repaired']).resolve()!=repaired.resolve():
+    raise ValueError('未取得本轮指定的返修文件。')
+   selected=repaired
+  if not av.verified(selected,store,stage='final',cuts=[]):
+   raise ValueError('片段与本轮终审记录不符，请重新核验。')
   if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
   dest=Path(tempfile.mkdtemp(prefix='cut-',dir=root))/'clip.mp4'
-  os.replace(staged,dest)
- return dict(path=str(dest),reviewed=True,summary=final.get('summary',''))
+  os.replace(selected,dest)
+ return dict(path=str(dest),reviewed=True,stage='final',repaired=bool(result.get('repaired')),
+             reviewDir=str(store),summary=result.get('summary',''))
 
 def _review_root(root,ref):
  folder=root/'.av-reviews'/ref
@@ -157,7 +206,7 @@ def handle(h,url,op):
   d=json.loads(h.rfile.read(n))
   if not isinstance(d,dict):raise ValueError('请求格式错误')
   return h.send(perform(op,d))
- except (ValueError,KeyError,AttributeError,TypeError) as e:return h.send({'error':str(e)[:180]},code=400)
+ except (ValueError,KeyError,AttributeError,TypeError) as e:return h.send({'error':str(e)[:640 if op=='export' else 180]},code=400)
  except Exception as e:
   print(type(e).__name__,op,file=sys.stderr,flush=True)
   return h.send({'error':'处理失败，请检查磁盘空间、音视频轨、模型或读取权限'},code=422)

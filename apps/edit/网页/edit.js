@@ -74,7 +74,7 @@ function openEditor(role,preset,options={}){
  <small id="hint">实时样片短边 720 像素，帧率和时长随设备略有浮动。精剪请用交接单。关闭会清空本次编辑。</small>
  <a class="btn orange compact" id="get" hidden>保存未审草稿</a>
  <div id="reviewDraft" hidden>
-  <label><input id="allowReview" type="checkbox" autocomplete="off"> 允许本次向 Codex 视频理解服务发送导出稿的压缩画面及声音，使用当前账户额度。</label>
+  <label><input id="allowReview" type="checkbox" autocomplete="off"> 允许本次向 Codex 视频理解服务发送本次选段与导出稿的压缩画面、声音、分轨和创作要求，使用当前账户额度。原文件只传到本机服务。</label>
   <button class="btn border compact" id="runReview">检查画面和声音</button><small role="status" id="reviewMessage"></small>
  </div>
  </aside></div>`;
@@ -682,14 +682,16 @@ function openEditor(role,preset,options={}){
     const session=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','X-LL-Session':'open'},body:'{}'});
     const {token}=await session.json();
     if(!token||url!==exportUrl)throw Error();
-    const response=await fetch('/api/av-file',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LL-Session':token,'X-LL-AV-Consent':'1','X-LL-Cuts':JSON.stringify(cuts)},body:blob});
+    const response=await fetch('/api/av-file',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-LL-Session':token,'X-LL-AV-Consent':'upload-six-v2','X-LL-Cuts':JSON.stringify(cuts)},body:llReviewPackage(blob,seq.map((clip,i)=>({file:clip.file,start:clip.a,seconds:clip.b-clip.a,at:total(i),kind:'video',gain:clip.demo&&clip.sound===false?0:1,intent:clip.note||''})),val('title'),[val('brief'),val('title')].filter(Boolean).join(' '))});
     const r=await response.json();
     if(!response.ok||r.passed!==true||!r.sha256)throw Error();
+    const checked=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+    if(r.sha256!==Array.from(new Uint8Array(checked),v=>v.toString(16).padStart(2,'0')).join(''))throw Error();
     if(exportUrl!==url||done)return;
     get.download='刘量试剪.'+ext;get.textContent='保存已验收样片';
     message.textContent='本次导出稿通过视听验收。文件指纹 '+r.sha256.slice(0,12);
    }catch{
-    if(url===exportUrl&&!done){button.disabled=false;message.textContent='视听验收未通过或服务不可用，仅可保存未审草稿。'}
+    if(url===exportUrl&&!done){button.disabled=false;message.textContent='缺少原片或分轨、视听未通过或服务不可用。请另存重混版本重新核验，当前仅可保留未审草稿。'}
    }
   }
  }
@@ -767,4 +769,20 @@ function openEditor(role,preset,options={}){
  const imported=Array.from(options.files||[]).filter(x=>x instanceof File);
  const startup=imported.length?add(imported):null;
  if(startup)startup.then(()=>{if(!done&&role===1&&[6,15,30,60].includes(+options.target))draft()})
+}
+
+// Files go to the authenticated loopback service. The manifest cannot name paths.
+function llReviewPackage(movie,segments,title,script){
+ const media=[],index=new Map();
+ const clips=segments.map(({file,start,seconds,at,kind,gain,layout,intent})=>{
+  if(!(file instanceof Blob)||!file.size)throw Error('缺少本次原片，只能保留未审草稿。');
+  if(!index.has(file)){index.set(file,media.length);media.push(file)}
+  return {index:index.get(file),start,seconds,at,kind,gain,layout,intent}
+ });
+ const files=[movie,...media];
+ const meta=new TextEncoder().encode(JSON.stringify({version:2,title,script,clips,sizes:files.map(file=>file.size)}));
+ const length=new ArrayBuffer(4);new DataView(length).setUint32(0,meta.byteLength);
+ const pkg=new Blob([length,meta,...files],{type:'application/octet-stream'});
+ if(pkg.size>2*1024**3)throw Error('本机核验文件合计超过 2 GB。请分段整理，当前仅可保存未审草稿。');
+ return pkg
 }

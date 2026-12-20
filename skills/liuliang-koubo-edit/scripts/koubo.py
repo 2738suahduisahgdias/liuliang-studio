@@ -180,6 +180,11 @@ def main():
                   csv=rel(z.csv),csv_sha256=sha(z.csv),source_info=src,clean_info=cut,
                   round_trip_frames=count,segments=rows),z.out)
         print(f'{len(rows)} 段，{count} 帧往返定位')
+        if z.cmd=='render':
+            import sys as _sys
+            _sys.path.insert(0,str(Path(__file__).resolve().parent))
+            from ll_av_gate import require_output
+            require_output(z.clean,cuts=[q['start_frame']/fps for q in rows[1:]])
         return
     m=json.loads(z.timeline.read_text(encoding='utf-8'))
     root=z.timeline.parent

@@ -6,7 +6,7 @@ const err=e=>put('error',e?.message||String(e));
 const guarded=fn=>async ev=>{put('error','');try{await fn(ev)}catch(e){err(e)}};
 let token='',page=0,current='',details,timer,busy=false,file,clipUrl,chosen,cuts=[],query='',searchID=0;
 async function call(action,data={},raw=false){
- const res=await fetch(base+'/api/'+action,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',headers:{'Content-Type':raw?'application/octet-stream':'application/json','X-LL-Session':token||'open'},body:raw?data:JSON.stringify(data)});
+ const res=await fetch(base+'/api/'+action,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',headers:{'Content-Type':raw?'application/octet-stream':'application/json','X-LL-Session':token||'open',...(['start','resume'].includes(action)&&data?.avConsent===true?{'X-LL-AV-Consent':'upload-six-v2'}:{})},body:raw?data:JSON.stringify(data)});
  const o=await res.json();if(!res.ok)throw Error(o.error||'本机请求未完成。');return o
 }
 const labels=['原片导入','动效选材','口播净剪','电影制作','独立审片','导出成片'];

@@ -7,7 +7,13 @@ function textHit(r){
  return {...a,id,t:r.t,evidenceTime:r.t,why:r.kind+' · '+r.body}
 }
 function reviewControls(clip=false){
- return '<div class="av-review"><label class="check"><input type="checkbox" id="avOnce'+(clip?'Clip':'')+'" autocomplete="off">允许本次把所选视频区间的画面和声音发送至 AI 模型核验。导出片段时也会核验生成文件，可能消耗额度。</label><p id="avStatus'+(clip?'Clip':'')+'" role="status">未授权时仅供预览和研究。仅限本人有权处理的素材。</p></div>'
+ const fields=clip?'<label>这段要让观众看到什么动作或结果？<input id="avGoal" autocomplete="off" maxlength="360" placeholder="填写当前镜头的实际要求"></label>'+
+ '<label>需要复看的动作位置（选段内秒数，可选，多个用逗号隔开）<input id="avEvents" autocomplete="off"></label>'+
+ '<label class="check"><input id="avRaw" type="checkbox" autocomplete="off">确认只有现场原声，没有后期混音</label>'+
+ '<label class="check"><input id="avRepair" type="checkbox" autocomplete="off">需要时允许自动返修一次并另存复审</label>'+
+ '<p>混音或多轨项目请在刘量 · AI 视频制作与场景化剪辑技能库的「成片验收」补录原片和独立音轨。</p>':''
+ const scope=clip?'镜头要求、原片选段、独立原声、剪出片段与所选返修版的视听代理':'所选原片区间的画面和原声代理'
+ return '<div class="av-review">'+fields+'<label class="check"><input type="checkbox" id="avOnce'+(clip?'Clip':'')+'" autocomplete="off">允许本次将'+scope+'发给 AI 模型核验，可能消耗额度。</label><p id="avStatus'+(clip?'Clip':'')+'" role="status">仅限获准外传的素材。未授权时可预览和研究。</p></div>'
 }
 function takeConsent(clip=false){
  const suffix=clip?'Clip':'',el=$('#avOnce'+suffix),status=$('#avStatus'+suffix)
@@ -34,10 +40,10 @@ async function reviewedCuts(cuts,done){
    unchanged()
    status.textContent='正在核对画面与原声，片段 '+(i+1)+' / '+ranges.length
    const result=await opRequest('review',{...segment,avConsent:true})
-   if(result.reviewed!==true)throw Error('没有取得有效视听核验记录')
+   if(result.reviewed!==true||result.stage!=='source')throw Error('没有取得有效视听核验记录')
   }
   unchanged()
-  status.textContent='本次 '+ranges.length+' 段视频的画面与声音已核验。'
+  status.textContent='本次 '+ranges.length+' 段原片的画面与声音已核验，剪辑后需另做成片验收。'
   done()
  }catch(e){
   const msg='未交付。'+(e.data?.error||e.message||'视听核验失败')
@@ -48,7 +54,7 @@ async function reviewedCuts(cuts,done){
 function analysisPanel(a){
  if(a.local||!live)return banner('请先将原片加入本机视频库')
  return block('分析当前选区',tm(range[0])+' – '+tm(range[1])+' · 可调整上方入点和出点。单次最长 30 分钟。')+
- reviewControls(true)+'<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果'],['export','导出所选片段']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
+ reviewControls(true)+'<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果'],['export','六项核验并导出片段']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
  btn('核对人物与标签','aiManage:'+a.v,'','line')+'</div><p>分镜按每秒两帧估计，文字每次最多抽取 180 帧。转写和识别结果可搜索，错误请对照原片。</p><div id="evidence" role="status"></div>'+
  block('离线预览','在库所在硬盘生成低分辨率副本，原片不变。',btn('生成预览','extra:cache','','line')+btn('播放预览','extra:playCache','','line'))+
  (a.path?block('文件重连','原片在线时先计算指纹，离线后可指定同内容副本。',btn('计算指纹','extra:fingerprint','','line'))+pickList('replacement','选择已入库副本',base.filter(b=>b.path&&b.v!==a.v&&b.size===a.size).map(b=>[b.v,b.path+'/'+b.file]),'')+btn('验证并重连','extra:relink','','line'):'')
@@ -68,13 +74,26 @@ async function runTool(kind,text){
  const node=$('#evidence'),v=sel.v
  const [a,b]=range
  if(!node||node.ariaBusy==='true')return
- if(kind==='export'&&!takeConsent(true))return
+ const options={}
+ if(kind==='export'){
+  const avGoal=$('#avGoal')?.value.trim()||''
+  if(avGoal.length<4){node.textContent='请填写镜头的具体动作或结果。';$('#avGoal')?.focus();return}
+  if(!$('#avRaw')?.checked){node.textContent='单段原声直剪请勾选原声确认，混音项目需要原工程的独立分轨。';return}
+  const avEvents=($('#avEvents')?.value||'').split(/[，,\s]+/).filter(Boolean).map(Number)
+  if(avEvents.some(t=>!Number.isFinite(t)||t<=0||t>=b-a)){
+   node.textContent='需要复看的位置请填写选段内的秒数。';return
+  }
+  if(!takeConsent(true))return
+  Object.assign(options,{singleTake:true,avGoal,avEvents,avRepair:$('#avRepair').checked,avConsent:true})
+  $('#avRaw').checked=false
+  $('#avRepair').checked=false
+ }
  node.ariaBusy='true';node.textContent='正在本机处理…'
  try{
-  if(kind==='export')node.textContent='正在核验源片画面、原声与导出结果…'
-  const data=await opRequest(kind,{v,a,b,text,avConsent:kind==='export'})
-  if(kind==='export'&&data.reviewed!==true)throw Error('未取得有效视听核验记录')
-  if(data.path){node.textContent='已导出到 '+data.path;return}
+  if(kind==='export')node.textContent='正在核对原片、独听原声并独立审查导出片段…'
+  const data=await opRequest(kind,{v,a,b,text,...options})
+  if(kind==='export'&&(data.reviewed!==true||data.stage!=='final'))throw Error('未取得有效视听核验记录')
+  if(data.path){node.textContent=(data.repaired?'已返修并复审通过。':'六项核验通过。')+'导出到 '+data.path+'　验收记录 '+data.reviewDir;return}
   node.innerHTML=data.rows.map(r=>block(tm(r.t)+'　'+(r.kind||''),r.body||r.text,btn('播放','cueAt:'+r.t,'play','line'))).join('')||blank(data.message||'此范围没有识别到内容')
  }catch(e){node.textContent=e.data?.error||'处理失败，请检查服务及文件权限'}
  finally{node.ariaBusy='false'}

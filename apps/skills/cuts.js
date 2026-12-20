@@ -108,14 +108,21 @@ async function select(k){
  $('#intro').textContent=intro
  $('#count').textContent=counts[k]+' 个文件 · MIT'
  $('ol').replaceChildren(...points.map(t=>{const li=document.createElement('li');li.textContent=t;return li}))
- $('#brief').value=brief+'\n涉及实际媒体时，先核实本次授权，执行技能附带的 scripts/ll_av_gate.py。选段、成片和发布分别验收。未通过时仅保留未审稿，不发布。'
+ $('#sixModel').textContent=JSON.stringify({
+  genre:label,goal:'',script:'',cuts:[],events:[],regions:[[0,0,1,1]],
+  sources:[{path:'',start:null,seconds:null,at:null,intent:''}],
+  tracks:{voice:'',music:'',ambience:'',sfx:''}
+ },null,2)
+ const projectLink=$('#sixBlank')
+ if(projectLink.href.startsWith('blob:'))URL.revokeObjectURL(projectLink.href)
+ projectLink.href=URL.createObjectURL(new Blob([$('#sixModel').textContent],{type:'application/json'}))
+ $('#brief').value=brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
  $('#get').href='/download/'+k
  $('#where').textContent='~/.agents/skills/'+k+'/SKILL.md'
  $('#source').textContent='正在读取…'
- $('#install').hidden=true
- $('#help').setAttribute('aria-expanded','false')
+
  $('#package').textContent=''
- $('#legacy').open=k==='video-edit-review'
+ $('#manualCopy').hidden=true
  $('#msg').textContent=''
  $('#source').scrollTop=0
  for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.key===k);b.setAttribute('aria-pressed',b.dataset.key===k)}
@@ -131,10 +138,10 @@ async function select(k){
 }
 $('#copy').onclick=async()=>{
  const prompt='$'+current+' '+($('#clip').value.trim()||'当前项目')+'\n'+$('#brief').value
- try{await navigator.clipboard.writeText(prompt);$('#msg').textContent='已复制'}catch{window.prompt('请复制下方任务',prompt)}
+ try{await navigator.clipboard.writeText(prompt);$('#msg').textContent='已复制'}catch{const box=$('#manualCopy');box.hidden=false;box.value=prompt;box.select();$('#msg').textContent='请复制下方已选中的完整任务'}
 }
+$('#help').onclick=()=>$('#install').scrollIntoView({block:'nearest'})
 $('#get').onclick=()=>{$('#package').textContent='已请求下载 '+current+'.zip'}
-$('#help').onclick=()=>{$('#install').hidden=!$('#install').hidden;$('#help').setAttribute('aria-expanded',String(!$('#install').hidden));if(!$('#install').hidden)$('#install').scrollIntoView({block:'nearest'})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
 document.addEventListener('llstudio:theme',()=>{if(current)draw()})
 async function boot(){

@@ -5,6 +5,7 @@ from pathlib import Path
 import mimetypes,os,re,secrets,time,threading,shutil,json,hmac,datetime,sys,subprocess,signal
 import workflow as w
 import ll_av_gate as av
+import ll_review_input as ri
 import tempfile
 from workflow import HERE,RUNS,save,load,need,Job
 WEB=HERE/'网页'
@@ -159,20 +160,17 @@ class Api(BaseHTTPRequestHandler):
    return self.reply({'token':LOCAL})
   if not hmac.compare_digest(token,LOCAL):return self.reply({'error':'请重新连接本机。'},403)
   if route=='/api/av-file':
-   if self.headers.get('X-LL-AV-Consent')!='1':return self.reply({'error':'需要本次明确授权。'},403)
+   if self.headers.get_all('X-LL-AV-Consent')!=['upload-six-v2']:return self.reply({'error':'需要本次明确授权。'},403)
    need(self.headers.get('Content-Type')=='application/octet-stream' and 0<size<=2*1024**3,'请提交小于 2 GB 的本次导出文件。')
    cuts=json.loads(self.headers.get('X-LL-Cuts','[]'))
    need(type(cuts) is list and len(cuts)<=512,'剪点格式无效。')
    with tempfile.TemporaryDirectory(prefix='ll-edit-') as tmp:
-    path=Path(tmp)/'export.mp4'
-    with path.open('xb') as f:
-     while size:
-      buf=self.rfile.read(min(size,1<<20));need(buf,'导出文件传输中断。')
-      size-=len(buf);f.write(buf)
     try:
-     av.run(path,Path(tmp),consent=True,cuts=cuts)
-     need(av.verified(path,Path(tmp)),'视听验收记录无效。')
-    except (ValueError,OSError):
+     path,media,meta=ri.unpack(self.rfile,size,tmp)
+     project=ri.browser_project(path,media,meta,tmp)
+     av.run(path,Path(tmp),consent=True,cuts=project['cuts'],project=project)
+     need(av.verified(path,Path(tmp),cuts=project['cuts']),'视听验收记录无效。')
+    except (ValueError,KeyError,TypeError,subprocess.SubprocessError,OSError):
      return self.reply({'error':'未通过视听验收，请核对画面、原声与本机模型环境。仅可保存未审草稿。'},422)
     return self.reply({'passed':True,'sha256':w.sha(path)})
   if route=='/api/upload':
@@ -213,7 +211,7 @@ class Api(BaseHTTPRequestHandler):
     need(active and active.d.name==o.get('id') and active.s['state'] in ARMED,'找不到执行中的任务。')
     active.cancel();return self.reply({'ok':True})
    if route in ('/api/start','/api/resume'):
-    need(o.get('avConsent') is True,'请为本次任务授权视听验收，否则只能保存浏览器未审草稿。')
+    need(o.get('avConsent') is True and self.headers.get_all('X-LL-AV-Consent')==['upload-six-v2'],'请为本次任务授权视听验收，否则只能保存浏览器未审草稿。')
     need(not active or active.s['state'] not in ARMED,'已有任务在进行中。')
     if route=='/api/resume':
      d=safe_dir(o['id']);j=Job(d)

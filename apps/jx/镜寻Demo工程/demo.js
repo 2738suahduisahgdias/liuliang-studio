@@ -217,7 +217,7 @@ function download(name,data,type='text/plain'){
 function exportList(ok){
  let cuts=project().filter(c=>!ok||eligible(c));if(!cuts.length)return flash('暂无符合条件的区间，请先核对项目使用依据')
  const finish=()=>{
- let grid=[['项目','文件','入点秒','出点秒','来源','网址','使用依据状态','范围与依据','视听核验'],...cuts.map(c=>[S.project,c.file,c.a,c.b,find(c.v).origin,find(c.v).url||S.links.find(l=>l.bound==c.v)?.url||'',offline(find(c.v))?'离线':rights(find(c.v)),S.rights[S.project+'|'+c.v]?.basis||'',trackMap.has(c.v)?'音频素材':ok?'已核验':'研究候选，未经核验'])]
+ let grid=[['项目','文件','入点秒','出点秒','来源','网址','使用依据状态','范围与依据','视听核验'],...cuts.map(c=>[S.project,c.file,c.a,c.b,find(c.v).origin,find(c.v).url||S.links.find(l=>l.bound==c.v)?.url||'',offline(find(c.v))?'离线':rights(find(c.v)),S.rights[S.project+'|'+c.v]?.basis||'',trackMap.has(c.v)?'音频素材':ok?'原片选段已核验，成片另审':'研究候选，未经核验'])]
  download(S.project+(ok?'-可用':'-研究')+'.csv','\ufeff'+grid.map(r=>r.map(s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')
  save('导出清单 '+cuts.length+' 段');flash('已导出 '+cuts.length+' 段，未标记为已用')
  }

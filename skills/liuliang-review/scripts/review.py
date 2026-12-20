@@ -147,7 +147,7 @@ def main():
                 f=Path(media['file'])
                 if f.stat().st_size!=media['size'] or str(f.stat().st_mtime_ns)!=media['mtime_ns']:
                     raise ValueError('初检后文件已更改')
-                require_output(f,stage='source')
+                require_output(f,stage='final')
         render(a.sources,a.out,a.notes)
         print(a.out.resolve());return
     if len(a.movies)>2 or a.anchors and len(a.movies)!=2: p.error('请输入一条片，或 A、B 两条片')

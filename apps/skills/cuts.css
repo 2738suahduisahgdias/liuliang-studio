@@ -80,3 +80,22 @@ nav button.active:hover{background:var(--ll-soft)}
  aside>nav button{min-width:0;width:100%;padding:10px 6px;gap:6px;font-size:14px;white-space:normal;line-height:1.4;text-align:left}
  aside>nav button small{flex-shrink:0}
 }
+
+.tabs{flex-wrap:wrap;gap:4px 20px}
+#six,#six p,#six code,#six pre,#install,#legacy,h1{overflow-wrap:anywhere}
+#six code,#six pre{font-size:14px;line-height:1.55;white-space:pre-wrap}
+#six pre{background:var(--active);padding:16px;border-radius:10px;margin:12px 0}
+#six p{margin:10px 0}
+#six ul{padding:0;list-style:none;counter-reset:steps}
+#six li{margin:12px 0;line-height:1.55}
+#six h3{line-height:1.35;margin:18px 0 8px}
+#legacy{margin:15px 0}
+#manualCopy[hidden]{display:none}
+@media(max-width:760px){aside .github{position:static;display:inline-block;margin:4px 0 12px}aside h1{white-space:normal;line-height:1.35}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}.tabs button{padding:10px 0}}
+
+#six li::before{white-space:nowrap;flex:0 0 2.5ch}
+#six p code{display:inline;user-select:text;margin:0;padding:0}
+#six>code{display:block;padding:12px;background:var(--active);border-radius:8px}
+#sixBlank{display:inline-block;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+#sixModel{max-height:22em;overflow:auto}

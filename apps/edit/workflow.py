@@ -3,6 +3,7 @@ from pathlib import Path
 import os,sys,json,subprocess as sp,time,datetime,hashlib,shutil,signal,threading,re,secrets,math
 from fractions import Fraction
 import ll_av_gate as av
+import ll_review_input as ri
 from concurrent.futures import ThreadPoolExecutor
 from importlib.util import spec_from_file_location,module_from_spec
 HERE=Path(__file__).resolve().parent
@@ -201,7 +202,17 @@ class Job:
    self.event(5,str(qc['summary'])[:200],review=False,technical_review=bool(qc['passed']))
    need(qc['passed'],'技术审片未通过，保留待审文件。')
    self.event(5,'核对待审视频画面、声音与剪点')
-   av.run(candidate,gate,consent=self.av_consent,cuts=[r['end_frame']/fps for r in rows[:-1]],check=self.check)
+   points=[r['end_frame']/fps for r in rows[:-1]]
+   project=ri.speech(d,src,rows,fps,self.opts['title'],points)
+   if len(rows)==1 and not rows[0]['source_start'] and rows[0]['source_end']==media['frames']:
+    project['sources'][0]['evidence']=str(gate/'原片')
+   review=ri.candidate(candidate,gate,project,consent=self.av_consent,check=self.check)
+   need(review.get('status')=='passed' and av.verified(candidate,gate),'成片视听未通过，仅保留未审稿。')
+   if review.get('repaired'):
+    self.archive('审片结果.json','初检.log','解码复核.log','视频包A.log','视频包B.log')
+    self.cmd('重混后独立技术审片',*args)
+    qc=load(d/'审片结果.json')
+    need(qc['passed'] and qc['sha256']==review['sha256'],'重混后技术审片未通过。')
    self.advice('liuliang-review',dict(frames=n,fps=fps,clips=len(rows),round_trip=n,passed=True,technical_checks_passed=True,source_has_audio=True,full_decode=True,baseline_compared=False,audio_locked=True),'审片')
    self.check()
    self.event(6,'验证导出文件及版本指纹')

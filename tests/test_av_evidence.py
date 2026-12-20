@@ -37,4 +37,50 @@ class Regressions(unittest.TestCase):
   d['联合视听']=[dict(w,止=6),dict(w,起=5)]
   check(d,'review')
   cover([(5,10),(0,6)],0,10)
+class ReviewEvidence(unittest.TestCase):
+ def test_blind_has_no_brief(self):
+  from ll_av_gate import reader as r
+  from ll_av_six import focus
+  with focus(r,'blind',''):
+   p=r._prompt('clip.mp4',5.,True,[],True)
+   self.assertNotIn('制作目标',p)
+   self.assertIn('独立盲审',p)
+  with focus(r,'stem','sfx'):
+   p=r._prompt('clip.mp4',5.,True,[],True)
+   self.assertIn('modalities=["audio"]',p)
+   self.assertNotIn('"frames"',p)
+ def test_overlapping_windows(self):
+  from ll_av_gate import reader
+  intervals=list(reader._ranges(0,22.866667,[i/3 for i in range(1,52)]))
+  self.assertGreater(len(intervals),1)
+  cover([(a,b) for a,b,_ in intervals],0,22.866667)
+  self.assertTrue(all(len(points)<=6 for a,b,points in intervals))
+ def test_no_implicit_consent(self):
+  import tempfile
+  from ll_av_gate import run,verified
+  with tempfile.TemporaryDirectory() as d:
+   with self.assertRaisesRegex(ValueError,'未授权'):run('missing.mp4',d,'final')
+   self.assertFalse(verified('missing.mp4',d))
+ def test_protect_dialogue(self):
+  from ll_av_gate import six
+  c={'safeTailEnd':3.3,'duration':4.6,'events':[2.8],'cuts':[],'sources':[],'tracks':{'music':{}}}
+  issues=[dict(kind='rhythm',start=3.7,end=4.6,reason='片尾静止')]
+  self.assertEqual(six.shorten(c,issues),3.3)
+  self.assertIsNone(six.shorten(dict(c,tracks={'voice':{}}),issues))
+  self.assertIsNone(six.shorten(dict(c,cuts=[3.2]),issues))
+ def test_stem_and_event_required(self):
+  from ll_av_gate import six
+  c={'duration':4,'events':[1.0],'cuts':[],'tracks':{'music':{}}}
+  edits=[dict(start=.89,end=1.0,to=.7)]
+  with self.assertRaisesRegex(ValueError,'独立|拟音'):six.align_cues(None,c,edits,'test.mp4')
+  c['tracks']={'sfx':{'start':0}}
+  with self.assertRaisesRegex(ValueError,'动作'):six.align_cues(None,c,edits,'test.mp4')
+ def test_real_receipts_required(self):
+  import ll_av_gate as av
+  from ll_av_gate import six
+  with self.assertRaises(ValueError):six.evidence(av,dict(analysis=[],windows=0,status='passed'),'blind')
+  with self.assertRaises(ValueError):six.audit_record(av,None,None,None,{},dict(schema='old'))
+  with self.assertRaises(ValueError):six.prepare(av,None,None,None,False)
+
+
 if __name__=='__main__':unittest.main()

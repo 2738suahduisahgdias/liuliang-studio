@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刘量 · 剪辑技能库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刘量 · AI 视频制作与场景化剪辑技能库</title>
 <link rel="stylesheet" href="/ll-studio.css"><script src="/ll-studio.js"></script><link rel="stylesheet" href="/cuts.css"><script src="/cuts.js" defer></script></head>
 <body>
-<main><aside><h1>剪辑技能库</h1><p>按制作任务选择剪辑方法</p><nav aria-label="选择剪辑技能"></nav>
-<details id="legacy" hidden><summary>旧项目兼容</summary><nav aria-label="旧版技能"></nav></details>
+<main><aside><h1>刘量 · AI 视频制作与场景化剪辑技能库</h1><p>按制作任务选择剪辑方法</p><nav aria-label="选择剪辑技能"></nav>
+<div id="legacy" hidden><small>旧项目兼容</small><nav aria-label="旧版技能"></nav></div>
 <a class="github" href="https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a></aside>
 <section id="detail" hidden>
 <div class="caption"><b id="type"></b><small id="count"></small></div><h2></h2><p id="intro"></p>
-<div class="panel"><div class="tabs"><button data-tab="guide">剪辑方法</button><button data-tab="prompt">编写任务</button><button data-tab="source">技能原文</button></div>
+<div class="panel"><div class="tabs"><button data-tab="guide">剪辑方法</button><button data-tab="prompt">编写任务</button><button data-tab="six">成片验收</button><button data-tab="source">技能原文</button></div>
 <div id="guide"><canvas width="1440" height="340" aria-label="剪辑节奏示意图"></canvas><ol></ol></div>
-<div id="prompt" hidden><label>素材名称或项目目录<input id="clip" maxlength="140" placeholder="例如  周末旅行原片"></label><label>剪辑要求<textarea id="brief" rows="4" maxlength="1000"></textarea></label><p>复制任务后，在已安装技能的 AI 客户端中打开素材项目并粘贴。</p><button id="copy">复制剪辑任务</button><small id="msg" role="status"></small></div>
+<div id="prompt" hidden><label>素材名称或项目目录<input id="clip" maxlength="140" placeholder="例如  周末旅行原片"></label><label>剪辑要求<textarea id="brief" rows="4" maxlength="1000"></textarea></label><p>复制任务后，在已安装技能的 AI 客户端中打开素材项目并粘贴。</p><button id="copy">复制剪辑任务</button><small id="msg" role="status"></small><textarea aria-label="待复制的完整任务" readonly hidden id="manualCopy"></textarea></div>
+<section id="six" hidden aria-label="成片验收">
+<h3>交片前，先核对原片、独立音轨和成片</h3>
+<p>在本机仓库根目录运行。这里只提供指令，不会上传文件。</p>
+<ul>
+<li>标明每个镜头要说明的动作和结果，填入原片入点、时长和成片位置。</li>
+<li>分别提供实际使用的干声、音乐、现场声、音效。只有混音时，回原工程导出对应的独立音轨。</li>
+<li>先盲审观众能看懂的内容，再对照脚本和制作目标检查缺口。</li>
+<li>标出剪口、口型、字幕和产品标识等需要放大复查的时间和区域。</li>
+<li>需要返修时另存新文件，比较改前改后并重新核验整部影片。</li>
+<li>长片跨段检查动作和声音衔接，保留检查进度及问题记录。</li>
+</ul>
+<h3>准备工程清单</h3>
+<p>下载清单后，补齐真实文件路径、秒数和目标。每段素材填一行，不存在的音轨请移除。没有原片、独立轨或有效回执时仅保留未审稿。</p>
+<p>每段素材的 <code>start</code> 是原片入点，<code>seconds</code> 是使用时长，<code>at</code> 是成片位置。<code>cuts</code> 填剪口秒数，<code>events</code> 填动作落点，<code>regions</code> 依次写左边距、上边距、宽、高在整幅画面中的比例。</p>
+<a id="sixBlank" download="project.json">下载当前片型的空白工程清单</a>
+<pre tabindex="0" id="sixModel"></pre>
+<h3>复验现有记录</h3>
+<code>python3 -B apps/skills/start.py --review "待交付.mp4" --out "本版验收" --deliver "交付.mp4" --verify-only</code>
+<p>首次验收须先取得外传许可，再将末尾的 <code>--verify-only</code> 改为 <code>--project "project.json" --authorize-proxy</code>。模型会接收目标、原片区间、分轨和成片代理，可能消耗额度。</p>
+<p>需要自动返修和复审时加 <code>--repair-to "修订版.mp4"</code>，仅授权本次尝试一轮，返修版也会送审。未通过时在验收目录查看 <code>six/result.json</code>。后续只复验时请指向实际通过的版本。</p>
+</section>
 <pre id="source" tabindex="0" hidden></pre></div>
-<div class="actions"><a id="get" download>下载技能包 ↓</a><button id="help" aria-expanded="false" aria-controls="install">安装方法</button><small id="package" role="status"></small></div>
-<div id="install" hidden><p>解压后，将包含 SKILL.md 的整个技能目录复制到 Codex 用户目录下的 skills 文件夹。若已存在同名文件夹，请先备份。</p><code id="where"></code><p>按技能原文准备外部依赖。新建会话，用「编写任务」生成的指令开始。</p></div>
+<div class="actions"><a id="get" download>下载技能包 ↓</a><button id="help" aria-controls="install">安装方法</button><small id="package" role="status"></small></div>
+<div id="install"><b>安装方法</b><p>解压后，将包含 SKILL.md 的整个技能目录复制到 Codex 用户目录下的 skills 文件夹。若已存在同名文件夹，请先备份。</p><code id="where"></code><p>按技能原文准备外部依赖。新建会话，用「编写任务」生成的指令开始。</p></div>
 </section><p id="error" role="alert"></p></main></body></html>

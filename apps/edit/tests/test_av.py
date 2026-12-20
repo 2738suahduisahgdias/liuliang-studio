@@ -29,7 +29,7 @@ class GateTest(unittest.TestCase):
     def call(self,name,data=b'{}',raw=False,consent=False):
         c=HTTPConnection('127.0.0.1',self.port,timeout=8)
         headers={'Origin':self.origin,'Content-Type':'application/octet-stream' if raw else 'application/json','X-LL-Session':self.token}
-        if consent:headers['X-LL-AV-Consent']='1'
+        if consent:headers['X-LL-AV-Consent']='upload-six-v2' if consent is True else consent
         try:
             c.request('POST','/api/'+name,data,headers)
             response=c.getresponse()
@@ -44,6 +44,16 @@ class GateTest(unittest.TestCase):
                     self.assertEqual(status,400)
                     self.assertIn('授权',r['error'])
             self.assertEqual(self.call('av-file',b'bad',True)[0],403)
+            review.assert_not_called()
+
+    def test_older_forms_must_refresh(self):
+        with patch.object(server.av,'run') as review:
+            for route in ('start','resume'):
+                for legacy in [False,'1']:
+                    status,r=self.call(route,b'{"avConsent":true}',consent=legacy)
+                    self.assertEqual(status,400)
+                    self.assertIn('授权',r['error'])
+            self.assertEqual(self.call('av-file',b'bad',True,'1')[0],403)
             review.assert_not_called()
 
     def test_reject_missing_evidence(self):

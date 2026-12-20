@@ -80,7 +80,7 @@ def review(args):
         raise ValueError('来源工具名无效')
     key='liuliang-video-direction'
     scripts=SKILLS/key/'scripts'
-    for name in ('ll_av_gate.py','ll_av_reader.py'):
+    for name in ('ll_av_gate.py','ll_av_reader.py','ll_av_six.py'):
         src=scripts/name
         if src.resolve()!=src or not src.is_file():
             raise ValueError('缺少仓库内的视听核验组件，请保留完整目录')
@@ -92,35 +92,74 @@ def review(args):
     duration,_=av.probe(args.review)
     if any(not math.isfinite(t) or not 0<t<duration for t in args.cut):
         raise ValueError('请用秒标记片内的实际剪口')
+    selected=args.review
+    cuts=args.cut or None
     if args.authorize_proxy:
-        av.run(args.review,args.out,stage='final',consent=True,cuts=args.cut)
+        if not args.project or not args.project.is_file() or args.project.is_symlink():
+            raise ValueError('请先用 --project 指定可信的本地工程清单，补录原片区间、创作目标和实际分轨')
+        if args.repair_to and (args.repair_to.is_symlink() or args.repair_to.exists()
+                or not args.repair_to.parent.is_dir()
+                or args.repair_to.resolve()==args.deliver.resolve()
+                or args.repair_to.suffix.lower()!=args.review.suffix.lower()):
+            raise ValueError('返修片应另存为新的同格式文件，不能覆盖原片或指定交付位置')
+        if args.project.stat().st_size>8_000_000:
+            raise ValueError('项目清单过大，请只写素材路径和工程参数')
+        plan=json.loads(args.project.read_text(encoding='utf-8-sig'))
+        if not isinstance(plan,dict) or not isinstance(plan.get('sources'),list) or not plan['sources']:
+            raise ValueError('工程缺少原片，请补录原件路径、起止范围和对应意图')
+        if not isinstance(plan.get('tracks'),dict) or not (plan['tracks'] or args.silent_requested):
+            raise ValueError('请从原工程补录独立干声、音乐、现场声和音效，不能用混音代替分轨')
+        declared=plan.get('cuts',[])
+        if not isinstance(declared,list) or any(type(t) not in (float,int) or not math.isfinite(t)
+                                                or not 0<t<duration for t in declared):
+            raise ValueError('请按秒列出真实片内剪口')
+        if cuts and declared!=cuts:
+            raise ValueError('命令行剪口和工程清单不一致，请检查版本')
+        cuts=declared
+        result=av.run(args.review,args.out,stage='final',consent=True,cuts=cuts,
+                      project=args.project.resolve(),repair_to=args.repair_to,
+                      allow_silent=args.silent_requested)
+        if not isinstance(result,dict):
+            raise ValueError('未取得本次验收结果')
+        if result.get('repaired'):
+            selected=Path(result['repaired'])
+            if not args.repair_to or selected.resolve()!=args.repair_to.resolve():
+                raise ValueError('返修位置与本次指定文件不符')
     elif not args.verify_only:
         raise ValueError('未获本次授权，未发送任何视频')
-    # deliver verifies the full timeline and the bytes again after copying.
-    av.deliver(args.review,args.out,args.deliver,cuts=args.cut or None)
-    print(f'{args.from_tool} · 已复核成片画面与声音并交付至 {args.deliver}。画面按时间窗采样，发布需另行授权。')
+    if not av.verified(selected,args.out,stage='final',cuts=cuts):
+        raise ValueError('缺少当前版本的六项完整验收记录。请核对原片、分轨、剪口和返修后的实际文件')
+    av.deliver(selected,args.out,args.deliver,cuts=cuts)
+    print(f'{args.from_tool} · 已对 {selected} 完成六项视听核验并交付至 {args.deliver}。画面按时间窗采样，发布需另行授权。')
 
 def main():
     p=argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument('--open',action='store_true',help='打开浏览器')
     p.add_argument('--review',type=Path,metavar='FILE',help='仅在命令行核验已渲染的成片')
+    p.add_argument('--project',type=Path,metavar='JSON',help='可信本地工程清单，列明原片、剪口、分轨、区域和创作要求')
+    p.add_argument('--repair-to',type=Path,metavar='FILE',help='允许一轮自动返修并复审，修订版另存到新文件')
+    p.add_argument('--silent-requested',action='store_true',help='明确要求全无声，工具仍会检查无音轨')
     p.add_argument('--out',type=Path,metavar='DIR',help='本版影片的视听核验目录')
     p.add_argument('--deliver',type=Path,metavar='FILE',help='验收通过后复制至新文件')
     p.add_argument('--cut',type=float,metavar='SEC',action='append',default=[],help='实际剪口时间，可重复')
     p.add_argument('--from-tool',metavar='NAME',help='标注成片来源，如 Breeze、即梦、LibTV、OpenMotion 或自有技能')
     mode=p.add_mutually_exclusive_group()
-    mode.add_argument('--authorize-proxy',action='store_true',help='本次允许将该视频的视听代理交给模型')
+    mode.add_argument('--authorize-proxy',action='store_true',help='本次允许向模型提交指定原片区间、分轨、制作要求、成片及所选返修版的视听代理')
     mode.add_argument('--verify-only',action='store_true',help='只核对本机已有的终审回执，不上传')
     args=p.parse_args()
-    if args.review or args.out or args.deliver or args.cut or args.from_tool is not None or args.authorize_proxy or args.verify_only:
+    if args.project or args.repair_to or args.silent_requested or args.review or args.out or args.deliver or args.cut or args.from_tool is not None or args.authorize_proxy or args.verify_only:
         if args.open or not (args.review and args.out and args.deliver):
             p.error('验收请同时提供 --review、--out 和 --deliver，不使用 --open')
         if not (args.authorize_proxy or args.verify_only):
             p.error('未授权外发。已有终审记录可用 --verify-only。获准本次发送才使用 --authorize-proxy')
+        if args.verify_only and (args.project or args.repair_to or args.silent_requested):
+            p.error('仅复验时读取原有工程证据，不接收替换项目、静音或返修要求')
+        if args.authorize_proxy and not args.project:
+            p.error('未审稿。请先用 --project 指定工程清单并补齐原片与独立音轨')
         if args.from_tool is None:args.from_tool='自有技能'
         try:
             review(args)
-        except (ValueError,OSError,ImportError,KeyError) as e:
+        except (ValueError,OSError,ImportError,KeyError,TypeError,OverflowError) as e:
             p.error('未通过视听验收，未交付。'+str(e)[:220])
         return
     with ThreadingHTTPServer((HOST,PORT),Handler) as server:

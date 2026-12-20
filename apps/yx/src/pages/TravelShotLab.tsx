@@ -93,6 +93,11 @@ type TripProps = { okinawa: boolean; onTripChange: (okinawa: boolean) => void };
 export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
   const sample = "/liuliang/beat.m4a";
   const [consent,setConsent]=useState(false);
+  const reviewMedia=useRef<Awaited<ReturnType<typeof inspectSources>>|undefined>(undefined);
+  const musicFile=useRef<File|null>(null);
+  const [selectedMusic,setSelectedMusic]=useState('');
+  useEffect(()=>()=>{if(selectedMusic)URL.revokeObjectURL(selectedMusic)},[selectedMusic]);
+  const soundtrack=selectedMusic||sample;
   const [checking,setChecking]=useState(false);
   const filename = okinawa ? "海岸篇-" : "旅行镜头-";
   const paint = okinawa ? paintOkinawa : paintTravel;
@@ -143,7 +148,7 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
   function prepareAudio() {
     if (!sound.current) {
       const context = new AudioContext();
-      const audio = new Audio(sample);
+      const audio = new Audio(soundtrack);
       audio.preload = "auto";
       const output = context.createMediaStreamDestination();
       const source = context.createMediaElementSource(audio);
@@ -259,11 +264,12 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
     setChecking(true);
     setNotice("逐段核对组合画面、声音和剪口…");
     try {
-      await downloadVerified(file,filename,okinawa,task.signal);
+      await downloadVerified(file,filename,okinawa,task.signal,reviewMedia.current);
       setNotice("视听核验通过，已开始下载当前版本。");
     } catch(error) {
       if(!task.signal.aborted)setNotice(error instanceof Error ? error.message : "视听核验未完成，仅保留本机预览。");
     } finally {
+      reviewMedia.current=undefined;
       if(offline.current===task)setChecking(false);
     }
   }
@@ -275,12 +281,19 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
     const task=new AbortController();
     offline.current=task;
     try {
-      await inspectSources(current.sources,current.shots,task.signal,setNotice);
+      reviewMedia.current=await inspectSources(current.sources,current.shots,task.signal,setNotice,musicFile.current||sample);
       task.signal.throwIfAborted();
       setChecking(false);setEncoding(true);
       let file:Blob;
       try {
-        file=await renderTravel(host,current.shots,current.seed,sample,task.signal,setTime,okinawa);
+        // A local File is available to media elements, while connect-src deliberately excludes blob URLs.
+        if(musicFile.current){
+          offline.current=null;
+          setEncoding(false);setRecording(false);
+          start(0,true);
+          return;
+        }
+        file=await renderTravel(host,current.shots,current.seed,soundtrack,task.signal,setTime,okinawa);
       } catch {
         if(task.signal.aborted)return;
         // Only an encoder failure can use the recorder. Rejections never trigger a fallback.
@@ -355,9 +368,19 @@ export default function TravelShotLab({ okinawa, onTripChange }: TripProps) {
       <Button disabled={busy || !mixed || !consent} onClick={() => void exportCut()}><Download size={15}/>{checking ? "核验中…" : recording ? "导出中…" : "核验并下载组合"}</Button>
       {view !== "closed" && <Button variant="ghost" aria-label="收起播放器" disabled={busy} onClick={() => { pause(); setView("closed"); setNotice(""); }}><X size={16} /></Button>}
     </div>
+    {mixed && <label className="yx-shotlab-review">可自选独立配乐，未选择时使用本机节拍轨。
+      <input type="file" disabled={busy} accept="audio/*,.m4a,.wav,.mp3" aria-label="选择独立配乐，至少十秒"
+        onChange={e=>{
+          const file=e.currentTarget.files?.[0];pause();setConsent(false);
+          if(sound.current){sound.current.audio.pause();void sound.current.context.close();sound.current=null}
+          musicFile.current=file||null;
+          setSelectedMusic(file?URL.createObjectURL(file):'');
+          setNotice(file?'将使用所选配乐的前十秒，请先试听。':'已清除自选配乐。')
+        }}/>
+    </label>}
     {mixed && <label className="yx-shotlab-review">
       <input type="checkbox" disabled={busy} checked={consent} onChange={e=>setConsent(e.target.checked)} />
-      仅授权本次将入选视频开头最多 3.2 秒及整条组合的画面与实际音轨代理提交给视频理解服务，使用当前账号额度。无声原片仅看画面。未授权或未通过只能本机预览。
+      允许本次将入选视频开头最多 3.2 秒、组合成片、独立配乐的视听代理和制作要求提交给视频理解服务，使用当前账户额度。原件仅传至本机，未通过只能预览。
     </label>}
     <div className="yx-shotlab-body" hidden={view === "closed"}>
       <div className="yx-shotlab-stage">
