@@ -1,26 +1,33 @@
-[![刘量 Studio · AI 影像制作与工作流定制](docs/studio.svg)](https://llmseeding.cn/studio/works/)
+[![刘量 Studio · 用内容创作驱动品牌增长与门店获客](docs/studio.svg)](#合作咨询)
 
-<p align="center">
-  <a href="https://llmseeding.cn/studio/works/"><b>▶ 看完整作品</b></a>　 ·　 <a href="https://llmseeding.cn/studio/tools/"><b>工作台演示</b></a>　 ·　 <a href="#选择工作台"><b>安装工具</b></a>　 ·　 <a href="https://llmseeding.cn/studio/custom/"><b>微信联系刘量 ↗</b></a>
-</p>
+<a href="docs/wechat.svg"><img align="right" width="185" src="docs/wechat.svg" alt="微信二维码"></a>
 
-<table>
-<tr>
-<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/tao"><img width="100%" src="https://llmseeding.cn/studio-assets/shorts/tao.jpg" alt="桃源跃迁"><br><b>▶ 桃源跃迁</b></a><br>科幻短片 · 22 秒</td>
-<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/xichun"><img width="100%" src="https://llmseeding.cn/studio-assets/advert/tea.jpg" alt="喜纯玉灵膏"><br><b>▶ 喜纯玉灵膏</b></a><br>产品广告 · AI 演示 · 24 秒</td>
-<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/bianjing"><img width="100%" src="https://llmseeding.cn/studio-assets/portfolio/bianjing.jpg" alt="喵游汴京"><br><b>▶ 喵游汴京</b></a><br>角色动画 · 40 秒</td>
-</tr>
-</table>
+### 合作咨询
 
-<a href="https://llmseeding.cn/studio/custom/"><img align="right" width="126" src="https://llmseeding.cn/studio-assets/contact.png" alt="扫码添加刘量微信"></a>
+**品牌增长**　顾客为什么选你？我们从评论和竞品对比里找出购买顾虑，用产品实测、使用场景和客户问答讲清差异，跟踪哪些内容带来了询价和下单。
 
-**[找刘量做短片](https://llmseeding.cn/studio/custom/)**　发来产品图、脚本或一段原片，一起确定画面风格、片长和交付时间。
+**门店获客**　附近的人为什么值得跑这一趟？我们围绕同城需求做选题，把服务体验、价格、位置和预约方式讲明白，再和门店一起核对咨询、预约和到店记录。
 
-**[定制团队工作流](https://llmseeding.cn/studio/custom/)**　从素材检索、剪辑审片到图文发布和账号复盘，可以按团队已有流程接入。
-
-**微信扫码联系**　手机上可[打开微信名片](https://llmseeding.cn/studio/custom/)。
+**微信扫码沟通**　说说你做什么生意、在哪个城市、最想解决哪个获客问题。
 
 <br clear="right">
+
+## 一条内容，怎么带来一笔生意？
+
+以一家亲子摄影门店为例。家长反复问「孩子怕生，不配合拍照怎么办？」这就是值得拍的选题。
+
+| 步骤 | 怎么做 |
+| --- | --- |
+| 找需求 | 从同城笔记和门店咨询里整理家长的原话，区分对价格、拍摄体验和交付时间的顾虑。 |
+| 做内容 | 经家长授权，展示摄影师如何陪孩子熟悉环境，再放出同一场拍摄的成片。 |
+| 接咨询 | 在图文和短视频里写清门店商圈、套餐包含的项目，告诉家长怎么查周末档期。 |
+| 看结果 | 记录顾客从哪条内容来，对照询价、预约、到店和成交。询价多、预约少，就先查套餐和档期有没有说清楚。 |
+
+## 支撑业务的开源工具
+
+[刘量 · 品牌洞察](apps/brand/) 和 [刘量 · 获客雷达免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free) 帮团队找到顾客关心的问题。[刘量 · 图文运营台](apps/tw/) 和 [刘量 · 剪辑室](apps/edit/) 用来制作内容。[刘量 · 账号数据采集器](apps/capture/) 整理平台报表，实际到店和成交还需结合门店记录核对。
+
+[查看工作台演示](https://llmseeding.cn/studio/tools/) · [查看内容作品](https://llmseeding.cn/studio/works/) · [按需安装工具](#选择工作台)
 
 ## 在电脑上开始
 
@@ -32,20 +39,20 @@ cd liuliang-studio
 python3 -B studio.py
 ```
 
-本机助手使用 Python 3.10 或更高版本的标准库。它会打开 [本机入口](http://127.0.0.1:17866/)。初次尝试可从 **刘量 · 剪辑技能库** 开始，查看原始文件、填写任务、下载技能，不需要配置模型。
+本机助手使用 Python 3.10 或更高版本的标准库。它会打开 [本机入口](http://127.0.0.1:17866/)。首次使用可从 **刘量 · 品牌洞察** 开始，导入脱敏后的评论 CSV，看看顾客反复问什么。
 
 ## 选择工作台
 
 | 工具 | 公开的功能 | 安装与运行 |
 | --- | --- | --- |
+| [刘量 · 品牌洞察](apps/brand/) | 导入自己的评论 CSV，对照品牌与竞品、标注和导出 | Python 标准库。默认 8794 |
+| [刘量 · 获客雷达免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free) | 同城笔记和评论调研、结果导出 | 独立 Apache-2.0 仓库。默认 8795 |
+| [刘量 · 图文运营台](apps/tw/) | 双平台编辑、生成图卡、打包导出 | Python、Node.js 与 sharp。默认 17638 |
+| [刘量 · 账号数据采集器](apps/capture/) | 四个创作者后台的作品与账号数据报表 | 在 Chrome 扩展管理中加载 apps/capture。只使用有权访问的账号 |
 | [刘量 · 镜寻素材库](apps/jx/) | 本机视频索引、搜索、字幕、选片与导出 | macOS，先安装原生编译工具与模型。默认 17864 |
 | [刘量 · 导演与动效素材库](apps/yx/) | 导演手法、镜头规划与动效参考 | 按分目录说明构建。默认 8765 |
 | [刘量 · 剪辑室](apps/edit/) | 浏览器剪辑、双片审看、本机口播净剪、片头合成与技术质检 | Python、FFmpeg 和项目依赖。默认 8867 |
-| [刘量 · 图文运营台](apps/tw/) | 双平台编辑、生成图卡、打包导出 | Python、Node.js 与 sharp。默认 17638 |
-| [刘量 · 品牌洞察](apps/brand/) | 导入自己的评论 CSV，对照品牌与竞品、标注和导出 | Python 标准库。默认 8794 |
-| [刘量 · 账号数据采集器](apps/capture/) | 四个创作者后台的作品与账号数据报表 | 在 Chrome 扩展管理中加载 apps/capture。只使用有权访问的账号 |
 | [刘量 · 剪辑技能库](apps/skills/) | 按真实剪辑任务阅读、组装指令、下载完整技能 | Python 标准库。默认 17867 |
-| [刘量 · 获客雷达免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free) | 同城笔记和评论调研、结果导出 | 独立 Apache-2.0 仓库。默认 8795 |
 
 安装或运行前先看各目录的 README。官网视频展示实际使用流程，其中部分界面来自作者的完整工作环境。此处不提供商业授权模块、企业客户库、自动发布账号、第三方素材包、第三方模型权重或任何人的工作数据。
 
@@ -63,4 +70,4 @@ python3 -B studio.py
 
 工作台、本机助手、插件和配套程序由刘量提供，采用 [AGPL-3.0-only](LICENSE)。[skills](skills/) 中独立发布的自有技能采用 [MIT](skills/LICENSE)。封面及作品素材保留原作者权利。外链接项目、使用者提供的媒体及第三方依赖按各自授权使用。
 
-欢迎通过 [Issues](https://github.com/2738suahduisahgdias/liuliang-studio/issues) 反馈可以复现的问题。请勿公开账号、密钥、原片或客户记录。需要接入公司数据、审批、客户系统或长期维护时，可以[联系刘量](https://llmseeding.cn/studio/custom/)。
+欢迎通过 [Issues](https://github.com/2738suahduisahgdias/liuliang-studio/issues) 反馈可以复现的问题。请勿公开账号、密钥、原片或客户记录。业务合作请[扫码咨询](#合作咨询)。
