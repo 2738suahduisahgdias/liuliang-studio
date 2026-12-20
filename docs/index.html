@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>刘量 Studio · 内容创作与运营双环</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f0e;color:#fff6e9;font:16px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;--o:#ff723a;--m:#c4bab0}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{padding:0;background:none;border:0}button:hover,a:hover{color:var(--o)}main{max-width:1680px;margin:auto;container-type:inline-size}header,footer,.counts,.run,.brand,.tools,.section,nav{display:flex;align-items:center}header,footer{justify-content:space-between;margin:0 3.6cqw;height:5.7cqw;border-bottom:1px solid #39332d}.brand{font:bold 1.76cqw Arial,sans-serif;letter-spacing:-.07cqw;gap:.75cqw}.brand svg{width:2.53cqw}nav{gap:2cqw;font-size:1.05cqw;color:#e7dfd6}nav button:last-child{background:#fbefdb;padding:.52cqw 1.22cqw;border-radius:40px;color:#211913;font-weight:600}nav button:last-child:hover{background:var(--o)}
+.layout{display:grid;grid-template-columns:59% 41%;align-items:center;position:relative}.figure{position:relative;background:radial-gradient(ellipse at 50% 50%,#45211370,transparent 65%)}svg{display:block;width:100%;overflow:visible}.figure text{pointer-events:none}.node{cursor:pointer;outline:none}.node text{fill:#f4ecdf;font-weight:600;font-size:22px}.node rect{fill:#1e1b19;stroke:#645449;stroke-width:1}.node:hover rect,.node:focus rect{stroke:var(--o);stroke-width:2}.node.selected rect{fill:var(--o);stroke:var(--o);filter:url(#glow)}.node.selected text{fill:#1b100b;font-weight:800}.node.return rect{stroke:#ff7945}.node.return:not(.selected) text{fill:#ff9360}.node.inner:not(.selected) rect{fill:#35231b;stroke:#ae5732}.ticks{fill:none;stroke:#9a857566;stroke-width:9;stroke-dasharray:1 8}
+article{margin:1.8cqw 3.6cqw 1.8cqw 1cqw;min-width:0}.section{gap:1cqw;color:var(--o);font-size:1.12cqw;font-weight:600}.section:after{content:'';height:1px;background:#554236;flex:1}.mono{font-family:Menlo,monospace;letter-spacing:.08em}h1{margin:1.1cqw 0 .8cqw;font-size:4.25cqw;line-height:1.16;letter-spacing:-.21cqw}h1 i{font-style:normal;color:var(--o)}#desc{font-size:1.33cqw;margin:0;color:#e6dcd3;height:6.5cqw;line-height:1.58;text-wrap:pretty}.screen{height:18.6cqw;position:relative;overflow:hidden;background:#1f1d1a;border-radius:.35cqw}.screen img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.screen.cards{display:flex;gap:.5cqw;align-items:center;justify-content:center;background:#25211d}.screen.cards img{position:static;width:30%;height:auto;object-fit:contain}.cap{display:flex;align-items:center;margin:.68cqw 0 1.15cqw;color:var(--m);font-size:1.02cqw;gap:.58cqw}.cap:before{content:'';width:.5cqw;height:.5cqw;border-radius:50%;background:var(--o)}.tools{height:2cqw;gap:1.12cqw;white-space:nowrap;font-size:1.08cqw}.tools a{color:var(--o)}.counts{justify-content:space-between;margin-top:1.1cqw;border-top:1px solid #493f37;padding-top:1cqw}.counts button{font-size:1.11cqw}.counts b{font:600 1.46cqw Arial;margin-right:.35cqw}.counts span{color:var(--o);margin-left:.4cqw}
+footer{border-top:1px solid #39332d;border-bottom:none;height:5.4cqw;font-size:1cqw;color:var(--m);gap:1.4cqw}.run{gap:1.4cqw;font-size:1.35cqw;color:#fff6e9}.run button{width:2cqw}.timeline{display:flex;gap:.38cqw;flex:1}.timeline button{height:2cqw;flex:1;display:flex;align-items:center}.timeline i{height:3px;display:block;background:#554c45;width:100%;position:relative}.timeline button:hover i{background:#aaa}.timeline i:before{content:'';width:var(--w,0%);display:block;height:100%;background:var(--o)}.legend{display:flex;gap:1cqw}.legend span:before{content:'●';margin-right:.32cqw;color:var(--o)}.legend span:nth-child(2):before{color:#f6e5d1}.legend span:last-child:before{content:'↶'}
+dialog{background:#191715;color:inherit;border:1px solid #53473d;width:min(850px,94vw);padding:24px 30px;max-height:86vh;border-radius:16px}dialog::backdrop{background:#060505cc;backdrop-filter:blur(9px)}.close{float:right;font-size:28px;line-height:1}h2{margin:0 0 16px}dialog p{color:var(--m);margin:6px 0;font-size:15px}dialog a{color:#ff935e;margin-right:19px;display:inline-block;padding:5px 0;font-size:15px}.record{border-top:1px solid #433931;padding:16px 0}.record small{display:block;color:#c3ab96;margin-bottom:4px}.record strong{font-size:19px}#tabs button{margin:0 15px 12px 0}#tabs button.on{color:var(--o)}input{padding:10px 12px;background:#24201e;color:white;border:1px solid #584e47;border-radius:6px;width:100%;font:inherit;margin-bottom:12px}
+@media(max-width:760px){header{height:14cqw}.brand{font-size:4.4cqw;gap:1.8cqw}.brand svg{width:6cqw}nav{font-size:3.1cqw;gap:3cqw}nav button:last-child{padding:1.6cqw 3cqw}.layout{display:block}.figure{margin-top:1.5cqw}article{margin:3cqw 5cqw}.section,.cap,.tools,.counts button{font-size:3.35cqw}.section{gap:3cqw}h1{font-size:9.2cqw;margin:2cqw 0}#desc{font-size:4.1cqw;height:auto;min-height:15cqw;margin-bottom:2cqw}.screen{height:47cqw}.cap{margin:2cqw 0 3cqw}.tools{gap:2.6cqw;flex-wrap:wrap;height:auto}.counts{margin:3cqw 0;padding:3cqw 0}.counts b{font-size:4cqw}footer{position:sticky;bottom:0;background:#100f0ef5;height:14cqw;font-size:3cqw;gap:3cqw;z-index:2}.run{font-size:4cqw;gap:2cqw}.run button{width:7cqw}.legend{display:none}.timeline button{height:9cqw}.timeline{gap:1cqw}dialog{padding:20px}}
+#hook{font-size:1.48cqw;font-weight:650;color:#ff905d;margin-bottom:.36cqw}
+#desc{height:5.72cqw;font-size:1.24cqw}article{margin-top:1.2cqw;margin-bottom:1.2cqw}
+@media(max-width:760px){#hook{font-size:4.6cqw;margin-bottom:1cqw}#desc{font-size:3.9cqw;height:auto;min-height:13cqw}nav{font-size:2.94cqw;gap:2.1cqw}.tools a{padding:5px 0}.counts button{padding:5px 0}}
+@media(max-width:760px){nav .repo{display:none}} </style>
+<main><header><div class=brand><svg viewBox="0 0 48 40"><path fill="#ff692e" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>刘量 Studio</div><nav><a class="repo" href="https://github.com/2738suahduisahgdias/liuliang-studio">GitHub ↗</a><button onclick="openList(0,true)">9 个系统</button><button onclick="openList(1,true)">41 项技能</button><button onclick="openList(2,true)">27 组项目</button><button onclick="contact()">微信 ↗</button></nav></header>
+<div class=layout><div class=figure><svg viewBox="-420 -356 840 712" id=map aria-label="内容创作与运营双环，选择节点查看对应工具与项目">
+<defs><filter id="glow" x="-70%" y="-150%" width="240%" height="400%"><feGaussianBlur stdDeviation="10" result="f"/><feComponentTransfer in="f" result="b"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="core"><stop stop-color="#6a2a11" stop-opacity=".48"/><stop offset="1" stop-color="#ff6a20" stop-opacity="0"/></radialGradient>
+</defs>
+<circle r="303" class="ticks"/><circle r="260" fill="none" stroke="#524136" stroke-dasharray="1 6"/><circle r="145" fill="url(#core)" stroke="#9a5a3770" stroke-dasharray="2 5"/>
+<g id="lines"></g>
+<g text-anchor="middle" fill="#fff3e3" font-weight="750"><text y="-62" fill="#ff8547" font-size="17" letter-spacing="3">刘量 Studio</text><text y="-3" font-size="48" letter-spacing="-2">内容创作</text><text y="49" font-size="48" letter-spacing="-2">与运营</text><path stroke="#ff723a" stroke-width="4" d="M-19 74H19"/></g>
+<g id="nodes"></g>
+</svg></div>
+<article><div class=section><span class=mono id=num></span><span id=part></span></div><div id=caption><h1 id=title></h1><div id=hook></div><p id=desc></p></div><div class=screen id=screen></div><div id=cap class=cap></div><div class=tools id=tools></div><div class=counts id=counts></div></article></div>
+<footer><div class=run><button onclick="go(idx-1)" aria-label="上一步">←</button><button id=play onclick="toggle()" aria-label="播放或暂停">Ⅱ</button><button onclick="go(idx+1)" aria-label="下一步">→</button></div><span id=clock class=mono></span><div class=timeline id=timeline></div><div class=legend><span>创作与运营</span><span>增长目标</span><span>反馈与迭代</span></div></footer></main>
+<dialog id=drawer><button class=close onclick="drawer.close()" aria-label="关闭">×</button><div id=info></div></dialog>
+<script src="atlas.js"></script><script>
+const $=id=>document.getElementById(id), pi=Math.PI, polar=(r,a)=>[Math.cos(a*pi/180)*r,Math.sin(a*pi/180)*r].map(v=>+v.toFixed(2)), pad=n=>String(n).padStart(2,'0')
+const pos=[...[-126,-54,18,90,150].map(a=>polar(180,a)),... [180,270,360,450,495,585].map(a=>polar(282,a))]
+let paths=pos.map(([x,y],i)=>'M'+x+' '+y+' '+(i<4?'A180 180 0 0 1 '+pos[i+1]:i===4?'Q-249 89 '+pos[5]:i===9?'C-416 174 -416 -174 '+pos[10]:i===10?'Q-45 -268 '+pos[1]:'A282 282 0 0 1 '+pos[i+1]))
+$('lines').innerHTML='<circle r="180" fill="none" stroke="#9c4825" stroke-width="2"/><circle r="282" fill="none" stroke="#e6d6bf" stroke-opacity=".54" stroke-width="1.8"/>'+paths.map((d,i)=>'<path id="p'+i+'" d="'+d+'" stroke="'+(i>=8?'#ff8347':i===4?'#ebba8f':'none')+'" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>').join('')+'<path id="trace" stroke="#ff723a" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#glow)"/><circle id="dot" r="6" fill="#ff9b54" filter="url(#glow)"/>'
+const size=paths.map((d,i)=>$('p'+i).getTotalLength())
+size.forEach((l,i)=>{let p=$('p'+i),a=p.getPointAtLength(l*.5),b=p.getPointAtLength(l*.5+1);$('lines').insertAdjacentHTML('beforeend','<path d="M-6 -6L1 0L-6 6" stroke="'+(i<5||i>=8?'#ff783a':'#fae6cc')+'" stroke-width="3" fill="none" transform="translate('+a.x+' '+a.y+') rotate('+Math.atan2(b.y-a.y,b.x-a.x)*180/pi+')"/>')})
+$('nodes').innerHTML=pos.map(([x,y],i)=>'<g class="node '+(i<5?'inner':i<9?'outer':'return')+'" tabindex="0" role="button" aria-label="'+stages[i][0]+'" transform="translate('+x+' '+y+')" onclick="go('+i+')" onkeydown="if(event.key===\'Enter\')go('+i+')"><rect x="-63" y="-25" width="126" height="50" rx="25"/><text y="8" text-anchor="middle">'+stages[i][0]+'</text></g>').join('')
+$('timeline').innerHTML=stages.map(([n],i)=>'<button title="'+n+'" aria-label="'+n+'" onclick="go('+i+')"><i></i></button>').join('')
+const names=['工作台','技能','项目'],range=[...document.querySelectorAll('.timeline i')],nodes=[...document.querySelectorAll('.node')]
+let idx=-1,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,start=performance.now(),hold=0,prior=false,manual=location.search.includes('render'),jump=false
+const link=([n,u])=>'<a href="'+u+'" target="_blank" rel="noreferrer">'+n+' ↗</a>'
+function update(s){
+ s=(s+44)%44;let i=Math.floor(s/4),v=s/4-i,a=stages[i]
+ if(i!==idx){idx=i
+ nodes.forEach((n,j)=>{n.classList.toggle('selected',i===j);n.setAttribute('aria-pressed',i===j)})
+ $('num').textContent=pad(i+1)+' / 11';$('part').textContent=i<5?'内环　创作与运营':i<9?'外环　增长目标':'回流　复盘与迭代'
+ $('title').innerHTML=a[0]+'<i>.</i>';$('hook').textContent=a[1];$('desc').textContent=a[2];$('cap').textContent=a[3]
+ const mainTool=a[4].length?atlas[0][a[4][0]]:atlas[1][a[5][0]]
+ $('tools').innerHTML=link([mainTool[0],mainTool[3][0][1]])
+ $('counts').innerHTML=names.map((n,j)=>a[4+j].length?'<button onclick="openList('+j+',false)"><b>'+pad(a[4+j].length)+'</b> '+n+'<span>＋</span></button>':'').join('')
+ $('trace').setAttribute('d',paths[i])
+ $('screen').className='screen'+([8,10].includes(i)?' cards':'')
+ $('screen').innerHTML=[8,10].includes(i)?[0,1,2].map(j=>'<img alt="图卡" src="media/'+i+'-'+j+'.jpg">').join(''):'<img alt="'+a[3]+'" id="still" style="width:500%;height:800%;max-width:none;object-fit:fill;transform-origin:top left" src="media/'+i+'.jpg">'
+ }
+ const ease=1-Math.pow(1-Math.min(1,v*8),3)
+ $('caption').style.transform='translateY('+(1-ease)*13+'px)';$('caption').style.opacity=.55+.45*ease
+ if($('still')){let f=Math.floor(v*40);$('still').style.transform='translate('+(-20*(f%5))+'%,'+(-12.5*Math.floor(f/5))+'%)'}
+ else [...$('screen').children].forEach((el,j)=>{el.style.opacity=j===Math.floor(v*3)?1:.59;el.style.transform='scale('+(j===Math.floor(v*3)?1.06:.96)+')'})
+ const progress=Math.min(1,v*1.06),l=size[i],point=$('p'+i).getPointAtLength(progress*l)
+ $('trace').setAttribute('stroke-dasharray',Math.max(0,progress*l)+' '+l)
+ $('dot').setAttribute('cx',point.x);$('dot').setAttribute('cy',point.y)
+ range.forEach((r,j)=>r.style.setProperty('--w',j<i?'100%':j===i?v*100+'%':'0%'))
+ $('clock').textContent='00:'+pad(Math.floor(s))+' / 00:44';$('play').textContent=playing?'Ⅱ':'▶'
+}
+function go(i){hold=((i+11)%11)*4+1.8;playing=false;update(hold)}
+function toggle(){if(playing){hold=((performance.now()-start)/1000)%44;playing=false}else{start=performance.now()-hold*1000;playing=true}update(hold)}
+function pause(){if(!drawer.open){prior=playing;if(playing)toggle();drawer.showModal()}}
+function openList(k,all){pause()
+ if(!all&&!stages[idx][k+4].length)k=stages[idx][4].length?0:1;const pick=all?atlas[k].map((_,j)=>j):stages[idx][k+4]
+ $('info').innerHTML='<h2>'+(all?'全部':stages[idx][0]+' · ')+names[k]+'　'+pick.length+'</h2><div id=tabs>'+names.map((n,j)=>!all&&!stages[idx][j+4].length?'':'<button class="'+(k===j?'on':'')+'" onclick="openList('+j+','+all+')">'+n+'</button>').join('')+'<button onclick="openList('+k+','+!all+')">'+(all?'仅本环节':'查看全部')+' ↗</button></div><input id=query placeholder="搜索名称或用途" aria-label="搜索"><div id=results></div><p>本环节只列相关工具。完整目录可从顶部打开。</p>'
+ const filter=()=>{$('results').innerHTML=pick.map(j=>atlas[k][j]).filter(r=>r.slice(0,3).join(' ').toLowerCase().includes($('query').value.toLowerCase())).map(([x,y,d,links])=>'<div class=record><small>'+(k===2?x:y)+'</small><strong>'+(k===2?y:x)+'</strong><p>'+d+'</p>'+links.map(link).join('')+'</div>').join('')||'本组没有匹配项。'}
+ $('query').oninput=filter;filter();drawer.scrollTop=0
+}
+function contact(){pause();$('info').innerHTML='<center><img alt="微信二维码" width="245" height="245" src="wechat.svg"></center>'}
+drawer.onclose=()=>{if(['#tools','#skills','#cases','#contact'].includes(location.hash))history.replaceState(null,'',location.pathname);if(prior&&!playing)toggle()}
+document.onkeydown=e=>{if(drawer.open)return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}}
+function tick(t){if(playing&&t>=start)update((t-start)/1000);requestAnimationFrame(tick)}
+window.seek=async s=>{update(s);await Promise.all([...document.images].map(i=>i.decode()))}
+function route(){
+ const m=location.hash.match(/^#step-(1[01]|[1-9])$/)
+ if(m)go(Number(m[1])-1)
+ const k=['#tools','#skills','#cases'].indexOf(location.hash)
+ if(k>=0)openList(k,true)
+ if(location.hash==='#contact')contact()
+}
+update(0);route();addEventListener('hashchange',route)
+if(!manual)requestAnimationFrame(tick)
+</script></html>
