@@ -1,16 +1,24 @@
-[![刘量 Studio · 内容创作与运营双环，点击打开交互版](docs/loop.gif)](https://2738suahduisahgdias.github.io/liuliang-studio/)
+[![刘量 Studio · 免费开源的 AI 内容创作工作台 · 喵游汴京](docs/bianjing.jpg)](https://llmseeding.cn/)
 
-<p align="center"><a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><b>打开双环交互版 ↗</b></a>　·　<a href="#合作咨询">微信咨询</a></p>
+<p align="center"><a href="https://github.com/2738suahduisahgdias/liuliang-studio/archive/refs/heads/main.zip"><b>免费下载源码</b></a>　 ·　 <a href="https://llmseeding.cn/studio/desk/edit/">看剪辑室实录</a>　 ·　 <a href="https://llmseeding.cn/studio/works/">看作品</a>　 ·　 <a href="#合作咨询">微信咨询</a></p>
 
-# 内容创作与运营
+## 从一个选题，做出视频和图文
 
-我们帮品牌和门店做图文、拍视频、运营账号。顾客在问什么，决定这次讲什么。发出后，再把作品表现、顾客反馈和门店的实际成交放在一起看，决定下一次改什么。
+《喵游汴京》的六秒片头，用了三段素材。在[剪辑室实录](https://llmseeding.cn/studio/desk/edit/)里，可以看到这三段镜头怎么拼到一起。
+
+刘量 Studio 把选题、素材检索、视频剪辑和图文制作放进同一套创作流程。发布后，运营团队可以对照作品表现、顾客提问和到店记录，决定下一篇写什么、下一条拍什么。
+
+**[浏览工作台](https://llmseeding.cn/studio/tools/)　 ·　 [查看创作技能](https://llmseeding.cn/studio/skills/)　 ·　 [打开双环交互版](https://2738suahduisahgdias.github.io/liuliang-studio/)**
+
+## 用内容带动品牌增长和门店获客
+
+| [品牌增长 ↗](https://llmseeding.cn/studio/brand/) | [门店获客 ↗](https://llmseeding.cn/studio/store/) |
+| --- | --- |
+| 从产品资料和顾客评价里提炼卖点，做成风格统一的广告短片和图文，再看顾客记住了什么。 | 从同城讨论里找到顾客关心的问题，用内容讲清服务和价格，再跟进咨询、预约和到店。 |
 
 ## 合作咨询
 
-<img src="docs/wechat.svg" width="148" alt="微信二维码">
-
-微信扫码，聊聊你现在的账号、产品或门店，以及希望改善的业务结果。
+<p align="center"><img src="docs/wechat.svg" width="174" alt="微信二维码"><br>微信扫码，聊聊你的品牌、门店或创作工作流</p>
 
 <details><summary>本机安装、各应用依赖与启动方式</summary>
 
