@@ -1,7 +1,10 @@
-<a href="https://2738suahduisahgdias.github.io/liuliang-studio/effects.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/craft.jpg?v=28"><img width="100%" src="docs/catalog/craft.webp?v=28" alt="撕纸显色、黑洞跃迁、浮世绘巨浪等 16 段作品剪影与 12 段原创动效演示"></picture></a>
+<a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/selected.jpg"><img width="100%" src="docs/catalog/selected.webp" alt="01 照片拼成水母 · 03 网点凝成人像 · 04 笔触重绘长椅 · 05 森林映入人像 · 09 粒子球变螺旋"></picture></a>
 
-**刘量 · AI 导演工作台与视频特效动效素材库**<br>
-[看 60 项特效目录与有声演示 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/effects.html)　·　[进入创作与运营双环 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/#loop)
+**刘量 · AI 导演工作台与视频特效动效素材库**
+
+原站预览　[02 雨夜霓虹穿城 ↗](https://motiongit.com/nxxxxxx/neon-rain-city)　·　[11 光带凝成文字 ↗](https://motiongit.com/thepandaq/light-ribbon-word)
+
+[查看特效目录与有声演示](https://2738suahduisahgdias.github.io/liuliang-studio/effects.html)　·　[进入创作与运营双环](https://2738suahduisahgdias.github.io/liuliang-studio/#loop)　·　[素材来源](docs/credits.md)
 
 <a href="https://2738suahduisahgdias.github.io/liuliang-studio/#loop"><picture><source media="(max-width: 700px)" srcset="docs/catalog/loop-m.jpg"><img width="100%" src="docs/catalog/loop.jpg" alt="刘量 Studio · 内容创作与运营双环 · 打开交互版"></picture></a>
 

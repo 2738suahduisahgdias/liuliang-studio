@@ -9,9 +9,38 @@ dialog{background:#191715;color:inherit;border:1px solid #53473d;width:min(850px
 #hook{font-size:1.48cqw;font-weight:650;color:#ff905d;margin-bottom:.36cqw}
 #desc{height:5.72cqw;font-size:1.24cqw}article{margin-top:1.2cqw;margin-bottom:1.2cqw}
 @media(max-width:760px){#hook{font-size:4.6cqw;margin-bottom:1cqw}#desc{font-size:3.9cqw;height:auto;min-height:13cqw}nav{font-size:2.94cqw;gap:2.1cqw}.tools a{padding:5px 0}.counts button{padding:5px 0}}
-@media(max-width:760px){nav .repo{display:none}} .tools,.tools a,.cap,.record strong{white-space:normal;overflow-wrap:anywhere;line-height:1.36}.tools{height:auto;min-height:2cqw}.cap:before{flex:none}@media(min-width:761px){.cap{margin-bottom:.55cqw}.counts{margin-top:.6cqw}}.fxshow{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:3%;padding:1.5% 3% 2%;border-bottom:1px solid #45372b}.fxshow img,.fxshow video{display:block;width:100%}.fxshow video{aspect-ratio:16/9;background:black}.fxshow h2{font-size:clamp(18px,1.7cqw,28px);margin:0 0 .55em;line-height:1.4}.fxshow p{color:#c4bab0;margin:.7em 0;font-size:clamp(14px,1.2cqw,20px)}.fxshow a.more{display:inline-block;color:#ff824c;font-weight:650;font-size:clamp(15px,1.3cqw,22px)}@media(max-width:740px){.fxshow{display:block;padding:10px 3% 20px}.fxshow h2{margin-top:12px}}</style>
+@media(max-width:760px){nav .repo{display:none}} .tools,.tools a,.cap,.record strong{white-space:normal;overflow-wrap:anywhere;line-height:1.36}.tools{height:auto;min-height:2cqw}.cap:before{flex:none}@media(min-width:761px){.cap{margin-bottom:.55cqw}.counts{margin-top:.6cqw}}.fxshow{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:3%;padding:1.5% 3% 2%;border-bottom:1px solid #45372b}.fxshow img,.fxshow video{display:block;width:100%}.fxshow video{aspect-ratio:16/9;background:black}.fxshow h2{font-size:clamp(18px,1.7cqw,28px);margin:0 0 .55em;line-height:1.4}.fxshow p{color:#c4bab0;margin:.7em 0;font-size:clamp(14px,1.2cqw,20px)}.fxshow a.more{display:inline-block;color:#ff824c;font-weight:650;font-size:clamp(15px,1.3cqw,22px)}@media(max-width:740px){.fxshow{display:block;padding:10px 3% 20px}.fxshow h2{margin-top:12px}}.picks,.picks *,.deskline{box-sizing:border-box}
+.picks{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:3%;padding:2.4% 3.6% 1.8%;background:#100f0e;color:#fff6e9}
+.screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.picks .kicker{color:#ff824c;font-size:clamp(13px,1vw,17px);letter-spacing:.06em}
+.picks h2{font-size:clamp(25px,3.05vw,55px);margin:.28em 0 .15em;line-height:1.15}
+.byline,.outside{font-size:clamp(13px,1.04vw,18px);color:#c4bab0}
+.shotlist{display:flex;flex-wrap:wrap;gap:7px;margin:1.25em 0}
+.shotlist button{background:none;border:1px solid #52463d;border-radius:5px;color:#fff6e9;font:inherit;font-size:clamp(13px,1.04vw,18px);padding:.48em .65em;cursor:pointer}
+.shotlist em{font:inherit;font-variant-numeric:tabular-nums;margin-right:.45em;color:#ff824c}
+.shotlist button:hover,.shotlist button[aria-pressed=true]{border-color:#ff8146;background:#392319}
+.outside,.deskline{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.outside a,.deskline a{color:#ff925e}
+.deskline{padding:.8em 3.6% 1.5em;justify-content:space-between;border-bottom:1px solid #45372b;font-size:clamp(14px,1.25vw,22px)}
+.deskline video{width:min(480px,100%);aspect-ratio:16/9}
+@media(max-width:860px){.picks{display:block;padding-top:13px}.choices{margin-top:14px}.picks .kicker{display:none}.picks h2{font-size:26px}.shotlist{margin:12px 0;gap:6px}.outside{gap:8px}.deskline{padding-top:15px}.picks .outside a{white-space:nowrap}}
+</style>
 <main><header><div class=brand><svg viewBox="0 0 48 40"><path fill="#ff692e" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>刘量 Studio</div><nav><a class="repo" href="https://github.com/2738suahduisahgdias/liuliang-studio">GitHub ↗</a><button onclick="openList(0,true)">工作台</button><button onclick="openList(1,true)">技能</button><button onclick="openList(2,true)">项目</button><button onclick="openList(3,true)">插件</button><button onclick="contact()">微信 ↗</button></nav></header>
-<div class="fxshow"><a href="effects.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="catalog/craft.jpg?v=28"><img width="100%" src="catalog/craft.webp?v=28" alt="撕纸显色、黑洞跃迁、浮世绘巨浪等 16 段作品剪影与 12 段原创动效演示"></picture></a><div><h2>刘量 · AI 导演工作台与视频特效动效素材库</h2><video controls preload="none" playsinline poster="catalog/match.jpg" src="catalog/match.mp4" aria-label="动效与音效同步演示"></video><p>打开声音，听飞入、推进和落地的节奏。</p><a class="more" href="effects.html">查看全部 60 项视频特效 ↗</a></div></div>
+<div class="picks">
+<div class="screen"><video id="feature" muted playsinline controls preload="metadata" poster="catalog/selected.jpg" src="catalog/pick01.mp4" aria-label="01 照片拼成水母"></video></div>
+<div class="choices"><div class="kicker">刘量 Studio　/　动效精选</div>
+<h2 id="shotName">照片拼成水母</h2>
+<div class="byline" id="shotBy">照片马赛克　/　prism-studio</div>
+<div class="shotlist" aria-label="选择动效">
+<button data-shot="01" data-by="照片马赛克　/　prism-studio" aria-pressed="true"><em>01</em>照片拼成水母</button>
+<button data-shot="03" data-by="半调网点　/　prism-studio" aria-pressed="false"><em>03</em>网点凝成人像</button>
+<button data-shot="04" data-by="笔触重绘　/　prism-studio" aria-pressed="false"><em>04</em>笔触重绘长椅</button>
+<button data-shot="05" data-by="双重曝光　/　prism-studio" aria-pressed="false"><em>05</em>森林映入人像</button>
+<button data-shot="09" data-by="三维粒子　/　fangcs" aria-pressed="false"><em>09</em>粒子球变螺旋</button>
+</div>
+<div class="outside">原站预览 <a href="https://motiongit.com/nxxxxxx/neon-rain-city" target="_blank" rel="noopener">02 雨夜霓虹穿城 ↗</a><a href="https://motiongit.com/thepandaq/light-ribbon-word" target="_blank" rel="noopener">11 光带凝成文字 ↗</a></div>
+</div></div>
+<script defer src="selection.js"></script><div class="deskline"><strong>刘量 · AI 导演工作台与视频特效动效素材库</strong><a href="effects.html">特效目录与有声演示 ↗</a></div>
 <div id="loop"><div class=layout><div class=figure><svg viewBox="-420 -356 840 712" id=map aria-label="内容创作与运营双环，选择节点查看对应工具与项目">
 <defs><filter id="glow" x="-70%" y="-150%" width="240%" height="400%"><feGaussianBlur stdDeviation="10" result="f"/><feComponentTransfer in="f" result="b"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="core"><stop stop-color="#6a2a11" stop-opacity=".48"/><stop offset="1" stop-color="#ff6a20" stop-opacity="0"/></radialGradient>
@@ -70,7 +99,7 @@ function openList(k,all){pause()
 }
 function contact(){pause();$('info').innerHTML='<center><img alt="微信二维码" width="245" height="245" src="wechat.svg"></center>'}
 drawer.onclose=()=>{if(['#tools','#skills','#cases','#plugins','#contact'].includes(location.hash))history.replaceState(null,'',location.pathname);if(prior&&!playing)toggle()}
-document.onkeydown=e=>{if(drawer.open)return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}}
+document.onkeydown=e=>{if(drawer.open||e.target.closest('.picks'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}}
 function tick(t){if(playing&&t>=start)update((t-start)/1000);requestAnimationFrame(tick)}
 window.seek=async s=>{update(s);await Promise.all([...document.images].map(i=>i.decode()))}
 function route(){
