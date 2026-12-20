@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量产品广告"
+  short_description: "从产品资料、导演选材到三维包装、声音设计和广告成片复核"
+  default_prompt: "用 $liuliang-product-ad 为我的产品做一支有实物质感的品牌广告，保留包装原字，按分镜选材并复核成片。"

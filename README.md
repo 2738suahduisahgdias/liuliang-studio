@@ -39,7 +39,7 @@ python3 -B studio.py
 
 ## 剪辑与内容技能
 
-[skills 目录](skills/) 内是可安装的技能源码、脚本和说明。剪辑室复用其中的口播精剪、电影制作和独立审片。另见独立仓库 [刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish) 和 [镜头与动效卡库](https://github.com/2738suahduisahgdias/video-shotcraft-catalog)。
+[skills 目录](skills/) 内是可安装的技能源码、脚本和说明。剪辑室复用其中的口播精剪、电影制作和独立审片。[刘量产品广告](skills/liuliang-product-ad/) 可将包装正标渲染为圆罐、纸盒镜头，按帧添加物声并合成、核验广告片。完整导演台自动选材另需自备兼容模块。另见独立仓库 [刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish) 和 [镜头与动效卡库](https://github.com/2738suahduisahgdias/video-shotcraft-catalog)。
 
 ## 授权和反馈
 

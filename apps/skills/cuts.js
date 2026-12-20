@@ -1,6 +1,7 @@
 'use strict'
 const $=q=>document.querySelector(q)
 const tasks={
+ 'liuliang-product-ad':['产品广告','品牌 · 产品','让包装和动作讲清卖点','把正标放上三维罐身，按分镜控制角度，让开盖声落在动作发生的那一帧。',['核对正标、实物比例和使用方式，列出需要实拍的动作。','用正标渲染圆罐或纸盒的转台镜头，检查反光和字标。','把实拍动作与包装镜头接起来，按帧加物声，再核验成片。'],'请用我提供的包装正标和实拍镜头制作产品广告。先核对商标与实物比例，列出镜头帧数、运动和声音落点。用三维渲染制作转台镜头，合成后逐帧核验并列明待人工复听的接缝。'],
  'liuliang-koubo-edit':['口播精剪','剪辑 · 对白','把停顿剪短，把原声留下','用原话定位剪口，先把话听顺，再决定哪里补画面。',['在转写里圈出要保留的原句，标好入点与出点。','删掉口误和重说，给吸气与语气转折留出时间。','锁定对白，再补产品画面。回听剪口，检查口型和字幕。'],'保留原声，标出重说、口误和过长停顿，先给出带时间码的净剪清单。不要改写原话。'],
  'liuliang-vlog':['旅行 Vlog','实拍 · 叙事','让一天的行程有起伏','把出发、途中发现和人物反应串在一起，用现场声衔接地点。',['先按地点分组，选一个最能代表旅程的动作开场。','用全景交代位置，用近景接住人物反应，保留环境声。','沿动作方向接镜头，在目的地留下结尾和回望。'],'按地点和人物反应整理原片。列出开场、转场和结尾的镜头，标明哪些地方保留现场声。'],
  'liuliang-film':['电影制作','导演 · 分镜','先把故事变成镜头','从情绪转折出发，确定景别、运动和声音，再安排镜头顺序。',['写清人物此刻要什么，找出改变局面的动作。','用远景、人物和细节分镜，保持视线和运动方向连贯。','把场景声和音乐转折放进分镜，核对每一镜的时长。'],'请拆成可拍摄的分镜，列出景别、动作、运动方向、时长和声音提示。说明相邻镜头怎样衔接。'],
@@ -10,11 +11,69 @@ const tasks={
  'project-vlog-editor':['项目纪实','叙事 · 纪实','用现场镜头讲清项目过程','保留现场证据和关键进度，让观众看清发生了什么。',['按阶段梳理素材和真实发生顺序。','优先保留关键变化和参与者的现场反应。','复核事实、时间顺序与说明文字。'],'按项目推进过程编排一版纪实剪辑，列出素材缺口和时间码。']
 }
 let current='',counts={},version=0
+const compact=matchMedia('(max-width:560px)')
+compact.addEventListener('change',()=>{if(current)draw()})
+function drawProduct(g,dark,stacked){
+ const round=(x,y,w,h,r,color)=>{
+  g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ const oval=(x,y,w,h,color)=>{
+  g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()
+ }
+ const ink='#32243f',plum='#59416e',paper='#fff1d6',copper='#dc813e'
+ const label=(x,y,w,h)=>{
+  round(x,y,w,h,5,paper)
+  oval(x+w/2,y+h*.36,h*.19,h*.19,copper)
+  oval(x+w/2+h*.07,y+h*.31,h*.13,h*.13,paper)
+  round(x+w*.23,y+h*.68,w*.54,h*.06,3,ink)
+  round(x+w*.34,y+h*.81,w*.32,h*.035,2,plum)
+ }
+ const jar=(x,y,turn,lift)=>{
+  oval(x+9,y+142,100,14,'#3b23452b')
+  const tint=g.createLinearGradient(x-85,y,x+85,y)
+  ;[ink,plum,'#9274a4',plum,ink].forEach((color,i)=>tint.addColorStop(i/4,color))
+  round(x-85,y,170,141,26,tint)
+  oval(x,y,70,9,ink)
+  label(x-58+turn,y+24,116-Math.abs(turn),97)
+  round(x-78,y-32-lift,156,34,10,copper)
+  oval(x,y-31-lift,78,10,'#ffca82')
+ }
+ g.save()
+ const stages=['包装正标','转台镜头','开盖拟音','片尾定格']
+ stages.forEach((text,i)=>{
+  g.save();g.translate(23+(stacked?i%2:i)*352,20+(stacked&&i>=2?320:0))
+  round(0,0,338,233,16,['#f4d8b2','#ded0f0','#f3c9bb','#f8dbaf'][i])
+  g.fillStyle=ink;g.font='600 25px sans-serif';g.fillText('0'+(i+1),18,37)
+  if(!i)label(72,36,194,162)
+  if(i===1)jar(169,69,-18,0)
+  if(i===2){
+   g.save();g.translate(57,48);g.scale(.82,.82);jar(125,66,0,69);g.restore()
+   for(let j=0;j<8;j++){
+    const h=[9,17,30,53,28,18,11,6][j]
+    round(246+j*9,75-h/2,5,h,3,ink)
+   }
+  }
+  if(i===3){
+   oval(168,124,105,105,'#fff0d2')
+   g.save();g.translate(42,41);g.scale(.82,.82);jar(150,61,0,0);g.restore()
+  }
+  g.fillStyle=dark?'#eee9e4':'#413c37';g.font='600 38px sans-serif';g.textAlign='center'
+  g.fillText(text,169,292);g.restore()
+ })
+ g.restore()
+}
 function draw(){
- const c=$('canvas'),g=c.getContext('2d')
- const mode=Object.keys(tasks).indexOf(current)
+ const c=$('canvas')
+ const product=current==='liuliang-product-ad'
+ const stacked=product&&compact.matches
+ c.width=stacked?736:1440
+ c.height=stacked?660:340
+ const g=c.getContext('2d')
+ c.setAttribute('aria-label',product?'镜头示意，包装正标、转台镜头、开盖拟音与片尾定格':'剪辑节奏示意图')
  const dark=document.documentElement.dataset.llTheme==='dark'
- g.fillStyle=dark?'#292727':'#f4f1ed';g.fillRect(0,0,1440,340)
+ g.fillStyle=dark?'#292727':'#f4f1ed';g.fillRect(0,0,c.width,c.height)
+ if(product)return drawProduct(g,dark,stacked)
+ const mode=Object.keys(tasks).filter(k=>k!=='liuliang-product-ad').indexOf(current)
  const labels=['原声净剪','旅行叙事','分镜节奏','版本对照','口播短句','交片预检','纪实段落']
  g.fillStyle=dark?'#eee9e4':'#413c37';g.font='600 28px sans-serif';g.fillText(labels[mode]+'  /  节奏示意',34,48)
  const blocks=[['原声','停顿','保留对白','口误','下一句'],['出发','环境','人物反应','细节','到达'],['远景','推进','特写','反应','空镜'],['原片','剪口','保留','补画面','复核'],['开头','停顿','例子','解释','收尾'],['画幅','音轨','字幕','时长','片尾'],['开始','过程','变化','结果','回看']][mode]
@@ -59,6 +118,11 @@ async function select(k){
  $('#msg').textContent=''
  $('#source').scrollTop=0
  for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.key===k);b.setAttribute('aria-pressed',b.dataset.key===k)}
+ const active=$('nav button.active'),nav=active.parentElement
+ if(nav.scrollWidth>nav.clientWidth){
+  const rect=active.getBoundingClientRect(),bounds=nav.getBoundingClientRect()
+  if(rect.left<bounds.left||rect.right>bounds.right)nav.scrollLeft+=rect.left-bounds.left-(bounds.width-rect.width)/2
+ }
  tab('guide');draw()
  const r=await fetch('/source/'+k)
  const text=r.ok?await r.text():'文件校验失败，请用原始技能包修复。'
@@ -74,7 +138,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.t
 document.addEventListener('llstudio:theme',()=>{if(current)draw()})
 async function boot(){
  counts=await (await fetch('/skills')).json()
- const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-review','video-edit-review'].filter(id=>counts[id])
+ const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-review','video-edit-review'].filter(id=>counts[id])
  $('#legacy').hidden=!ids.includes('video-edit-review')
  ids.forEach((id,i)=>{
   const b=document.createElement('button')

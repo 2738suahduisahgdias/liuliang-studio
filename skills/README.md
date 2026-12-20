@@ -11,6 +11,7 @@
 | 用人物反应、现场声和动作组织行程 | [旅行 Vlog](liuliang-vlog/) |
 | 用节点和现场镜头讲清项目过程 | [项目纪实](project-vlog-editor/) |
 | 从导演分镜到合成 | [电影制作](liuliang-film/) |
+| 制作圆罐与纸盒的三维包装镜头，按帧配音效、合成广告 | [产品广告](liuliang-product-ad/) |
 | 按交付要求做技术预检 | [剪辑预检](video-edit-review/) |
 | 独立看听，定位返修点 | [独立审片](liuliang-review/) |
 
