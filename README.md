@@ -4,9 +4,13 @@
   <a href="https://llmseeding.cn/studio/works/"><b>▶ 看完整作品</b></a>　 ·　 <a href="https://llmseeding.cn/studio/tools/"><b>工作台演示</b></a>　 ·　 <a href="#选择工作台"><b>安装工具</b></a>　 ·　 <a href="https://llmseeding.cn/studio/custom/"><b>微信联系刘量 ↗</b></a>
 </p>
 
-| [![桃源跃迁](https://llmseeding.cn/studio-assets/shorts/tao.jpg)](https://llmseeding.cn/studio/works/#work/tao) | [![喜纯玉灵膏](https://llmseeding.cn/studio-assets/advert/tea.jpg)](https://llmseeding.cn/studio/works/#work/xichun) | [![喵游汴京](https://llmseeding.cn/studio-assets/portfolio/bianjing.jpg)](https://llmseeding.cn/studio/works/#work/bianjing) |
-| --- | --- | --- |
-| [▶ 桃源跃迁](https://llmseeding.cn/studio/works/#work/tao) · 22 秒<br>科幻短片 | [▶ 喜纯玉灵膏](https://llmseeding.cn/studio/works/#work/xichun) · 24 秒<br>产品广告 · AI 创意演示 | [▶ 喵游汴京](https://llmseeding.cn/studio/works/#work/bianjing) · 40 秒<br>角色动画 |
+<table>
+<tr>
+<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/tao"><img width="100%" src="https://llmseeding.cn/studio-assets/shorts/tao.jpg" alt="桃源跃迁"><br><b>▶ 桃源跃迁</b></a><br>科幻短片 · 22 秒</td>
+<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/xichun"><img width="100%" src="https://llmseeding.cn/studio-assets/advert/tea.jpg" alt="喜纯玉灵膏"><br><b>▶ 喜纯玉灵膏</b></a><br>产品广告 · AI 演示 · 24 秒</td>
+<td width="33%" align="center"><a href="https://llmseeding.cn/studio/works/#work/bianjing"><img width="100%" src="https://llmseeding.cn/studio-assets/portfolio/bianjing.jpg" alt="喵游汴京"><br><b>▶ 喵游汴京</b></a><br>角色动画 · 40 秒</td>
+</tr>
+</table>
 
 <a href="https://llmseeding.cn/studio/custom/"><img align="right" width="126" src="https://llmseeding.cn/studio-assets/contact.png" alt="扫码添加刘量微信"></a>
 
