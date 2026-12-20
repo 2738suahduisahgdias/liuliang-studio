@@ -216,8 +216,46 @@ function openEditor(role,preset,options={}){
   }
   seek.max=total();seek.value=clock;if(!recording&&run)statusMsg('第 '+(idx+1)+' 段 · 源片 '+v.duration.toFixed(2)+' 秒 · 源片位置 '+v.currentTime.toFixed(2)+' 秒');$('#stamp').textContent= clock.toFixed(2)+' / '+total().toFixed(2)+' s';
  }
+ // A split keeps the same source element for editing. During export only,
+ // give non-contiguous cuts independent playheads. Three slots cover the
+ // playing shot and two queued shots, even for hundreds of cuts on one file.
+ let editClips=null;
+ const tempPlayers=new Map();
+ function makePlayheads(){
+  editClips=seq;
+  const pools=new Map();
+  let prior;
+  seq=seq.map(c=>{
+   if(!pools.has(c.v))pools.set(c.v,{slots:[c.v],index:-1});
+   const pool=pools.get(c.v);
+   if(!prior||prior.v!==c.v||Math.abs(prior.b-c.a)>.000001){
+    pool.index=(pool.index+1)%3;
+    if(!pool.slots[pool.index]){
+     const v=document.createElement('video');
+     v.playsInline=true;v.preload='metadata';v.src=c.v.currentSrc||c.v.src;
+     const source=ctx.createMediaElementSource(v);
+     source.connect(ctx.destination);source.connect(bus);
+     tempPlayers.set(v,source);pool.slots.push(v)
+    }
+   }
+   prior=c;
+   return {...c,v:pool.slots[pool.index]}
+  })
+ }
+ function releasePlayheads(){
+  if(!editClips)return;
+  const last=current()?.v;
+  seq=editClips;editClips=null;
+  if(!done&&last&&last!==current()?.v&&last.readyState>0){
+   current().v.currentTime=Math.min(current().b,Math.max(current().a,last.currentTime))
+  }
+  for(const [v,source] of tempPlayers){
+   v.pause();source.disconnect();v.removeAttribute('src');v.load()
+  }
+  tempPlayers.clear()
+ }
  let cutClock=0,cutTimer=0;
- function pause(){clearTimeout(cutTimer);cutClock=0;run=false;until=Infinity;gen++;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());play.innerHTML=ico('play')}
+ function pause(){clearTimeout(cutTimer);cutClock=0;run=false;until=Infinity;gen++;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());releasePlayheads();play.innerHTML=ico('play')}
  function release(){
   undoShots=null;
   pause();for(const v of videos){v.removeAttribute('src');v.load()}for(const u of urls)URL.revokeObjectURL(u);
@@ -381,12 +419,14 @@ function openEditor(role,preset,options={}){
  // from a playing segment. Only stage a small window of distinct decoders.
  function stage(i){
   const c=seq[i],v=c.v;
+  if(v===seq[i-1]?.v)return;
   v.preload='auto';
   if(Math.abs(v.currentTime-c.a)>.0001)v.currentTime=c.a
  }
  async function primeCuts(){
   const ready=seq.slice(0,3);
   await Promise.all(ready.map(async(c,i)=>{
+   if(c.v===seq[i-1]?.v)return;
    stage(i);
    if(c.v.seeking)await wait(c.v,'seeked');
    if(c.v.readyState<3)await wait(c.v,'canplay')
@@ -396,6 +436,9 @@ function openEditor(role,preset,options={}){
   if(!cutClock||!recording||done||stamp!==gen)return;
   cancelAnimationFrame(raf);
   const c=current();
+  if(c.v===seq[idx+1]?.v){
+   idx++;refresh();go();return
+  }
   c.v.pause();
   if(idx+1===seq.length){
    stop(false);seek.value=total();$('#stamp').textContent=total().toFixed(2)+' / '+total().toFixed(2)+' s'
@@ -433,6 +476,196 @@ function openEditor(role,preset,options={}){
   catch{if(stamp===gen){stop(true);statusMsg('该片段无法播放，请更换素材或检查浏览器支持。')}}
  }
  play.onclick=()=>{if(run)return pause();if(current().v.currentTime>=current().b-.02)select(idx+1<seq.length?idx+1:0);go()};
+ // Repeated cuts use explicit timestamps where WebCodecs is available.
+ // This writes an ISO BMFF movie with one AVC track and optional stereo AAC.
+ // Each sample has one chunk. Keeping the index first permits progressive play.
+ function cutMovie(v,a,width,height,seconds){
+  const join=(...parts)=>{
+   const data=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
+   let offset=0;for(const p of parts){data.set(p,offset);offset+=p.length}return data
+  };
+  const zero=n=>new Uint8Array(n),str=s=>new TextEncoder().encode(s);
+  const u16=n=>[n>>>8,n&255],u32=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255];
+  const box=(name,...parts)=>join(u32(8+parts.reduce((n,p)=>n+p.length,0)),str(name),...parts);
+  const full=(name,...parts)=>box(name,zero(4),...parts);
+  const unity=join(u32(65536),zero(12),u32(65536),zero(12),u32(0x40000000));
+  const ftyp=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'));
+  const base=90000,duration=Math.round(seconds*base);
+  const head=full('mvhd',zero(8),u32(base),u32(duration),u32(65536),u16(256),zero(10),unity,zero(24),u32(3));
+  const dinf=box('dinf',full('dref',u32(1),box('url ',u32(1))));
+  const descriptor=(id,bytes)=>join([id,bytes.length],bytes);
+  function sampleEntry(track,audio){
+   if(!track.config?.length)throw Error('缺少编码信息');
+   const prefix=join(zero(6),u16(1));
+   if(!audio)return box('avc1',prefix,zero(16),u16(width),u16(height),u32(72<<16),u32(72<<16),
+     zero(4),u16(1),zero(32),u16(24),u16(65535),box('avcC',track.config));
+   const dec=descriptor(4,join([64,21],zero(3),u32(160000),u32(160000),descriptor(5,track.config)));
+   const es=descriptor(3,join(u16(2),[0],dec,descriptor(6,[2])));
+   return box('mp4a',prefix,zero(8),u16(2),u16(16),zero(4),u32(48000*65536),full('esds',es))
+  }
+  function track(t,audio,start){
+   const id=audio?2:1,rate=audio?48000:base,unit=audio?1024:3000,n=t.data.length;
+   const tk=box('tkhd',u32(7),zero(8),u32(id),zero(4),u32(duration),zero(12),
+     u16(audio?256:0),zero(2),unity,u32(audio?0:width<<16),u32(audio?0:height<<16));
+   const skip=audio?t.priming:0;
+   const edit=box('edts',full('elst',u32(1),u32(duration),u32(skip),u16(1),u16(0)));
+   const mdhd=full('mdhd',zero(8),u32(rate),u32(n*unit),u16(0x55c4),zero(2));
+   const hdlr=full('hdlr',zero(4),str(audio?'soun':'vide'),zero(12),str(audio?'Sound':'Video'),[0]);
+   const media=audio?full('smhd',zero(4)):box('vmhd',u32(1),zero(8));
+   const stsd=full('stsd',u32(1),sampleEntry(t,audio));
+   const stts=full('stts',u32(1),u32(n),u32(unit));
+   const stss=audio?[]:full('stss',u32(t.keys.length),t.keys.flatMap(u32));
+   const stsc=full('stsc',u32(1),u32(1),u32(1),u32(1));
+   const stsz=full('stsz',u32(0),u32(n),t.data.flatMap(p=>u32(p.length)));
+   const stco=full('stco',u32(n),t.data.flatMap(p=>{const offset=start;start+=p.length;return u32(offset)}));
+   const stbl=box('stbl',stsd,stts,stss,stsc,stsz,stco);
+   return box('trak',tk,edit,box('mdia',mdhd,hdlr,box('minf',media,dinf,stbl)))
+  }
+  const build=start=>box('moov',head,track(v,false,start),a?track(a,true,start+v.bytes):[]);
+  const moov=build(ftyp.length+build(0).length+8);
+  return new Blob([ftyp,moov,new Uint8Array(u32(8+v.bytes+(a?.bytes||0))),str('mdat'),...v.data,...(a?.data||[])],{type:'video/mp4'})
+ }
+ // AAC encoders may output leading padding without a negative timestamp.
+ // Measure that latency separately so no calibration samples enter the export.
+ async function encoderDelay(config,track,inputFrames){
+  const estimate=Math.max(0,Math.round(-track.first*48000/1e6));
+  if(!window.AudioDecoder)return estimate;
+  let read,write,failed=null,peak=0,offset=0,position=0;
+  try{
+   read=new AudioDecoder({error:e=>{failed=e},output(frame){
+    const samples=new Float32Array(frame.numberOfFrames);
+    frame.copyTo(samples,{planeIndex:0,format:'f32-planar'});frame.close();
+    for(const sample of samples){
+     if(Math.abs(sample)>peak){peak=Math.abs(sample);offset=position}
+     position++
+    }
+   }});
+   read.configure({codec:config.codec,sampleRate:48000,numberOfChannels:2,description:track.config});
+   write=new AudioEncoder({error:e=>{failed=e},output:chunk=>read.decode(chunk)});
+   write.configure(config);
+   for(let i=0;i<8;i++){
+    const data=new Float32Array(2048);
+    if(!i)data[512]=data[1536]=.75;
+    const frame=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:1024,numberOfChannels:2,timestamp:Math.round(i*1024e6/48000),data});
+    try{write.encode(frame)}finally{frame.close()}
+   }
+   await write.flush();await read.flush();
+   if(!failed&&peak>.03&&offset>=512&&offset-512<=track.data.length*1024-inputFrames)return offset-512
+  }catch{}finally{
+   if(write&&write.state!=='closed')write.close();
+   if(read&&read.state!=='closed')read.close()
+  }
+  return estimate
+ }
+ // Limit offline decoding by input size and duration; longer projects stay
+ // on the bounded, preloaded streaming path. No media leaves this browser.
+ async function frameExport(valid){
+  if(!window.VideoEncoder||!window.AudioEncoder||!window.AudioData||!window.OfflineAudioContext)return;
+  const clips=seq.slice(),seconds=total(),files=new Map();
+  for(const c of clips){
+   if(!c.file||c.demo)return;
+   files.set(c.file,c.v.duration)
+  }
+  if(seconds>120||[...files].reduce((n,[f])=>n+f.size,0)>96*1024*1024||
+     [...files.values()].reduce((n,d)=>n+d,0)>240)return;
+  const width=canvas.width,height=canvas.height;
+  const vc={codec:'avc1.42E01F',width,height,bitrate:6000000,framerate:30,avc:{format:'avc'}};
+  const ac={codec:'mp4a.40.2',numberOfChannels:2,sampleRate:48000,bitrate:160000};
+  if(!(await VideoEncoder.isConfigSupported(vc)).supported||!(await AudioEncoder.isConfigSupported(ac)).supported)return;
+  if(!valid())return;
+  const decoded=new Map(),decoder=new OfflineAudioContext(2,1,48000);
+  hint.textContent='正在准备分段原声，可随时取消。';
+  for(const file of files.keys()){
+   if(!valid())return;
+   const bytes=await file.arrayBuffer();
+   try{decoded.set(file,await decoder.decodeAudioData(bytes))}
+   catch{
+    // A video-only MP4 can be exported silently. Never discard an unknown audio track.
+    const data=new Uint8Array(await file.arrayBuffer());
+    let video=false,sound=false;
+    for(let i=0;i+16<data.length;i++){
+     if(data[i]!==104||data[i+1]!==100||data[i+2]!==108||data[i+3]!==114)continue;
+     const kind=String.fromCharCode(...data.subarray(i+12,i+16));
+     if(kind==='soun')sound=true;if(kind==='vide')video=true
+    }
+    if(sound||!video)return
+   }
+  }
+  if(!valid())return;
+  const retain=()=>({data:[],keys:[],bytes:0,first:null,last:-Infinity});
+  const picture=retain(),music=decoded.size||clips.some(c=>c.narrator)?retain():null;
+  let failed=null,encoder,audio;
+  const callbacks=t=>({
+   output(chunk,metadata){
+    if(chunk.timestamp<=t.last){failed=Error('编码顺序异常');return}
+    if(metadata.decoderConfig?.description)t.config=new Uint8Array(metadata.decoderConfig.description);
+    const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);
+    t.data.push(data);t.bytes+=data.length;t.first??=chunk.timestamp;t.last=chunk.timestamp;
+    if(chunk.type==='key')t.keys.push(t.data.length)
+   },error:e=>{failed=e}
+  });
+  try{
+   if(music){
+    const n=Math.round(seconds*48000),channels=[new Float32Array(n),new Float32Array(n)];
+    let at=0;
+    const joins=(a,b)=>a&&b&&a.file===b.file&&Math.abs(a.b-b.a)<.000001;
+    for(const [i,c] of clips.entries()){
+     const buffer=decoded.get(c.file),voice=c.narrator?.buffer,begin=Math.round(at*48000);
+     at+=length(c);const end=Math.min(n,Math.round(at*48000));
+     const start=Math.round(c.a*48000),offset=Math.round((c.a-(c.binding?.start||0))*48000);
+     for(let channel=0;channel<2;channel++){
+      const raw=buffer?.getChannelData(Math.min(channel,buffer.numberOfChannels-1));
+      const spoken=voice?.getChannelData(Math.min(channel,voice.numberOfChannels-1));
+      const dst=channels[channel],fadeIn=i>0&&!joins(clips[i-1],c),fadeOut=i+1<clips.length&&!joins(c,clips[i+1]);
+      for(let j=begin;j<end;j++){
+       const k=j-begin,voiceIndex=offset+k;
+       const mix=spoken&&voiceIndex>=0&&voiceIndex<spoken.length ? .75*Math.min(1,voiceIndex/1056,(spoken.length-voiceIndex)/1056):0;
+       const value=(raw?.[start+k]||0)*(1-mix)+(spoken?.[voiceIndex]||0)*mix;
+       dst[j]=value*Math.min(1,fadeIn?k/96:1,fadeOut?(end-j)/96:1)
+      }
+     }
+    }
+    audio=new AudioEncoder(callbacks(music));audio.configure(ac);
+    for(let j=0;j<n;j+=1024){
+     if(!valid())return;
+     const block=new Float32Array(2048);
+     for(let k=0;k<2;k++)block.set(channels[k].subarray(j,j+1024),k*1024);
+     const frame=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:1024,numberOfChannels:2,timestamp:Math.round(j*1e6/48000),data:block});
+     try{audio.encode(frame)}finally{frame.close()}
+     if(audio.encodeQueueSize>=64)await new Promise(resolve=>setTimeout(resolve,1))
+    }
+    await audio.flush();if(failed)throw failed;
+    music.priming=await encoderDelay(ac,music,n)
+   }
+   encoder=new VideoEncoder(callbacks(picture));encoder.configure(vc);
+   const frames=Math.ceil(seconds*30-.000001);
+   let base=0;
+   for(let i=0;i<frames;i++){
+    if(!valid())return;
+    const t=i/30;
+    while(idx+1<clips.length&&t>=base+length(clips[idx])-.000001){base+=length(clips[idx]);idx++}
+    const c=clips[idx],v=c.v,dest=Math.min(c.b-.0001,c.a+t-base+.0001);
+    v.preload='auto';
+    if(Math.abs(v.currentTime-dest)>.00005)v.currentTime=dest;
+    if(v.seeking)await wait(v,'seeked');
+    if(!valid())return;
+    if(v.readyState<2)await wait(v,'loadeddata');
+    if(!valid())return;
+    draw();
+    if(i%6===0)hint.textContent='正在逐帧导出 '+Math.floor(i/frames*100)+'% · 第 '+(idx+1)+' 段';
+    const frame=new VideoFrame(canvas,{timestamp:Math.round(t*1e6),duration:33333});
+    try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
+    while(encoder.encodeQueueSize>5&&valid())await new Promise(resolve=>setTimeout(resolve,4));
+    if(failed)throw failed
+   }
+   await encoder.flush();
+   if(failed||picture.data.length!==frames||!picture.keys.length||music&&!music.data.length)throw failed||Error('编码不完整');
+   return cutMovie(picture,music,width,height,seconds)
+  }finally{
+   if(encoder&&encoder.state!=='closed')encoder.close();
+   if(audio&&audio.state!=='closed')audio.close()
+  }
+ }
  function invalidate(){if(exportUrl){URL.revokeObjectURL(exportUrl);exportUrl=null}get.hidden=true}
  record.onclick=async()=>{
   if(recording){stop(true);return}
@@ -443,11 +676,26 @@ function openEditor(role,preset,options={}){
   invalidate();select(0);recording=true;abort=false;rc=null;box.classList.add('writing');for(const x of $$('input,select,textarea,button'))if(x!==record)x.disabled=true;
   record.textContent='取消录制';hint.textContent='正在按原速录制，请保持窗口在前台。';
   const generation=gen;
-  const batch=role===1&&seq.length>1&&new Set(seq.map(c=>c.v)).size===seq.length;
+  const split=seq.length>1&&new Set(seq.map(c=>c.v)).size<seq.length&&seq.every(c=>!c.demo);
+  const batch=split||(role===1&&seq.length>1&&new Set(seq.map(c=>c.v)).size===seq.length);
   try{
+   if(batch){
+    const valid=()=>!done&&!abort&&recording&&generation===gen;
+    let movie;
+    try{movie=await frameExport(valid)}catch(err){if(valid())console.warn('逐帧导出不可用，切换实时导出',err)}
+    if(!valid())return;
+    if(movie){
+     pause();unlock();exportUrl=URL.createObjectURL(movie);get.href=exportUrl;get.download='刘量试剪.mp4';get.hidden=false;
+     seek.value=total();$('#stamp').textContent=total().toFixed(2)+' / '+total().toFixed(2)+' s';
+     hint.textContent='样片已逐帧导出，点击保存到本机。';get.focus();return
+    }
+    position(0);
+    hint.textContent='正在按原速录制，请保持窗口在前台。'
+   }
    const sound=seq.some(c=>!c.demo||c.sound);if(sound)await startAudio();
    if(done||abort||!recording||generation!==gen)return;
    const v=current().v;
+   if(split)makePlayheads();
    if(batch)await primeCuts();
    else if(v.readyState<2||v.seeking){v.preload='auto';if(v.readyState<2&&!v.seeking)await wait(v,'loadeddata');if(v.seeking)await wait(v,'seeked')}
    if(done||abort||!recording||generation!==gen)return;draw();
