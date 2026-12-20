@@ -24,8 +24,16 @@ dialog{background:#191715;color:inherit;border:1px solid #53473d;width:min(850px
 .deskline{padding:.8em 3.6% 1.5em;justify-content:space-between;border-bottom:1px solid #45372b;font-size:clamp(14px,1.25vw,22px)}
 .deskline video{width:min(480px,100%);aspect-ratio:16/9}
 @media(max-width:860px){.picks{display:block;padding-top:13px}.choices{margin-top:14px}.picks .kicker{display:none}.picks h2{font-size:26px}.shotlist{margin:12px 0;gap:6px}.outside{gap:8px}.deskline{padding-top:15px}.picks .outside a{white-space:nowrap}}
+
+.contactPanel{text-align:center;font-size:15px;color:#d4cabc}
+.contactPanel h2{margin:4px 0 22px;color:#fff6e9;font-size:25px}
+.contactCodes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contactCodes strong{display:block;color:#fff6e9;font-size:18px}
+.contactCodes img{display:block;width:min(225px,100%);margin:10px auto}
+.contactPanel p{margin:22px 0 4px}
+@media(max-width:580px){.contactCodes{grid-template-columns:1fr}.contactCodes img{width:180px}.contactPanel{font-size:14px}}
 </style>
-<main><header><div class=brand><svg viewBox="0 0 48 40"><path fill="#ff692e" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>刘量 Studio</div><nav><a class="repo" href="https://github.com/2738suahduisahgdias/liuliang-studio">GitHub ↗</a><button onclick="openList(0,true)">工作台</button><button onclick="openList(1,true)">技能</button><button onclick="openList(2,true)">项目</button><button onclick="openList(3,true)">插件</button><button onclick="contact()">微信 ↗</button></nav></header>
+<main><header><div class=brand><svg viewBox="0 0 48 40"><path fill="#ff692e" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>刘量 Studio</div><nav><a class="repo" href="https://github.com/2738suahduisahgdias/liuliang-studio">GitHub ↗</a><button onclick="openList(0,true)">工作台</button><button onclick="openList(1,true)">技能</button><button onclick="openList(2,true)">项目</button><button onclick="openList(3,true)">插件</button><button onclick="contact()">联系作者</button></nav></header>
 <div class="picks">
 <div class="screen"><video id="feature" muted playsinline controls preload="metadata" poster="catalog/selected.jpg" src="catalog/pick01.mp4" aria-label="01 照片拼成水母"></video></div>
 <div class="choices"><div class="kicker">刘量 Studio　/　动效精选</div>
@@ -97,7 +105,18 @@ function openList(k,all){pause()
  const filter=()=>{$('results').innerHTML=pick.map(j=>atlas[k][j]).filter(r=>r.slice(0,3).join(' ').toLowerCase().includes($('query').value.toLowerCase())).map(([x,y,d,links])=>'<div class=record><small>'+(k===2?x:y)+'</small><strong>'+(k===2?y:x)+'</strong><p>'+d+'</p>'+links.map(link).join('')+'</div>').join('')||'本组没有匹配项。'}
  $('query').oninput=filter;filter();drawer.scrollTop=0
 }
-function contact(){pause();$('info').innerHTML='<center><img alt="微信二维码" width="245" height="245" src="wechat.svg"></center>'}
+function contact(){
+  pause()
+  $('info').innerHTML=`
+    <div class="contactPanel">
+      <h2>联系作者</h2>
+      <div class="contactCodes">
+        <div><strong>作者微信</strong><img src="wechat.svg" alt="扫码添加作者微信">聊聊你的品牌或门店</div>
+        <div><strong>刘量 Studio 交流群</strong><img src="group.svg" alt="微信扫码加入刘量 Studio 交流群">群码在 12 月 27 日前有效</div>
+      </div>
+      <p>群码失效后，请添加作者微信，备注「进群」。</p>
+    </div>`
+}
 drawer.onclose=()=>{if(['#tools','#skills','#cases','#plugins','#contact'].includes(location.hash))history.replaceState(null,'',location.pathname);if(prior&&!playing)toggle()}
 document.onkeydown=e=>{if(drawer.open||e.target.closest('.picks'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}}
 function tick(t){if(playing&&t>=start)update((t-start)/1000);requestAnimationFrame(tick)}

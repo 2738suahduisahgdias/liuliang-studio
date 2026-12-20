@@ -16,8 +16,16 @@
 
 <picture><source media="(max-width: 700px)" srcset="docs/catalog/solutions-m.jpg"><img width="100%" src="docs/catalog/solutions.jpg" alt="解决方案 视频与图文创作 《喵游汴京》 品牌增长 喜纯玉灵膏 门店获客 圣爱中医馆 武成大街馆"></picture>
 
-## 合作咨询
+## 联系作者
 
-<p align="center"><img src="docs/wechat.svg" width="150" alt="微信二维码"><br>微信扫码，聊聊你的品牌或门店</p>
+<table>
+<tr><th width="50%">作者微信</th><th width="50%">刘量 Studio 交流群</th></tr>
+<tr>
+<td align="center"><img src="docs/wechat.svg" width="185" alt="扫码添加作者微信"><br>聊聊你的品牌或门店</td>
+<td align="center"><img src="docs/group.svg" width="185" alt="微信扫码加入刘量 Studio 交流群"><br>群码在 12 月 27 日前有效</td>
+</tr>
+</table>
+
+群码失效后，请添加作者微信，备注「进群」。
 
 [安装指南与开源授权](INSTALL.md)
