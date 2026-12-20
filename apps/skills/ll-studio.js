@@ -1,6 +1,6 @@
 ;(function createBar(){
   'use strict'
-  const config = {"id": "cutskills", "name": "剪辑技能库", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "导演与动效素材库", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻素材库", "http://127.0.0.1:17864/"], ["tw", "图文运营台", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["red", "获客雷达免费版", "http://127.0.0.1:8795/"], ["cutskills", "剪辑技能库", "http://127.0.0.1:17867/"]]}
+  const config = {"id": "cutskills", "name": "刘量 · AI 视频制作与场景化剪辑技能库", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "刘量 · AI 智能视频剪辑工作台", "http://127.0.0.1:8867/"], ["yx", "刘量 · AI 导演工作台与视频特效动效素材库", "http://127.0.0.1:8765/library/director"], ["jx", "刘量 · 镜寻 AI 视频素材管理与智能选片系统", "http://127.0.0.1:17864/"], ["tw", "刘量 · 图文运营工作台", "http://127.0.0.1:17638/"], ["brand", "刘量 · 品牌声量监测与竞争对手洞察系统", "http://127.0.0.1:8794/"], ["red", "刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具", "http://127.0.0.1:8795/"], ["cutskills", "刘量 · AI 视频制作与场景化剪辑技能库", "http://127.0.0.1:17867/"]]}
   const doc=document,root=doc.documentElement
   const app=config?.id||root.dataset.llApp||({'8765':'yx','17865':'hub','17638':'tw','17864':'jx','8794':'brand','8793':'pro','8795':'red'})[location.port]||'hub'
   if(root.hasAttribute('data-ll-installed'))return
@@ -76,7 +76,7 @@
       .product{gap:7px;min-width:0;font-weight:610;font-size:14px;border-radius:9px;min-height:34px;padding:0 10px;margin-left:-7px}
       .identity:has(.product):before{content:"";width:1px;height:18px;flex:none;background:var(--ll-border);order:1}
       .product{order:2}.product:hover,.product[aria-expanded=true]{background:var(--ll-soft);color:var(--ll-brand)}.product[aria-expanded=true] .icon{transform:rotate(180deg)}
-      .product span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .product span,.jump{white-space:normal;overflow-wrap:anywhere;line-height:1.3}@media(max-width:620px){.identity .brand span{display:none}.identity .product{font-size:12px;padding:0 3px}}
       .product .icon{width:16px;color:var(--ll-muted)}
       .icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
       .switch{border:1px solid var(--ll-border);border-radius:999px;background:var(--ll-canvas);padding:3px;gap:2px;flex:none}

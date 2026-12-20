@@ -1,4 +1,4 @@
-<svg class="ll-poster" role="img" aria-label="剪辑室，AI 视频制作，按分镜选片组接保留原声换画面" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+<svg class="ll-poster" role="img" aria-label="刘量 · AI 智能视频剪辑工作台，组接镜头，精剪口播，对比版本，标注剪点" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
   <defs><linearGradient id="llp3-BG" x2="1" y2="1"><stop stop-color="#eef5ff"/><stop offset="1" stop-color="#c6deff"/></linearGradient>
   <radialGradient id="llp3-LIGHT" cx=".78" cy=".59" r=".72"><stop stop-color="#477fe2" stop-opacity=".40"/><stop offset=".52" stop-color="#325bd5" stop-opacity=".13"/><stop offset="1" stop-color="#eef5ff" stop-opacity="0"/></radialGradient>
   <linearGradient id="llp3-ACC" x1=".15" y1=".06" x2=".86" y2=".96"><stop stop-color="#dde9ff"/><stop offset=".42" stop-color="#477fe2"/><stop offset="1" stop-color="#325bd5"/></linearGradient>
@@ -6,6 +6,4 @@
   <rect fill="url(#llp3-BG)" width="800" height="450"/><rect fill="url(#llp3-LIGHT)" width="800" height="450"/>
   <g fill="none" stroke="#254d94" opacity=".13" stroke-width="1.5"><circle cx="630" cy="238" r="187"/><circle cx="630" cy="238" r="222"/></g>
   <g fill="none" stroke="#254d94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(480 93) scale(1.45)"><g transform="rotate(-10 100 100)" stroke-width="2.5"><rect x="11" y="42" width="174" height="133" rx="16" fill="url(#llp3-ACC)"/><path d="M12 80H184M12 143H184"/><path d="M26 62h146M26 159h146" stroke-width="10" stroke-dasharray="9 19" stroke-linecap="butt"/><path d="M82 94v35l32-18Z" fill="#fff" stroke="white"/><path d="m148 19 1 171" stroke-width="6"/><path d="M131 16H165V28L148 44 131 28Z" fill="white"/></g></g>
-  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start"><text x="50" y="94" fill="#254d94" font-size="31" font-weight="550">AI 视频制作</text>
-  <text x="48" y="209" fill="#23212c" font-size="76.0" font-weight="680">剪辑室</text>
-  <text x="51" y="307" font-size="37" font-weight="460" fill="#393542">按分镜选片组接</text><text x="51" y="357" font-size="37" font-weight="460" fill="#393542">保留原声换画面</text></g></svg>
+  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start"><text x="46" y="122" fill="#23212c" font-size="49" font-weight="700">刘量 · AI 智能视频剪辑工作台</text><text x="48" y="242" font-size="40" fill="#393542">组接镜头，精剪口播</text><text x="48" y="305" font-size="40" fill="#393542">对比版本，标注剪点</text></g></svg>

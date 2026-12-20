@@ -1,4 +1,4 @@
-<svg class="ll-poster" role="img" aria-label="导演与动效素材库，导演台与动效参考，从创意到分镜预演运镜与声画" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+<svg class="ll-poster" role="img" aria-label="刘量 · AI 导演工作台与视频特效动效素材库，规划分镜和运镜，预览特效与动效" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
   <defs><linearGradient id="llp2-BG" x2="1" y2="1"><stop stop-color="#f2edff"/><stop offset="1" stop-color="#ddd3ff"/></linearGradient>
   <radialGradient id="llp2-LIGHT" cx=".78" cy=".59" r=".72"><stop stop-color="#9263e6" stop-opacity=".40"/><stop offset=".52" stop-color="#7556ef" stop-opacity=".13"/><stop offset="1" stop-color="#f2edff" stop-opacity="0"/></radialGradient>
   <linearGradient id="llp2-ACC" x1=".15" y1=".06" x2=".86" y2=".96"><stop stop-color="#e5ddff"/><stop offset=".42" stop-color="#9263e6"/><stop offset="1" stop-color="#7556ef"/></linearGradient>
@@ -6,6 +6,4 @@
   <rect fill="url(#llp2-BG)" width="800" height="450"/><rect fill="url(#llp2-LIGHT)" width="800" height="450"/>
   <g fill="none" stroke="#573694" opacity=".13" stroke-width="1.5"><circle cx="630" cy="238" r="187"/><circle cx="630" cy="238" r="222"/></g>
   <g fill="none" stroke="#573694" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(480 93) scale(1.45)"><g transform="rotate(-11 100 100)"><path d="M17 99C30 4 173 2 192 96S49 206 17 99Z" fill="url(#llp2-ACC)" stroke="none"/><ellipse cx="100" cy="98" rx="48" ry="64" fill="#352562" stroke="none"/><path transform="translate(40 40) scale(.6)" d="M100 22Q106 92 178 100Q106 108 100 178Q93 108 22 100Q93 92 100 22Z" fill="white" stroke="none"/><path d="M26 56C-65 125 194 162 197 88Q196 74 179 66" stroke-width="5"/><path d="M154 125l19 5-9 18" stroke-width="7"/></g></g>
-  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start"><text x="50" y="94" fill="#573694" font-size="31" font-weight="550">导演台与动效参考</text>
-  <text x="48" y="209" fill="#23212c" font-size="53.3" font-weight="680">导演与动效素材库</text>
-  <text x="51" y="307" font-size="37" font-weight="460" fill="#393542">从创意到分镜</text><text x="51" y="357" font-size="37" font-weight="460" fill="#393542">预演运镜与声画</text></g></svg>
+  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start"><text x="46" y="122" fill="#23212c" font-size="39" font-weight="700">刘量 · AI 导演工作台与视频特效动效素材库</text><text x="48" y="242" font-size="40" fill="#393542">规划分镜和运镜</text><text x="48" y="305" font-size="40" fill="#393542">预览特效与动效</text></g></svg>

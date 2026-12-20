@@ -1,4 +1,4 @@
-"""「刘量 · 图文运营台」的同龄样本对照与选题复盘，使用本地汇总数据。"""
+"""「刘量 · 图文运营工作台」的同龄样本对照与选题复盘，使用本地汇总数据。"""
 import argparse
 import collections
 import json

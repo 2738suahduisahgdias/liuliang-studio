@@ -57,6 +57,6 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:self.failure(e)
 if __name__=='__main__':
     with ThreadingHTTPServer(('127.0.0.1',PORT),Handler) as server:
-        print('刘量 · 图文运营台 '+ORIGIN,flush=True)
+        print('刘量 · 图文运营工作台 '+ORIGIN,flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

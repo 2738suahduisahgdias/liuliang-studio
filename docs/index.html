@@ -9,7 +9,7 @@ dialog{background:#191715;color:inherit;border:1px solid #53473d;width:min(850px
 #hook{font-size:1.48cqw;font-weight:650;color:#ff905d;margin-bottom:.36cqw}
 #desc{height:5.72cqw;font-size:1.24cqw}article{margin-top:1.2cqw;margin-bottom:1.2cqw}
 @media(max-width:760px){#hook{font-size:4.6cqw;margin-bottom:1cqw}#desc{font-size:3.9cqw;height:auto;min-height:13cqw}nav{font-size:2.94cqw;gap:2.1cqw}.tools a{padding:5px 0}.counts button{padding:5px 0}}
-@media(max-width:760px){nav .repo{display:none}} </style>
+@media(max-width:760px){nav .repo{display:none}} .tools,.tools a,.cap,.record strong{white-space:normal;overflow-wrap:anywhere;line-height:1.36}.tools{height:auto;min-height:2cqw}.cap:before{flex:none}@media(min-width:761px){.cap{margin-bottom:.55cqw}.counts{margin-top:.6cqw}}</style>
 <main><header><div class=brand><svg viewBox="0 0 48 40"><path fill="#ff692e" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>刘量 Studio</div><nav><a class="repo" href="https://github.com/2738suahduisahgdias/liuliang-studio">GitHub ↗</a><button onclick="openList(0,true)">9 个系统</button><button onclick="openList(1,true)">41 项技能</button><button onclick="openList(2,true)">27 组项目</button><button onclick="contact()">微信 ↗</button></nav></header>
 <div class=layout><div class=figure><svg viewBox="-420 -356 840 712" id=map aria-label="内容创作与运营双环，选择节点查看对应工具与项目">
 <defs><filter id="glow" x="-70%" y="-150%" width="240%" height="400%"><feGaussianBlur stdDeviation="10" result="f"/><feComponentTransfer in="f" result="b"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -23,7 +23,7 @@ dialog{background:#191715;color:inherit;border:1px solid #53473d;width:min(850px
 <article><div class=section><span class=mono id=num></span><span id=part></span></div><div id=caption><h1 id=title></h1><div id=hook></div><p id=desc></p></div><div class=screen id=screen></div><div id=cap class=cap></div><div class=tools id=tools></div><div class=counts id=counts></div></article></div>
 <footer><div class=run><button onclick="go(idx-1)" aria-label="上一步">←</button><button id=play onclick="toggle()" aria-label="播放或暂停">Ⅱ</button><button onclick="go(idx+1)" aria-label="下一步">→</button></div><span id=clock class=mono></span><div class=timeline id=timeline></div><div class=legend><span>创作与运营</span><span>增长目标</span><span>反馈与迭代</span></div></footer></main>
 <dialog id=drawer><button class=close onclick="drawer.close()" aria-label="关闭">×</button><div id=info></div></dialog>
-<script src="atlas.js"></script><script>
+<script src="atlas.js?v=full9"></script><script>
 const $=id=>document.getElementById(id), pi=Math.PI, polar=(r,a)=>[Math.cos(a*pi/180)*r,Math.sin(a*pi/180)*r].map(v=>+v.toFixed(2)), pad=n=>String(n).padStart(2,'0')
 const pos=[...[-126,-54,18,90,150].map(a=>polar(180,a)),... [180,270,360,450,495,585].map(a=>polar(282,a))]
 let paths=pos.map(([x,y],i)=>'M'+x+' '+y+' '+(i<4?'A180 180 0 0 1 '+pos[i+1]:i===4?'Q-249 89 '+pos[5]:i===9?'C-416 174 -416 -174 '+pos[10]:i===10?'Q-45 -268 '+pos[1]:'A282 282 0 0 1 '+pos[i+1]))
