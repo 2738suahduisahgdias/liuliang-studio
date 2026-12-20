@@ -1,4 +1,4 @@
-<a href="https://2738suahduisahgdias.github.io/liuliang-studio/effects.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/craft.jpg"><img width="100%" src="docs/catalog/craft.webp" alt="纵深字阵、撕纸显色、刘老师猫、浮世绘等 12 段动态演示"></picture></a>
+<a href="https://2738suahduisahgdias.github.io/liuliang-studio/effects.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/craft.jpg?v=28"><img width="100%" src="docs/catalog/craft.webp?v=28" alt="撕纸显色、黑洞跃迁、浮世绘巨浪等 16 段作品剪影与 12 段原创动效演示"></picture></a>
 
 **刘量 · AI 导演工作台与视频特效动效素材库**<br>
 [看 60 项特效目录与有声演示 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/effects.html)　·　[进入创作与运营双环 ↗](https://2738suahduisahgdias.github.io/liuliang-studio/#loop)
