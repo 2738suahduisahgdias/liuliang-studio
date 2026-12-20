@@ -2,7 +2,7 @@
 /* LL_THEME_START */
 ;(function createBar(){
   'use strict'
-  const config = {"id": "tw", "name": "图文", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "映序", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻", "http://127.0.0.1:17864/"], ["tw", "图文", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["red", "雷达 · 免费版", "http://127.0.0.1:8795/"], ["cutskills", "剪辑技能库", "http://127.0.0.1:17867/"]]}
+  const config = {"id": "tw", "name": "图文运营台", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "导演与动效素材库", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻素材库", "http://127.0.0.1:17864/"], ["tw", "图文运营台", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["red", "获客雷达免费版", "http://127.0.0.1:8795/"], ["cutskills", "剪辑技能库", "http://127.0.0.1:17867/"]]}
   const doc=document,root=doc.documentElement
   const app=config?.id||root.dataset.llApp||({'8765':'yx','17865':'hub','17638':'tw','17864':'jx','8794':'brand','8793':'pro','8795':'red'})[location.port]||'hub'
   if(root.hasAttribute('data-ll-installed'))return
@@ -130,7 +130,7 @@
     const opener=ui.querySelector('button.product')
     if(opener){
       picker.innerHTML=(links.length?'<small>切换工作台</small>':'')+links.map(([id,title,href])=>`<a href="${href}" referrerpolicy="no-referrer" class="jump" ${id===app?'aria-current="page"':''}>${title}${icon(id===app?'M5 13l4 4L19 7':'M5 12h14m-5-5 5 5-5 5')}</a>`).join('')
-      picker.innerHTML+='<small>刘量 Studio</small>'+[['tools','产品与演示'],['skills','AI 技能库'],['open','开源社区'],['custom','定制服务']].map(([id,title])=>`<a class="jump" href="https://llmseeding.cn/studio/${id}/" target="_blank" rel="noopener noreferrer">${title}${icon('M5 19 19 5M6 5h13v13')}</a>`).join('')
+      picker.innerHTML+='<small>刘量 Studio</small>'+[['tools','工作台'],['skills','内容创作技能库'],['open','开源下载'],['custom','联系定制']].map(([id,title])=>`<a class="jump" href="https://llmseeding.cn/studio/${id}/" target="_blank" rel="noopener noreferrer">${title}${icon('M5 19 19 5M6 5h13v13')}</a>`).join('')
       ui.append(picker)
       const items=Array.from(picker.querySelectorAll('a'))
       function expand(open,focus=false){

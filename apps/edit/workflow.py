@@ -1,4 +1,4 @@
-"""刘量剪辑工作室的固定任务流。网页不能指定命令、模型参数、磁盘路径或脚本。"""
+"""刘量 · 剪辑室的固定任务流。网页不能指定命令、模型参数、磁盘路径或脚本。"""
 from pathlib import Path
 import os,sys,json,subprocess as sp,time,datetime,hashlib,shutil,signal,threading,re,secrets,math
 from fractions import Fraction
@@ -140,14 +140,14 @@ class Job:
    if (d/'导入.json').exists():need(manifest==load(d/'导入.json')['files'],'任务文件发生变动，请新建任务。')
    save(d/'导入.json',dict(files=manifest,media=media,skills={f.parent.name:sha(f) for f in [K.parent/'SKILL.md',F.parent/'SKILL.md',R.parent/'SKILL.md']}))
    self.event(1,'已读取 %s 帧原片，%s × %s，%s 帧/秒'%(media['frames'],media['width'],media['height'],fps),source=media)
-   self.event(2,'映序 · 检索本地案例，核对预览文件')
+   self.event(2,'导演与动效素材库 · 检索本地案例，核对预览文件')
    result=library('口播',6)
    ref=self.opts.get('ref')
    if ref:
     chosen=lookup(ref);need(chosen,'所选案例已离线。');result['items']=[chosen]+[x for x in result['items'] if x['id']!=ref]
-   need(result['items'],'映序没有读到对应案例，请检查素材盘。')
+   need(result['items'],'导演与动效素材库没有读到对应案例，请检查素材盘。')
    sel=result['items'][0]
-   if sel.get('preview') and Path(sel['preview']).resolve().is_relative_to((yx.DEFAULT/'public').resolve()):self.cmd('映序预览抽帧','ffmpeg','-nostdin','-v','error','-y','-protocol_whitelist','file','-i',sel['preview'],'-frames:v','1','-vf','scale=480:-2',d/'选材.jpg')
+   if sel.get('preview') and Path(sel['preview']).resolve().is_relative_to((yx.DEFAULT/'public').resolve()):self.cmd('动效预览抽帧','ffmpeg','-nostdin','-v','error','-y','-protocol_whitelist','file','-i',sel['preview'],'-frames:v','1','-vf','scale=480:-2',d/'选材.jpg')
    save(d/'选材.json',result)
    self.event(2,'已选择「'+sel['name']+'」作为动作参考，保留素材来源',reference={k:sel[k] for k in ('name','id','library')})
    self.event(3,'刘量口播剪辑 · 校准原片和剪辑表')

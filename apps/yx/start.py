@@ -176,6 +176,6 @@ if __name__=='__main__':
     for name,mime in [('gallery.js','text/javascript'),('gallery.css','text/css'),('beat.m4a','audio/mp4')]:
         files['/liuliang/'+name]=(WEB/name,mime)
     with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd:
-        print('刘量导演与动效素材库 http://'+host+'/library/director',flush=True)
+        print('刘量 · 导演与动效素材库 http://'+host+'/library/director',flush=True)
         try:httpd.serve_forever()
         except KeyboardInterrupt:pass

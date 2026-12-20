@@ -2,9 +2,9 @@
   "liuliang-koubo-edit": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
     "README.md": "cf5a1c46cf013cce1d7dc1c9106171e526a92a6c539b7a9b52a39084fa5946a8",
-    "SKILL.md": "2128da6fab4ba08753e3fd96ae2c3fc6797d627a26bb52f0f47025b4a1204708",
+    "SKILL.md": "179a6cb77af48b1e04531c8645d83aa3631f597b235f69d16cba928b801ce9fd",
     "agents/openai.yaml": "3cf80f55516d8475f0db0ec013c443c8ddb58b946ec9809fae24b68e2f8dabb3",
-    "scripts/brief.py": "3060bf1ebe0882da4dbfa83a9affcc23e8da4a805d78174ad328b5aac534b12a",
+    "scripts/brief.py": "ffc28f0135945ec2fe813237d47a4474bff1b19dae761fd0b2ee61825bc0d07c",
     "scripts/evidence.py": "31ee85585a62937cea8393868851b42b9eee857595a551eb2ab5ab82f72106b8",
     "scripts/koubo.py": "de3c134213a22bfb733f4a127b4e51c956fcf907e128e2816998eaa1623f470d",
     "scripts/merge.py": "26246ac0e5caa29d7c028d7131f11cc31c5601f2a773e969e66200cd3536a8c9"
@@ -22,8 +22,8 @@
   },
   "liuliang-film": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "063ab29af41f96dca83fdc7ef5a8e49253672de3ae33a236294f68458b6714ea",
-    "SKILL.md": "36cdbe8b1403a04bfcb8967c55eafc8b0255cbc3f0f77d4522d703d7740b0fd3",
+    "README.md": "302cec8a3f5be31fdb09f1da025d8f9f942f1551cf917704ed9fb1e719ab7cfe",
+    "SKILL.md": "b4f231f9f1dde7303f85b4c6cbd7bd210d4249daca53189ff989f8393a3d37ca",
     "agents/openai.yaml": "0da02d70e05338d849cacf2342f841bd94dbc354344901e1ed0c38aa9430bcbb",
     "references/crew.md": "35bb37af525bdbe04568e7236c30b6b6b0efedaa62cfe60690c59d99f1cded3c",
     "references/directing.md": "d4aefa9e6c0af9fe0692b35d780b3a14d1c6eae25ba485c3ccf135b74f01e96f",
@@ -32,19 +32,19 @@
     "scripts/check_cut.py": "278567c02550c1b5895da3b19a9512c4ff28314ba405029dd077c891f2b5913d",
     "scripts/crew.py": "433375a1eebd0949f12d5087a24fee5ab136c5df19c86f3162b636d7d31dc552",
     "scripts/shot.py": "ac851adce1484e52cd69f9299dc90b27adcb2923786016ed82b5126d5e436bfb",
-    "scripts/yingxu.py": "6520a59410944f73e71ad777d4c8904cfae22638ffbd008afec086e073d379bb"
+    "scripts/yingxu.py": "356657868a5a91686ac8087b5303599883b2a4d593bba437519bcb185f56f46d"
   },
   "liuliang-product-ad": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "678e61853a1e50470ef8dad4e83e708e65b1bc47307cd16bcb2ce7f9ba13ba79",
-    "SKILL.md": "c88d89b91fbdf24966f5c03401a92ade03015c64fbd0bf4f335cccbb38bc49b8",
+    "README.md": "5e4dc3c60e8d42df80c5c0a20d98b51d2c37cb6b3c5a1b85a0e4b3c15c0d06a3",
+    "SKILL.md": "962642643d18099fedf8e8c1e9473f2a0f494bcb63593f68d1e6bb4b6af8c26b",
     "agents/openai.yaml": "63f8d6dfb7cba1d7b81b2cd2c7d7bca477cc39eb351243ffc8a13ea35b74b0e3",
     "references/craft.md": "ba45c1efee6749dc4962a668f3fcc439719efd204561d8e729bc63d7165f9290",
     "references/packshot.md": "b01522f4372b18cab5ac844ee91b63367fcbe9e418acb45b1efb9aa9496e95a7",
     "references/sound.md": "e61e240577721aad65964b5847294b6ebc8cf2ea93ee5173a10e9f6086e1b9f6",
-    "references/workflow.md": "735373ea26e542c62ffb2fda7377aa10281f1f91552c309997a0cd07df14dda6",
+    "references/workflow.md": "da4f2b1d156f195c94ce65548dc73e947d8693fdf6a2d43c69b3760613bb6fed",
     "scripts/check_cut.py": "278567c02550c1b5895da3b19a9512c4ff28314ba405029dd077c891f2b5913d",
-    "scripts/director.mjs": "627132c92ce9190186519526300c9af85e09162067c790f90e2ee34982ba7668",
+    "scripts/director.mjs": "72a4d1ec56498739b64e4046cbd8811b1c98e200016a9a9c11c694782587d8f9",
     "scripts/finish.py": "c891f8d370cc901c3cbfaa8390b1ae2b199105b2ef7f2adbb52f496ac6ddd829",
     "scripts/packshot.cpp": "d7f40be6191dd11df4f21941a59fb13b708af81704e38f60f7075151d8c6d664",
     "scripts/packshot.py": "20f6527e2322174f9a21befeac3df11acbaa0924d938bce5d0edece4797130dc",
@@ -80,7 +80,7 @@
     "SKILL.md": "435432e4d95d760b2409ee53c7c7e3caa792f2dc4231623e3fb144996c166583",
     "agents/openai.yaml": "97c7476bae50c26ddbfd79dbdecda847d6a7839c59154c5e6913b423a92655b3",
     "references/inputs.md": "4a9c7bfb723cb7c02ff3d573da709b1ede40b6e575e135ca6eb715a292961ca4",
-    "references/production.md": "89fe77a1705f49b6d28ffdd62893dbd047efdc60004771d58e91c7d14e05f2ee",
+    "references/production.md": "cb2bd76d2cab7b1e868f57ea81fa0af4c0a4214cd9d2dc632fe06fe9717a05c3",
     "scripts/engine.cjs": "0547c5308e15f7b6445b446ed8a440eefdfbc2c10cbdcc95a2cbba25e33e4145",
     "scripts/run.cjs": "930fcd5b9c32e7a92d6f84c701f6c08cddb3286e4ac55fca0569d00134b37d0a"
   },

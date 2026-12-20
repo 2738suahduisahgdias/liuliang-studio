@@ -439,7 +439,7 @@ const cleanReview=(()=>{
   '<section class="clCompare"><div class="clToolbar"><b>片段核对</b><span><i></i>'+(ver?'画面相似':'整片一致')+'</span><span><i></i>待核对</span>'+btn('暂停两侧','cleanStop','','line')+'</div>'+
   timeline(0)+timeline(1)+'<p>拖动时间线定位，选中有色片段可联动两侧。B 默认静音。</p>'+
   '<div class="clClips">'+spans.map((s,i)=>'<button data-do="cleanSpan:'+i+'">'+icon('play')+'<b>'+(ver?'片段 '+(i+1):'整片')+'</b><span>A　'+fmt(s[0])+' – '+fmt(s[0]+s[2])+'</span><span>B　'+fmt(s[1])+' – '+fmt(s[1]+s[2])+'</span><small>'+fmt(s[2])+'</small></button>').join('')+'</div></section>'+
-  (!ver?'<details class="clHash"><summary>查看 SHA-256 校验值</summary>'+esc(g.hash)+'</details>':'')+'<p class="clFoot">标记只保存在本浏览器。引用提示基于当前镜寻记录，外部工程需另外核对。</p>'
+  (!ver?'<details class="clHash"><summary>查看 SHA-256 校验值</summary>'+esc(g.hash)+'</details>':'')+'<p class="clFoot">标记只保存在本浏览器。引用提示基于当前镜寻素材库的记录，外部工程需另外核对。</p>'
   batch.copies()
   both.forEach((v,i)=>{
    const a=find(v),el=player(i),track=$('#cleanTrack'+i),mark=$('#cleanMark'+i)

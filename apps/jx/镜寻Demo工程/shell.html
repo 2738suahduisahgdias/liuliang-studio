@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN" data-ll-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f6f9"><title>镜寻 2.1 · 镜头工作台</title><link rel="icon" href="data:,"><style>/*CSS*/
+<meta name="theme-color" content="#f4f6f9"><title>刘量 · 镜寻素材库 2.1</title><link rel="icon" href="data:,"><style>/*CSS*/
 /* 刘量 Studio · 工作台设计系统 */
 html:root {
   --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
@@ -48,7 +48,7 @@ html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar
 @media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
 @media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
 
-/* 刘量 Studio · 镜寻。置于 cleanup.css 及旧主题之后。
+/* 刘量 Studio · 镜寻素材库。置于 cleanup.css 及旧主题之后。
    播放器、缩略图、关系图画布及封面颜色独立。仅调整周围面板和交互控件。 */
 html[data-ll-theme] {
   --ink: var(--ll-ink);
@@ -285,7 +285,9 @@ html[data-ll-theme] .vxGraphBar .aiModes button.on:hover {
   background:var(--ll-action-hover);border-color:var(--ll-action-hover);color:var(--ll-action-ink)
 }
 html[data-ll-theme] #nav .brand svg {color:var(--ll-mark)}
-html[data-ll-theme] #nav .brand {color:var(--ll-ink);letter-spacing:-.4px}
+html[data-ll-theme] #nav .brand {color:var(--ll-ink);letter-spacing:-.4px;font-size:18px;display:grid;grid-template-columns:auto 1fr;gap:3px 9px;align-content:center;white-space:nowrap}
+#nav .brand svg {grid-row:span 2}
+#nav .brand span {justify-self:start}
 html[data-ll-theme] .tile {border-radius:var(--ll-radius); border:1px solid var(--ll-border);background:var(--ll-surface);box-shadow:0 3px 12px #241a1104}
 html[data-ll-theme] .tile:hover {border-color:var(--ll-action); box-shadow:var(--ll-shadow)}
 html[data-ll-theme] .tile .aiPill {border-radius:999px;color:var(--ll-brand);background:var(--ll-soft)}
@@ -304,7 +306,7 @@ html[data-ll-theme] #nav .brand svg>path[fill] {fill:var(--ll-action-ink)}
 <script>
 ;(function createBar(){
   'use strict'
-  const config = {"id": "jx", "name": "镜寻", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "映序", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻", "http://127.0.0.1:17864/"], ["tw", "图文", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["red", "雷达 · 免费版", "http://127.0.0.1:8795/"], ["cutskills", "剪辑技能库", "http://127.0.0.1:17867/"]]}
+  const config = {"id": "jx", "name": "镜寻素材库", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "导演与动效素材库", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻素材库", "http://127.0.0.1:17864/"], ["tw", "图文运营台", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["red", "获客雷达免费版", "http://127.0.0.1:8795/"], ["cutskills", "剪辑技能库", "http://127.0.0.1:17867/"]]}
   const doc=document,root=doc.documentElement
   const app=config?.id||root.dataset.llApp||({'8765':'yx','17865':'hub','17638':'tw','17864':'jx','8794':'brand','8793':'pro','8795':'red'})[location.port]||'hub'
   if(root.hasAttribute('data-ll-installed'))return
@@ -432,7 +434,7 @@ html[data-ll-theme] #nav .brand svg>path[fill] {fill:var(--ll-action-ink)}
     const opener=ui.querySelector('button.product')
     if(opener){
       picker.innerHTML=(links.length?'<small>切换工作台</small>':'')+links.map(([id,title,href])=>`<a href="${href}" referrerpolicy="no-referrer" class="jump" ${id===app?'aria-current="page"':''}>${title}${icon(id===app?'M5 13l4 4L19 7':'M5 12h14m-5-5 5 5-5 5')}</a>`).join('')
-      picker.innerHTML+='<small>刘量 Studio</small>'+[['tools','产品与演示'],['skills','AI 技能库'],['open','开源社区'],['custom','定制服务']].map(([id,title])=>`<a class="jump" href="https://llmseeding.cn/studio/${id}/" target="_blank" rel="noopener noreferrer">${title}${icon('M5 19 19 5M6 5h13v13')}</a>`).join('')
+      picker.innerHTML+='<small>刘量 Studio</small>'+[['tools','工作台'],['skills','内容创作技能库'],['open','开源下载'],['custom','联系定制']].map(([id,title])=>`<a class="jump" href="https://llmseeding.cn/studio/${id}/" target="_blank" rel="noopener noreferrer">${title}${icon('M5 19 19 5M6 5h13v13')}</a>`).join('')
       ui.append(picker)
       const items=Array.from(picker.querySelectorAll('a'))
       function expand(open,focus=false){
@@ -466,7 +468,7 @@ html[data-ll-theme] #nav .brand svg>path[fill] {fill:var(--ll-action-ink)}
 
 </script>
 </head>
-<body><button type="button" id="jumpMain">跳到主内容</button><aside id="nav"><div class="brand">LOGO_HERE 镜寻 <span>2.1 本机版</span></div><div id="links"></div></aside><div id="shade" data-do="menu"></div><div class="workspace"><header id="head"></header><main tabindex="-1"></main></div>
+<body><button type="button" id="jumpMain">跳到主内容</button><aside id="nav"><div class="brand">LOGO_HERE 镜寻素材库 <span>2.1 本机版</span></div><div id="links"></div></aside><div id="shade" data-do="menu"></div><div class="workspace"><header id="head"></header><main tabindex="-1"></main></div>
 <dialog aria-labelledby="modalTitle" id="modal"></dialog><div id="hint" hidden role="status"></div>
 <input hidden id="files" type="file" multiple accept="video/*,image/*,audio/*"><input hidden id="image" type="file" accept="image/png,image/jpeg,image/webp">
 <script>const DATA=/*DATA*/;

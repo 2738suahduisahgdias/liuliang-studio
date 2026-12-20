@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 APP = ROOT / '镜寻Demo工程'
 os.umask(0o077)
 os.chdir(ROOT)
-parser = argparse.ArgumentParser(description='镜寻 2.1 本机版')
+parser = argparse.ArgumentParser(description='刘量 · 镜寻素材库 2.1 本机版')
 parser.add_argument('--videos', type=Path, help='素材目录，默认本应用下的视频文件夹')
 args = parser.parse_args()
 if sys.platform != 'darwin':

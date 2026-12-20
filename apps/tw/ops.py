@@ -75,7 +75,7 @@ def render_pack(pack,old,work):
     res=subprocess.run(['node',str(ROOT/'tools/render.cjs'),str(source),str(work)],timeout=150,capture_output=True,text=True)
     source.unlink()
     if res.returncode:
-        if 'Cannot find module' in res.stderr:raise ValueError('缺少 sharp，请在图文目录运行 npm install')
+        if 'Cannot find module' in res.stderr:raise ValueError('缺少 sharp，请在 apps/tw 目录运行 npm install')
         message=next((s for s in res.stderr.splitlines() if s.startswith('Error:')), '请检查排版依赖')
         raise ValueError('排版未完成，请检查图中文字长度。'+message[:140])
 def render_version(pack,old=None):
@@ -118,11 +118,11 @@ def bundle(d,only='all',version=None):
     d=day(d)
     if version is None:version=fingerprint(editor(d))  # Legacy links and local CLI.
     if not re.fullmatch(r'[0-9a-f]{16}',version):
-        raise ValueError('稿件版本无效，请刷新图文工坊')
+        raise ValueError('稿件版本无效，请刷新图文运营台')
     dest=OUT/d/version
     pack=read(dest/'原稿.json')
     if not pack or pack.get('date')!=d or fingerprint(pack)!=version:
-        raise ValueError('此预览版本已不可用，请刷新图文工坊后重新核对')
+        raise ValueError('此预览版本已不可用，请刷新图文运营台后重新核对')
     groups={'news':['wx.png','公众号.txt','公众号.html'],
             'xhs':['小红书.txt']+[f'{i+1:02}.png' for i in range(len(pack['xhs']['cards']))]}
     if pack.get('wxpic'):

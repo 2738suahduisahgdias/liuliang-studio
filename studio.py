@@ -25,14 +25,14 @@ NONCE = secrets.token_hex(24)
 REPO = 'https://github.com/2738suahduisahgdias/liuliang-studio'
 # 名称、固定端口、工作路径、识别路径、识别值、可随本仓库启动的命令
 APPS = {
-    'jx': ('镜寻', 17864, '/', '/health', ('app', 'jxDemo'), ('start.py',)),
-    'yx': ('映序', 8765, '/library/director', '/library/director', ('刘量导演与动效素材库', '刘量 · 映序'), ('start.py',)),
-    'edit': ('剪辑室', 8867, '/', '/', ('刘量剪辑工作室', '刘量 · 剪辑室'), ('start.py',)),
-    'tw': ('图文', 17638, '/', '/health', ('service', 'tuwen-local-01'), ('server.py',)),
-    'brand': ('品牌洞察', 8794, '/research', '/research', ('品牌雷达', '刘量 · 品牌洞察'), ('app.py','--port','8794')),
-    'pro': ('雷达专业版', 8793, '/', '/', ('刘量AI获客雷达','刘量 · 雷达'), ()),
-    'red': ('雷达免费版', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ()),
-    'cutskills': ('Skills', 17867, '/', '/health', ('app','liuliang-cut-skills'), ('start.py',)),
+    'jx': ('刘量 · 镜寻素材库', 17864, '/', '/health', ('app', 'jxDemo'), ('start.py',)),
+    'yx': ('刘量 · 导演与动效素材库', 8765, '/library/director', '/library/director', ('刘量 · 导演与动效素材库', '刘量导演与动效素材库', '刘量 · 映序'), ('start.py',)),
+    'edit': ('刘量 · 剪辑室', 8867, '/', '/', ('刘量剪辑工作室', '刘量 · 剪辑室'), ('start.py',)),
+    'tw': ('刘量 · 图文运营台', 17638, '/', '/health', ('service', 'tuwen-local-01'), ('server.py',)),
+    'brand': ('刘量 · 品牌洞察', 8794, '/research', '/research', ('品牌雷达', '刘量 · 品牌洞察'), ('app.py','--port','8794')),
+    'pro': ('刘量 · 获客雷达专业版', 8793, '/', '/', ('刘量 · 获客雷达专业版', '刘量AI获客雷达', '刘量 · 雷达'), ()),
+    'red': ('刘量 · 获客雷达免费版', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ()),
+    'cutskills': ('刘量 · 剪辑技能库', 17867, '/', '/health', ('app','liuliang-cut-skills'), ('start.py',)),
 }
 LOCK = threading.Lock()
 STARTED = {}
@@ -93,11 +93,11 @@ def start(key):
 
 def page(key):
     status = check(key) if key else None
-    title = '刘量 · '+APPS[key][0] if key else '刘量 Studio'
+    title = APPS[key][0] if key else '刘量 Studio'
     if not key:
-        body = '<p>选择一个工作台，查看是否已启动。</p>' + ''.join(
+        body = '<p>选择工作台查看运行状态。获客雷达免费版需单独安装，专业版仅供已安装的用户连接。</p>' + ''.join(
             f'<a href="/app/{k}">{v[0]}</a>' for k,v in APPS.items())
-        body += '<p>采集器在浏览器扩展菜单使用。技能安装后请在对应 AI 客户端调用。</p>'
+        body += '<p>刘量 · 账号数据采集器在浏览器扩展菜单使用。技能安装后请在对应 AI 客户端调用。</p>'
     else:
         info = REMOTE + '/studio/desk/'+key+'/'
         if status == 'running':
@@ -105,7 +105,7 @@ def page(key):
         elif status=='ready':
             running = key in STARTED and STARTED[key].poll() is None
             body = ('<p>正在启动，请查看本机终端输出。</p>' if running else
-                    f'<p>已找到本地源码。请先按对应说明安装所需依赖，再确认启动。</p><form method="post" action="/start/{key}"><input type="hidden" name="confirm" value="{NONCE}"><button>在本机启动{APPS[key][0]}</button></form>')
+                    f'<p>已找到本地源码。请先按对应说明安装所需依赖，再确认启动。</p><form method="post" action="/start/{key}"><input type="hidden" name="confirm" value="{NONCE}"><button>在本机启动 {APPS[key][0]}</button></form>')
         elif status=='busy':
             body = '<p>没有确认该端口上的应用身份。请检查是否有其他服务占用端口。</p>'
         else:

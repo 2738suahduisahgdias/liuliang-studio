@@ -285,7 +285,7 @@ export function normalizeEngineering(entry: Record<string, unknown>): LibraryIte
       licenseNote: typeof entry.licenseNote === "string" ? entry.licenseNote : undefined,
       commercial,
       zone: String(entry.zone),
-      boundary: "官方内容：.motion 工程与预览。映序不执行第三方代码；下载后核对包内许可。",
+      boundary: "官方内容：.motion 工程与预览。本素材库不执行第三方代码；下载后核对包内许可。",
     },
     status: "confirmed",
   };

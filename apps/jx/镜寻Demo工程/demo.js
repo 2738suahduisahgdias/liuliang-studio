@@ -151,7 +151,7 @@ function playURL(a,compat){
 function startVideo(compat=false,fallback=false,resume=null){
  const a=sel,st=$('#stage')
  if(offline(a))return flash('原片离线，请检查硬盘')
- if(!a.local&&!live){return popup('在本机播放',banner('双击同级的「启动镜寻Demo.command」后，从本机服务访问完整播放和 AI 搜索。离线文件可浏览原帧、选片及导出。')+btn('返回','close','','primary'))}
+ if(!a.local&&!live){return popup('在本机播放',banner('在 apps/jx 目录运行 python3 -B start.py 后，从本机服务访问完整播放和 AI 搜索。离线文件可浏览原帧、选片及导出。')+btn('返回','close','','primary'))}
  const seekTo=resume??range[0],url=compat&&resume!==null?'/compat?id='+a.v+'&t='+seekTo:playURL(a,compat),pre=st.querySelector('video[hidden]')
  const reuse=pre&&pre.getAttribute('src')===url&&!pre.error
  const v=reuse?pre:document.createElement(a.audio?'audio':'video')
@@ -243,7 +243,7 @@ function lab(id){
  (act?btn('打开功能',act,'right','primary'):banner('未接入此能力，当前没有可执行的操作。'))+btn('记录反馈','feedback:'+id,'note','line')+btn('下一项','lab:'+req[(req.indexOf(r)+1)%req.length][0],'right','plain'))
 }
 function note(){
- draw(stepTitle('研发记录','镜寻 2.1 · 本机运行记录与人工验收。',btn('新增反馈','feedback:整体','plus','line')+btn('导出记录','outlog','down','primary'))+
+ draw(stepTitle('研发记录','刘量 · 镜寻素材库 2.1 · 本机运行记录与人工验收。',btn('新增反馈','feedback:整体','plus','line')+btn('导出记录','outlog','down','primary'))+
  block('2026.12.13　D07　自动入库与视频清理','硬盘接入、新增视频和文件夹变化自动检测，按时间对比历史版本。',btn('视频清理','go:cleanup','cleanup','line')+btn('入库规则','aiRules','folder','line'))+
  block('2026.12.13　D06　内容图谱与入库规则','人物归组、场景和事件、自动目录、标签核对、代理预览和重复文件对比。',btn('打开图谱','go:graph','graph','line')+btn('入库规则','aiRules','folder','line'))+
  block('2026.12.13　D05　本机视频与知识图谱','硬盘编目、个人说明、跨目录关系与五模块实测。',btn('打开图谱','go:graph','graph','line')+btn('完成度','vxReport','list','line'))+
@@ -267,7 +267,7 @@ function rightsForm(a){
  popup('核对来源与使用范围',block(S.project,a.file)+field('当前项目使用状态','<select id="rr">'+opts(['待核实','仅参考','已确认可用','受限'],old.status)+'</select>')+field('适用平台、授权凭据或确认备注','<textarea id="basis">'+esc(old.basis)+'</textarea>')+field('有效期至，可留空',input('until','',old.until,'date'))+banner('这里只记录你的判断，切换项目后需独立确认。')+btn('保存','saveright','','primary'))
 }
 async function similar(id,file){
- if(!live&&!id)return flash('上传图片检索需要启动镜寻本机服务')
+ if(!live&&!id)return flash('上传图片检索需要启动镜寻素材库本机服务')
  go('all');query='相似画面';notice='正在检索…';library();const seq=++pending
  try{
  if(!live)throw Error()
@@ -458,19 +458,19 @@ function handle(action){
  case 'sysStatus':return systemStatus()
  case 'retryJobs':return opRequest('retry').then(s=>flash('已重新排队 '+s.count+' 条')).catch(()=>flash('重试失败，请检查服务'))
  case 'chooseAnalysis':if(a){close();return handle('detail:分析')}go('all');return flash('选择视频，再打开「分析」')
- case 'linksOut':return download('镜寻-书签.json',JSON.stringify(S.links,null,2),'application/json')
+ case 'linksOut':return download('刘量 · 镜寻素材库-书签.json',JSON.stringify(S.links,null,2),'application/json')
  case 'cliHelp':return popup('本地命令行检索',block('只读搜索','在工程目录用 python3.12 jx.py "关键词" 查询，返回 JSON 视频编号、时间点和文字证据。'))
- case 'captureHelp':return popup('浏览器收藏',block('Chrome 或 Edge','在扩展管理页开启开发者模式，加载安装包内的 extension 目录。点击扩展图标后在镜寻中核对并保存。'))
+ case 'captureHelp':return popup('浏览器收藏',block('Chrome 或 Edge','在扩展管理页开启开发者模式，加载安装包内的 extension 目录。点击扩展图标后在镜寻素材库中核对并保存。'))
  case 'feedback':return popup('评审反馈 · '+x,field('类型','<select id="kind">'+opts(['改进建议','交互问题','数据问题','范围调整'])+'</select>')+field('具体内容','<textarea id="fb" placeholder="记录看到的现象、期望和复现步骤"></textarea>')+btn('写入研发记录','writefb:'+x,'note','primary'))
  case 'writefb':{let text=$('#fb').value.trim();if(!text){dialog.showModal();return flash('请输入反馈内容')}S.feedback.unshift({kind:$('#kind').value,text,id:x,time:new Date().toLocaleString('zh-CN')});save('评审反馈 '+x);return go('note')}
  case 'resolve':S.feedback[i].done=!S.feedback[i].done;save('反馈状态变更');return note()
  case 'review':return popup('登记人工评审 · '+x,banner('这里只登记评审者判断。正式验收需附实测证据。')+['待验收','需修复','已复核'].map(s=>btn(s,'teststatus:'+x+'|'+s,'','line')).join(' '))
  case 'teststatus':{let [id,s]=x.split('|');S.review[id]=s;save(id+' '+s);close();return note()}
  case 'resetfilter':rdSearch=flagFilter=rdFilter='';return settings()
- case 'backup':return download('镜寻-本机记录.json',JSON.stringify(S,null,2),'application/json')
+ case 'backup':return download('刘量 · 镜寻素材库-本机记录.json',JSON.stringify(S,null,2),'application/json')
  case 'restore':return restoreRecords()
- case 'outlog':return download('镜寻-评审记录.md',['# 镜寻 2.1 评审记录','## 评审反馈',...S.feedback.map(f=>'- '+[f.time,f.id,f.kind,f.text,f.done?'已处理':'待处理'].join('　')),'## 验收计划',...tests.map(t=>'- '+t[0]+' '+t[2]+'　'+(S.review[t[0]]||'待验收')),'## 本机操作',...S.log.map(l=>'- '+l.join('　'))].join('\n'))
- case 'notesout':return download('镜寻-片段笔记.md',S.notes.map(m=>'- '+stamp(getByKey(m.key))+'　'+m.text).join('\n'))
+ case 'outlog':return download('刘量 · 镜寻素材库-评审记录.md',['# 刘量 · 镜寻素材库 2.1 评审记录','## 评审反馈',...S.feedback.map(f=>'- '+[f.time,f.id,f.kind,f.text,f.done?'已处理':'待处理'].join('　')),'## 验收计划',...tests.map(t=>'- '+t[0]+' '+t[2]+'　'+(S.review[t[0]]||'待验收')),'## 本机操作',...S.log.map(l=>'- '+l.join('　'))].join('\n'))
+ case 'notesout':return download('刘量 · 镜寻素材库-片段笔记.md',S.notes.map(m=>'- '+stamp(getByKey(m.key))+'　'+m.text).join('\n'))
  case 'close':return close()
  }
 }

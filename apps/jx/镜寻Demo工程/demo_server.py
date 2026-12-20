@@ -164,7 +164,7 @@ if __name__=='__main__':
     subprocess.run(['open',URL]);sys.exit(0)
   except Exception:pass
  srv=LocalServer(('127.0.0.1',PORT),Demo)
- print('镜寻 2.1 本机版',URL,'按 Control + C 退出',flush=True)
+ print('刘量 · 镜寻素材库 2.1 本机版',URL,'按 Control + C 退出',flush=True)
  if '--open' in sys.argv:subprocess.Popen(['open',URL])
  ca.launch()
  threading.Thread(target=lib.page,daemon=True).start()

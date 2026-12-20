@@ -8,6 +8,6 @@
 
 ## 预演与检查
 
-需要 Python 3.10 以上、FFmpeg 和 ffprobe。运行 `python3 scripts/shot.py --help` 查看预演入口。运行 `python3 scripts/check_cut.py 成片.mp4 --require-audio` 检查音轨和解码。可选的映序检索使用 `YINGXU_ROOT` 或 `--root` 指向自备的映序 webapp 目录，默认查看当前目录及其 webapp 子目录。未附素材库。
+需要 Python 3.10 以上、FFmpeg 和 ffprobe。运行 `python3 scripts/shot.py --help` 查看预演入口。运行 `python3 scripts/check_cut.py 成片.mp4 --require-audio` 检查音轨和解码。如需检索「刘量 · 导演与动效素材库」，用 `YINGXU_ROOT` 或 `--root` 指向自备的 `webapp` 目录。默认查看当前目录及其 `webapp` 子目录。未附素材库。
 
 本目录采用 [MIT 许可证](LICENSE)。不含用户素材或账号数据。第三方工具及其输出的使用条件请另行核对。

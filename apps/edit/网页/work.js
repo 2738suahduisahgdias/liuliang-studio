@@ -129,7 +129,7 @@ function lines(){
 }
 $('#saveBoard').onclick=()=>{
  const bytes=new Blob([lines()],{type:'text/plain;charset=UTF-8'}),a=document.createElement('a');
- a.href=URL.createObjectURL(bytes);a.download='刘量剪辑工作室-分镜表.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ a.href=URL.createObjectURL(bytes);a.download='刘量 · 剪辑室-分镜表.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 function edit(withPlan){
  const i=+role.value,brief=source.value.trim(),opts={brief:withPlan?brief+'\n\n'+lines():brief};

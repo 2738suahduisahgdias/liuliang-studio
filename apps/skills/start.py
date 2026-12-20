@@ -70,7 +70,7 @@ if __name__=='__main__':
     args=p.parse_args()
     with ThreadingHTTPServer((HOST,PORT),Handler) as server:
         url=f'http://{HOST}:{PORT}/'
-        print('刘量 · Skills  '+url,flush=True)
+        print('刘量 · 剪辑技能库  '+url,flush=True)
         if args.open:webbrowser.open(url)
         try:server.serve_forever()
         except KeyboardInterrupt:pass

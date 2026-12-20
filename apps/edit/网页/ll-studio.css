@@ -46,7 +46,7 @@ html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar
 @media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
 @media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
 
-/* 刘量剪辑工作室。主题只作用于界面，保留影片、画布与导出用的色值。 */
+/* 刘量 · 剪辑室。主题只作用于界面，保留影片、画布与导出用的色值。 */
 html[data-ll-theme] {
   --edit-nav-h: var(--ll-nav);
   scroll-padding-top: calc(var(--ll-bar-h) + var(--edit-nav-h) + 12px);

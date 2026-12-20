@@ -9,7 +9,7 @@ async function call(action,data={},raw=false){
  const res=await fetch(base+'/api/'+action,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',headers:{'Content-Type':raw?'application/octet-stream':'application/json','X-LL-Session':token||'open'},body:raw?data:JSON.stringify(data)});
  const o=await res.json();if(!res.ok)throw Error(o.error||'本机请求未完成。');return o
 }
-const labels=['原片导入','映序选材','口播净剪','电影制作','独立审片','导出成片'];
+const labels=['原片导入','动效选材','口播净剪','电影制作','独立审片','导出成片'];
 const states={queued:'排队中',running:'制作中',held:'需要复核',cancelled:'已取消',done:'已出片'};
 function refreshButton(){$('start').disabled=busy||!file||!details?.skills.every(Boolean);put('start',busy?'已有任务运行中':'按选段制作口播')}
 function mode(){put('chosen',chosen?.name||'图文推入');refreshButton()}
@@ -129,7 +129,7 @@ function showRef(r){
 }
 $('exit').onclick=()=>pop.close();pop.onclose=()=>{$('demo').pause();$('demo').removeAttribute('src')};
 async function search(term,p=0){
- const id=++searchID;put('count','正在读取本机映序…');let data=await call('search',{query:term,page:p});if(searchID!==id)return;
+ const id=++searchID;put('count','正在读取本机的导演与动效素材库…');let data=await call('search',{query:term,page:p});if(searchID!==id)return;
  page=p;query=term;
  put('count',`共 ${data.total} 条　·　${data.previews} 条有本地预览　·　匹配 ${data.matches} 条${data.missing?' · 部分索引离线':''}`);
  const list=$('matches');list.replaceChildren();

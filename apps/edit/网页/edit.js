@@ -64,7 +64,7 @@ function openEditor(role,preset,options={}){
  ${role===3?extras[role]:''}
  <div class="pair"><label>画幅<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
  <label>画面适配<select id="fit"><option>完整显示</option><option>铺满裁切</option></select></label></div>
- <label>剪法<select id="style"><option value="none">原画直切</option><option value="fx58">映序 58 · 放映机漏光</option><option value="fx59">映序 59 · 撕纸显色</option><option value="fx60">映序 60 · 动态拍立得</option><option value="brand">品牌色条</option></select></label>
+ <label>剪法<select id="style"><option value="none">原画直切</option><option value="fx58">动效 58 · 放映机漏光</option><option value="fx59">动效 59 · 撕纸显色</option><option value="fx60">动效 60 · 动态拍立得</option><option value="brand">品牌色条</option></select></label>
  <details id="handoff" ${role===0||options.brief?'open':''}><summary>剪辑交接单</summary>
  <label>制作要求<textarea id="brief" rows="2" placeholder="哪些镜头需要动效，哪些必须保留？"></textarea></label>
  <label class="check"><input type="checkbox" id="refs" checked>附上 ${saved.size} 个收藏的动效参考</label>

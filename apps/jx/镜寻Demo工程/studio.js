@@ -105,7 +105,7 @@ function handoff(){
   lines.push(String(i+1).padStart(3,'0')+'  AX       '+(a.audio?'A':'V')+'     C        '+[start,end,cursor,cursor+count].map(tc).join(' '),'* FROM CLIP NAME: '+name,'* SOURCE FILE: '+(path+'/'+name).replace(/[\r\n]/g,' '),'')
   cursor+=count
  }
- download('镜寻-25fps.edl',lines.join('\r\n'))
+ download('刘量 · 镜寻素材库-25fps.edl',lines.join('\r\n'))
 }
 async function systemStatus(){
  try{

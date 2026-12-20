@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""只读搜索映序本地动效索引。例：python3 yingxu.py 口播 --limit 3 --json"""
+"""在「刘量 · 导演与动效素材库」中只读检索本地索引。可运行 python3 yingxu.py 口播 --limit 3 --json"""
 import argparse
 import os
 import html
@@ -29,7 +29,7 @@ def asset(root, url):
 def card(root, lib, row):
     name = html.unescape(row["name"])
     url = row.get("sourceUrl")
-    # 与映序 src/pages/videoEffects.ts 中的来源、帧率和预览路径一致。
+    # 来源、帧率和预览路径与素材库的 src/pages/videoEffects.ts 一致。
     if lib == "travel":
         code = row["code"]
         key = "travel-film-" + code
@@ -94,7 +94,7 @@ def search(root, terms, library=None, limit=8):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("keywords", nargs="*", help="多个关键词同时匹配，留空查全部")
-    parser.add_argument("--root", type=Path, default=DEFAULT, help="映序 webapp 目录")
+    parser.add_argument("--root", type=Path, default=DEFAULT, help="导演与动效素材库的 webapp 目录")
     parser.add_argument("--library", choices=INDEX)
     parser.add_argument("--limit", "-n", type=int, default=8, help="最多列出几条，0 仅统计")
     parser.add_argument("--json", action="store_true")
