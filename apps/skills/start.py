@@ -22,6 +22,10 @@ def read(key, name):
         raise ValueError('本地文件已更改，请使用原始版本或在检查后重建清单')
     return data
 INDEX=json.loads((BASE/'manifest.json').read_text())
+GATE_FILES=('ll_av_gate.py','ll_av_reader.py','ll_av_six.py','ll_rules28.py')
+def require_gate_manifest(key):
+    if any('scripts/'+name not in INDEX.get(key,{}) for name in GATE_FILES):
+        raise ValueError('清单缺少视听验收依赖，请核实本机安装包')
 def get(path):
     static={'/':('index.html','text/html'),'/cuts.js':('cuts.js','text/javascript'),'/cuts.css':('cuts.css','text/css'),
             '/ll-studio.css':('ll-studio.css','text/css'),'/ll-studio.js':('ll-studio.js','text/javascript')}
@@ -36,6 +40,7 @@ def get(path):
         if path=='/source/'+key:
             return read(key,'SKILL.md'),'text/plain',None
         if path=='/download/'+key:
+            require_gate_manifest(key)
             b=BytesIO()
             with ZipFile(b,'w',compression=ZIP_DEFLATED) as z:
                 for name in sorted(INDEX[key]):
@@ -80,12 +85,12 @@ def review(args):
         raise ValueError('来源工具名无效')
     key='liuliang-video-direction'
     scripts=SKILLS/key/'scripts'
-    for name in ('ll_av_gate.py','ll_av_reader.py','ll_av_six.py'):
+    require_gate_manifest(key)
+    for name in GATE_FILES:
         src=scripts/name
         if src.resolve()!=src or not src.is_file():
             raise ValueError('缺少仓库内的视听核验组件，请保留完整目录')
-        if 'scripts/'+name in INDEX.get(key,{}):
-            read(key,'scripts/'+name)
+        read(key,'scripts/'+name)
     spec=spec_from_file_location('_studio_review',scripts/'ll_av_gate.py')
     av=module_from_spec(spec)
     spec.loader.exec_module(av)

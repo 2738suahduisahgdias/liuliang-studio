@@ -15,6 +15,11 @@ def mock():
  d['分镜'][0].update(文案或意图='模拟',主体动作和结果='模拟',原件实看='模拟',各区域原件ID=['a','b'],各区域指纹=['a1','b2'],各区独立播放=True)
  d['联合视听'][0].update(方法='模拟',所见='模拟',所听或无声核实='模拟',对应判断='模拟',已实看=True,已实听=True,通过=True)
  for x in d['验收'].values():x.update(结论='通过',证据='模拟')
+ d.update({k:'回归测试' for k in '定稿 目标观众 核心卖点 情绪 黄金三秒 视觉风格 选材依据 技术方案'.split()})
+ d['人声'].update(前两句='回归测试',速度=1)
+ d['音乐'].update(曲名版本='模拟曲目',使用区间='零到十秒',情绪变化='模拟变化')
+ rows=[[dict(id=k,sha256=k*64,group='测试') for k in 'ab']]
+ d['分镜'][0].update(原文=d['定稿'],运镜='推进',来源='测试',分排=rows,各区域指纹=[x['sha256'] for x in rows[0]])
  return d
 
 class Regressions(unittest.TestCase):
