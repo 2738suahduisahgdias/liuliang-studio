@@ -61,10 +61,10 @@ def similar(ref,raw):
  exclude=0
  if ref:
   if ref>=500000:exclude,v=lib.local_vector(ref,e.model)
-  elif ref>=4000:
-   im=Image.open(BASE/('voice-'+str([3,20,37,56,76][ref-4000])+'.jpg')).convert('RGB')
-   v=e.model.images([im])[0]
-  else:v=arr[np.where(idx[:,0]==ref)[0][0]]
+  else:
+   matches=np.flatnonzero(idx[:,0]==ref) if len(idx) else []
+   if not len(matches):raise ValueError('画面不存在')
+   v=arr[matches[0]]
  else:
   im=Image.open(io.BytesIO(raw))
   if im.width*im.height>24000000:raise ValueError('请选小于 2400 万像素的图片')
@@ -89,6 +89,7 @@ class Demo(server.Handler):
   if mime=='video/mp4' and getattr(self,'audio_mime',None):mime=self.audio_mime
   super().start(mime,*args,**kwargs)
  def request_handler(self):
+  # Allow a browser to navigate to the dashboard only. All API and media requests keep their same-origin check.
   landing = (self.command == 'GET' and self.path == '/' and
              self.headers.get('Sec-Fetch-Mode') == 'navigate' and
              self.headers.get('Sec-Fetch-Dest') == 'document')
@@ -98,9 +99,16 @@ class Demo(server.Handler):
   args={k:v[0] for k,v in urllib.parse.parse_qs(loc.query).items()}
   i=int(args.get('id',0))
   if loc.path.startswith('/ops/'):return operations.handle(self,URL,loc.path[5:])
+  if loc.path=='/portraits':return ca.portrait_api(self,URL,i,args)
+  if loc.path=='/teach':return ca.teach(self,URL,get,ro)
   if loc.path=='/ai':return self.send(ca.public_state())
   if loc.path=='/ai-edit':return ca.edit(self,URL)
+  if loc.path=='/scan-issues':return self.send(ca.watch.issues())
   if loc.path=='/scan-status':return self.send(ca.watch.status())
+  if loc.path=='/text-shelf':return lib.output_sync.change_text(self,URL)
+  if loc.path=='/video-shelf':return lib.video_shelf.change(self,URL,ca.watch)
+  if loc.path=='/output-pictures':return lib.video_shelf.pictures(self,args)
+  if loc.path=='/folder-rule':return lib.folder_rules.change(self,URL,ca.watch)
   if loc.path=='/sync':return self.send(lib.delta(args))
   if loc.path=='/reveal':
    if self.command!='POST' or self.headers.get('Origin')!=URL or self.headers.get_content_type()!='application/json':return self.send({},code=403)
@@ -131,8 +139,8 @@ class Demo(server.Handler):
    return
   if loc.path in ('/health','/index-status'):
    with lib.connect() as c:state=lib.status(c)
-   return self.send({'app':'jxDemo','videos':len(paths)+state.get('ready',0),'status':state})
-  if loc.path in ('/description','/index-control'):return lib.write(self,i,loc.path,URL)
+   return self.send({'app':'jxDemo','videos':state['base']+state.get('ready',0),'status':state})
+  if loc.path in ('/description','/index-control','/resource-kind','/music-hide'):return lib.write(self,i,loc.path,URL)
   if loc.path=='/history':
    if i>=100000 and not lib.pathinfo(i):return self.send({},code=404)
    with lib.connect() as c:rows=[dict(r) for r in c.execute('select * from history where v=? order by rev desc limit 30',(i,))]
@@ -157,6 +165,7 @@ class Demo(server.Handler):
    q=args.get('q','')[:150]
    r=lib.extend(q,get().query(q),get())
    if q:r['evidence']=operations.evidence(q)
+   r['items']=[x for x in r['items'] if x['vid'] not in lib.folder_rules.legacy()]
    return self.send(r)
   if loc.path=='/similar':
    raw=None
@@ -164,22 +173,32 @@ class Demo(server.Handler):
     n=int(self.headers.get('Content-Length','0'))
     if not 0<n<=8000000 or self.headers.get('Origin')!=URL:return self.send({},code=400)
     raw=self.rfile.read(n)
-   return self.send(similar(i,raw))
+   resp=similar(i,raw)
+   resp['items']=[x for x in resp['items'] if x['vid'] not in lib.folder_rules.legacy()]
+   return self.send(resp)
   if loc.path=='/thumb':
    with ro() as c:r=c.execute('select jpg from thumbs where id=?',(i,)).fetchone()
    if r:return self.send(r[0],'image/jpeg')
   if loc.path=='/audio':
-   if i not in audio:return self.send({},code=404)
-   name,rel,size,mtime,_=audio[i]
-   root=next(d for d in music_roots if d.name==name)
-   p=root/rel
+   track=audio.get(i) or lib.output_sync.recording(i)
+   if not track:return self.send({},code=404)
+   name,rel,size,mtime,_=track
+   if i in audio:
+    root=next((d for d in music_roots if d.name==name),None)
+    if root is None:return self.send({},code=404)
+    p=root/rel
+   else:
+    try:root,p=lib.output_sync.source(rel)
+    except ValueError:return self.send({},code=404)
+   if lib.inventory.app_private(p):return self.send({},code=404)
    mime={'.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4'}.get(p.suffix.lower())
-   if not mime or not p.resolve().is_relative_to(root) or p.is_symlink() or not p.is_file():return self.send({},code=404)
+   if not mime or root.is_symlink() or not p.resolve().is_relative_to(root) or p.is_symlink() or not p.is_file():return self.send({},code=404)
    st=p.stat()
    if st.st_size!=size or str(st.st_mtime_ns)!=mtime:return self.send({},code=409)
    self.audio_mime=mime
    return self.stream(str(p))
   if loc.path=='/media':
+   if str(i) not in paths or lib.inventory.app_private(paths[str(i)][0]):return self.send({},code=404)
    p,proxy,stamp=paths[str(i)]
    if core.stamp(Path(p))!=stamp:raise ValueError('原文件已改变')
    return self.stream(proxy if args.get('proxy')=='1' and proxy and lib.safe(proxy,ca.proxies.get(str(i))) else p)
@@ -192,10 +211,19 @@ if __name__=='__main__':
   except Exception:pass
  subprocess.run([sys.executable,'-B','bundle.py','--preview'],cwd=BASE,check=True)
  launch_example(PORT,BASE,'preview.html',['preview.html', 'media/fx0.mp4', 'media/fx1.mp4', 'media/fx2.mp4', 'media/fx3.mp4', 'media/fx4.mp4', 'media/fx5.mp4', 'media/fx6.mp4', 'media/fx7.mp4'])
- srv=LocalServer(('127.0.0.1',PORT),Demo)
- print('刘量 · 镜寻素材库 2.1 本机版',URL,'按 Control + C 退出',flush=True)
+ if 'JX_LISTEN_FD' in os.environ:
+  import socket
+  sock=socket.socket(fileno=int(os.environ.pop('JX_LISTEN_FD')))
+  sock.set_inheritable(False)
+  srv=LocalServer(('127.0.0.1',PORT),Demo,bind_and_activate=False)
+  srv.socket.close();srv.socket=sock
+ else:srv=LocalServer(('127.0.0.1',PORT),Demo)
+ print('刘量 · 镜寻 AI 视频素材管理与智能选片系统 2.1 本机版',URL,'按 Control + C 退出',flush=True)
  if '--open' in sys.argv:subprocess.Popen(['open',URL])
+ lib.folder_rules.setup()
+ lib.track_arrivals()
  ca.launch()
+ lib.output_sync.start(ca.watch)
  threading.Thread(target=lib.page,daemon=True).start()
  threading.Thread(target=get,daemon=True).start()
  threading.Thread(target=lib.monitor,daemon=True).start()

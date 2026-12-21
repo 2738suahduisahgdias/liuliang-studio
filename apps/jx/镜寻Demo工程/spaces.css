@@ -1,0 +1,16 @@
+#ll-seed:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:5px var(--pad);border-bottom:1px solid var(--ll-border);background:var(--ll-surface);font-size:13px}
+#ll-seed b{margin-right:auto;white-space:nowrap}
+#ll-seed button{font-size:13px;min-height:34px;padding:3px 8px}
+#ll-steps,#ll-settings,.ll-fields{display:grid;gap:16px;min-width:0}
+#ll-steps input,#ll-settings input{min-width:0;max-width:100%}
+#ll-settings .ll-fields>div{display:grid;grid-template-columns:minmax(144px,1fr) minmax(0,3fr);align-items:center;gap:6px}
+#ll-settings .ll-fields label{display:flex;align-items:center;gap:8px}
+#ll-steps .actions,#ll-settings .actions{flex-wrap:wrap}
+#ll-seed .ll-brief{display:none}
+@media(max-width:620px){
+ #ll-seed button span:not(.ll-brief){display:none}
+ #ll-seed .ll-brief{display:inline}
+ #ll-seed:not([hidden]){gap:2px;padding:3px 10px;font-size:12px}
+ #ll-seed button{font-size:12px;min-height:38px;padding:3px 5px}
+ #ll-settings .ll-fields>div{grid-template-columns:1fr}
+}

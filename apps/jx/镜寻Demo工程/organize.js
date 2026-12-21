@@ -5,7 +5,7 @@ const distinct=x=>[...new Set(x.filter(Boolean))]
 const splitWords=s=>distinct((s||'').split(/[,，、\n；;]+/).map(t=>t.trim()))
 const categories={'内容主题':'美食 旅行 音乐 商业 科技 街访 人物访谈','人物':'路人 主持人 男生 女生','场景':'街头 餐厅 办公室 夜市 城市 夜晚','动作':'吃饭 采访 走路 做饭 听歌','情绪':'开心 惊讶 感动 紧张','镜头':'特写 远景 航拍 跟拍 空镜','视觉风格':'电影感 暖色调 复古','创作用途':'黄金开头 开场 转场 结尾 创意参考','内容结构':'提问 反转 悬念 金句 路人互动 歌曲推荐','素材来源':'抖音 小红书 B站 YouTube 自摄','使用状态':'未使用 已使用 待剪辑','授权状态':'待核实 仅参考 已确认可用 受限','自定义':''}
 const hues=['靛蓝','松绿','琥珀','紫藤','玫红','石灰']
-const treeDefaults={'内容素材':'美食 旅行 商业 科技 人物访谈 社会热点','创作参考':'黄金开头 运镜技巧 转场设计 文案创意 叙事结构 爆款案例','剪辑资源':'空镜 表情包 背景音乐 音效 特效 动画','对标账号':'MusicExample 其他博主','项目专题':'贵阳旅行 喜纯阿胶 AI数字员工'}
+const treeDefaults={'内容素材':'美食 旅行 商业 科技 人物访谈 社会热点','创作参考':'黄金开头 运镜技巧 转场设计 文案创意 叙事结构 爆款案例','剪辑资源':'空镜 表情包 背景音乐 音效 特效 动画','对标账号':'音乐参考 其他博主','项目专题':'旅行记录 品牌短片 人物访谈'}
 function orgInit(){
  let folders=[],tags=[]
  for(let [name,children] of Object.entries(treeDefaults)){
@@ -19,15 +19,15 @@ function orgInit(){
   {name:'项目已确认可用',permit:'已确认可用'},{name:'最近收藏的美食',tags:['美食'],days:30},
   {name:'未使用的优质素材',rate:4,use:'未使用'},{name:'待补充来源',extra:'缺少网址或作者',src:'网络'},
   {name:'疑似重复素材',extra:'重复线索'}].map((r,i)=>({...r,id:'r'+i}))
- const entries={v65:{dirs:[],tags:['音乐','街访','路人互动','歌曲推荐','创意参考'],added:Date.now()}}
- entries.v65.dirs=folders.filter(f=>['人物访谈','创作参考','MusicExample'].includes(f.name)).map(f=>f.id)
+ const entries=songs.length?{v65:{dirs:[],tags:['音乐','街访','路人互动','歌曲推荐','创意参考'],added:Date.now()}}:{}
+ if(entries.v65)entries.v65.dirs=folders.filter(f=>['人物访谈','创作参考','音乐参考'].includes(f.name)).map(f=>f.id)
  return {folders,tags,rules,entries,marks:[]}
 }
 const O=S.organizer??=orgInit()
 const oxEntry=id=>O.entries[id]??={dirs:[],tags:[]}
 function linkId(l){if(!l.oid)l.oid='w'+uid();return l.oid}
 S.links.forEach(l=>oxEntry(linkId(l)))
-let orgFilter={},oxScope='net',oq='',picked=new Set(),expanded=new Set(['f0']),showTree=false,orgLimit=20,editIds=[],orgDrag='',orgFacets={},facetsOpen=false
+let orgFilter={},oxScope='all',oq='',picked=new Set(),orgLimit=20,editIds=[],orgDrag='',orgFacets={},orgMatches=[]
 function orgResetFilters(){orgFilter={}}
 const folder=id=>O.folders.find(f=>f.id===id)
 function lineage(id){
@@ -68,8 +68,8 @@ function suggestTags(text){
  return distinct([/美食|小吃|食物|餐桌|吃饭|夜市/.test(text)&&'美食',/街访|采访/.test(text)&&'人物访谈',/街访|街边|街道/.test(text)&&'街头',/耳机|前奏|音乐|歌曲/.test(text)&&'音乐',/吃饭/.test(text)&&'吃饭',/听歌|前奏/.test(text)&&'听歌',/科技|AI/.test(text)&&'科技',/旅行|机场|展馆/.test(text)&&'旅行',/特写/.test(text)&&'特写',/开头/.test(text)&&'黄金开头',/航拍/.test(text)&&'航拍',/夜景|夜晚/.test(text)&&'夜晚',/城市/.test(text)&&'城市',/空镜/.test(text)&&'空镜',/贵阳/.test(text)&&'贵阳旅行'])
 }
 function orgRows(){
- const raw=[find(65),...base.filter(a=>a.v!==65)].filter(Boolean)
- return [...S.links.map((l,i)=>({id:linkId(l),l,i,a:find(l.bound)})),...raw.map(a=>({id:'v'+a.v,a}))].map(r=>{
+ const raw=[videoMap.get(65),...base.filter(a=>a.v!==65)].filter(Boolean)
+ return [...S.links.map((l,i)=>({id:linkId(l),l,i,a:find(l.bound)})).filter(r=>inLibrary(r.l)),...raw.map(a=>({id:'v'+a.v,a}))].map(r=>{
   let {l,a,id}=r,e=O.entries[id]||{tags:[],dirs:[]},title=(l||a).title,src=l?'网络':a.origin,url=(l||a).url,author=(l||a).author,site=platform(url)||(src==='自摄'?'自摄':'未知')
   let used=a&&S.used.some(c=>c.v===a.v), permit=a?rights(a):'待核实'
   let txt=[title,author,site,l?.memo,a?.tags,a?.path,inventory.notes[a?.v]?.body].join(' ')
@@ -111,8 +111,8 @@ function orgPass(a){
  if(!Object.values(orgFilter).some(Boolean))return true
  return orgRows().some(r=>r.a?.v===a.v&&matches(r,orgFilter))
 }
-const option=(v,t,on)=>'<option value="'+esc(v)+'" '+(on?'selected':'')+'>'+esc(t)+'</option>'
-const pickList=(id,caption,values,v)=>'<select id="'+id+'" aria-label="'+esc(caption)+'">'+option('',caption,!v)+values.map(item=>{let [key,label]=Array.isArray(item)?item:[item,item];return option(key,label,String(v)===String(key))}).join('')+'</select>'
+const option=(v,t,on)=>'<jx-item value="'+esc(v)+'" '+(on?'selected':'')+'>'+esc(t)+'</jx-item>'
+const pickList=(id,caption,values,v)=>'<jx-choice id="'+id+'" aria-label="'+esc(caption)+'">'+option('',caption,!v)+values.map(item=>{let [key,label]=Array.isArray(item)?item:[item,item];return option(key,label,String(v)===String(key))}).join('')+'</jx-choice>'
 const dirList=()=>O.folders.map(f=>[f.id,folderPath(f.id)])
 function orgFilters(){
  const rows=orgRows()
@@ -133,20 +133,46 @@ function orgLinkSave(l){
  e.dirs=distinct([...e.dirs,$('#oxLinkDir').value])
 }
 
-const tracks=DATA.audio.map(([v,root,rel,size,,dur])=>{
- const file=rel.split('/').pop(),fmt=file.split('.').pop().toUpperCase(),dir=[root,...rel.split('/').slice(0,-1)].join(' / '),category=fmt==='MID'?'MIDI':root==='口播伴奏'?'口播伴奏':/音效|氛围音|重音/.test(rel)?'音效':'音乐'
- return {v,id:v,root,dir,file,title:file.slice(0,file.lastIndexOf('.')),dur,fmt,category,drive:DATA.musicRoots?.[root]?.match(/^\/Volumes\/([^/]+)/)?.[1]||'Macintosh HD',origin:'音乐',audio:true,size,frames:[[v,0]],t:0}
-})
+if(inventory.outputMusic?.audio){
+ DATA.audio.push(...inventory.outputMusic.audio)
+ Object.assign(DATA.waves??={},inventory.outputMusic.waves)
+}
+function outputAudioTitle(rel,original){
+ if(!/^(?:背景音乐|背景音|原声|原音|配乐|音频|音乐|未命名(?:音频)?|无标题|bgm|audio|sound|music|untitled|track)(?:[ _-]*\d+)?$/i.test(original))return original
+ const {rows,videos,titles}=outCatalog()
+ const dir=outDir(rel),name=dir.split('/').pop()
+ const peers=videos.filter(x=>outDir(x.path)===dir)
+ if(peers.length===1)return titles.get(peers[0].v)||original
+ const docs=rows.filter(x=>x.kind==='文案'&&outDir(x.path)===dir)
+ if(!peers.length&&docs.length===1&&docs[0].title)return docs[0].title
+ const id=rel.match(/\d{16,20}/)?.[0]
+ const same=id&&videos.filter(x=>x.path.includes(id))
+ if(same?.length===1)return titles.get(same[0].v)||original
+ return original
+}
+
+function musicPath(root,rel){
+ const collected=root==='outputs',download=collected&&rel.startsWith('@downloads/')
+ const base=collected?inventory.outputRoots?.[download?'downloads':'outputs']:DATA.musicRoots?.[root]
+ if(!base)return ''
+ return base.replace(/\/$/,'')+'/'+(download?rel.slice('@downloads/'.length):rel)
+}
+function asMusicTrack([v,root,rel,size,stamp,dur]){
+ const file=rel.split('/').pop(),fmt=file.split('.').pop().toUpperCase(),dir=[root,...rel.split('/').slice(0,-1)].join(' / '),category=root==='outputs'?(rel.startsWith('@downloads/')?'网络收集音频':'抖音热门音频'):fmt==='MID'?'MIDI':root==='口播伴奏'?'口播伴奏':/音效|氛围音|重音/.test(rel)?'音效':'音乐'
+ return {added:(root==="outputs"&&inventory.outputAdded?.[rel])||Number(stamp)/1e6||0,v,id:v,root,rel,dir,file,title:root==='outputs'?outputAudioTitle(rel,outStem(file)):outStem(file),dur,fmt,category,drive:musicPath(root,rel).match(/^\/Volumes\/([^/]+)/)?.[1]||'本机',origin:'音乐',audio:true,size,frames:[[v,0]],t:0}
+}
+const tracks=DATA.audio.map(asMusicTrack)
 const trackMap=new Map(tracks.map(a=>[a.v,a]))
 icons.music='M9 17V5l11-2v13M9 9l11-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0M20 16a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0'
 let audioCache
-function musicRows(){return audioCache??=tracks.map(a=>{
+function musicRows(removed=false){return cachedSongs().filter(r=>hiddenSongs.has(r.a.v)===removed)}
+function cachedSongs(){return audioCache??=tracks.map(a=>{
  let id='v'+a.v,e=O.entries[id]||{tags:[],dirs:[]},permit=rights(a),used=S.used.some(c=>c.v===a.v)
  let labels=distinct([...e.tags,a.category,a.fmt].map(canon)),names=distinct([...labels,...marksFor(a.v).flatMap(m=>m.tags)])
- return {id,a,e,src:'音乐',site:a.root,title:a.title,labels,names,permit,used,suggested:[],text:[a.file,a.dir,...withAliases(names),...e.dirs.map(folderPath)].join(' ').toLowerCase()}
+ return {id,a,e,src:'音乐',site:a.root,title:a.title,labels,names,permit,used,suggested:[],text:[a.title,a.file,a.dir,...withAliases(names),...e.dirs.map(folderPath)].join(' ').toLowerCase()}
 })}
 function getRow(id){
- if(id.startsWith('v')&&trackMap.has(+id.slice(1)))return musicRows().find(r=>r.id===id)
+ if(id.startsWith('v')&&trackMap.has(+id.slice(1)))return cachedSongs().find(r=>r.id===id)
  return orgRows().find(r=>r.id===id)
 }
 let musicQuery='',musicDir='',musicType='',musicFmt='',musicNow=0,musicLimit=50,onlyFav=false
@@ -161,21 +187,21 @@ function orgDetail(a,t){
 function orgMarks(a){
  return marksFor(a.v).map(m=>block(m.tags.join(' · '),timecode(m.start)+' – '+timecode(m.end),btn('定位','oxSeek:'+m.id,'play','text')+btn('编辑','oxMarkEdit:'+m.id,'','text'))).join('')
 }
-function orgTree(rows){
+function orgTree(rows,standalone=false){
  function node(id,name,ic,depth=0){
-  let count=rows.filter(r=>inMode(r,id)).length,branch=O.folders.filter(f=>f.parent===id),on=expanded.has(id)
+  let count=rows.filter(r=>inMode(r,id)).length,branch=O.folders.filter(f=>f.parent===id)
   return '<div class="oxNode '+(oxScope===id?'current':'')+'" '+(folder(id)?'data-drop="'+id+'"':'')+' style="padding-left:'+Math.min(depth,5)*13+'px">'+
-   (branch.length?btn('','oxFold:'+id,'right',on?'unfold':'','展开或收起'+name):'<i></i>')+
+
    '<button data-do="oxMode:'+id+'" title="'+esc(folderPath(id)||name)+'">'+icon(ic)+'<span>'+esc(name)+'</span><small>'+count+'</small></button></div>'+
-   (on?branch.map(f=>node(f.id,f.name,'folder',depth+1)).join(''):'')
+   branch.map(f=>node(f.id,f.name,'folder',depth+1)).join('')
  }
- return '<div class="oxTree '+(showTree?'shown':'')+'">'+Object.entries(quickModes).map(([k,t],i)=>node(k,t,['web','all','link','time','star','organize'][i])).join('')+
+ return '<div class="oxTree '+(standalone?'shown':'')+'">'+Object.entries(quickModes).map(([k,t],i)=>node(k,t,['web','all','link','time','star','organize'][i])).join('')+
  '<div class="oxLegend">虚拟目录'+btn('','oxFolder','plus','plain','新建目录')+'</div>'+O.folders.filter(f=>!f.parent).map(f=>node(f.id,f.name,'folder')).join('')+
  '<div class="oxLegend">智能文件夹'+btn('','oxRule','plus','plain','新建智能文件夹')+'</div>'+O.rules.map(f=>node(f.id,f.name,'spark')).join('')+'</div>'
 }
 function orgCard(r){
  const {a,l,id,e,i}=r
- const voice=a?.v===65
+ const voice=songs.length>0&&a?.v===65
  return '<article draggable="true" data-oid="'+id+'" class="oxCard '+(picked.has(id)?'checked':'')+'"><div class="oxLead"><input type="checkbox" aria-label="选择 '+esc(r.title)+'" data-pick="'+id+'" '+(picked.has(id)?'checked':'')+'>'+
  (a?'<button class="oxCover '+(voice?'tall':'')+'" data-do="oxPlay:'+a.v+'">'+(a.audio?icon('music'):media(a.id))+'<span>'+tm(a.dur)+'</span></button>':'<div class="oxLink">'+icon('link')+'</div>')+
  '<div class="oxInfo"><button class="oxName" data-do="'+(a?'oxPlay:'+a.v:'editlink:'+i)+'">'+esc(r.title)+'</button><p>'+esc([r.site,r.author,l&&!a?'仅书签':l?'已绑定版本':a.audio?a.fmt:'本地视频',r.permit,e.rate?'★ '+e.rate:''].filter(Boolean).join('   /   '))+'</p>'+
@@ -186,23 +212,49 @@ function orgCard(r){
 }
 const visibleRows=rows=>rows.filter(r=>inMode(r,oxScope)&&matches(r,orgFacets)&&r.text.includes(oq.toLowerCase()))
 const describeRule=r=>[...(r.tags||[]),r.rate?'至少 '+r.rate+' 星':'',r.site,r.src,r.dir?folderPath(r.dir):'',r.permit,r.use,r.days?'近 '+r.days+' 天':'',r.extra].filter(Boolean).join(' + ')
+function orgPickedInfo(ids=[...picked]){
+ const loaded=new Set(orgMatches.slice(0,orgLimit))
+ const hidden=ids.filter(id=>!loaded.has(id)).length
+ return '已选 '+ids.length+' 项 · 当前未显示 '+hidden+' 项'
+}
+function orgPicking(){
+ const n=orgMatches.length,m=Math.min(orgLimit,n)
+ return (m?btn('选已加载 '+m+' 项','oxSelect:page','','line')+btn('选全部匹配 '+n+' 项','oxSelect:all','','line'):'')+
+ (picked.size?'<b aria-live="polite">'+orgPickedInfo()+'</b>'+btn('查看已选','oxPicked','','text')+btn('清空选择','oxNone','','text')+btn('整理已选 '+picked.size,'oxBatch','organize','soft'):'')
+}
+function orgReview(){
+ const selected=[...orgRows(),...musicRows()].filter(r=>picked.has(r.id))
+ picked=new Set(selected.map(r=>r.id))
+ if(!picked.size){close();return organize()}
+ taskPage('已选素材 · '+picked.size+' 项',banner('切换目录和搜索会保留勾选。整理会应用到全部已选，包括当前未显示的素材。')+
+ '<div class="actions">'+btn('整理已选','oxBatch','organize','primary')+btn('清空选择','oxNone','','line')+'</div>'+
+ selected.map(r=>block(r.title,r.a?.dir||r.url||r.site,btn('取消选择','oxDeselect:'+r.id,'','text'))).join(''),true)
+}
 function orgList(rows){
- const items=visibleRows(rows),rule=O.rules.find(x=>x.id===oxScope)
+ const date=r=>r.l?r.e.added||0:r.a?.added||r.a?.v||0
+ const items=visibleRows(rows).sort((a,b)=>shelfCompare(orgSort,date(a),date(b),a.title,b.title)||(orgSort==='最早添加'?1:-1)*((a.a?.v||0)-(b.a?.v||0))),rule=O.rules.find(x=>x.id===oxScope)
+ orgMatches=items.map(r=>r.id)
  const desc=rule?describeRule(rule)+(rule.extra==='重复线索'?' · 按相同网址、关联版本或人工标记筛选':''):oxScope==='recent'?'近 30 天内收录的素材':oxScope==='net'?'将素材拖入左侧目录，或点「整理」加入多个目录。':'虚拟目录仅保存引用，保留原文件位置。'
- return '<div class="oxLegend"><b>'+esc(quickModes[oxScope]||folderPath(oxScope)||rule?.name)+'　<small>'+items.length+' 项</small></b>'+(folder(oxScope)?btn('编辑目录','oxFolder:'+oxScope,'settings','plain'):rule?btn('编辑规则','oxRule:'+oxScope,'settings','plain'):'')+'</div><p>'+esc(desc)+'</p>'+
- '<div class="oxBatch actions"><label><input type="checkbox" id="oxAll" '+(items.length&&items.every(r=>picked.has(r.id))?'checked':'')+'> 全选</label>'+btn(picked.size?'整理已选 '+picked.size:'批量整理','oxBatch','organize',picked.size?'soft':'plain')+btn('标签管理','oxManage','settings','plain')+btn('新建智能文件夹','oxRule','spark','plain')+'</div>'+
- (items.slice(0,orgLimit).map(orgCard).join('')||blank('没有符合条件的素材',btn('查看全部','oxMode:all','','line')+btn('存链接','link','link','plain')))+(items.length>orgLimit?btn('显示更多','oxMore','','line'):'')
+ return '<div class="oxLegend"><b>'+esc(quickModes[oxScope]||folderPath(oxScope)||rule?.name)+'　<small>'+items.length+' 项</small></b>'+(folder(oxScope)?btn('编辑目录','oxFolder:'+oxScope,'settings','plain'):rule?btn('编辑规则','oxRule:'+oxScope,'settings','plain'):'')+'</div><p>'+(oxScope==='net'&&!rule?'<span class=uxWide>'+esc(desc)+'</span><span class=uxNarrow>点「整理」选择目录，或点「目录」查看分类。</span>':esc(desc))+'</p>'+
+ '<div class="oxBatch actions">'+orderSelect('oxSort',orgSort)+btn('标签管理','oxManage','settings','plain')+btn('新建智能文件夹','oxRule','spark','plain')+'</div>'+
+ '<div id="orgSelection" class="actions">'+orgPicking()+'</div>'+
+ (items.slice(0,orgLimit).map(orgCard).join('')||blank('没有符合条件的素材',(oxScope!=='all'?btn('在全部收录中查找'+(oq?'「'+oq+'」':''),'oxMode:all','','line'):'')+(oq||describeRule(orgFacets)?btn('重置搜索和筛选','oxClear','','line'):'')+btn('存链接','link','link','plain')))+(items.length>orgLimit?btn('显示更多','oxMore','','line'):'')
 }
 function orgSet(){
  let rows=orgRows()
  if(['all','stars'].includes(oxScope)||!quickModes[oxScope])rows.push(...musicRows())
  return rows
 }
+function orgFilterForm(){
+ const rows=[...orgRows(),...musicRows()]
+ taskPage('筛选素材','<div class="filters manageFilters">'+pickList('ofSrc','全部来源',['网络','自摄','本机','音乐'],orgFacets.src)+pickList('ofSite','全部平台',distinct(rows.map(r=>r.site)),orgFacets.site)+pickList('ofTag','全部标签',O.tags.map(t=>t.name),orgFacets.tags?.[0])+pickList('ofPermit','使用范围',['待核实','已确认可用','仅参考','受限'],orgFacets.permit)+pickList('ofDays','收录时间',[[7,'近 7 天'],[30,'近 30 天']],orgFacets.days)+'</div><div class="actions">'+btn('应用筛选','oxApply','','primary')+btn('清除筛选','oxFacetsReset','','line')+'</div>',true)
+}
 function organize(){
  let rows=orgSet(),treeRows=[...orgRows(),...musicRows()]
  let y=$('.oxTree')?.scrollTop||0
- draw('<div class="oxLayout">'+orgTree(treeRows)+'<div class="oxMain"><div class="oxBar">'+btn('目录','oxToggle','folder','line mobile')+'<div class="oxFind">'+icon('search')+input('oxQ','搜索标题、标签、作者或目录',oq,'search')+'</div>'+btn('筛选','oxFilter','settings',facetsOpen?'soft':'line')+btn('新建目录','oxFolder','plus','line')+'</div>'+
- (facetsOpen?'<div class="filters">'+pickList('ofSrc','全部来源',['网络','自摄','本机','音乐'],orgFacets.src)+pickList('ofSite','全部平台',distinct(rows.map(r=>r.site)),orgFacets.site)+pickList('ofTag','全部标签',O.tags.map(t=>t.name),orgFacets.tags?.[0])+pickList('ofPermit','使用范围',['待核实','已确认可用','仅参考','受限'],orgFacets.permit)+pickList('ofDays','收录时间',[[7,'近 7 天'],[30,'近 30 天']],orgFacets.days)+btn('清除','oxClear','','plain')+'</div>':'')+
+ const active=describeRule(orgFacets)
+ draw('<div class="oxLayout">'+orgTree(treeRows)+'<div class="oxMain"><div class="oxBar">'+btn('目录','oxToggle','folder','line mobile')+'<div class="oxFind">'+icon('search')+input('oxQ','搜索标题、标签、作者或目录',oq,'search')+'</div>'+btn('筛选','oxFilter','settings',active?'soft':'line')+btn('新建目录','oxFolder','plus','line')+'</div>'+
+ (active?'<div class="actions"><span>筛选 · '+esc(active)+'</span>'+btn('清除筛选','oxFacetsReset','','text')+'</div>':'')+
  '<div id="oxList">'+orgList(rows)+'</div></div></div>')
  $('.oxTree').scrollTop=y
 }
@@ -211,8 +263,8 @@ function orgForm(ids){
  const r=getRow(ids[0]),single=ids.length===1,e=single?r.e:{tags:[],dirs:[]}
  const suggestions=single?r.suggested:[]
  const suggestedDirs=single?O.folders.filter(f=>[...e.tags,...suggestions,r.author].includes(f.name)&&!e.dirs.includes(f.id)):[]
- popup(single?'整理素材':'批量整理 · '+ids.length+' 项',
- (single?'<h3>'+esc(r.title)+'</h3><p>'+esc(r.url||r.a?.dir)+'</p>':banner('仅追加勾选目录及标签，已有记录保留。'))+
+ taskPage(single?'整理素材':'批量整理 · '+ids.length+' 项',
+ (single?'<h3>'+esc(r.title)+'</h3><p>'+esc(r.url||r.a?.dir)+'</p>':banner(orgPickedInfo(ids)+'。仅追加勾选目录及标签，已有记录保留。'))+
  field(single?'整条素材标签 · 逗号分隔':'追加标签',input('oeTags','例如 美食，黄金开头',e.tags.join('，')))+
  '<div class="oxTags">'+O.tags.filter(d=>!['素材来源','使用状态','授权状态'].includes(d.group)).slice(0,12).map(t=>badge(t.name,'oxAppend:'+encodeURIComponent(t.name))).join('')+'</div>'+
  (suggestions.length?'<div class="oxSuggestion"><p>'+icon('spark')+' 根据标题、笔记和标签推荐</p><div class="oxTags">'+suggestions.map(t=>badge('+ '+t,'oxAppend:'+encodeURIComponent(t))).join('')+btn('全部采纳','oxAccept','','text')+'</div></div>':'')+
@@ -224,11 +276,11 @@ function orgForm(ids){
 
 function orgTagForm(t){
  const d=tagDef(t)||{group:'自定义',aliases:[],hue:0}
- popup(t?'编辑标签':'新建标签',field('标签名',input('otName','名称',t))+field('分组',pickList('otGroup','选择分组',Object.keys(categories),d.group))+field('颜色',pickList('otHue','默认',hues.map((n,i)=>[i,n]),d.hue))+field('同义词 · 逗号分隔',input('otAlias','例如 路采，街头采访',d.aliases.join('，')))+(t?field('合并到另一标签 · 保留原词作为别名',pickList('otMerge','不合并',O.tags.filter(x=>x!==d).map(x=>x.name))):'')+btn('保存标签','oxTagSave:'+encodeURIComponent(t),'check','primary'))
+ taskPage(t?'编辑标签':'新建标签',field('标签名',input('otName','名称',t))+field('分组',pickList('otGroup','选择分组',Object.keys(categories),d.group))+field('颜色',pickList('otHue','默认',hues.map((n,i)=>[i,n]),d.hue))+field('同义词 · 逗号分隔',input('otAlias','例如 路采，街头采访',d.aliases.join('，')))+(t?field('合并到另一标签 · 保留原词作为别名',pickList('otMerge','不合并',O.tags.filter(x=>x!==d).map(x=>x.name))):'')+btn('保存标签','oxTagSave:'+encodeURIComponent(t),'check','primary'))
 }
 function orgRuleForm(id){
  const rule=O.rules.find(r=>r.id===id)||orgFacets
- popup('智能文件夹',field('名称',input('orName','例如 街头采访精选',rule.name))+field('同时包含这些标签 · 逗号分隔',input('orTags','街访，音乐',rule.tags?.join('，')))+
+ taskPage('智能文件夹',field('名称',input('orName','例如 街头采访精选',rule.name))+field('同时包含这些标签 · 逗号分隔',input('orTags','街访，音乐',rule.tags?.join('，')))+
  '<div class="oxFields">'+field('来源',pickList('orSrc','不限',['网络','自摄','本机','音乐'],rule.src))+field('平台或音乐目录',pickList('orSite','不限',distinct([...orgRows().map(r=>r.site),'口播伴奏','音乐素材']),rule.site))+field('最低评分',pickList('orRate','不限',[1,2,3,4,5],rule.rate))+field('收录时间',pickList('orDays','不限',[7,30,90].map(n=>[n,n+' 天内']),rule.days))+field('使用状态',pickList('orUse','不限',['已使用','未使用'],rule.use))+field('项目授权',pickList('orPermit','不限',['已确认可用','待核实','仅参考','受限'],rule.permit))+field('补充条件',pickList('orExtra','不限',['缺少网址或作者','重复线索'],rule.extra))+field('所属目录',pickList('orDir','不限',dirList(),rule.dir))+'</div><p>符合全部条件的素材将自动显示。未记录收录日期的素材不参与时间筛选。</p><div class="actions">'+btn('保存规则','oxRuleSave:'+id,'check','primary')+(rule.id?btn('移除规则','oxRuleDel:'+id,'','plain'):'')+'</div>')
 }
 function orgRefresh(msg){
@@ -242,36 +294,45 @@ function orgRefresh(msg){
  flash(msg)
 }
 function orgSelect(id){
- oxScope=id;oq='';orgLimit=20;orgFacets={};showTree=false;picked.clear()
- for(let d of lineage(id).slice(0,-1))expanded.add(d)
+ oxScope=id;orgLimit=20
+
  if(tab!=='organize')go('organize');else organize()
 }
 function orgMark(a,m){
  let player=$('#musicPlayer')
  let start=m?.start??(a.audio?player?.currentTime||0:range[0]),end=m?.end??(a.audio?Math.min(start+10,a.dur):range[1])
  if(!m&&a.audio&&musicNow===a.v&&(songTrim[0]>0||songTrim[1]<a.dur))[start,end]=songTrim
- popup('标记时间段',block(a.title,'时长 '+timecode(a.dur)+' · 按秒填写')+'<div class="oxFields">'+field('入点（秒）',input('omIn','',Number(start.toFixed(3)),'number'))+field('出点（秒）',input('omOut','',Number(end.toFixed(3)),'number'))+'</div>'+field('片段标签 · 逗号分隔',input('omTags','例如 前奏，满分',m?.tags.join('，')))+btn('保存片段标签','oxMarkSave:'+a.v+':'+(m?.id||''),'check','primary'))
+ taskPage('标记时间段',block(a.title,'时长 '+timecode(a.dur)+' · 按秒填写')+'<div class="oxFields">'+field('入点（秒）',input('omIn','',Number(start.toFixed(3)),'number'))+field('出点（秒）',input('omOut','',Number(end.toFixed(3)),'number'))+'</div>'+field('片段标签 · 逗号分隔',input('omTags','例如 前奏，满分',m?.tags.join('，')))+btn('保存片段标签','oxMarkSave:'+a.v+':'+(m?.id||''),'check','primary'))
 }
-function orgAction(action){
+async function orgAction(action){
  const [cmd,x='',z='']=action.split(':'),value=decodeURIComponent(x),val=id=>$('#'+id).value.trim()
  switch(cmd){
- case 'oxToggle':showTree=!showTree;$('.oxTree').classList.toggle('shown',showTree);return
- case 'oxMode':return orgSelect(x)
+ case 'oxToggle':return taskPage('选择目录',orgTree([...orgRows(),...musicRows()],true))
+ case 'oxMode':if(dialog.open)close();return orgSelect(x)
  case 'oxMore':orgLimit+=20;return organize()
- case 'oxFold':if(expanded.has(x))expanded.delete(x);else expanded.add(x);return organize()
- case 'oxFilter':facetsOpen=!facetsOpen;return organize()
- case 'oxClear':orgFacets={};oq='';picked.clear();return organize()
+ case 'oxSelect':for(const id of orgMatches.slice(0,x==='page'?orgLimit:undefined))picked.add(id)
+  $('#oxList').innerHTML=orgList(orgSet());return
+ case 'oxPicked':return orgReview()
+ case 'oxDeselect':picked.delete(x);organize();return orgReview()
+ case 'oxNone':picked.clear();if(dialog.open)close();return organize()
+ case 'oxApply':{
+  const tags=val('ofTag')
+  orgFacets={src:val('ofSrc'),site:val('ofSite'),tags:tags?[tags]:[],permit:val('ofPermit'),days:val('ofDays')}
+  orgLimit=20;close();return organize()}
+ case 'oxFacetsReset':if(dialog.open)close();orgFacets={};orgLimit=20;return organize()
+ case 'oxFilter':return orgFilterForm()
+ case 'oxClear':orgFacets={};oq='';orgLimit=20;return organize()
  case 'oxStar':oxEntry(x).star=!oxEntry(x).star;return orgRefresh(oxEntry(x).star?'已收藏素材':'已取消收藏')
  case 'oxFolder':{
  const f=folder(x)
- popup(f?'编辑目录':'新建虚拟目录',field('目录名',input('odName','例如 音乐街访',f?.name))+field('上级目录',pickList('odParent','顶层',dirList().filter(([id])=>!lineage(id).includes(x)),f?.parent??folder(oxScope)?.id))+btn('保存目录','oxFolderSave:'+x,'check','primary'))
+ taskPage(f?'编辑目录':'新建虚拟目录',field('目录名',input('odName','例如 音乐街访',f?.name))+field('上级目录',pickList('odParent','顶层',dirList().filter(([id])=>!lineage(id).includes(x)),f?.parent??folder(oxScope)?.id))+btn('保存目录','oxFolderSave:'+x,'check','primary'))
  return}
  case 'oxFolderSave':{
  let name=val('odName'),parent=val('odParent')
  if(!name||O.folders.some(f=>f.id!==x&&f.parent===parent&&f.name===name))return flash('请填写同级内唯一的目录名')
  let id=x||'f'+uid()
  if(x)Object.assign(folder(x),{name,parent});else O.folders.push({id,name,parent})
- expanded.add(parent);orgRefresh('已保存目录');return orgSelect(id)}
+ orgRefresh('已保存目录');return orgSelect(id)}
  case 'oxRule':return orgRuleForm(x)
  case 'oxRuleSave':{
  const name=val('orName')
@@ -281,9 +342,12 @@ function orgAction(action){
  if(!describeRule(rule))return flash('请至少选择一项条件')
  if(x)Object.assign(O.rules.find(r=>r.id===x),rule);else O.rules.push(rule)
  orgRefresh('规则已保存');return orgSelect(rule.id)}
- case 'oxRuleDel':if(confirm('仅移除此规则，所有素材保留。')){O.rules=O.rules.filter(r=>r.id!==x);orgSelect('net');orgRefresh('已移除规则')}return
+ case 'oxRuleDel':if(await askInPage('仅移除此规则，所有素材保留。')){O.rules=O.rules.filter(r=>r.id!==x);orgSelect('net');orgRefresh('已移除规则')}return
  case 'oxEdit':return orgForm([x])
- case 'oxBatch':return picked.size?orgForm([...picked]):flash('请先勾选需要整理的素材')
+ case 'oxBatch':{
+  const ids=[...orgRows(),...musicRows()].filter(r=>picked.has(r.id)).map(r=>r.id)
+  if(ids.length!==picked.size){picked=new Set(ids);close();organize();return flash('有素材已不在库中，请重新核对已选项')}
+  return ids.length?orgForm(ids):flash('请先勾选需要整理的素材')}
  case 'oxAppend':case 'oxAccept':$('#oeTags').value=distinct([...splitWords(val('oeTags')),...(cmd==='oxAccept'?getRow(editIds[0]).suggested:[value])]).join('，');return
  case 'oxSave':{
  const dirs=$$('[name=od]:checked').map(t=>t.value),tags=recordTags(splitWords(val('oeTags')))
@@ -292,9 +356,9 @@ function orgAction(action){
  if(editIds.length===1)Object.assign(e,{tags,dirs,rate:+val('oeRate'),dup:$('#oeDup').checked})
  else {e.tags=distinct([...e.tags,...tags]);e.dirs=distinct([...e.dirs,...dirs])}
  }
- picked.clear();return orgRefresh('已整理 '+editIds.length+' 项')}
- case 'oxTag':orgSelect('all');orgFacets.tags=[value];facetsOpen=true;return organize()
- case 'oxManage':return popup('标签管理','<div class="actions">'+btn('新建标签','oxTagEdit','plus','primary')+'<p>点击标签设置颜色、同义词或合并。使用与授权筛选以项目记录为准。</p></div>'+Object.keys(categories).map(g=>'<div class="oxLegend">'+g+'</div><div class="oxTags">'+O.tags.filter(t=>t.group===g).map(t=>badge(t.name,'oxTagEdit:'+encodeURIComponent(t.name))).join('')+'</div>').join(''),true)
+ editIds.forEach(id=>picked.delete(id));return orgRefresh('已整理 '+editIds.length+' 项')}
+ case 'oxTag':orgSelect('all');orgFacets.tags=[value];return organize()
+ case 'oxManage':return taskPage('标签管理','<div class="actions">'+btn('新建标签','oxTagEdit','plus','primary')+'<p>点击标签设置颜色、同义词或合并。使用与授权筛选以项目记录为准。</p></div>'+Object.keys(categories).map(g=>'<div class="oxLegend">'+g+'</div><div class="oxTags">'+O.tags.filter(t=>t.group===g).map(t=>badge(t.name,'oxTagEdit:'+encodeURIComponent(t.name))).join('')+'</div>').join(''),true)
  case 'oxTagEdit':return orgTagForm(value)
  case 'oxTagSave':{
  const name=val('otName'),from=tagDef(value),dest=tagDef($('#otMerge')?.value||''),aliases=splitWords(val('otAlias'))
@@ -332,27 +396,29 @@ document.addEventListener('drop',e=>{
  const dest=e.target.closest('[data-drop]')?.dataset.drop
  if(!dest||!orgDrag)return
  e.preventDefault()
- for(const id of picked.has(orgDrag)?picked:[orgDrag])oxEntry(id).dirs=distinct([...oxEntry(id).dirs,dest])
- picked.clear();orgDrag='';orgRefresh('已加入 '+folderPath(dest))
+ const ids=picked.has(orgDrag)?orgMatches.slice(0,orgLimit).filter(id=>picked.has(id)):[orgDrag]
+ for(const id of ids){oxEntry(id).dirs=distinct([...oxEntry(id).dirs,dest]);picked.delete(id)}
+ orgDrag='';orgRefresh('已将当前列表的 '+ids.length+' 项加入 '+folderPath(dest))
 })
 document.addEventListener('input',e=>{
- if(e.target.id==='oxQ'){oq=e.target.value.trim();picked.clear();$('#oxList').innerHTML=orgList(orgSet())}
+ if(e.target.id==='oxQ'){oq=e.target.value.trim();orgLimit=20;$('#oxList').innerHTML=orgList(orgSet())}
  if(e.target.id==='musicQ'){musicQuery=e.target.value.trim();musicLimit=50;musicList()}
 })
 document.addEventListener('change',e=>{
  const t=e.target,v=t.value
- if(t.dataset.pick||t.id==='oxAll'){
- if(t.dataset.pick){if(t.checked)picked.add(t.dataset.pick);else picked.delete(t.dataset.pick)}
- else picked=t.checked?new Set(visibleRows(orgSet()).map(r=>r.id)):new Set()
- $('#oxList').innerHTML=orgList(orgSet())
+ if(t.id==='oxSort'){orgSort=t.value;$('#oxList').innerHTML=orgList(orgSet());return}
+ if(t.dataset.pick){
+ if(t.checked)picked.add(t.dataset.pick);else picked.delete(t.dataset.pick)
+ t.closest('.oxCard').classList.toggle('checked',t.checked)
+ $('#orgSelection').innerHTML=orgPicking()
  }
- if(['oxSite','oxDir','oxTag','oxDays','ofSrc','ofSite','ofTag','ofPermit','ofDays'].includes(t.id)){
- let home=t.id.startsWith('ox'),f=home?orgFilter:orgFacets
+ if(['oxSite','oxDir','oxTag','oxDays'].includes(t.id)){
+ let f=orgFilter
  if(t.id.endsWith('Tag'))f.tags=v?[v]:null;else f[t.id.slice(2).toLowerCase()]=v
- picked.clear();if(home)library();else organize()
+ library()
  }
- if(['musicDir','musicType','musicFmt'].includes(t.id)){
- if(t.id==='musicType')songFilter='';musicDir=$('#musicDir').value;musicType=$('#musicType').value;musicFmt=$('#musicFmt').value;musicLimit=50;musicList()
+ if(['musicDir','musicFmt'].includes(t.id)){
+ musicDir=$('#musicDir').value;musicFmt=$('#musicFmt').value;musicLimit=50;musicList()
  }
 })
 

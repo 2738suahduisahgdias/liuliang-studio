@@ -1,1 +1,1 @@
-{"manifest_version":3,"name":"收藏到镜寻素材库","version":"2.1.0","permissions":["activeTab"],"action":{"default_title":"收藏到镜寻素材库"},"background":{"service_worker":"capture.js"}}
+{"manifest_version":3,"name":"收藏到刘量 · 镜寻 AI 视频素材管理与智能选片系统","version":"2.1.0","permissions":["activeTab"],"action":{"default_title":"收藏到刘量 · 镜寻 AI 视频素材管理与智能选片系统"},"background":{"service_worker":"capture.js"}}

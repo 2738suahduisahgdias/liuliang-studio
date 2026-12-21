@@ -11,6 +11,8 @@ def setup():
   c.executescript("""
   pragma journal_mode=WAL;
   create table if not exists seen(fid integer primary key,v integer,t real,face int default 0,tag int default 0);
+  create table if not exists portraits(fid int,g int,jpg blob,quality real,primary key(fid,g));
+  create table if not exists face_vectors(fid int,g int,vec blob,primary key(fid,g));
   create table if not exists people(g integer primary key,vec blob);
   create table if not exists tags(fid integer,v integer,t real,k text,name text,score real,primary key(fid,k,name));
   create index if not exists tag_v on tags(v);
@@ -27,8 +29,8 @@ class People:
  def __init__(self,c):
   self.det=model('face_detection*.onnx');self.enc=model('face_recognition*.onnx')
   self.vecs=[np.frombuffer(r[0],'<f4') for r in c.execute('select vec from people order by g')]
- def process(self,c,fid,v,t,j):
-  im=Image.open(io.BytesIO(j)).convert('RGB')
+ def describe(self,im,portrait=False):
+  faces=[]
   s=640/max(im.size)
   w,h=[round(z*s) for z in im.size]
   arr=np.zeros((640,640,3),np.float32);arr[:h,:w]=np.asarray(im.resize((w,h)))[:,:,::-1]
@@ -52,6 +54,16 @@ class People:
    crop=im.transform((112,112),Image.Transform.AFFINE,(a.real,-a.imag,b.real,a.imag,a.real,b.imag),Image.Resampling.BILINEAR)
    vec=self.enc.run(None,{'data':np.asarray(crop,dtype=np.float32).transpose(2,0,1)[None]})[0][0]
    vec=vec/max(np.linalg.norm(vec),1e-8)
+   if portrait:
+    outbuf=io.BytesIO()
+    crop.save(outbuf,'JPEG',quality=91)
+    faces.append((vec,conf,outbuf.getvalue(),float(span*conf)))
+   else:faces.append((vec,conf))
+   if len(faces)>=5:break
+  return faces
+ def process(self,c,fid,v,t,j):
+  groups=set()
+  for vec,conf,jpg,quality in self.describe(Image.open(io.BytesIO(j)).convert('RGB'),True):
    sim=np.asarray(self.vecs)@vec if self.vecs else np.array([-1])
    if sim.max()>.53:
     g=int(sim.argmax())+1
@@ -60,8 +72,52 @@ class People:
     c.execute('insert into people values(?,?)',(g,vec.astype('<f4').tobytes()))
    if g in groups:continue
    groups.add(g)
+   c.execute('insert or replace into portraits values(?,?,?,?)',(fid,g,jpg,quality))
+   c.execute('insert or replace into face_vectors values(?,?,?)',(fid,g,vec.astype('<f4').tobytes()))
    c.execute('insert or replace into tags values(?,?,?,?,?,?)',(fid,v,t,'人物','人物 %03d'%g,conf))
-   if len(used)>=5:break
+
+def fill_portraits():
+ import library_api as lib
+ with db() as c,connect() as src,sqlite3.connect((D/'sample.sqlite').as_uri()+'?immutable=1&mode=ro',uri=True) as old:
+  choices=lib.resource_choices(src)
+  valid={v for v,p in src.execute("select v,path from media where state='ready'") if not resource_kind(p,choices.get(v))}
+  valid.update(map(int,OLD));valid.difference_update(lib.membership(src)[0])
+  rows=collections.defaultdict(list)
+  for f,v,name in c.execute("select fid,v,name from tags t where k='人物' and not exists(select 1 from portraits p where p.fid=t.fid and p.g=cast(substr(name,4) as int))"):
+   if v in valid:rows[f].append(int(name.split()[1]))
+  print('frames',len(rows),flush=True)
+  if not rows:return
+  model=People(c)
+  def load(fid):
+   if fid>=1000000:r=src.execute('select jpg from frames where id=?',(fid,)).fetchone()
+   else:r=old.execute('select jpg from thumbs where id=?',(fid,)).fetchone()
+   return r[0] if r else None
+  def infer(task):
+   fid,ids,j=task
+   if not j:return []
+   result=[]
+   faces=model.describe(Image.open(io.BytesIO(j)).convert('RGB'),True)
+   for g in ids:
+    if not faces:break
+    vec,conf,jpg,quality=max(faces,key=lambda hit:hit[0]@model.vecs[g-1])
+    if vec@model.vecs[g-1]<.529:continue
+    result.append((fid,g,jpg,quality,vec.astype('<f4').tobytes()))
+   return result
+  keys=sorted(rows, key=lambda fid:min(rows[fid]))
+  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+   for i in range(0,len(keys),24):
+    if src.execute("select 1 from control where k='paused' and val='1'").fetchone():return
+    work=[(fid,rows[fid],load(fid)) for fid in keys[i:i+24]]
+    data=[x for batch in pool.map(infer,work) for x in batch]
+    for fid,g,jpg,quality,vec in data:
+     c.execute('insert or ignore into portraits values(?,?,?,?)',(fid,g,jpg,quality))
+     c.execute('insert or ignore into face_vectors values(?,?,?)',(fid,g,vec))
+    c.commit()
+    if i%240==0:print(i,flush=True)
+  c.commit()
+  print('portraits',c.execute('select count(*),count(distinct g) from portraits').fetchone(),flush=True)
+
+
 def pending(c,col,limit=120):
  # Includes the original D01 frame collection and later camera/online media.
  c.execute("attach database ? as src",(str(DB),))
@@ -86,10 +142,6 @@ def batch(c,col,limit):
  rows.extend(c.execute(f"""select m.id,m.vid,m.t,{field} from old.frames m {first}
     left join seen s on s.fid=m.id where coalesce(s.{col},0)=0 order by m.id limit ?""",
     (limit-len(rows),)).fetchall())
- for i,t in enumerate([3,20,37,56,76]):
-  if '65' not in OLD or len(rows)>=limit:break
-  if not c.execute(f'select 1 from seen where fid=? and {col}=1',(4000+i,)).fetchone():
-   rows.append((4000+i,65,t,(D/('voice-%d.jpg'%t)).read_bytes()))
  if len(rows)<limit:rows.extend(source(False,limit-len(rows)))
  return rows
 def run(col,once=True):
@@ -144,11 +196,7 @@ class Concept:
    np.save(shift,(center-center.mean())*.77)
   self.bias=np.load(shift)
  def process(self,c,rows):
-  if any(4000<=r[0]<4005 for r in rows):
-   net=core.CLIP()
-   images=[Image.open(io.BytesIO(r[3])).convert('RGB') for r in rows if 4000<=r[0]<4005]
-   voice=iter(net.images(images))
-  mat=np.stack([next(voice) if 4000<=r[0]<4005 else np.frombuffer(r[3],'<f4') for r in rows])
+  mat=np.stack([np.frombuffer(r[3],'<f4') for r in rows])
   scores=mat@self.embeds.T-self.bias
   inserts=[]
   for (fid,v,t,_),values in zip(rows,scores):

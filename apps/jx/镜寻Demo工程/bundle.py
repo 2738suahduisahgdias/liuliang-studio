@@ -18,9 +18,13 @@ if not preview:
  data['waves']=json.loads(Path('D04/waveforms.json').read_text())
  from music_index import roots
  data['musicRoots']={r.name:str(r) for r in roots}
-js=Path('demo.js').read_text().replace('/*ORGANIZE*/',Path('organize.js').read_text()+'\n'+Path('music.js').read_text()+'\n'+Path('videos.js').read_text()+'\n'+Path('content.js').read_text()+'\n'+Path('sync.js').read_text()+'\n'+Path('cleanup.js').read_text()+'\n'+Path('studio.js').read_text())
-css=Path('demo.css').read_text()+Path('organize.css').read_text()+Path('music.css').read_text()+Path('videos.css').read_text()+Path('content.css').read_text()+Path('cleanup.css').read_text()
-doc=Path('shell.html').read_text().replace('/*CSS*/',css).replace('/*JS*/',js).replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('</','<\\/')).replace('LOGO_HERE',(D.parent/'镜寻/logo.svg').read_text())
+def compile_page(raw):
+ js=Path('demo.js').read_text().replace('/*ORGANIZE*/','\n'.join(Path(m+'.js').read_text() for m in 'organize music videos content sync cleanup studio controls ux spaces'.split()))
+ def styles(names):return '\n'.join(Path(m+'.css').read_text() for m in names.split())
+ shell=Path('shell.html').read_text().replace('/*CSS*/',styles('demo organize music videos content cleanup'))
+ shell=shell.replace('</head>','<style>'+styles('edit manage controls ux spaces')+'</style></head>')
+ return shell.replace('/*JS*/',js).replace('/*DATA*/',raw).replace('LOGO_HERE',(D.parent/'镜寻/logo.svg').read_text())
+doc=compile_page(json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 target=D.parent/'镜寻2.0-交互Demo.html'
 tmp=D/('preview.html' if preview else 'D07/preview.html')
 tmp.parent.mkdir(exist_ok=True)

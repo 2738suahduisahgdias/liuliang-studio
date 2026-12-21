@@ -1,0 +1,33 @@
+#orgSelection,.manageCrumbs,.manageFilters,.coverInfo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#orgSelection{padding:6px 0 12px;font-size:13px}
+#orgSelection b,#cleanRoom .clProtect strong{color:#3956ae}
+.manageFilters{margin:12px 0 20px}
+.manageCrumbs{margin:4px 0 14px;padding:10px;background:#f4f6ff;border-radius:12px}
+#manageDirectory .row,#manageDirectory .actions{flex-wrap:wrap;gap:8px}
+#manageDirectory .row>div{max-width:100%;min-width:0;overflow-wrap:anywhere}
+#manageDirectory .row button,.manageCrumbs button{white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;min-height:34px}
+#manageDirectory .manageDirName{font-weight:600;padding:4px 0;color:#344ead;text-align:left}
+.oxTree.shown{display:block;position:static;max-height:none;border:none}
+.manageCovers{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));margin:16px 0}
+.manageCovers section{display:grid;gap:6px;min-width:0;font-size:13px;align-content:start}
+.manageCovers img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f0f3fa;border-radius:10px}
+.manageCovers b{overflow-wrap:anywhere}
+.aiCards .coverInfo{justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+.coverInfo small,.manageCovers small{color:#576886;font-size:12px}
+.aiPreview>b{display:block;padding:16px;color:#4e5cab;background:#f1f4ff;width:100%;height:100%}
+#cleanRoom .clProtect,#cleanRoom .cbFile small,.aiDup .tag{white-space:normal;overflow-wrap:anywhere;height:auto;max-width:100%}
+#cleanRoom .cbFile small{color:#485eaa;max-width:50%}
+#cleanRoom .clPath,#cleanRoom .clHash{overflow-wrap:anywhere;line-height:1.6}
+#cleanRoom .clPath svg{width:15px;height:15px;vertical-align:middle;margin-right:4px}
+.offReview{max-height:48vh;overflow:auto;margin:12px 0;overflow-wrap:anywhere}
+#bulkCount{display:block;color:#3b4f86;font-size:13px;padding:8px 0}
+@media(max-width:620px){#manageDirectory .actions{width:100%}.manageCrumbs{gap:4px}#cleanRoom .cbFile{flex-wrap:wrap}#cleanRoom .cbFile small{max-width:100%;padding-left:22px}}
+
+.aiCards .aiPreview,.aiDup .aiFile img{background:#f1f3fb}
+.aiCards .aiPreview span{color:#33466a;background:#fffffff0}
+.aiCards .aiPreview img{inset:0}
+#manageDirectory .row>div:first-child{min-width:min(100%,200px);flex:1}
+#orgSelection{min-height:48px}
+#orgSelection:empty{display:none}
+#cleanRoom .clProtect strong{font-weight:550;line-height:1.6}
+#cleanRoom .clProtect{align-items:flex-start}

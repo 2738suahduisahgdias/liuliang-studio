@@ -8,22 +8,44 @@ HOME=Path.home()
 roots=[D.parent/'视频']
 if os.environ.get('JX_ISOLATED_ROOT'):roots=[Path(os.environ['JX_ISOLATED_ROOT']).resolve()]
 
-LIBS=('CloudStorage','Mobile Documents','Containers','Group Containers','Application Support')
+# Do not stat or resolve paths in app containers, including cached catalog entries.
+def read_rules(c):
+ row=c.execute("select val from control where k='folderRules'").fetchone()
+ return tuple(json.loads(row[0])) if row else ()
+def load_rules():
+ import sqlite3
+ db=D/'D05/library.sqlite'
+ if db.exists():
+  with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True,timeout=15) as c:
+   if c.execute("select 1 from sqlite_master where name='control'").fetchone():return read_rules(c)
+ return ()
+rules=load_rules()
+def excluded(path):
+ s=os.path.normpath(os.fspath(path))
+ return any(s==root or s.startswith(root+'/') for root in rules)
+def app_private(path):
+ if excluded(path):return True
+ s=os.path.normpath(os.fspath(path)).casefold()+'/'
+ if '/library/' in s:
+  if s.startswith(str(HOME).casefold()+'/library/') or '/users/' in s and '/library/' in s.split('/users/',1)[1] and s.split('/users/',1)[1].split('/',2)[1:2]==['library']:return True
+  if any(x in s for x in ('/library/containers/','/library/group containers/','/library/application support/')):return True
+ return '.photoslibrary/' in s or '.photolibrary/' in s or '.app/' in s
 def allowed(path,root):
  """Same exclusions for initial walks and events coming from inside a subtree."""
  try:parts=path.relative_to(root).parts
  except ValueError:return False
- if root==HOME and parts and (parts[0]=='Applications' or (parts[0]=='Library' and (len(parts)<2 or parts[1] not in LIBS))):return False
- if root==Path('/Volumes/BOOTCAMP') and parts and parts[0] in ('Windows','Program Files','Program Files (x86)','ProgramData','Recovery','TEMP','Documents and Settings'):return False
- if root==Path('/Volumes/Workspace') and parts and parts[0] in ('AppSupport','Dependencies','Logs','Temporary'):return False
+ if app_private(path) or (root==HOME and parts and parts[0]=='Applications'):return False
+ if root.parent==Path('/Volumes') and parts and parts[0] in ('Windows','Program Files','Program Files (x86)','ProgramData','Recovery','TEMP','Documents and Settings'):return False
+ if root.parent==Path('/Volumes') and parts and parts[0] in ('AppSupport','Dependencies','Logs','Temporary'):return False
  if path.is_relative_to(D) or path.is_relative_to(D.parent/'镜寻'):return False
  for i,name in enumerate(parts):
   if name.startswith('.') or name in IGNORE or name.lower().endswith(('.app','.framework','.bundle','.kext','.plugin','.pkg','.vst','.vst3','.sparsebundle')):return False
   if i and parts[i-1].endswith('.photoslibrary') and name not in ('originals','Masters'):return False
-  if name=='AppData' and parts[max(0,i-2):i]==('Users','LocalUser'):return False
+  if name=='AppData' and i>=2 and parts[i-2]=='Users':return False
  return True
 
 def record(path,stats=None):
+ if app_private(path):return
  suffix=path.suffix[1:].lower()
  if suffix not in EXT or suffix=='m4s':return
  st=path.lstat()
@@ -43,7 +65,7 @@ def scan(root,save=True,*,start=None,emit=None,abort=None):
    with os.scandir(p) as entries:
     for e in entries:
      if abort and abort():return
-     if e.name.startswith('.') or e.name in IGNORE:continue
+     if e.name.startswith('.') or e.name in IGNORE or app_private(e.path):continue
      try:
       if e.is_symlink():continue
       if e.is_dir(follow_symlinks=False):
@@ -59,10 +81,6 @@ def scan(root,save=True,*,start=None,emit=None,abort=None):
  p=Path(start) if start else root
  if not allowed(p,root) or p.is_symlink() or os.path.realpath(p)!=str(p):return dict(files=[],issues=[],stats=stats,root=str(root))
  walk(p)
- if p==root==HOME:
-  for sub in LIBS:
-   q=HOME/'Library'/sub
-   if q.is_dir() and not q.is_symlink():walk(q)
  data=dict(files=paths,issues=issues,stats=stats,root=str(root))
  if save:(D/'D05'/('scan-'+root.name+'.json')).write_text(json.dumps(data,ensure_ascii=False))
  return data
@@ -70,7 +88,23 @@ if __name__=='__main__':
  with concurrent.futures.ThreadPoolExecutor(5) as pool:allroots=list(pool.map(scan,roots))
  print('total',sum(len(r['files']) for r in allroots))
 
+
 def nas():
+ if os.environ.get('JX_ISOLATED_ROOT'):return []
  config=D/'nas.json'
  if not config.exists():return []
  return [Path(x) for x in json.loads(config.read_text()) if isinstance(x,str) and Path(x).parent==Path('/Volumes') and Path(x).is_mount() and '..' not in Path(x).parts]
+
+# Path-only classification. Never resolve, open or stat a protected package.
+def resource_kind(path,choice=None):
+ p='/'+str(path).replace('\\','/').casefold().strip('/')
+ if app_private(path):
+  if '/mobile documents/' in p and '/library/' in p.split('/mobile documents/',1)[1]:return 'iCloud 工程备份'
+  return '受保护的资料库'
+ if choice=='ordinary':return ''
+ if choice=='project':return '手动归类'
+ if '/web/react-dist/library/' in p:return '网站运行资源'
+ if '/webapp/public/library/' in p:return '网站源码资源'
+ if any(x in p for x in ('/node_modules/','/site-packages/','/vendor/bundle/','/webapp/public/','/web/react-dist/','/src/assets/','/public/assets/','/dist/assets/','/build/static/','/web/static/','/assets.xcassets/')):return '开发工程资源'
+ if any(x in p for x in ('/contents/resources/','/applications/','/browser/extensions/','/chrome/extensions/','/extensions/','/backend/assets/samples/','.framework/','.bundle/','.plugin/')):return '软件内置资源'
+ return ''

@@ -1,14 +1,22 @@
 """End-to-end test of a fresh isolated installation. Uses synthetic media only."""
-import sys,os,subprocess,tempfile,urllib.request,urllib.error,json,time,socket,signal,hashlib
+import sys,os,subprocess,tempfile,urllib.request,urllib.error,json,time,socket,signal,hashlib,secrets
 from pathlib import Path
 root=Path(sys.argv[1]).resolve()
 app=root/'镜寻Demo工程'
 assert root.name.startswith('jx-check-') and (root/'isolated').is_file()
 media=root/'test-input'
 media.mkdir(exist_ok=True)
-with socket.socket() as sock:
- sock.bind(('127.0.0.1',0))
- port=sock.getsockname()[1]
+# The example service uses a second origin on port + 10000.
+for _ in range(100):
+ with socket.socket() as sock,socket.socket() as demo:
+  port=20000+secrets.randbelow(30000)
+  try:
+   sock.bind(('127.0.0.1',port))
+   demo.bind(('127.0.0.1',port+10000))
+  except OSError:continue
+  break
+else:raise RuntimeError('No pair of free local ports')
+example=f'http://127.0.0.1:{port+10000}'
 url=f'http://127.0.0.1:{port}'
 def call(path,data=None,raw=False):
  req=urllib.request.Request(url+path,headers={'Origin':url,'Content-Type':'application/json'},data=json.dumps(data).encode() if data is not None else None)
@@ -22,11 +30,19 @@ def wait(predicate):
   time.sleep(1)
  raise TimeoutError()
 env=dict(os.environ,JX_PORT=str(port),JX_ISOLATED_ROOT=str(media),JX_EXPORT_ROOT=str(root/'clips'))
+for key in ('JX_LL8_DIR','JX_OUTPUTS_ROOT','JX_DOWNLOADS_ROOT','JX_LISTEN_FD'):env.pop(key,None)
 proc=subprocess.Popen([sys.executable,'-B','-s','-E','demo_server.py'],cwd=app,env=env,start_new_session=True)
 try:
  wait(lambda:call('/health')['app']=='jxDemo')
  assert call('/health')['videos']==0
- assert 'window.JXC=' in call('/',raw=True).decode()
+ page=call('/',raw=True).decode()
+ assert 'window.JXC=' in page and 'const llDemo=false/*LL_EXAMPLE*/' in page
+ with urllib.request.urlopen(example+'/',timeout=10) as r:
+  demo=r.read().decode()
+  assert 'window.JXC=' not in demo and 'const llDemo=true/*LL_EXAMPLE*/' in demo
+ try:urllib.request.urlopen(example+'/health',timeout=10)
+ except urllib.error.HTTPError as e:assert e.code==404
+ else:raise AssertionError('Example exposed business API')
  assert call('/search?q=street')['items']==[]
  print('empty library OK',url,flush=True)
  p=media/'sample.mp4'
@@ -55,6 +71,9 @@ try:
    except urllib.error.HTTPError as e:
     assert e.code==400 and '未授权' in json.load(e)['error']
    else:raise AssertionError('Unexpected consent-free video handoff')
+ try:call('/ops/export',dict(v=v,a=.5,b=2.5,avConsent=True))
+ except urllib.error.HTTPError as e:assert e.code==400 and 'JX_LL8_DIR' in json.load(e)['error']
+ else:raise AssertionError('Unexpected release without a production entry')
  assert not list((root/'clips').rglob('*.mp4'))
  assert digest==hashlib.sha256(p.read_bytes()).digest()
  assert call('/ai') is not None and call('/compare') is not None

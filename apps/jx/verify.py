@@ -1,5 +1,6 @@
 """Check sources and the generated offline bundle without opening local media."""
 from pathlib import Path
+import ast, json, re
 import subprocess
 import sys
 
@@ -11,16 +12,19 @@ for directory in [root, app, root / '镜寻']:
             compile(source.read_bytes(), str(source), 'exec')
 subprocess.run([sys.executable, '-B', 'bundle.py', '--preview'], cwd=app, check=True)
 page = (app / 'preview.html').read_text()
-assert '2.1 本机版' in page and '/*ORGANIZE*/' not in page
-import re
-scripts = re.findall(r'<script>(.*?)</script>', page, re.S)
-for script in scripts:
-    subprocess.run(['node', '--check', '-'], input=script, text=True, check=True)
-script = next(s for s in scripts if 'const DATA=' in s)
+assert '<title>刘量 · 镜寻 AI 视频素材管理与智能选片系统</title>' in page
+assert all(token not in page for token in ('/*ORGANIZE*/', '/*CSS*/', '/*JS*/', '/*DATA*/', 'LOGO_HERE'))
+scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', page, re.I | re.S)
+for source in scripts:
+    subprocess.run(['node', '--check', '-'], input=source, text=True, check=True)
+script, = [source for source in scripts if source.strip().startswith('const DATA=')]
 assert 'function reviewedCuts(' in script and 'avConsent' in script
-(app / 'preview.html').unlink()
+assert 'id="ll-seed"' in page and 'false/*LL_EXAMPLE*/' in script
+assert 'http://127.0.0.1:17866/' in page and 'function setupSpaces(' in script
+assert 'id="mobileTabs"' in page and 'id="decisionPage"' in page
+assert "customElements.define('jx-choice'" in script
+assert not re.search(r'<(?:select|dialog|datalist|details)\b|\b(?:alert|prompt|confirm|showModal)\s*\(',page,re.I)
 print('Source and offline build OK')
-import ast,json,re
 features=ast.literal_eval((app/'features.py').read_text().split('=',1)[1])
 routes=script.split('const routes={}',1)[1].split('const partial=',1)[0]
 ids=re.findall(r'\b[A-F]\d{2}\b',routes)

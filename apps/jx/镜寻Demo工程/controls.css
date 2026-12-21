@@ -1,0 +1,67 @@
+jx-choice {
+ display:inline-flex;vertical-align:middle;align-items:center;gap:3px;flex-wrap:wrap;
+ min-width:0;max-width:100%;border:1px solid var(--ll-border);border-radius:11px;
+ padding:3px;background:var(--ll-surface);color:var(--ll-ink);line-height:1.4;
+}
+body jx-choice :is(button.jxOpt,button.jxChoose), #jxChoicePage .jxOpt {
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;
+ font:500 13px/1.45 var(--ll-font);letter-spacing:normal;
+ border:1px solid transparent;border-radius:8px;padding:6px 10px;min-height:32px;
+ width:auto;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;
+ background:transparent;color:var(--ll-muted);cursor:pointer;text-align:center;
+}
+body jx-choice button.jxChoose{justify-content:space-between;min-width:0;width:100%;padding-inline:9px}
+.jxChoose .jxCurrent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ll-ink)}
+.jxChoose .jxChange{color:var(--ll-brand);flex:none;font-size:12px;font-weight:600}
+body jx-choice button:enabled:hover,#jxChoicePage button.jxOpt:enabled:hover{background:var(--ll-soft);color:var(--ll-hover)}
+body jx-choice button.jxOpt[aria-pressed=true],#jxChoicePage button.jxOpt[aria-pressed=true]{
+ background:var(--ll-soft);color:var(--ll-brand);font-weight:650;
+}
+body jx-choice button:disabled,#jxChoicePage button:disabled{cursor:not-allowed;opacity:.55}
+.jxEmpty{color:var(--ll-muted);padding:6px 10px;font-size:13px}
+body:has(>#jxChoicePage)>:not(#jxChoicePage){display:none!important}
+body:has(>#jxChoicePage){display:block!important;overflow:auto!important;height:auto!important}
+#jxChoicePage{display:block;max-width:960px;padding:28px 24px 60px;margin:0 auto;color:var(--ll-ink)}
+#jxChoicePage h2{font-size:24px;padding:0;margin:26px 0 8px}
+.jxChoiceCurrent{margin:0 0 16px;font-size:14px;overflow-wrap:anywhere;color:var(--ll-muted)}
+#jxChoicePage #jxOptionSearch{width:100%;display:block;padding:10px 14px;min-height:44px;font-size:16px}
+.jxChoiceCount{margin:14px 0;color:var(--ll-muted);font-size:13px}
+.jxChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:9px}
+#jxChoicePage button.jxOpt{
+ background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border);padding:11px 14px;
+ justify-content:flex-start;text-align:left;font-size:14px;min-height:48px;min-width:0;
+}
+#jxChoicePage button.jxOpt[aria-pressed=true]{border-color:var(--ll-brand)}
+#jxChoicePage button.jxOpt[aria-pressed=true]::before{content:'✓';flex:none}
+.jxChoicePages{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0}
+#jxFilters,.jxAudio .jxBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;height:auto;min-height:47px}
+.jxAudio .jxBar{padding-block:6px}
+.jxAudio .jxBar #jxOrder{margin-inline-start:auto;max-width:100%}
+#musicDir,#vxGroupChoice,#vxFilter{max-width:min(250px,100%)}
+#vxGroupChoice{min-width:min(148px,100%)}
+#vxReadout{height:25px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--ll-muted)}
+#vxReadout #vxTip{position:static;display:inline;max-width:none;border:0;padding:0;background:transparent;color:inherit;box-shadow:none}
+#vxReadout:has([hidden])::before{content:"将指针移到分组或视频上查看名称"}
+.jxAudio .jxBar #songTools{margin:0 0 0 auto}
+ .jxAudio .jxBar #jxOrder{margin-inline-start:0}
+ @media(max-width:1300px){.jxAudio .jxBar .jxHelp{display:none}}
+ @media(max-width:760px){
+ #jxChoicePage{padding:18px 14px 36px}
+ body jx-choice button.jxOpt{padding:7px;min-height:36px}
+ #musicDir,#vxGroupChoice,#vxFilter{max-width:100%}
+ #jxFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #jxFilters jx-choice{width:100%}
+ #jxFilters jx-choice .jxChoose{padding-inline:4px;gap:3px}
+ #jxFilters .jxChoose .jxChange{font-size:11px}
+ .jxAudio .jxBar #jxOrder{margin-left:auto}
+ .jxAudio .jxBar #songTools{margin:0;order:3;flex:1 0 100%}
+ .jxAudio .jxNav{flex-wrap:nowrap}
+ .jxAudio .jxNav .oxShort{display:contents}
+ .jxAudio .jxNav button{flex:none}
+ #jxFilters jx-choice .jxOpt,.jxAudio .jxBar #jxOrder .jxOpt{flex:auto}
+}
+
+@media(max-width:360px){
+ #jxFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #jxFilters #musicDir{grid-column:1/-1}
+}

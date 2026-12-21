@@ -9,8 +9,8 @@ const compact=n=>Number(n||0).toLocaleString('zh-CN')
 function localDashboard(){
  if(!live)return banner('本地全库与后台说明请从本机服务打开。')
  const st=inventory.status,paused=st.paused==='1'
- return '<p class="autoSyncInfo alert">'+esc(ingest.message())+'</p>'+stepTitle('本机视频库','已编目 '+compact(base.length)+' 条视频，未移动原片。进度为本机索引实时读数。',btn('刷新进度','vxProgress','time','line')+btn(paused?'继续分析':'暂停分析','vxPause:'+(paused?0:1),'settings','line')+btn('知识图谱','go:graph','graph','primary'))+
- '<div class="vxProgress">'+block('新增视频分析',compact(st.ready)+' 条已入库 · '+compact(st.covers)+' 张封面 · '+compact(st.analyzed)+' 条已提取画面向量')+'<progress max="'+(st.ready||1)+'" value="'+(st.analyzed||0)+'"></progress><p>'+esc(paused?'已请求暂停':st.phase||'等待处理')+' · 新增索引点 '+compact(st.frames)+' 个。首帧完成后按 12 秒间隔继续分析。</p></div>'+
+ return '<p class="autoSyncInfo alert">'+esc(ingest.message())+'</p>'+stepTitle('本机视频库','普通素材 '+compact(base.length)+' 条（含基础素材 '+compact(base.filter(a=>a.v<=100000).length)+' 条） · 应用与工程资源 '+compact(resourceMap.size)+' 条。',btn('刷新进度','vxProgress','time','line')+btn(paused?'继续分析':'暂停分析','vxPause:'+(paused?0:1),'settings','line')+btn('知识图谱','go:graph','graph','primary'))+
+ '<div class="vxProgress">'+btn('查看扫描异常','issues','','line')+block('后台分析 · 含工程资源，不含基础素材',compact(st.ready)+' 条编目记录 · '+compact(st.covers)+' 张封面 · '+compact(st.analyzed)+' 条已提取画面向量')+'<progress max="'+(st.ready||1)+'" value="'+(st.analyzed||0)+'"></progress><p>'+esc(paused?'已请求暂停':st.phase||'等待处理')+' · 新增索引点 '+compact(st.frames)+' 个。首帧完成后按 12 秒间隔继续分析。</p></div>'+
  drives.map(d=>{let list=base.filter(a=>a.drive===d);return block(d,compact(list.length)+' 条视频 · '+compact(new Set(list.map(a=>a.path||a.dir)).size)+' 个目录',btn('查看素材','vxDrive:'+encodeURIComponent(d),'right','text'))}).join('')+
  banner('接盘或新增视频后，目录与 AI 分类自动更新。仅云端、受保护和无法确认视频轨的文件未入库。实际断盘后仍可查看已生成的封面和说明。')
 }
@@ -25,9 +25,9 @@ function descriptionBlock(a){
 const draftKey=v=>'jx-personal-draft-'+v
 function editPersonal(v){
  const a=find(v),n=noteOf(a)
- if(!live)return popup('个人说明',banner('请从本机服务打开该视频，提交说明到本机数据库。'))
+ if(!live)return taskPage('个人说明',banner('请从本机服务打开该视频，提交说明到本机数据库。'))
  const draft=sessionStorage.getItem(draftKey(v))
- popup('编辑个人说明','<div class="vxIdentity">'+media(a.id)+'<div><b>'+esc(a.title)+'</b><p>'+esc(a.drive+' / '+a.dir)+'</p></div></div>'+
+ taskPage('编辑个人说明','<div class="vxIdentity">'+media(a.id)+'<div><b>'+esc(a.title)+'</b><p>'+esc(a.drive+' / '+a.dir)+'</p></div></div>'+
  field('说明 · 可输入 #标签，或关联其他视频','<textarea maxlength="5000" id="vxBody" rows="5" placeholder="例如 贵阳街头的铁板小吃，适合用作转场。">'+esc(draft??n.body)+'</textarea>')+
  field('关联视频 · 输入关键词选择',input('vxRelated','搜索文件名或个人说明'))+'<div id="vxChoices"></div><p id="vxMsg">'+esc((draft!==null?'已恢复本页草稿。':'')+(n.rev?'已提交版本 v'+n.rev+' · '+new Date(n.updated*1000).toLocaleString('zh-CN'):'仅保存到本机后台，不修改原片。'))+'</p><div id="vxHistory"></div><div class="actions">'+btn('提交到后台','vxSubmit:'+v,'check','primary')+btn('历史版本','vxHistory:'+v,'time','line')+btn('取消','close','','plain')+'</div>',true)
  $('#vxBody').dataset.rev=n.rev
@@ -168,8 +168,8 @@ function network(){
 function graph(){
  graphObserver?.disconnect()
  $('#body').classList.add('vxBody')
- draw('<div class="vxBar vxGraphBar"><div class="oxFind">'+icon('search')+input('vxSearch','搜索视频、说明、标签或目录',vxSearch,'search')+'</div>'+pickList('vxFilter','所有硬盘',drives,vxFilter)+'<div class="pair aiModes">'+[...aiModes,'目录','标签','项目'].map(m=>btn(m,'vxMode:'+m,'',vxMode===m?'on':'')).join('')+'</div>'+btn('全库','vxGlobal','expand','line')+(live?btn('刷新','aiRefresh','time','line'):'')+'</div>'+
- '<div class="vxGrid"><section id="vxStage"><canvas id="vxCanvas" aria-label="全部视频的关系图，可拖动和缩放"></canvas><div id="vxTip" hidden></div><div id="vxScale">'+btn('＋','vxZoom:1.35','','plain','放大')+btn('−','vxZoom:0.74','','plain','缩小')+btn('','vxFit','expand','plain','适应窗口')+'</div><div class="vxLegend">'+aiLegend()+'</div></section><section id="vxRail"></section></div><p class="vxCaption">每个点是一条视频。滚轮缩放，拖动画布，点分组名筛选，点视频查看关联。'+(vxSimilar?'亮线连接参考视频与模型返回的候选画面，请回看确认。':useContent()?'细线连接相似画面，亮线代表手动引用。地点是可见场景，人物分组与事件需核对。':'亮线为说明引用，目录间的细线表示同一硬盘。')+''+(!live?' 离线文件仅含样例，请打开本机服务查看全库。':'')+'</p>')
+ draw('<div class="vxBar vxGraphBar"><div class="oxFind">'+icon('search')+input('vxSearch','搜索视频、说明、标签或目录',vxSearch,'search')+'</div><jx-choice id="vxGroupChoice" aria-label="跳到图谱分组"></jx-choice>'+pickList('vxFilter','所有硬盘',drives,vxFilter)+'<div class="pair aiModes">'+[...aiModes,'目录','标签','项目'].map(m=>btn(m,'vxMode:'+m,'',vxMode===m?'on':'')).join('')+'</div>'+btn('全库','vxGlobal','expand','line')+(live?btn('刷新','aiRefresh','time','line'):'')+'</div>'+
+ '<div id="vxReadout"><span id="vxTip" hidden></span></div><div class="vxGrid"><section id="vxStage"><canvas tabindex="0" aria-describedby="vxKeyboardHelp" id="vxCanvas" aria-label="全部视频的关系图，可拖动和缩放"></canvas><div id="vxScale">'+btn('＋','vxZoom:1.35','','plain','放大')+btn('−','vxZoom:0.74','','plain','缩小')+btn('','vxFit','expand','plain','适应窗口')+'</div><div class="vxLegend">'+aiLegend()+'</div></section><section id="vxRail"></section></div><p class="vxCaption" id="vxKeyboardHelp">方向键平移，＋／－缩放，PageUp / PageDown 选视频，回车打开。<span id="vxKeyboardState" role="status"></span> 每个点是一条视频。滚轮缩放，拖动画布，点分组名筛选，点视频查看关联。'+(vxSimilar?'亮线连接参考视频与模型返回的候选画面，请回看确认。':useContent()?'细线连接相似画面，亮线代表手动引用。地点是可见场景，人物分组与事件需核对。':'亮线为说明引用，目录间的细线表示同一硬盘。')+''+(!live?' 离线文件仅含样例，请打开本机服务查看全库。':'')+'</p>')
  const el=$('#vxSearch')
  el.oninput=()=>{vxSearch=el.value;vxPick=vxOffset=0;drawGraph()}
  drawGraph()
@@ -187,7 +187,7 @@ function renderRail(){
  let html=counter
  if(!a){
  const set=list.slice(vxOffset,vxOffset+9)
- html+='<p>'+(useContent()?'画面已分析 '+compact(Object.keys(AI.seen).length)+' 条 · '+compact(base.length-Object.keys(AI.seen).length)+' 条待识别':'选择一个节点或下方视频')+'</p>'+set.map(n=>link(n.a,useContent()?distinct([aiPrimary(n.a)?.[1],...aiLabel(n.a)]).slice(0,3).join(' · ')||aiPending(n.a):n.a.dir)).join('')+
+ html+='<p>'+(useContent()?'画面已分析 '+compact(base.filter(a=>AI.seen[a.v]).length)+' 条 · '+compact(base.length-base.filter(a=>AI.seen[a.v]).length)+' 条待识别':'选择一个节点或下方视频')+'</p>'+set.map(n=>link(n.a,useContent()?distinct([aiPrimary(n.a)?.[1],...aiLabel(n.a)]).slice(0,3).join(' · ')||aiPending(n.a):n.a.dir)).join('')+
  '<div class="actions">'+(vxOffset?btn('上一页','vxPage:-9','','line'):'')+(vxOffset+9<list.length?btn('下一页','vxPage:9','','line'):'')+'</div>'
  }else{
  let related=[...neighbors(a.v)]
@@ -376,6 +376,43 @@ function drawGraph(preserve=false){
   return id
  }
  function hide(){tip.hidden=true;hover=0;redraw()}
+ const groupBox=$('#vxGroupChoice')
+ const prevName=groupBox.value
+ groupBox.innerHTML='<jx-item value="">跳到分组…</jx-item>'+[...groups].sort((a,b)=>b[1].length-a[1].length).map(([name,ns])=>'<jx-item value="'+esc(name)+'">'+esc(name)+' · '+ns.length+'</jx-item>').join('')
+ if(groups.has(prevName))groupBox.value=prevName
+ let keyboardGroup=groups.get(groupBox.value)||g.list
+ let position=Math.max(0,keyboardGroup.findIndex(n=>n.id===vxPick))
+ function revealNode(){
+  const node=keyboardGroup[position]
+  if(!node)return
+  ox=W/2-node.x*k;oy=H/2-node.y*k
+  selectNode(node.id)
+  $('#vxKeyboardState').textContent=(position+1)+' / '+keyboardGroup.length+' · '+node.a.file
+  cv.focus({preventScroll:true})
+ }
+ groupBox.onchange=()=>{
+  keyboardGroup=groups.get(groupBox.value)||g.list
+  position=0
+  if(groupBox.value)revealNode()
+  else{vxPick=vxOffset=0;fit();renderRail()}
+ }
+ cv.onkeydown=e=>{
+  const step=48
+  if(e.key==='ArrowRight')ox-=step
+  else if(e.key==='ArrowLeft')ox+=step
+  else if(e.key==='ArrowUp')oy+=step
+  else if(e.key==='ArrowDown')oy-=step
+  else if(e.key==='+'||e.key==='=')zoom(1.35)
+  else if(e.key==='-')zoom(.74)
+  else if(e.key==='Home')fit()
+  else if(['[',']','PageUp','PageDown'].includes(e.key)){
+   position=Math.max(0,Math.min(keyboardGroup.length-1,position+(['[','PageUp'].includes(e.key)?-1:1)));revealNode()
+  }else if(e.key==='Enter'){
+   if(vxPick&&visible.has(vxPick))handle('vxOpen:'+vxPick)
+   else revealNode()
+  }else return
+  e.preventDefault();redraw()
+ }
  cv.onwheel=e=>{e.preventDefault();hide();zoom(Math.exp(Math.max(-.5,Math.min(.5,-e.deltaY*.002))),e.offsetX,e.offsetY)}
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag={x:e.offsetX,y:e.offsetY,ox,oy};hide()}
  cv.onpointermove=e=>{
@@ -387,7 +424,6 @@ function drawGraph(preserve=false){
   tip.hidden=!id&&!label
   if(id||label){
    tip.textContent=label?'查看 '+label.c.name+' · '+label.c.items.length+' 条':visible.get(id).a.file+' · '+aiLabel(visible.get(id).a).slice(0,3).join(' / ')
-   tip.style.left=Math.max(6,Math.min(x+14,W-tip.offsetWidth-6))+'px';tip.style.top=Math.max(6,y-tip.offsetHeight-10)+'px'
   }
  }
  cv.onpointerup=e=>{
@@ -408,7 +444,7 @@ function drawGraph(preserve=false){
  renderRail()
 }
 function vxReport(){
- popup('历史评审 · D05 五模块完成度',banner('本次 25 个工作流共 15.5 分（62%）。每个模块抽测 5 项。可用计 1 分，部分可用计 0.5 分，缺失或仅有演示计 0 分。')+
+ taskPage('历史评审 · D05 五模块完成度',banner('本次 25 个工作流共 15.5 分（62%）。每个模块抽测 5 项。可用计 1 分，部分可用计 0.5 分，缺失或仅有演示计 0 分。')+
  block('Eagle · 素材收集与整理　4 / 5','批量收集链接、目录、标签与规则，缺少浏览器扩展。')+
  block('Peakto · 海量素材与硬盘管理　3.5 / 5','多盘编目、只读引用和按盘筛选可用，断盘恢复与增量扫描仍有限。')+
  block('Jumper · 视频内容深度检索　2.5 / 5','支持文字与相似画面查找，新增素材的画面索引仍在生成，未接入全库语音和剪辑软件。')+

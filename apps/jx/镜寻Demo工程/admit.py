@@ -8,6 +8,7 @@ def admit(data,detail=None):
  proxies={os.path.splitext(p)[0].casefold():(p,t+'/'+str(n)) for p,n,t,*_ in data if p.lower().endswith(('.lrf','.lrv'))}
  new=[];changed=0;bad=0
  for p,n,t,*_ in data:
+  if inventory.excluded(p):continue
   s=t+'/'+str(n)
   if p in old:
    if old[p]!=s:changed+=1
@@ -23,7 +24,10 @@ def admit(data,detail=None):
    if ok<0 or abs(d2-d)>=.6 or c2!='h264':proxy=ps=''
   if safe(p,s):new.append((p,s,proxy,ps,n,d,w,h,codec,'ready'))
  with connect() as c:
-  c.executemany("insert into media(path,stamp,proxy,proxystamp,size,dur,w,h,codec,state) values(?,?,?,?,?,?,?,?,?,?) on conflict(path) do update set stamp=excluded.stamp,proxy=excluded.proxy,proxystamp=excluded.proxystamp,size=excluded.size,dur=excluded.dur,w=excluded.w,h=excluded.h,codec=excluded.codec,state=excluded.state where media.state not in ('ready','trashed')",new)
+  c.execute('begin immediate')
+  rules=inventory.read_rules(c)
+  new=[r for r in new if not any(r[0].startswith(p+'/') for p in rules)]
+  c.executemany("insert into media(path,stamp,proxy,proxystamp,size,dur,w,h,codec,state) values(?,?,?,?,?,?,?,?,?,?) on conflict(path) do update set stamp=excluded.stamp,proxy=excluded.proxy,proxystamp=excluded.proxystamp,size=excluded.size,dur=excluded.dur,w=excluded.w,h=excluded.h,codec=excluded.codec,state=excluded.state where media.state not in ('ready','trashed','missing','excluded','shelved')",new)
   c.commit()
   if detail is not None:detail['paths']=[row[0] for row in new]
   return c.total_changes,changed,bad

@@ -5,10 +5,16 @@ ROOT=D/'D06'
 def assets():
  res={}
  with connect() as c:
-  for v,p,s,d,w,h in c.execute("select v,path,stamp,dur,w,h from media where state='ready'"):res[v]=(p,s,d,w,h)
+  choices=resource_choices(c)
+  for v,p,s,d,w,h in c.execute("select v,path,stamp,dur,w,h from media where state='ready'"):
+   if not resource_kind(p,choices.get(v)):res[v]=(p,s,d,w,h)
  with sqlite3.connect((D/'sample.sqlite').as_uri()+'?mode=ro&immutable=1',uri=True) as c:
   meta={v:(d,w,h) for v,d,w,h in c.execute("select id,dur,w,h from videos")}
- for k,(p,proxy,s) in OLD.items():res[int(k)]=(p,s,*meta.get(int(k),(90,0,0)))
+ from folder_rules import read_old
+ with connect() as cc:skip=read_old(cc)
+ for k,(p,proxy,s) in OLD.items():
+  if int(k) in skip:continue
+  if not app_private(p):res[int(k)]=(p,s,*meta.get(int(k),(90,0,0)))
  return res
 def atomic(name,obj):
  p=ROOT/name;tmp=p.with_suffix('.tmp')
@@ -88,13 +94,20 @@ def review(export=False):
   if r[2]:pool[r[2]].append(v)
  def keep(v):
   p,s,*_=a[v]
-  return (v>65, bool(re.search('副本|备份|copy|backup|old',p,re.I)),int(s.split('/')[0]),len(p),v)
+  return (str(v) not in OLD, bool(re.search('副本|备份|copy|backup|old',p,re.I)),int(s.split('/')[0]),len(p),v)
  groups=[];bytesum=0;aliases=0
  for h,ids in pool.items():
   if len(ids)<2:continue
   seen=set();vs=[]
   for v in sorted(ids,key=keep):
-   dev=d[v][3]
+   path,stamp,*_=a[v]
+   try:
+    if not safe(path,stamp):continue
+    st=os.lstat(path)
+    if not stat.S_ISREG(st.st_mode) or getattr(st,'st_flags',0)&0x40000000:continue
+    if st.st_nlink!=1:aliases+=1;continue
+    dev=(st.st_dev,st.st_ino)
+   except OSError:continue
    if dev in seen:aliases+=1;continue
    vs.append(v);seen.add(dev)
   if len(vs)<2:continue
@@ -112,6 +125,6 @@ def review(export=False):
       p,s,dur,w,hh=a[v]
       hint=('优先保留' if not j else '同内容，核对工程引用和备份') if h else ('修改时间最新，须核对成片' if not j else '版本候选，须对看片段')
       if '/Library/' in p:hint+=' · 应用目录勿直接清理'
-      out.writerow([i+1,hint,v,p,s.split('/')[-1],dur,str(w)+'×'+str(hh),time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(int(s.split('/')[0])/1e9)),h,'http://127.0.0.1:17864/?v=D06#'+str(v)+'-'+str(v+500000 if v>65 else 0)])
+      out.writerow([i+1,hint,v,p,s.split('/')[-1],dur,str(w)+'×'+str(hh),time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(int(s.split('/')[0])/1e9)),h,f"http://127.0.0.1:{int(os.environ.get('JX_PORT','17864'))}/?v=D06#"+str(v)+'-'+str(v+500000 if str(v) not in OLD else 0)])
   atomic('audit.json',result)
  return result

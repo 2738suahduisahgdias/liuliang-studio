@@ -2,6 +2,49 @@
 icons.cleanup='M4 4h16v16H4zM12 4v16M7 9h2m-2 4h2m6-4h2m-2 4h2'
 function cleanup(){return cleanReview.load()}
 function cleanAction(act){return cleanReview.act(act)}
+// Keep both loaded and persisted references. Another tab may have saved a newer project.
+function videoReferences(){
+ const index=new Map()
+ const add=(v,reason)=>{
+  const id=Number(v)
+  if(!id)return
+  if(!index.has(id))index.set(id,new Set())
+  index.get(id).add(reason)
+ }
+ const noteRefs=(text,reason)=>{
+  for(const m of String(text||'').matchAll(/\[\[视频:(\d+)\|/g))add(m[1],reason)
+ }
+ const locks=(project,script)=>{
+  for(const [line,key] of Object.entries(script?.locked||{}))
+   add(String(key).split('-')[0],project+' · 稿件锁定第 '+(+line+1)+' 段')
+ }
+ function read(s){
+  for(const c of s.cuts||[])add(c.v,(c.project||s.project)+' · 项目选片')
+  for(const c of s.used||[])add(c.v,(c.project||s.project)+' · 已用记录')
+  for(const c of s.notes||[]){add(c.v,'素材笔记');noteRefs(c.text,'笔记关联')}
+  for(const c of s.organizer?.marks||[])add(c.v,'片段标签')
+  for(const l of s.links||[])add(l.bound,'绑定书签')
+  for(const k of Object.keys(s.stars||{}))add(k.split('-')[0],'收藏镜头')
+  for(const snapshot of s.archives||[])for(const c of snapshot.items||[])
+   add(c.v||String(c.key).split('-')[0],(snapshot.project||c.project||'项目')+' · 快照 '+(snapshot.time||''))
+  locks(s.project,s)
+  for(const [key,script] of Object.entries(s.projectScripts||{})){
+   const name=key.replace(/^p:/,'')
+   if(name!==s.project)locks(name,script)
+  }
+ }
+ try{
+  read(S)
+  const stored=JSON.parse(localStorage.getItem(storage)||'{}')
+  if(!stored||typeof stored!=='object'||Array.isArray(stored))throw Error()
+  read(stored)
+  for(const [v,n] of Object.entries(inventory.notes)){
+   add(v,'素材说明')
+   noteRefs(n.body,'被视频 '+v+' 的笔记引用')
+  }
+ }catch{return ()=> '项目记录读取失败，暂停清理'}
+ return v=>[...(index.get(+v)||[])].join('、')
+}
 const cleanReview=(()=>{
  const store='jingxun-clean-review-1'
  let data,request=0,mode='exact',query='',same=false,picked=0,groups=[],both=[],spans=[],refs,markers={}
@@ -14,7 +57,13 @@ const cleanReview=(()=>{
  const pct=(t,d)=>Math.max(0,Math.min(100,t/d*100))
  const key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b)
  const matches=(a,b)=>data.pairs?.[key(a,b)]
- const badge=v=>refs.has(v)?'已有引用或记录':pathOf(v).includes('/Library/')?'应用目录，建议保留':''
+ const badge=v=>refs(v)||(/\/Library\/|\.photoslibrary\//i.test(pathOf(v))?'应用或图库文件，建议保留':'')
+ function singleProtection(v){
+  refs=videoReferences()
+  try{markers=JSON.parse(localStorage.getItem(store))||{}}catch{return '本地标记读取失败'}
+  if(v<=100000||!find(v)?.path||find(v)?.lockedPath)return '受保护的原始素材'
+  return markers[v]==='保留'?'已标记保留':badge(v)
+ }
  const isVersion=()=>mode==='version'
  // D07.2 · Selection is a snapshot of file ID -> retained ID, never of list positions.
  const batch=(()=>{
@@ -24,15 +73,16 @@ const cleanReview=(()=>{
   const enabled=()=>active&&!isVersion()&&!job
   const protectedBy=v=>{
    const a=find(v)
-   if(!a?.path||v<=100000)return '原始样本'
+   if(!a?.path||a.lockedPath||v<=100000)return '原始样本'
    if(markers[v]&&markers[v]!=='未标记')return '已标记'+markers[v]
-   if(refs.has(v)||inventory.notes[v])return '已有引用或说明'
+   if(refs(v))return refs(v)
    if(/\/Library\/|\.photoslibrary\//i.test(a.path+'/'))return '应用或图库文件'
    return ''
   }
   function build(){
    candidates.clear()
    if(!enabled())return
+   refs=videoReferences()
    const q=query.toLowerCase().trim()
    for(const g of groups){
     const sets=new Map()
@@ -89,7 +139,7 @@ const cleanReview=(()=>{
    el.hidden=false
    el.innerHTML='<h4>勾选要移走的文件</h4>'+g.info.map(r=>{
     const v=r.v
-    const label=r.keep?'本次保留':r.reason||(!r.match?'筛选范围外':'')
+    const label=r.keep?['本次保留',r.reason].filter(Boolean).join(' · '):r.reason||(!r.match?'筛选范围外':'')
     return '<div class="cbFile"><label><input type="checkbox" aria-label="选中副本 '+esc(pathOf(v))+'" data-id="'+v+'" '+(r.canMove?'':'disabled ')+(choices.has(v)?'checked':'')+'><span>'+esc(pathOf(v))+'</span></label>'+
      (label?'<small>'+esc(label)+'</small>':btn('改留这份','cleanBulkKeep:'+v,'','text'))+'</div>'
    }).join('')
@@ -100,18 +150,18 @@ const cleanReview=(()=>{
    const bar=$('#cbBar'),toggle=$('#cbToggle')
    if(!bar||!toggle)return
    toggle.hidden=isVersion()||!!job
-   toggle.textContent=enabled()?'退出批量':'批量删除'
+   toggle.textContent=enabled()?'退出批量':'批量移至 Mac 废纸篓'
    $('#cleanRoom').classList.toggle('cbActive',enabled())
    bar.hidden=!enabled()
    if(!enabled()){bar.innerHTML='';return}
    let bytes=0
    for(const v of choices.keys())bytes+=find(v)?.size||0
    const n=choices.size
-   bar.innerHTML='<div class="cbPick"><label><input type="checkbox" id="cbAll">全选可选副本（'+compact(candidates.size)+'）</label>'+
+   bar.innerHTML='<div class="cbPick"><label><input type="checkbox" id="cbAll">选全部匹配的可选副本（'+compact(candidates.size)+'）</label>'+
     '<span aria-live="polite">已选 <strong>'+compact(n)+' 份</strong> · '+(n?size(bytes):'0 B')+'</span>'+
     (n?btn('清空选择','cleanBulkClear','','text'):'')+
-    '<button type="button" class="cbReview" data-do="cleanBulkReview" '+(n?'':'disabled')+'>核对并移到废纸篓</button></div>'+
-    '<p>只选当前筛选范围内的完全重复文件，每组至少保留一份。跳过已标记、已有引用或说明、应用和图库文件。</p>'
+    '<button type="button" class="cbReview" data-do="cleanBulkReview" '+(n?'':'disabled')+'>核对并移至 Mac 废纸篓</button></div>'+
+    '<p>只选当前筛选范围内的完全重复文件，每组至少保留一份。跳过已标记、已有选片、项目快照、稿件锁定、引用或说明、应用和图库文件。</p>'
    const all=$('#cbAll')
    all.disabled=!candidates.size
    all.checked=n>0&&n===candidates.size
@@ -127,8 +177,8 @@ const cleanReview=(()=>{
   const errorText=e=>e.data?.error||'无法确认处理状态，请检查本机服务。'
   function errors(list){
    if(!list?.length)return ''
-   return '<details class="cbErrors"><summary>查看 '+compact(list.length)+' 份跳过或失败的文件</summary>'+
-    list.map(r=>'<p>'+esc(r.path||(find(r.v)?pathOf(r.v):'编号 '+r.v))+' · '+esc(r.error)+'</p>').join('')+'</details>'
+   return '<section class="cbErrors"><h4>'+compact(list.length)+' 份跳过或失败的文件</h4>'+
+    list.map(r=>'<p>'+esc(r.path||(find(r.v)?pathOf(r.v):'编号 '+r.v))+' · '+esc(r.error)+'</p>').join('')+'</section>'
   }
   function guard(){
    try{markers=JSON.parse(localStorage.getItem(store))||{}}catch{return false}
@@ -141,7 +191,7 @@ const cleanReview=(()=>{
    if(!guard())return flash('部分文件状态有变化，请核对剩余选择。')
    for(const player of $$('#cleanPair video'))player.pause()
    const pairs=[...choices.entries()]
-   popup('核对批量删除','<div id="cbCheck">正在检查 '+compact(pairs.length)+' 份文件和各组保留项…</div>'+btn('取消','close','','line'),true)
+   taskPage('核对批量移至 Mac 废纸篓','<div id="cbCheck">正在检查 '+compact(pairs.length)+' 份文件和各组保留项…</div>'+btn('取消','close','','line'),true)
    const check=$('#cbCheck')
    plan=null
    try{
@@ -271,7 +321,7 @@ const cleanReview=(()=>{
   return {enabled,build,bar,checkboxes,copies,groupBox,leave,action,resume,show,working:()=>!!job}
  })()
 
- let returning=null
+ let returning=null,initialized=false
  function capture(){return {mode,query,same,both:[...both],top:$('#cleanList')?.scrollTop||0,y:scrollY,times:$$('#cleanPair video').map(el=>el.currentTime+Number(el.dataset.offset||0))}}
  function restore(s){returning=s;mode=s.mode;query=s.query;same=s.same}
  async function load(){
@@ -283,10 +333,12 @@ const cleanReview=(()=>{
    if(!res.ok)throw Error()
    const next=await res.json()
    if(token!==request||tab!=='cleanup')return
-   data=next
-   refs=new Set([...S.cuts,...S.used,...S.notes,...O.marks].map(x=>+x.v).concat(S.links.map(l=>+l.bound),Object.keys(S.stars).map(k=>+k.split('-')[0]),Object.keys(inventory.notes).map(Number)))
-   for(const x of Object.values(inventory.notes))for(const m of x.body.matchAll(/\[\[视频:(\d+)\|/g))refs.add(+m[1])
-   draw('<div id="cleanRoom"><div class="clTop"><p id="cleanSummary"></p><div class="actions"><button class="line" id="cbToggle" data-do="cleanBulk">批量删除</button>'+btn('刷新结果','cleanRefresh','time','line')+'</div></div>'+
+   data=next;setComparisonTotal(next)
+   if(!initialized&&!saved&&!data.groups.length&&data.versions.length)mode='version'
+   initialized=true
+   refs=videoReferences()
+
+   draw('<div id="cleanRoom"><div class="clTop"><p id="cleanSummary"></p><div class="actions"><button class="line" id="cbToggle" data-do="cleanBulk">批量移至 Mac 废纸篓</button>'+btn('刷新结果','cleanRefresh','time','line')+'</div></div>'+
    '<div class="clStats"></div><p id="cleanExplain"></p>'+
    '<div class="clFilter"><label>'+icon('search')+input('cleanQuery','搜索文件名或路径',query,'search')+'</label><label><input type="checkbox" id="cleanSame" '+(same?'checked':'')+'>同目录</label><span id="cleanCount"></span></div>'+
    '<div id="cbBar" hidden></div><div id="cbStatus" role="status" hidden></div><div class="clLayout"><section id="cleanList" tabindex="0" role="region" aria-label="视频分组，使用上下键切换"></section><section id="cleanPair"></section></div></div>')
@@ -320,7 +372,7 @@ const cleanReview=(()=>{
    const pair=groups[picked]&&both.slice()
    const which=pair&&isVersion()?matches(...pair):null
    if(pair&&isVersion()&&JSON.stringify(which)!==JSON.stringify(next.pairs?.[key(...pair)])&&$$('#cleanPair video').some(el=>!el.paused))return
-   data=next
+   data=next;setComparisonTotal(next)
    reset(pair,which)
   }catch{}finally{refreshing=false}
  }
@@ -337,9 +389,11 @@ const cleanReview=(()=>{
   return fallback
  }
  function reset(keep,oldMatch){
-  $('#cleanSummary').textContent='已校验 '+compact(data.checked)+' / '+compact(data.todo)+' 份同大小文件 · 结果自动更新'
-  $('#cleanExplain').textContent=isVersion()?'按名称、目录和时长筛选的版本候选，内容可能不同。以下文件不计入上方额外副本统计。':
-   '完全重复的文件共 '+compact(data.groups.length+data.extra)+' 份，每组留 1 份，共留 '+compact(data.groups.length)+' 份，余下 '+compact(data.extra)+' 份。含可能需要的备份，未计入疑似历史版本。'
+  refs=videoReferences()
+  $('#cleanSummary').textContent=comparisonSummary(data)+' · 直接移动硬盘原件到 Mac 废纸篓 · 已校验 '+compact(data.checked)+' / '+compact(data.todo)+' 份同大小文件 · 已排除应用与工程资源 · 结果自动更新'
+  $('#cleanExplain').textContent=isVersion()?'仅可逐份核对，禁止批量清理。按名称、目录和时长筛选的版本候选，内容可能不同。以下文件不计入上方额外副本统计。':
+   !data.extra?'当前没有可计入的额外副本。已排除失效路径、离线文件、硬链接和应用与工程资源。':
+   '完全重复的文件共 '+compact(data.groups.length+data.extra)+' 份，每组留 1 份，共留 '+compact(data.groups.length)+' 份，余下 '+compact(data.extra)+' 份。已排除失效路径、离线文件和硬链接。'
   if(!$('#cleanRoom .clStats button')||$('#cleanRoom .clStats').dataset.rev!==String(data.reviewed)){
    const stats=$('#cleanRoom .clStats')
    stats.dataset.rev=String(data.reviewed)
@@ -352,7 +406,7 @@ const cleanReview=(()=>{
    const pair=preferred(ids)
    if(pair)groups.push({gain,ids,hash,pair})
   }
-  if(isVersion())groups.sort((a,b)=>Number(!!matches(...b.pair)?.spans?.length)-Number(!!matches(...a.pair)?.spans?.length))
+  groups.sort((a,b)=>Math.max(...b.ids)-Math.max(...a.ids))
   $$('#cleanRoom .clStats button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do==='cleanMode:'+mode)))
   $('#cleanCount').textContent=compact(groups.length)+' 组匹配'
   batch.build();batch.bar()
@@ -365,7 +419,7 @@ const cleanReview=(()=>{
     const g=groups[n]
     both.forEach((v,i)=>{
      const sel=$('#cleanPick'+i)
-     sel.innerHTML=g.ids.map((id,k)=>'<option value="'+id+'">'+(k+1)+' · '+esc(find(id).file)+'</option>').join('')
+     sel.innerHTML=g.ids.map((id,k)=>'<jx-item value="'+id+'">'+(k+1)+' · '+esc(find(id).file)+'</jx-item>').join('')
      sel.value=v
     })
     if(isVersion()&&JSON.stringify(oldMatch)!==JSON.stringify(matches(...both)))renderPair()
@@ -415,13 +469,13 @@ const cleanReview=(()=>{
  const proof=g=>'完整 SHA-256 一致，包含画面及音频。本组 '+g.ids.length+' 份，额外副本合计 '+size(g.gain)+'。'
  function options(side){
   const ids=groups[picked].ids,v=both[side],a=find(v)
-  return '<div class="clVideo"><div class="clSelect"><b>'+('AB'[side])+'</b><select id="cleanPick'+side+'" aria-label="选择视频 '+('AB'[side])+'">'+ids.map((n,i)=>'<option value="'+n+'" '+(n===v?'selected':'')+'>'+(i+1)+' · '+esc(find(n).file)+'</option>').join('')+'</select></div>'+
+  return '<div class="clVideo"><div class="clSelect"><b>'+('AB'[side])+'</b><jx-choice id="cleanPick'+side+'" aria-label="选择视频 '+('AB'[side])+'">'+ids.map((n,i)=>'<jx-item value="'+n+'" '+(n===v?'selected':'')+'>'+(i+1)+' · '+esc(find(n).file)+'</jx-item>').join('')+'</jx-choice></div>'+
    '<video controls playsinline preload="none" id="cleanVideo'+side+'" poster="'+esc(img(a.id))+'" '+(side?'muted':'')+'></video><p class="clError" hidden></p>'+
    '<div class="clMeta"><b>'+fmt(a.dur)+'</b> · '+a.w+' × '+a.h+' · '+size(a.size)+'</div>'+
    '<p>'+(data.times?.[v]?'修改于 '+new Date(data.times[v]).toLocaleString('zh-CN',{hour12:false}):'修改时间未知')+'</p>'+
-   '<details class="clPath"><summary title="'+esc(pathOf(v))+'">'+icon('folder')+esc(a.drive+' / '+a.dir)+'</summary>'+esc(pathOf(v))+'</details>'+
-   locateButtons(a)+'<div class="clProtect">'+(badge(v)?tag(badge(v)):isVersion()?(ids[0]===v?'修改时间最新':'请对看版本'):'请核对备份用途')+'</div>'+
-   '<div class="clActions"><label class="clMark">标记<select id="cleanMark'+side+'" aria-label="标记视频 '+('AB'[side])+'">'+opts(['未标记','保留','待核对'],markers[v]||'未标记')+'</select></label>'+btn('移到废纸篓','cleanTrash:'+side,'','line clTrash','删除视频 '+('AB'[side])+'，移到废纸篓')+'</div></div>'
+   '<p class="clPath">'+icon('folder')+esc(pathOf(v))+'</p>'+
+   locateButtons(a)+'<div class="clProtect">'+(badge(v)?'<strong>受保护 · '+esc(badge(v))+'</strong>':isVersion()?(ids[0]===v?'修改时间最新':'请对看版本'):'请核对备份用途')+'</div>'+
+   '<div class="clActions"><label class="clMark">标记<jx-choice id="cleanMark'+side+'" aria-label="标记视频 '+('AB'[side])+'">'+opts(['未标记','保留','待核对'],markers[v]||'未标记')+'</jx-choice></label>'+(badge(v)?'':btn('移至 Mac 废纸篓','cleanTrash:'+side,'','line clTrash','删除视频 '+('AB'[side])+'，移至 Mac 废纸篓'))+'</div></div>'
  }
  function timeline(side){
   const d=find(both[side]).dur
@@ -439,7 +493,7 @@ const cleanReview=(()=>{
   '<section class="clCompare"><div class="clToolbar"><b>片段核对</b><span><i></i>'+(ver?'画面相似':'整片一致')+'</span><span><i></i>待核对</span>'+btn('暂停两侧','cleanStop','','line')+'</div>'+
   timeline(0)+timeline(1)+'<p>拖动时间线定位，选中有色片段可联动两侧。B 默认静音。</p>'+
   '<div class="clClips">'+spans.map((s,i)=>'<button data-do="cleanSpan:'+i+'">'+icon('play')+'<b>'+(ver?'片段 '+(i+1):'整片')+'</b><span>A　'+fmt(s[0])+' – '+fmt(s[0]+s[2])+'</span><span>B　'+fmt(s[1])+' – '+fmt(s[1]+s[2])+'</span><small>'+fmt(s[2])+'</small></button>').join('')+'</div></section>'+
-  (!ver?'<details class="clHash"><summary>查看 SHA-256 校验值</summary>'+esc(g.hash)+'</details>':'')+'<p class="clFoot">标记只保存在本浏览器。引用提示基于当前镜寻素材库的记录，外部工程需另外核对。</p>'
+  (!ver?'<p class="clHash">SHA-256 · '+esc(g.hash)+'</p>':'')+'<p class="clFoot">标记只保存在本浏览器。引用提示基于当前素材库记录，外部工程需另外核对。</p>'
   batch.copies()
   both.forEach((v,i)=>{
    const a=find(v),el=player(i),track=$('#cleanTrack'+i),mark=$('#cleanMark'+i)
@@ -500,12 +554,12 @@ const cleanReview=(()=>{
  async function askTrash(i){
   if(batch.working())return flash('请等待当前批次结束')
   if(moving||!both[i]||batch.enabled())return
-  if(markers[both[i]]==='保留')return flash('已标记保留，如需移动请先取消保留标记。')
+  const why=singleProtection(both[i]);if(why){renderPair();return flash('受保护 · '+why)}
   for(const el of $$('#cleanPair video'))el.pause()
   const v=both[i],peer=both[1-i],ver=isVersion(),side='AB'[i]
   const request={v,peer,mode}
   confirming=request
-  popup('将视频 '+side+' 移到废纸篓？','<p id="clCheck">正在核对两份文件…</p>'+btn('取消','close','','line'))
+  taskPage('将视频 '+side+' 移至 Mac 废纸篓？','<p id="clCheck">正在核对两份文件…</p>'+btn('取消','close','','line'))
   try{
    const reply=await postLocal('/cleanup-trash',{op:'prepare',...request})
    if(confirming!==request||!$('#clCheck'))return
@@ -517,7 +571,7 @@ const cleanReview=(()=>{
     '<p class="clWarning">'+(ver?'这是疑似历史版本，画面、音频或剪辑可能不同，其他版本不能替代它。':'两份文件内容一致。确认后将重新校验两份文件，仅移动上方这一份。')+
     (badge(v)?' '+esc(badge(v))+'。':'')+' 移动后可能影响引用此路径的工程。可在访达的废纸篓中放回。</p>'+
     (ver?'<label class="clAck"><input id="clAck" type="checkbox">我已核对版本差异，仍要移走这一份</label>':'')+
-    '<p id="clError" role="status"></p><div class="actions clDecision">'+btn('取消','close','','line')+btn('确认移到废纸篓','cleanConfirm','','line clTrash')+'</div>'
+    '<p id="clError" role="status"></p><div class="actions clDecision">'+btn('取消','close','','line')+btn('确认移至 Mac 废纸篓','cleanConfirm','','line clTrash')+'</div>'
    const confirm=$('[data-do="cleanConfirm"]')
    if(ver){confirm.disabled=true;$('#clAck').onchange=e=>{confirm.disabled=!e.target.checked}}
    $('.clDecision button').focus()
@@ -527,9 +581,10 @@ const cleanReview=(()=>{
   const req=confirming
   if(!req?.token||moving||!dialog.open||!$('#clError')||req.mode!==mode||!both.includes(req.v)||!both.includes(req.peer))return
   if(req.mode==='version'&&!$('#clAck')?.checked)return
+  const why=singleProtection(req.v);if(why){close();confirming=null;renderPair();return flash('已停止清理 · '+why)}
   moving=true
   const msg=$('#clError')
-  msg.textContent=req.mode==='exact'?'正在校验两份文件，较大的视频需要一些时间…':'正在核对文件并移到废纸篓…'
+  msg.textContent=req.mode==='exact'?'正在校验两份文件，较大的视频需要一些时间…':'正在核对文件并移至 Mac 废纸篓…'
   const hold=e=>e.preventDefault()
   dialog.addEventListener('cancel',hold)
   dialog.querySelectorAll('button,input').forEach(b=>b.disabled=true)
@@ -538,7 +593,7 @@ const cleanReview=(()=>{
    if(result.ok&&result.v===req.v){
     close()
     ingest.remove([req.v])
-    flash('已移到废纸篓。需要恢复时，可在访达中放回。')
+    flash('已移至 Mac 废纸篓。需要恢复时，可在访达中放回。')
    }
   }catch(e){
    msg.textContent=e.data?.error||'未收到确认，请检查访达中的原文件和废纸篓。'
@@ -566,5 +621,5 @@ const cleanReview=(()=>{
    }
   }
  }
- return {load,act,refresh,capture,restore}
+ return {load,act,refresh,capture,restore,bulkIds:()=>groups.flatMap(g=>g.ids)}
 })()

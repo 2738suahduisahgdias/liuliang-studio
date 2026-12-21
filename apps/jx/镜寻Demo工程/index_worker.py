@@ -106,7 +106,7 @@ def defer(c,r):
  c.commit()
 
 def first_frames(c,model,after=0):
- rows=c.execute("""select * from media m where state='ready' and v>?
+ rows=c.execute("""select * from media m where state='ready' and v>? and not jx_private(m.path)
  and not exists(select 1 from frames where v=m.v and t=0)
  and not exists(select 1 from progress where v=m.v and status='cover_error')
  and not exists(select 1 from deferred where v=m.v) order by v desc limit 6""",(after,)).fetchall()
@@ -172,7 +172,7 @@ def worker(only=False):
     continue
    if actor(c,model,False,2):continue
    if pause(c):continue
-   rows=c.execute("""select * from media m where state='ready' and dur>12
+   rows=c.execute("""select * from media m where state='ready' and dur>12 and not jx_private(m.path)
     and not exists(select 1 from progress where v=m.v)
     and not exists(select 1 from deferred where v=m.v) order by dur limit 10""").fetchall()
    if not rows:

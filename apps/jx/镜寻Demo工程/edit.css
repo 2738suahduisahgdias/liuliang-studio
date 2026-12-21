@@ -1,0 +1,24 @@
+.trimInfo,.cutUndo,.trimGrid>div,.trimGrid label{display:flex;align-items:center;gap:6px}
+.trimInfo,.cutUndo{justify-content:space-between;flex-wrap:wrap}
+.trim .editTrack{position:relative;height:6px;margin:16px 14px 20px;background:#e3e8f6;touch-action:none;user-select:none;cursor:pointer}
+.editTrack::before{content:"";position:absolute;inset:-12px 0}
+.trim .editTrack #band{position:absolute;min-width:1px;pointer-events:none}
+.trim .editTrack button{position:absolute;width:20px;height:30px;top:-12px;padding:0;min-width:0;min-height:0;border:2px solid white;background:#4f60cf;border-radius:6px;box-shadow:0 1px 4px #2436693d;cursor:ew-resize;transform:translateX(-95%)}
+.trim .editTrack button[data-end="1"]{transform:translateX(-5%)}
+.trim .editTrack button:after{content:"";display:block;width:3px;height:11px;margin:auto;border-inline:1px solid white}
+.trimGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(169px,100%),1fr));gap:6px}
+.trimGrid>div,.trimGrid label{gap:3px}
+.trimGrid label{flex:1;min-width:0;white-space:nowrap;font-size:12px}
+.trim .trimGrid button{min-width:24px;width:24px;padding:0;height:30px;justify-content:center}
+.trim .trimGrid input{width:0;flex:1;min-width:60px;font-variant-numeric:tabular-nums;appearance:textfield}
+.trim .trimGrid input::-webkit-inner-spin-button{appearance:none}
+.trim #span{display:block;text-align:center;margin:7px auto 2px;letter-spacing:.25px;font-variant-numeric:tabular-nums}
+.trim .rangeError,.trim input[aria-invalid="true"]{color:#b63e54}
+.trim button:disabled,#inspect .insert button:disabled,#detail button:disabled{opacity:.46;cursor:not-allowed}
+#analysisRange{font-variant-numeric:tabular-nums}
+.cutUndo{padding:8px 12px;border-radius:10px;background:var(--ll-soft,#eef2ff);margin-bottom:10px}
+.cutUndo span{min-width:0;overflow-wrap:anywhere}
+.cut .actions,.script .actions{flex-wrap:wrap}
+.draftPending p{display:flex;align-items:flex-start;gap:12px;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--line,#e3e8f6)}
+.draftPending p span{flex-shrink:0;margin-left:auto;font-size:12px;color:var(--ll-muted,#677592)}
+#writingState{display:block;overflow-wrap:anywhere;padding-bottom:8px}

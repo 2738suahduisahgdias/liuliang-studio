@@ -7,18 +7,19 @@ function textHit(r){
  return {...a,id,t:r.t,evidenceTime:r.t,why:r.kind+' · '+r.body}
 }
 function reviewControls(clip=false){
- const fields=clip?'<label>这段要让观众看到什么动作或结果？<input id="avGoal" autocomplete="off" maxlength="360" placeholder="填写当前镜头的实际要求"></label>'+
- '<label>需要复看的动作位置（选段内秒数，可选，多个用逗号隔开）<input id="avEvents" autocomplete="off"></label>'+
- '<label class="check"><input id="avRaw" type="checkbox" autocomplete="off">确认只有现场原声，没有后期混音</label>'+
- '<label class="check"><input id="avRepair" type="checkbox" autocomplete="off">需要时允许自动返修一次并另存复审</label>'+
- '<p>混音或多轨项目请在刘量 · AI 视频制作与场景化剪辑技能库的「成片验收」补录原片和独立音轨。</p>':''
- const scope=clip?'镜头要求、原片选段、独立原声、剪出片段与所选返修版的视听代理':'所选原片区间的画面和原声代理'
- return '<div class="av-review">'+fields+'<label class="check"><input type="checkbox" id="avOnce'+(clip?'Clip':'')+'" autocomplete="off">允许本次将'+scope+'发给 AI 模型核验，可能消耗额度。</label><p id="avStatus'+(clip?'Clip':'')+'" role="status">仅限获准外传的素材。未授权时可预览和研究。</p></div>'
+ if(clip){
+  if(inventory.ll8Configured===false)return '<p>放行完整草稿前，请先配置 JX_LL8_DIR 和统一制作入口。分镜、转写和文字识别仍可使用。</p>'
+  return '<div class="av-review"><p>仅可放行统一制作入口已登记、已验收的完整草稿。请先将入点和出点设为全片。</p>'+
+   '<label class="check"><input type="checkbox" id="avOnceClip" autocomplete="off">授权本次核验制作记录并放行完整草稿</label>'+
+   '<p id="avStatusClip" role="status"></p>'+btn('放行完整草稿','runTool:export','','line')+'</div>'
+ }
+ if(!live)return '<p id="avStatus" role="status">研究清单可直接导出。核验视频需先进入本机个人空间。</p>'
+ return '<div class="av-review"><label class="check"><input type="checkbox" id="avOnce" autocomplete="off">允许本次将所选原片区间的画面和原声代理发给 AI 模型核验，可能消耗额度。</label><p id="avStatus" role="status">仅限获准外传的素材。未授权时可预览和研究。</p></div>'
 }
 function takeConsent(clip=false){
  const suffix=clip?'Clip':'',el=$('#avOnce'+suffix),status=$('#avStatus'+suffix)
  if(!live||!el?.checked){
-  const message='尚未审核。请在本机勾选本次视听核验授权后重试。'
+  const message=el?'请先勾选本次核验授权。':'请先在本机配置视听核验组件，研究清单可直接导出。'
   if(status)status.textContent=message
   flash(message);el?.focus();return false
  }
@@ -53,9 +54,9 @@ async function reviewedCuts(cuts,done){
 }
 function analysisPanel(a){
  if(a.local||!live)return banner('请先将原片加入本机视频库')
- return block('分析当前选区',tm(range[0])+' – '+tm(range[1])+' · 可调整上方入点和出点。单次最长 30 分钟。')+
- reviewControls(true)+'<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果'],['export','六项核验并导出片段']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
- btn('核对人物与标签','aiManage:'+a.v,'','line')+'</div><p>分镜按每秒两帧估计，文字每次最多抽取 180 帧。转写和识别结果可搜索，错误请对照原片。</p><div id="evidence" role="status"></div>'+
+ return '<h3>分析当前选区</h3><strong id="analysisRange"></strong><p>可调整上方入点和出点。单次最长 30 分钟。</p>'+
+ (a.path?.split('/').pop()==='草稿'?reviewControls(true):'')+'<div class="actions">'+[['shots','检测分镜与质量'],...(a.path?[['refine','逐秒建索引']]:[]),['speech','转写对白'],['ocr','识别画面文字'],['sub','导入字幕'],['list','查看已存结果']].map(([k,t])=>btn(t,'runTool:'+k,'','line')).join('')+
+ btn('核对人物与标签','aiManage:'+a.v,'','line')+'</div><p>分镜按每秒两帧估计，文字每次最多抽取 180 帧。转写和识别结果可搜索，错误请对照原片。</p><strong id="analysisLast"></strong><div id="evidence" role="status"></div>'+
  block('离线预览','在库所在硬盘生成低分辨率副本，原片不变。',btn('生成预览','extra:cache','','line')+btn('播放预览','extra:playCache','','line'))+
  (a.path?block('文件重连','原片在线时先计算指纹，离线后可指定同内容副本。',btn('计算指纹','extra:fingerprint','','line'))+pickList('replacement','选择已入库副本',base.filter(b=>b.path&&b.v!==a.v&&b.size===a.size).map(b=>[b.v,b.path+'/'+b.file]),'')+btn('验证并重连','extra:relink','','line'):'')
 }
@@ -70,84 +71,129 @@ function pickText(accept,callback){
  picker.click()
 }
 async function runTool(kind,text){
+ if(!validRange(sel,...range)||range[1]-range[0]>1800&&!['list','sub'].includes(kind))return flash('请先调整分析选区')
  if(kind==='sub'&&!text)return pickText('.srt,.vtt',s=>s.trim()?runTool(kind,s):flash('字幕文件为空'))
  const node=$('#evidence'),v=sel.v
  const [a,b]=range
  if(!node||node.ariaBusy==='true')return
  const options={}
  if(kind==='export'){
-  const avGoal=$('#avGoal')?.value.trim()||''
-  if(avGoal.length<4){node.textContent='请填写镜头的具体动作或结果。';$('#avGoal')?.focus();return}
-  if(!$('#avRaw')?.checked){node.textContent='单段原声直剪请勾选原声确认，混音项目需要原工程的独立分轨。';return}
-  const avEvents=($('#avEvents')?.value||'').split(/[，,\s]+/).filter(Boolean).map(Number)
-  if(avEvents.some(t=>!Number.isFinite(t)||t<=0||t>=b-a)){
-   node.textContent='需要复看的位置请填写选段内的秒数。';return
-  }
+  if(a!==0||Math.abs(b-sel.dur)>.01){node.textContent='请先将入点和出点设为全片。';return}
   if(!takeConsent(true))return
-  Object.assign(options,{singleTake:true,avGoal,avEvents,avRepair:$('#avRepair').checked,avConsent:true})
-  $('#avRaw').checked=false
-  $('#avRepair').checked=false
+  options.avConsent=true
  }
+ const previous=$('#analysisLast')
+ if(previous){previous.textContent='';previous.removeAttribute('data-range')}
  node.ariaBusy='true';node.textContent='正在本机处理…'
  try{
-  if(kind==='export')node.textContent='正在核对原片、独听原声并独立审查导出片段…'
+  if(kind==='export')node.textContent='正在核验制作和验收记录，等待统一制作入口放行…'
   const data=await opRequest(kind,{v,a,b,text,...options})
   if(kind==='export'&&(data.reviewed!==true||data.stage!=='final'))throw Error('未取得有效视听核验记录')
-  if(data.path){node.textContent=(data.repaired?'已返修并复审通过。':'六项核验通过。')+'导出到 '+data.path+'　验收记录 '+data.reviewDir;return}
-  node.innerHTML=data.rows.map(r=>block(tm(r.t)+'　'+(r.kind||''),r.body||r.text,btn('播放','cueAt:'+r.t,'play','line'))).join('')||blank(data.message||'此范围没有识别到内容')
+  if(data.path){node.textContent='完整草稿已放行至 '+data.path+'　验收记录 '+data.reviewDir;return}
+  if(!node.isConnected||v!==sel?.v||a!==range[0]||b!==range[1]){node.textContent='选区已变化，请针对当前区间重新分析。';return}
+  if(previous){
+   previous.dataset.range=[a,b].join(',')
+   previous.dataset.label=editTime(a)+' — '+editTime(b)
+   previous.textContent=(kind==='list'?'已存结果查询区间 · ':'结果区间 · ')+previous.dataset.label
+  }
+  node.innerHTML=data.rows.map(r=>block(editTime(r.t)+'　'+(r.kind||''),r.body||r.text,btn('播放','cueAt:'+r.t,'play','line'))).join('')||blank(data.message||'此范围没有识别到内容')
  }catch(e){node.textContent=e.data?.error||'处理失败，请检查服务及文件权限'}
  finally{node.ariaBusy='false'}
 }
 function restoreRecords(){
- pickText('.json',raw=>{
+ pickText('.json',async raw=>{
   const next=JSON.parse(raw)
   for(const k of ['notes','links','projects','cuts','used','feedback','log'])if(!Array.isArray(next[k]))throw Error()
   if(typeof next.project!=='string'||!next.projects.includes(next.project)||!next.stars||!next.rights)throw Error()
   if(next.cuts.some(c=>!find(c.v)||find(c.v).file!==c.file||!(c.a>=0&&c.b<=find(c.v).dur&&c.a<c.b)))return flash('存在无法匹配的选片，保留原记录')
-  if(!confirm('恢复 '+next.projects.length+' 个项目、'+next.notes.length+' 条笔记和 '+next.links.length+' 条书签？当前记录会先另存备份。仅导入自己的可信备份。'))return
+  if(!await askInPage('恢复 '+next.projects.length+' 个项目、'+next.notes.length+' 条笔记和 '+next.links.length+' 条书签？当前记录会先另存备份。仅导入自己的可信备份。'))return
   localStorage.setItem(storage+'-previous',JSON.stringify(S))
   localStorage.setItem(storage,JSON.stringify(next));location.reload()
  })
 }
 const webBound=a=>a.origin==='网络'||S.links.some(l=>l.bound===a.v)
-let matchingRun=0
+let draftJob=null
+const directorLine=line=>/^[（(].*[）)]$/.test(line.trim())
+const draftChanged=(d=writingBuffer())=>d.text!==S.draft||!!d.noWeb!==!!S.noWeb
+function suggestedKey(i){
+ const list=draftRows[i]||[],k=S.locked[i]||(list.includes(S.picks[i])?S.picks[i]:list[0])
+ const item=k&&getByKey(k)
+ return item&&!videoOff(item.v)&&item.dur>item.t&&(!S.noWeb||!webBound(item))?k:null
+}
 function recommend(){
  draftRows=S.draft.split('\n').map((line,i)=>(S.matches?.[i]||[]).filter(k=>{
   const a=getByKey(k)
-  return a&&!(S.avoid[i]||[]).includes(k)&&(!S.noWeb||!webBound(a))
+  return a&&!videoOff(a.v)&&a.dur>a.t&&!(S.avoid[i]||[]).includes(k)&&(!S.noWeb||!webBound(a))
  }))
 }
-async function matchDraft(){
- const job=++matchingRun,lines=S.draft.split('\n'),buffer=[]
- let failures=0
+function cancelDraftMatch(){
+ if(!draftJob)return
+ draftJob.abort();draftJob=null
  const button=$('[data-do="match"]')
- button.disabled=true
- try{
- for(let i=0;i<lines.length;i++){
-  if(job!==matchingRun||!button.isConnected)return
-  button.textContent='匹配 '+(i+1)+' / '+lines.length
-  const q=lines[i].trim()
-  if(!q||/^[（(].*[）)]$/.test(q)){buffer.push([]);continue}
-  let choices=localSearch(q).filter(a=>!a.local&&!a.audio)
-  try{
-   const result=await fetch('/search?q='+encodeURIComponent(q))
-   if(!result.ok)throw Error()
-   const data=await result.json()
-   choices.push(...(data.evidence||[]).map(textHit).filter(Boolean))
-   for(const x of data.items){
-    if(!find(x.vid)||x.score!=null&&x.score<.20)continue
-    choices.push(frame(find(x.vid),x.id,x.t))
-   }
-  }catch{failures++}
-  const required=clausesFor(q).filter(t=>t.literal)
-  choices=annotate(choices,q).filter(a=>!assess(a,required,[]).no.length)
-  buffer.push(distinct(choices.filter(x=>x.dur>x.t&&(!S.noWeb||!webBound(x))).map(key)).slice(0,12))
+ if(button){button.ariaBusy='false';button.disabled=false}
+}
+// Pair equal lines once each, keeping repeated phrases distinct after inserts and moves.
+function mapDraftLines(lines){
+ const before=S.draft.split('\n'),positions=new Map()
+ before.forEach((line,i)=>{
+  if(!positions.has(line))positions.set(line,[])
+  positions.get(line).push(i)
+ })
+ return lines.map(line=>positions.get(line)?.shift())
+}
+async function matchDraft(){
+ const button=$('[data-do="match"]')
+ if(!button||button.disabled)return
+ const data=writingBuffer(),{text,noWeb}=data,lines=text.split('\n'),projectName=S.project
+ if(!text.trim())return flash('请先输入原稿')
+ const indexes=mapDraftLines(lines),dirty=draftChanged(data),all=!dirty||!!S.noWeb!==!!noWeb
+ const locked={},picks={},avoid={},buffer=[]
+ for(const [i,old] of indexes.entries()){
+  if(old==null)continue
+  const k=S.locked[old],item=k&&getByKey(k)
+  if(item&&(videoOff(item.v)||item.dur>item.t)&&(!noWeb||!webBound(item)))locked[i]=k
+  if(S.picks[old])picks[i]=S.picks[old]
+  if(S.avoid[old])avoid[i]=[...S.avoid[old]]
  }
- if(job!==matchingRun||!button.isConnected)return
- if($('#draft').value!==S.draft||$('#noweb').checked!==S.noWeb)return flash('原稿或筛选已改动，请重新匹配')
- S.matches=buffer;save('更新原稿建议');script()
- if(failures)flash(failures+' 行模型未响应，已保留关键词匹配')
- }finally{button.disabled=false;button.textContent='匹配镜头'}
+ const lost=Object.keys(S.locked).length-Object.keys(locked).length
+ if(lost>0&&!await askInPage(lost+' 处锁定对应的原句已修改或素材不符合新条件。解除这些锁定并重新匹配？其余锁定会保留。'))return
+ if(!button.isConnected||S.project!==projectName||text!==$('#draft').value||noWeb!==$('#noweb').checked)return
+ cancelDraftMatch()
+ const job=draftJob=new AbortController()
+ const current=()=>job===draftJob&&button.isConnected&&S.project===projectName&&$('#draft').value===text&&$('#noweb').checked===noWeb
+ button.disabled=true;button.ariaBusy='true'
+ $('#scriptProposals').inert=true
+ let failures=0
+ try{
+  for(let i=0;i<lines.length;i++){
+   if(!current())return
+   const q=lines[i].trim(),old=indexes[i]
+   if(!q||directorLine(lines[i])){buffer.push([]);continue}
+   if(!all&&old!=null&&Array.isArray(S.matches?.[old])){buffer.push([...S.matches[old]]);continue}
+   button.textContent='匹配第 '+(i+1)+' 行 / 共 '+lines.length+' 行'
+   let choices=localSearch(q).filter(a=>!a.local&&!a.audio)
+   try{
+    const result=await fetch('/search?q='+encodeURIComponent(q),{signal:AbortSignal.any([job.signal,AbortSignal.timeout(90000)])})
+    if(!result.ok)throw Error()
+    const resultData=await result.json()
+    if(!current())return
+    choices.push(...(resultData.evidence||[]).map(textHit).filter(Boolean))
+    for(const x of resultData.items){
+     if(!find(x.vid)||x.score!=null&&x.score<.20)continue
+     choices.push(frame(find(x.vid),x.id,x.t))
+    }
+   }catch{if(!current())return;failures++}
+   const required=clausesFor(q).filter(t=>t.literal)
+   choices=annotate(choices,q).filter(a=>!assess(a,required,[]).no.length)
+   buffer.push(distinct(choices.filter(x=>x.dur>x.t&&(!noWeb||!webBound(x))).map(key)).slice(0,12))
+  }
+  if(!current())return
+  Object.assign(S,{draft:text,noWeb,locked,picks,avoid,matches:buffer,draftRevision:(S.draftRevision||0)+1})
+  save('更新原稿建议');script()
+  if(failures)flash(failures+' 行模型未响应，已保留关键词匹配')
+ }finally{
+  if(job===draftJob){draftJob=null;button.ariaBusy='false';button.disabled=false;if(button.isConnected)refreshSuggestions()}
+ }
 }
 function handoff(){
  const list=project()
@@ -165,26 +211,29 @@ function handoff(){
   lines.push(String(i+1).padStart(3,'0')+'  AX       '+(a.audio?'A':'V')+'     C        '+[start,end,cursor,cursor+count].map(tc).join(' '),'* FROM CLIP NAME: '+name,'* SOURCE FILE: '+(path+'/'+name).replace(/[\r\n]/g,' '),'')
   cursor+=count
  }
- return reviewedCuts(list,()=>download('刘量 · 镜寻素材库-25fps.edl',lines.join('\r\n')))
+ return reviewedCuts(list,()=>download('镜寻-25fps.edl',lines.join('\r\n')))
 }
 async function systemStatus(){
  try{
   const s=await opRequest('status')
-  popup('本机任务与容量',block('剩余空间',(s.free/1024**3).toFixed(1)+' GB · 少于 10 GB 时暂停新增画面索引')+block('分析失败',s.failed+' 条',s.failed?btn('重新排队','retryJobs','','line'):'')+block('已安装模型',s.models.join('、'))+block('本地边界','检索在本机完成。正式视频选片经你逐次授权后，将对应区间的画面与音频发送至模型核验。'))
+  taskPage('本机任务与容量',block('剩余空间',(s.free/1024**3).toFixed(1)+' GB · 少于 10 GB 时暂停新增画面索引')+block('分析失败',s.failed+' 条',s.failed?btn('重新排队','retryJobs','','line'):'')+block('已安装模型',s.models.join('、'))+block('本地边界','检索在本机完成。正式视频选片经你逐次授权后，将对应区间的画面与音频发送至模型核验。'))
  }catch{flash('无法读取本机服务状态')}
 }
-function checkProject(){
+function checkProject(scroll=true){
  const cuts=project()
  const box=$('#avProject');if(!box)return
- box.innerHTML=block('选片',cuts.length+' 段，'+cuts.filter(c=>find(c.v)&&eligible(c)).length+' 段已确认使用依据')+
- block('原稿',S.draft?'共 '+S.draft.split('\n').filter(l=>l.trim()).length+' 行':'尚未录入')+
- block('缺少镜头',S.draft.split('\n').filter((l,i)=>l.trim()&&!/^[（(]/.test(l.trim())&&!S.locked[i]&&!draftRows[i]?.length).join(' / ')||'没有缺口')+
+ const data=writingBuffer(),lines=data.text.split('\n'),rows=lines.filter(l=>l.trim()).length,dirty=draftChanged(data)
+ const pending=dirty||!rows
+ const missing=pending?[]:lines.filter((l,i)=>l.trim()&&!directorLine(l)&&!suggestedKey(i))
+ box.innerHTML=block('选片 · '+S.project,cuts.length+' 段，'+cuts.filter(c=>find(c.v)&&eligible(c)).length+' 段已确认使用依据')+
+ block('当前原稿',rows?'共 '+rows+' 行 · '+(dirty?'尚未匹配':'已匹配'+(S.draftRevision?'第 '+S.draftRevision+' 版':'')):'尚未录入')+
+ block('缺少镜头',pending?'当前稿尚未匹配，无法判断缺口':missing.join(' / ')||(lines.some(l=>l.trim()&&!directorLine(l))?'每行均有候选，仍需确认内容':'只有导演说明，尚无待配画面的原稿行'),pending?(tab==='script'?btn('前往原稿','editDraft','','line'):btn('文案配画面','go:script','','line')):'')+
  block('交接','按 25 fps 导出剪辑决定列表。请在剪辑软件中核对素材、音频、授权和时间码。',btn('核验并导出 EDL','handoff','','line'))
- box.scrollIntoView({block:'nearest'})
+ if(scroll)box.scrollIntoView({block:'nearest'})
 }
 async function extraTools(task,x){
  try{
-  if(task==='preflight')return popup('目录预检',field('本机完整目录路径',input('dirPath','例如 ~/Movies'))+btn('检查','extra:inspect','','primary')+'<div id="dirInfo" role="status"></div>')
+  if(task==='preflight')return taskPage('目录预检',field('本机完整目录路径',input('dirPath','例如 ~/Movies'))+btn('检查','extra:inspect','','primary')+'<div id="dirInfo" role="status"></div>')
   if(task==='inspect'){
    const path=$('#dirPath').value,node=$('#dirInfo')
    node.textContent='正在核对…'
@@ -195,7 +244,7 @@ async function extraTools(task,x){
   if(task==='scan'){await opRequest('scan',{path:$('#dirInfo').dataset.path});close();return flash('目录已加入补扫队列')}
   if(task==='fingerprint'){
    const result=await opRequest('fingerprint',{v:sel.v})
-   return popup('完整文件指纹',block('SHA-256',result.hash))
+   return taskPage('完整文件指纹',block('SHA-256',result.hash))
   }
   if(task==='relink'){
    const id=Number($('#replacement').value)
@@ -218,7 +267,7 @@ async function extraTools(task,x){
   }
   if(task==='checkURL'){
    const l=S.links[+x]
-   if(!confirm('仅向此链接发送一次不带登录信息的 HTTPS 可用性检查？不会跟随跳转。\n'+l.url))return
+   if(!await askInPage('仅向此链接发送一次不带登录信息的 HTTPS 可用性检查？不会跟随跳转。\n'+l.url))return
    const {status}=await opRequest('checkurl',{url:l.url})
    l.checked=new Date().toLocaleString('zh-CN')+' · '+(status?'HTTP '+status:'无法连接')
    save('检查来源');if(tab==='web')web()
@@ -226,7 +275,7 @@ async function extraTools(task,x){
   }
   if(task==='aiProvenance'){
    const l=S.links[+x]
-   return popup('生成素材溯源',field('工具与模型版本',input('genModel','工具名称',l.model))+field('提示词及参考依据','<textarea id="genText">'+esc(l.prompt)+'</textarea>')+btn('保存版本','extra:saveGen:'+x,'','primary')+(l.versions||[]).map((z,i)=>block(z.time+' · '+z.model,z.prompt,btn(z.adopted?'取消采用':'采用版本','extra:adopt:'+x+'|'+i,'',z.adopted?'soft':'line'))).join(''))
+   return taskPage('生成素材溯源',field('工具与模型版本',input('genModel','工具名称',l.model))+field('提示词及参考依据','<textarea id="genText">'+esc(l.prompt)+'</textarea>')+btn('保存版本','extra:saveGen:'+x,'','primary')+(l.versions||[]).map((z,i)=>block(z.time+' · '+z.model,z.prompt,btn(z.adopted?'取消采用':'采用版本','extra:adopt:'+x+'|'+i,'',z.adopted?'soft':'line'))).join(''))
   }
   if(task==='adopt'){
    const [link,n]=x.split('|').map(Number),z=S.links[link].versions[n]
@@ -239,7 +288,7 @@ async function extraTools(task,x){
   }
   if(task==='quality'){
    const log=S.evaluation||[]
-   return popup('检索质量',block('本机人工评价',log.length+' 次，其中确认相关 '+log.filter(e=>e.good).length+' 次',btn('导出评价','extra:download','','line'))+
+   return taskPage('检索质量',block('本机人工评价',log.length+' 次，其中确认相关 '+log.filter(e=>e.good).length+' 次',btn('导出评价','extra:download','','line'))+
    (sel&&query?block(query,sel.title+' · '+tm(sel.t),btn('相关','extra:yes','','primary')+btn('不相关','extra:no','','line')):banner('在搜索结果中选择一个镜头后可评价。')))
   }
   if(task==='download')return download('检索评价.json',JSON.stringify(S.evaluation||[]),'application/json')

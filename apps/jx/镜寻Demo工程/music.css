@@ -41,3 +41,10 @@
 @media(max-width:600px){.jxTrim input{width:65px;padding-right:1px}.jxTrim input::-webkit-inner-spin-button{-webkit-appearance:none}.jxClock{font-size:11px}.jxNav,.jxNav .oxShort{gap:13px}.jxNav{flex-wrap:wrap;row-gap:0}.jxNav>[data-do=oxFavMusic]{margin-left:0}.jxNav button{line-height:37px}.jxAudio .jxItem{gap:5px}.jxAudio .jxPlayer{padding-inline:8px}.jxAudio .jxItem .jxTitle .jxMobileFmt{display:inline}.jxBar #jxOrder{max-width:47%}}
 
 @media(max-width:900px){.jxDeck .jxNow{width:auto;max-width:100%}}
+
+#songTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin:12px 0}
+.jxAudio .jxItem{position:relative;padding-right:72px}
+.jxAudio .jxItem .songRemove{position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:5px 9px;font-size:12px}
+.jxAudio .songRemove:hover{color:#ae342a;background:#fff0ee}
+.jxAudio .jxItem.songSelected{background:#eef2ff}
+@media(max-width:600px){.jxAudio .jxItem{padding-right:44px}.jxAudio .jxItem .songRemove{right:0;padding:4px;font-size:11px}#songTools{justify-content:flex-start}}

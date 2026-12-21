@@ -2,7 +2,7 @@
 import os,sys,time,json,threading,subprocess,queue,re,stat
 from pathlib import Path
 import inventory
-from local_catalog import D,OLD,connect,safe
+from local_catalog import D,OLD,connect,safe,resource_choices
 from time import monotonic as now
 
 def mount_roots():
@@ -41,13 +41,15 @@ class Watch:
   self.checking=False;self.stream=None
   self.signature={p:s for p,_,s in OLD.values()}
   with connect() as c:
-   self.signature.update(c.execute("select path,stamp from media where state!='trashed'"))
+   self.signature.update(c.execute("select path,stamp from media where state not in ('trashed','missing')"))
   self.modified=set()
   self.inaccessible={}
+  self.issue_paths={}
   self.recovered=set()
   # Changes to either result file can refresh open comparison views.
   self.state['reviewed']=time.time_ns()//1000000
   self.next_hash=threading.Event()
+  self.pending_missing=set()
   self.started=False
  def reviewed(self):
   with self.mutex:
@@ -70,7 +72,7 @@ class Watch:
   # A tombstone owns its old ID and evidence. It is never a fresh admission,
   # even if another video now occupies the same pathname.
   with connect() as c:
-   row=c.execute("select v,stamp from media where path=? and state='trashed'",(p,)).fetchone()
+   row=c.execute("select v,stamp from media where path=? and state in ('trashed','missing')",(p,)).fetchone()
    if not row:return False
    v,original=row
    if stamp!=original:
@@ -81,7 +83,7 @@ class Watch:
    if not safe(p,stamp):return True
    c.execute('begin immediate')
    if not safe(p,stamp):return True
-   updated=c.execute("update media set state='ready' where v=? and path=? and state='trashed' and stamp=?",(v,p,stamp))
+   updated=c.execute("update media set state='ready' where v=? and path=? and state in ('trashed','missing') and stamp=?",(v,p,stamp))
    if not updated.rowcount:return True
    # Retain the restore cursor across restarts for tabs older than the change.
    epoch=max(time.time_ns(),1+int(c.execute("select coalesce(max(cast(val as integer)),0) from control where k glob 'restore:*'").fetchone()[0]))
@@ -100,7 +102,19 @@ class Watch:
   if self.started:return
   self.started=True
   self.next_hash.set()
-  for f in (self.discover,self.discover,self.commit,self.compare,self.monitor):spawn(f)
+  for f in (self.discover,self.discover,self.commit,self.compare,self.monitor,self.missing_events):spawn(f)
+ def issues(self):
+  with self.mutex:
+   problems=[(str(r),p,code) for r,items in self.issue_paths.items() if r in self.volumes for p,code in items]
+   changed=sorted(self.modified)
+  items=[]
+  for root,p,code in problems:
+   reason={1:'系统限制访问',2:'扫描时路径已变化',5:'设备读写异常',13:'目录不可读'}.get(code,'读取失败（系统错误 '+str(code)+'）')
+   items.append(dict(drive=Path(root).name,path=p,reason=reason,tip='核对磁盘连接与目录是否仍存在，受保护目录可跳过。'))
+  for p in changed:
+   parts=Path(p).parts
+   items.append(dict(drive=parts[2] if len(parts)>2 and parts[1]=='Volumes' else 'Macintosh HD',path=p,reason='原路径文件发生变化',tip='核对修改时间与文件内容。新版本可另存为不同文件名入库，原件放回后重新核对。'))
+  return dict(items=items)
  def status(self):
   with self.mutex:
    return dict(self.state,blocked=sum(n for r,n in self.inaccessible.items() if r in self.volumes),busy=bool(self.queued or self.rows or self.checking),pending=len(self.rows),online=len(self.volumes),changed=len(self.modified))
@@ -123,6 +137,54 @@ class Watch:
    last=self.rows.get(p)
    if last and last[0]==row:return
    self.rows[p]=(row,root,now()+(6 if not retry else 8*retry),retry)
+ def reconcile(self,root,dev,scope=None):
+  # Only accept ENOENT on a stable mounted local filesystem. A second
+  # observation after a grace period avoids transient renames and exports.
+  if root in inventory.nas() or self.volumes.get(root)!=dev:return
+  def online():
+   try:
+    s=root.lstat()
+    return self.volumes.get(root)==dev and (s.st_dev,s.st_ino)==dev and (root.parent!=Path('/Volumes') or os.path.ismount(root))
+   except OSError:return False
+  def absent(p):
+   try:os.lstat(p)
+   except FileNotFoundError:
+    parent=p.parent
+    while parent.is_relative_to(root):
+     try:
+      st=parent.lstat()
+      return stat.S_ISDIR(st.st_mode) and st.st_dev==dev[0] and os.path.realpath(parent)==str(parent) and os.access(parent,os.R_OK|os.X_OK)
+     except FileNotFoundError:parent=parent.parent
+     except OSError:return False
+   except OSError:pass
+   return False
+  if not online():return
+  with connect() as c:
+   choices=resource_choices(c)
+   rows=c.execute("select v,path,stamp from media where state='ready' and substr(path,1,?)=?", (len(str(root))+1,str(root)+'/')).fetchall()
+  candidates=[]
+  for v,path,stamp in rows:
+   p=Path(path)
+   if not p.is_relative_to(scope or root) or inventory.resource_kind(path,choices.get(v)) or not inventory.allowed(p,root):continue
+   if absent(p):candidates.append((v,path,stamp))
+  if not candidates:return
+  time.sleep(10)
+  if not online():return
+  for v,path,stamp in candidates:
+   if not online():return
+   if not absent(Path(path)):continue
+   with connect() as c:
+    c.execute('begin immediate')
+    if not online() or not absent(Path(path)):continue
+    changed=c.execute("update media set state='missing' where v=? and path=? and stamp=? and state='ready'",(v,path,stamp)).rowcount
+   if changed:self.trashed(v,path)
+ def missing_events(self):
+  while True:
+   time.sleep(12)
+   with self.mutex:roots,self.pending_missing=self.pending_missing,set()
+   for root,dev in roots:
+    try:self.reconcile(root,dev)
+    except Exception:self.state['errors']+=1
  def discover(self):
   while True:
    _,_,key=self.jobs.get()
@@ -131,19 +193,26 @@ class Watch:
     if self.volumes.get(r)!=dev:continue
     d=inventory.scan(r,save=False,start=p,emit=lambda row:self.offer(row,r),abort=lambda:self.volumes.get(r)!=dev)
     if p==r and self.volumes.get(r)==dev:
-     with self.mutex:self.inaccessible[r]=len(d['issues'])
+     with self.mutex:
+      self.inaccessible[r]=len(d['issues'])
+      self.issue_paths[r]=list(d['issues'])
+      self.pending_missing.add((r,dev))
    except Exception:self.state['errors']+=1
    finally:
     with self.mutex:
      self.queued.discard(key);self.state['last']=int(time.time())
  def on_event(self,path,flags,roots):
   p=Path(path)
+  if inventory.app_private(p):return
   root=next((r for r in roots if p.is_relative_to(r)),None)
   if flags&15:
    if root:self.enqueue(root,root,'事件补扫')
    else:self.scan('事件补扫')
    return
   if not root or not inventory.allowed(p,root):return
+  if flags&(0x200|0x800) and (flags&0x20000 or p.suffix[1:].lower() in inventory.EXT):
+   with self.mutex:
+    if root in self.volumes:self.pending_missing.add((root,self.volumes[root]))
   if flags&0x20000:
    if flags&(0x100|0x800) and p.is_dir() and not p.is_symlink():self.enqueue(root,p,'目录变化')
    return
@@ -185,8 +254,8 @@ class Watch:
   retry=next_check=0
   while True:
    try:
-    paths=[r for r in inventory.roots if r.parent!=Path('/Volumes') or os.environ.get('JX_ISOLATED_ROOT')]+list(mount_roots())
-    if not os.environ.get('JX_ISOLATED_ROOT'):paths+=inventory.nas()
+    paths=list(inventory.roots)
+    if not os.environ.get('JX_ISOLATED_ROOT'):paths+=list(mount_roots())+inventory.nas()
     online={}
     for r in paths:
      try:
@@ -227,7 +296,7 @@ class Watch:
   valid={};companions=[]
   for row,root,_,retry in batch:
    p=Path(row[0])
-   if root not in self.volumes:continue
+   if root not in self.volumes or inventory.app_private(p):continue
    try:
     if os.path.realpath(p)!=str(p):continue
     check=inventory.record(p)
@@ -259,8 +328,9 @@ class Watch:
    for p,(row,root,retry) in valid.items():
     stamp=row[2]+'/'+str(row[1])
     old=c.execute("select stamp,v,state from media where path=?",(p,)).fetchone()
-    if old and old[2]=='trashed':continue
+    if old and old[2] in ('trashed','missing'):continue
     if old and old[2]!='ready':old=None
+    if old and old[0]==stamp:self.modified.discard(p)
     if old and p in self.signature and p not in self.modified and old[0]==stamp:
      self.recovered.add(old[1])
     if old or p in self.signature and changed:

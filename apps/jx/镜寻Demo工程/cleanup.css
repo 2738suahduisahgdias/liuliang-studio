@@ -175,3 +175,84 @@
  #cbCopies{max-height:175px}
  .cbPaths{max-height:32dvh}
 }
+
+
+/* LIULIANG_UI_THEME_START */
+/* 刘量内容营销中心 · Web UI 1.0 ｜ 在产品样式之前加载变量，按需为容器添加 data-ll-ui。 */
+:root {
+  --ll-font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --ll-canvas:#f7f8fc; --ll-surface:#ffffff; --ll-ink:#1d1c2a; --ll-muted:#606176;
+  --ll-border:#e5e6ee; --ll-brand:#6441df; --ll-hover:#5232c8; --ll-soft:#f1edff;
+  --ll-success:#087655; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
+  --ll-radius-sm:10px; --ll-radius:16px; --ll-radius-lg:20px;
+  --ll-control:42px; --ll-nav:76px; --ll-gap:20px;
+  --ll-shadow:0 8px 25px rgb(30 28 60 / 7%); --ll-ease:160ms ease;
+}
+[data-ll-ui] {font:1rem/1.6 var(--ll-font); color:var(--ll-ink); background:var(--ll-canvas)}
+[data-ll-ui] :focus-visible {outline:3px solid var(--ll-focus);outline-offset:3px}
+[data-ll-ui] .ll-panel {padding:var(--ll-gap);border-radius:var(--ll-radius);border:1px solid var(--ll-border);background:var(--ll-surface)}
+[data-ll-ui] .ll-action {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:var(--ll-control);border-radius:var(--ll-radius-sm);font:600 .9375rem/1.4 var(--ll-font);cursor:pointer;background:var(--ll-brand);color:white;border:1px solid transparent;transition:background-color var(--ll-ease)}
+[data-ll-ui] .ll-action:hover {background:var(--ll-hover)}
+[data-ll-ui] .ll-action[data-level="secondary"] {color:var(--ll-brand);background:var(--ll-soft)}
+[data-ll-ui] .ll-action[data-level="danger"] {background:var(--ll-danger)}
+[data-ll-ui] .ll-action:disabled {color:var(--ll-muted);background:var(--ll-border);cursor:not-allowed}
+@media(max-width:720px){:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){:root{--ll-ease:0s}}
+
+/* 在镜寻原样式和 tokens.css 之后加载。保留素材、播放器、剪辑时间线与标记原色。 */
+:root {
+  --ink: var(--ll-ink);
+  --muted: var(--ll-muted);
+  --line: var(--ll-border);
+  --bg: var(--ll-canvas);
+  --blue: var(--ll-brand);
+  font-family: var(--ll-font);
+}
+body { background-color: var(--ll-canvas); color: var(--ll-ink); }
+#nav, #modal, #inspect, .outCard, #rgTools, #anonTools {
+  background-color: var(--ll-surface);
+  border-color: var(--ll-border);
+}
+#modal { border-radius: var(--ll-radius-lg); box-shadow: var(--ll-shadow); }
+#inspect, .outCard { border-radius: var(--ll-radius); }
+#nav .brand span { background-color: var(--ll-soft); color: var(--ll-brand); }
+#nav .nav, #nav .group, .tool select, .field > span { color: var(--ll-muted); }
+#nav .nav, :where(.workspace, #modal) button:is(.primary, .line, .soft) {
+  border-radius: var(--ll-radius-sm);
+  transition: background-color var(--ll-ease), color var(--ll-ease), border-color var(--ll-ease);
+}
+#nav .nav:hover { background-color: var(--ll-canvas); color: var(--ll-ink); }
+#nav .nav.on, .chips button:hover, .aiDir.on, .aiDir:hover {
+  background-color: var(--ll-soft);
+  color: var(--ll-brand);
+}
+#finder {
+  border-color: var(--ll-border);
+  border-radius: var(--ll-radius);
+  background-color: var(--ll-surface);
+  box-shadow: var(--ll-shadow);
+}
+#finder:focus-within { border-color: var(--ll-focus); box-shadow: 0 0 0 4px var(--ll-soft); }
+#finder input { background-color: transparent; color: var(--ll-ink); }
+.workspace :is(input, textarea, select), #modal :is(input, textarea, select) {
+  border-color: var(--ll-border);
+}
+input:is([type="radio"], [type="checkbox"]) {
+  accent-color: var(--ll-brand);
+}
+.chips button, .pair { background-color: var(--ll-canvas); color: var(--ll-muted); }
+.pair .on { background-color: var(--ll-surface); color: var(--ll-brand); }
+.tabs .on { border-color: var(--ll-brand); color: var(--ll-brand); }
+button.line { border-color: var(--ll-border); background-color: var(--ll-surface); }
+button.soft, button.line:not(:disabled):hover { background-color: var(--ll-soft); color: var(--ll-brand); }
+button.soft:not(:disabled):hover { color: var(--ll-hover); }
+button.primary { color: white; background-color: var(--ll-brand); }
+button.primary:not(:disabled):hover { background-color: var(--ll-hover); }
+button:is(.line, .soft, .primary):disabled { color: var(--ll-muted); background-color: var(--ll-border); }
+body :is(button, input, select, textarea, a, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--ll-focus);
+  outline-offset: 2px;
+}
+#finder input:focus-visible { outline: none; }
+
+/* LIULIANG_UI_THEME_END */

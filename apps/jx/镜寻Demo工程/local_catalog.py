@@ -1,5 +1,6 @@
 """Local paths stay in this private catalog. Only a numeric ID can be opened."""
 from pathlib import Path
+from inventory import app_private,resource_kind
 import json,os,sqlite3,ctypes as C,sys,io,concurrent.futures,time,collections
 D=Path(__file__).resolve().parent
 DB=D/'D05'/'library.sqlite'
@@ -7,6 +8,7 @@ OLD=json.loads((D/'paths.json').read_text())
 def connect():
  c=sqlite3.connect(DB,timeout=20)
  c.row_factory=sqlite3.Row
+ c.create_function('jx_private',1,app_private,deterministic=True)
  return c
 def init():
  with connect() as c:
@@ -43,7 +45,7 @@ def probe(path,cover=False):
 def stamp(p):
  st=os.stat(p);return str(st.st_mtime_ns)+'/'+str(st.st_size)
 def safe(p,st):
- try:return bool(p) and os.path.realpath(p)==p and stamp(p)==st
+ try:return bool(p) and not app_private(p) and os.path.realpath(p)==p and stamp(p)==st
  except OSError:return False
 def add(root):
  data=json.loads(root.read_text())
@@ -78,3 +80,6 @@ def scan():
    if i%375==0:print(i,len(rows),flush=True)
   print([tuple(r) for r in c.execute('select state,count(*),sum(size) from media group by state')])
 if __name__=='__main__':scan()
+
+def resource_choices(c):
+ return {int(k[9:]):val for k,val in c.execute("select k,val from control where k glob 'resource:[0-9]*'")}

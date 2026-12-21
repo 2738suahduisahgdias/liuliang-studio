@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 APP = ROOT / '镜寻Demo工程'
 os.umask(0o077)
 os.chdir(ROOT)
-parser = argparse.ArgumentParser(description='刘量 · 镜寻素材库 2.1 本机版')
+parser = argparse.ArgumentParser(description='刘量 · 镜寻 AI 视频素材管理与智能选片系统 2.1 本机版')
 parser.add_argument('--videos', type=Path, help='素材目录，默认本应用下的视频文件夹')
 args = parser.parse_args()
 if sys.platform != 'darwin':
@@ -32,7 +32,13 @@ if args.videos is None:
 if not videos.is_dir() or videos.is_symlink():
     sys.exit('请选择一个已存在的素材文件夹')
 os.environ['JX_ISOLATED_ROOT'] = str(videos.resolve())
-os.environ['JX_EXPORT_ROOT'] = str(ROOT/'导出')
+# Source reviews use the existing app-local export directory by default.
+# A production project must be indexed under the selected video root.
+export = Path(os.environ.get('JX_EXPORT_ROOT', ROOT/'导出')).expanduser()
+if (not export.is_absolute() or export.is_symlink() or
+        (export != ROOT/'导出' and not export.resolve().is_relative_to(videos.resolve()))):
+    sys.exit('请将 JX_EXPORT_ROOT 设为所选素材目录内的绝对路径')
+os.environ['JX_EXPORT_ROOT'] = str(export.resolve())
 os.environ.pop('JX_LISTEN_FD', None)
 (ROOT/'音乐').mkdir(exist_ok=True)
 for name, *flags in [('initialize.py',), ('music_index.py',), ('bundle.py','--publish')]:

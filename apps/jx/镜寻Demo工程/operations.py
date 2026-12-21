@@ -43,6 +43,20 @@ def evidence(q=None,v=None):
   if not c.execute("select 1 from sqlite_master where name='evidence'").fetchone():return []
   clause,args=('v=?',(v,)) if v is not None else ('instr(lower(body),lower(?))>0',(q,))
   return [dict(r) for r in c.execute('select v,t,kind,body from evidence where '+clause+' order by v,t limit 500',args)]
+def _ll8_dir():
+ # Only the operator may select executable code. Nothing from the HTTP request
+ # can select an entry point, a review record or a Python module.
+ value=os.environ.get('JX_LL8_DIR','')
+ if not value:raise ValueError('未配置 JX_LL8_DIR，请安装可信的刘量视听核验组件后再试。')
+ directory=Path(value).expanduser()
+ if not directory.is_absolute() or directory.is_symlink() or not directory.is_dir():
+  raise ValueError('请将 JX_LL8_DIR 指向已安装的核验组件目录。')
+ directory=directory.resolve()
+ for name in ('ll_av_gate.py','ll_av_reader.py','ll_av_six.py','ll_rules28.py','ll_entry.py'):
+  path=directory/name
+  if path.is_symlink() or not path.is_file():raise ValueError('刘量视听核验组件不完整，请检查 JX_LL8_DIR。')
+ return directory
+
 def _review(path,folder,stage,data,**interval):
  if data.get('avConsent') is not True:
   raise ValueError('未审核。请先允许本次向模型发送所选片段的画面与声音。')
@@ -58,74 +72,55 @@ def _review(path,folder,stage,data,**interval):
   raise ValueError('交付文件与验收记录不符，已停止导出。')
  return report
 
-def _clip_project(p,a,b,data):
- # Never take paths, manifests, track names or reports from the browser.
- if data.get('singleTake') is not True:
-  raise ValueError('仅支持未经混音的单段原声直剪。混音项目请在技能库命令行补录原片和独立分轨。')
- goal=data.get('avGoal')
- if not isinstance(goal,str) or not 4<=len(goal.strip())<=360:
-  raise ValueError('请说明观众应从这个镜头看到什么动作或结果（4 到 360 字）。')
- events=data.get('avEvents',[])
- if not isinstance(events,list) or len(events)>100 or any(type(t) not in (int,float) or not math.isfinite(t) or not 0<t<b-a for t in events):
-  raise ValueError('请按所选片段内的秒数标出需要复看的动作位置。')
- path=Path(p).resolve(strict=True)
+def _deliver(p,a,b,data,root):
+ # Only the production entry may release a registered, reviewed whole draft.
+ # Run it in a separate process because its verification changes cwd.
+ entry=_ll8_dir()/'ll_entry.py'
+ draft=Path(p)
+ if a!=0 or abs(b-source(data['v'])[1])>.01 or draft.parent.name!='草稿':
+  raise ValueError('请先在刘量统一制作入口完成选区制作和验收，再选择已登记的完整草稿放行。')
+ project=draft.parent.parent
+ destination=project/'正式交付'/draft.name
+ if not project.is_relative_to(root.resolve()) or draft.resolve()!=draft or destination.parent.is_symlink():
+  raise ValueError('仅支持 JX_EXPORT_ROOT 下已登记的刘量制作工程。')
+ if destination.exists() or destination.is_symlink():
+  raise ValueError('已存在交付版本，请在统一制作入口另开版本。')
+ if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+ # The draft must match the production receipt before release. Verify the
+ # actual release receipt again before reporting success to the browser.
+ dispatch="""import importlib.util,sys
+entry,draft,output=sys.argv[1:]
+spec=importlib.util.spec_from_file_location('ll_entry',entry)
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+if module.gate(draft) is not True:raise ValueError()
+sys.argv=[entry,'release']
+module.studio().main()
+if module.gate(output) is not True:raise ValueError()
+"""
  try:
-  probe=subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file','-select_streams','a',
-    '-show_entries','stream=index','-of','json',str(path)],stderr=subprocess.DEVNULL,timeout=30)
-  tracks=json.loads(probe)['streams']
- except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as e:
-  raise ValueError('无法读取原声轨道，请先检查原片。') from e
- if len(tracks)!=1:
-  raise ValueError('未取得唯一原声音轨。请从原项目补录真实分轨，明确要求无声的项目请在技能库单独核验。')
- original=dict(path=str(path),start=a,seconds=b-a)
- return dict(genre='原声直剪',goal=goal.strip(),script=goal.strip(),cuts=[],
-             sources=[dict(original,at=0,intent=goal.strip())],tracks={'original':original},
-             singleTake=True,regions=[[0,0,1,1]],events=sorted(set(events)))
+  subprocess.run([sys.executable,'-I','-B','-c',dispatch,str(entry),str(draft),str(destination)],
+    cwd=project,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=900)
+ except (OSError,subprocess.SubprocessError) as e:
+  raise ValueError('刘量统一制作入口未确认放行，请检查安装、制作锁、工程记录与本版视听验收。') from e
+ if not destination.is_file() or destination.is_symlink():raise ValueError('未取得正式交付文件。')
+ return dict(path=str(destination),reviewed=True,stage='final',repaired=False,reviewDir=str(project/'视听验收'))
 
 def _release(p,a,b,data,export):
  import hashlib
- root=Path(os.environ.get('JX_EXPORT_ROOT',Path.home()/'Movies'/'镜寻导出'))
  if data.get('avConsent') is not True:
   raise ValueError('未授权视听核验，仍可检索、预览或导出研究清单。')
- project=_clip_project(p,a,b,data) if export else None
+ if export:_ll8_dir()
+ root=Path(os.environ.get('JX_EXPORT_ROOT',D.parent/'导出')).expanduser()
+ isolated=os.environ.get('JX_ISOLATED_ROOT')
+ if not root.is_absolute() or root.is_symlink() or (isolated and root!=D.parent/'导出' and not root.resolve().is_relative_to(Path(isolated).resolve())):
+  raise ValueError('请设置有效的 JX_EXPORT_ROOT 导出目录')
+ if export:return _deliver(p,a,b,data,root)
  ref=hashlib.sha256(json.dumps([data['v'],str(p),a,b]).encode()).hexdigest()
  evidence=Path(tempfile.mkdtemp(prefix='run-',dir=_review_root(root,ref)))
- if not export:
-  source_report=_review(p,evidence/'source','source',data,start=a,seconds=b-a)
-  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
-  return dict(reviewed=True,stage='source',summary=source_report.get('summary',''))
- try:
-  import ll_av_gate as av
- except ImportError as e:
-  raise ValueError('缺少六项验收组件，不能交付片段。') from e
- with tempfile.TemporaryDirectory(dir=evidence) as cache:
-  staged=Path(cache)/'clip.mp4'
-  repaired=Path(cache)/'repair.mp4' if data.get('avRepair') is True else None
-  ff(p,a,b,'-map','0:v:0','-map','0:a:0','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(staged))
-  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
-  store=evidence/'final'
-  store.mkdir(mode=0o700,parents=True,exist_ok=True)
-  # The full review includes actual original-window inspection and independent track listening.
-  try:
-   result=av.run(staged,store,stage='final',consent=True,cuts=[],project=project,repair_to=repaired)
-  except ValueError as e:
-   evidence_file=store/'six'/'result.json'
-   if not evidence_file.is_file():raise
-   raise ValueError('未交付。'+str(e)[:160]+'　复核记录 '+str(evidence_file)) from e
-  if not isinstance(result,dict) or result.get('issues'):
-   raise ValueError('片段尚未通过六项检查，已停止交付。')
-  selected=staged
-  if result.get('repaired'):
-   if not repaired or repaired.is_symlink() or Path(result['repaired']).resolve()!=repaired.resolve():
-    raise ValueError('未取得本轮指定的返修文件。')
-   selected=repaired
-  if not av.verified(selected,store,stage='final',cuts=[]):
-   raise ValueError('片段与本轮终审记录不符，请重新核验。')
-  if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
-  dest=Path(tempfile.mkdtemp(prefix='cut-',dir=root))/'clip.mp4'
-  os.replace(selected,dest)
- return dict(path=str(dest),reviewed=True,stage='final',repaired=bool(result.get('repaired')),
-             reviewDir=str(store),summary=result.get('summary',''))
+ source_report=_review(p,evidence/'source','source',data,start=a,seconds=b-a)
+ if segment(data)!=(p,a,b):raise ValueError('原片已变更，请重新核验。')
+ return dict(reviewed=True,stage='source',summary=source_report.get('summary',''))
 
 def _review_root(root,ref):
  folder=root/'.av-reviews'/ref
@@ -144,7 +139,12 @@ def perform(op,data):
   import content_api,inventory
   raw=data['path'].strip()
   if not raw:raise ValueError('请输入目录的完整路径')
-  p=Path(raw).expanduser().resolve(strict=True)
+  p=Path(raw).expanduser()
+  isolated=os.environ.get('JX_ISOLATED_ROOT')
+  if '..' in p.parts or inventory.app_private(p) or (isolated and not p.is_relative_to(Path(isolated)) and not p.is_relative_to(Path(isolated).resolve())):
+   raise ValueError('请选择允许扫描的目录')
+  try:p=p.resolve(strict=True)
+  except (OSError,RuntimeError):raise ValueError('目录不存在或不可读')
   watch=content_api.watch
   root=next((r for r in list(watch.volumes) if p.is_relative_to(r) and inventory.allowed(p,r)),None)
   if not p.is_dir() or root is None:raise ValueError('请选择已连接的受监视目录，不支持系统或隐藏目录')
