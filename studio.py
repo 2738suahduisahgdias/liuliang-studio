@@ -26,12 +26,12 @@ REPO = 'https://github.com/2738suahduisahgdias/liuliang-studio'
 # 名称、固定端口、工作路径、识别路径、识别值、可随本仓库启动的命令
 APPS = {
     'jx': ('刘量 · 镜寻 AI 视频素材管理与智能选片系统', 17864, '/', '/health', ('app', 'jxDemo'), ('start.py',)),
-    'yx': ('刘量 · AI 导演工作台与视频特效动效素材库', 8765, '/library/director', '/library/director', ('刘量 · 导演与动效素材库', '刘量导演与动效素材库', '刘量 · 映序'), ('start.py',)),
-    'edit': ('刘量 · AI 智能视频剪辑工作台', 8867, '/', '/', ('刘量剪辑工作室', '刘量 · 剪辑室'), ('start.py',)),
+    'yx': ('刘量 · AI 导演工作台与视频特效动效素材库', 8765, '/library/director', '/library/director', ('刘量 · AI 导演工作台与视频特效动效素材库','刘量 · 导演与动效素材库', '刘量导演与动效素材库', '刘量 · 映序'), ('start.py',)),
+    'edit': ('刘量 · AI 智能视频剪辑工作台', 8867, '/', '/', ('刘量 · AI 智能视频剪辑工作台','刘量剪辑工作室', '刘量 · 剪辑室'), ('start.py',)),
     'tw': ('刘量 · 图文运营工作台', 17638, '/', '/health', ('service', 'tuwen-local-01'), ('server.py',)),
-    'brand': ('刘量 · 品牌声量监测与竞争对手洞察系统', 8794, '/research', '/research', ('品牌雷达', '刘量 · 品牌洞察'), ('app.py','--port','8794')),
+    'brand': ('刘量 · 品牌声量监测与竞争对手洞察系统', 8794, '/research', '/research', ('刘量 · 品牌声量监测与竞争对手洞察系统','品牌雷达', '刘量 · 品牌洞察'), ('app.py','--port','8794')),
     'pro': ('刘量 · 获客雷达专业版｜商机地图、AI 客服与私域客户管理系统', 8793, '/', '/', ('刘量 · 获客雷达专业版', '刘量AI获客雷达', '刘量 · 雷达'), ()),
-    'red': ('刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ()),
+    'red': ('刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ('xhs.py','start')),
     'cutskills': ('刘量 · AI 视频制作与场景化剪辑技能库', 17867, '/', '/health', ('app','liuliang-cut-skills'), ('start.py',)),
 }
 LOCK = threading.Lock()

@@ -185,6 +185,16 @@ if __name__=='__main__':
     build()
     license_service=LicenseService(LOCAL)
     catalog_js,files=catalog()
+    fx=ROOT/'fx'
+    for name in ('gallery.html','catalog.js','effects.js','browse.js'):
+        files['/fx/'+name]=(fx/name, 'text/html; charset=utf-8' if name.endswith('.html') else 'text/javascript')
+    for item in json.loads((fx/'index.json').read_text()):
+        relative=item.get('file')
+        if not relative:continue
+        p=fx/relative
+        if p.resolve()!=p or fx not in p.parents:continue
+        kind={**TYPES,'.wav':'audio/wav','.html':'application/octet-stream'}.get(p.suffix)
+        if kind:files['/fx/'+relative]=(p,kind)
     for name,mime in [('gallery.js','text/javascript'),('gallery.css','text/css'),('beat.m4a','audio/mp4')]:
         files['/liuliang/'+name]=(WEB/name,mime)
     with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd:
