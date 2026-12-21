@@ -80,6 +80,12 @@ function openEditor(role,preset,options={}){
  </aside></div>`;
  $('.intro').textContent=intro;
  desk.showModal();desk.scrollTop=0;
+ if(options.llSeed){
+  const restore=document.createElement('button')
+  restore.textContent='恢复演示时间线';restore.type='button'
+  restore.onclick=()=>{desk.close();setTimeout(llTimeline,0)}
+  $('.intro').append(restore)
+ }
  const canvas=$('#screen'), g=canvas.getContext('2d',{alpha:false}),status=$('#stat'), record=$('#record'),play=$('#playCut'),seek=$('#seek'),get=$('#get'),hint=$('#hint');
  box.dataset.role=String(role);$('#ratio').value=ar;$('#style').value=preset||style;if(!$('#style').value)$('#style').value='none';
  $('#title').value=String(options.title??'').slice(0,$('#title').maxLength);
@@ -786,3 +792,29 @@ function llReviewPackage(movie,segments,title,script){
  if(pkg.size>2*1024**3)throw Error('本机核验文件合计超过 2 GB。请分段整理，当前仅可保存未审草稿。');
  return pkg
 }
+
+const llKey='ll.sandbox.edit',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+async function llClips(){
+ return Promise.all([["ll0.mp4", "眨眼", "derived-motion-blink"], ["ll1.mp4", "搜索路径", "derived-motion-search"], ["ll2.mp4", "生成路径", "derived-motion-generate"], ["ll3.mp4", "发布路径", "derived-motion-publish"]].map(async ([file,title,id])=>{
+  const r=await fetch('/media/'+file)
+  if(!r.ok)throw Error('读取素材失败')
+  return new File([await r.blob()],'小黑猫 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
+ }))
+}
+
+async function llTimeline(){
+ const files=await llClips()
+ if(!desk.open)launch(1,'none',{files,target:6,llSeed:true})
+}
+window.addEventListener('load',()=>{
+ llBar(()=>{},'<button id="ll-open">打开小黑猫动效时间线</button>')
+ if(llDemo){document.getElementById('ll-open').onclick=llTimeline;llTimeline().catch(()=>document.getElementById('ll-open').textContent='重新加载演示时间线')}
+})

@@ -92,6 +92,7 @@ class Demo(server.Handler):
    return self.send({'ok':not result.returncode},code=500 if result.returncode else 200)
   if loc.path=='/cleanup-trash':return trash_api.handle(self,URL,ca.watch)
   if loc.path=='/compare':return self.send(ca.audit())
+  if loc.path in ['/media/ll0.mp4', '/media/ll1.mp4', '/media/ll2.mp4', '/media/ll3.mp4']:return self.stream(str(BASE/loc.path[1:]))
   if loc.path=='/':
    data=lib.page()
    self.send_response(200)

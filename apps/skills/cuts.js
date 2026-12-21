@@ -117,6 +117,13 @@ async function select(k){
  if(projectLink.href.startsWith('blob:'))URL.revokeObjectURL(projectLink.href)
  projectLink.href=URL.createObjectURL(new Blob([$('#sixModel').textContent],{type:'application/json'}))
  $('#brief').value=brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
+ if(llDemo){
+  const kind=k==='liuliang-vlog'?'旅行':k==='liuliang-koubo-edit'?'真人口播':''
+  const saved=JSON.parse(localStorage.getItem(llKey+'.tasks')||'{}')[k]
+  const goal=kind==='旅行'?'对照原件复核积水农田的描述。':'检查 4.53–5.24 秒手势超出画面的问题。'
+  if(kind)$('#brief').value=goal+'\n历史复审 · '+JSON.stringify(llCases[kind])+'\n'+$('#brief').value
+  if(saved!==undefined)$('#brief').value=saved
+ }
  $('#get').href='/download/'+k
  $('#where').textContent='~/.agents/skills/'+k+'/SKILL.md'
  $('#source').textContent='正在读取…'
@@ -144,6 +151,26 @@ $('#help').onclick=()=>$('#install').scrollIntoView({block:'nearest'})
 $('#get').onclick=()=>{$('#package').textContent='已请求下载 '+current+'.zip'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
 document.addEventListener('llstudio:theme',()=>{if(current)draw()})
+
+const llKey='ll.sandbox.cutskills',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+const llCases={"旅行": {"片段秒数": 6.8, "盲审读取窗": 5, "对照审片读取窗": 9, "结果": "通过"}, "真人口播": {"片段秒数": 9.4, "盲审读取窗": 8, "对照审片读取窗": 17, "结果": "退回"}}
+llBar(()=>{localStorage.removeItem(llKey+'.tasks');history.replaceState(null,'',location.pathname)},'<button id="ll-talk">口播返修任务</button><button id="ll-travel">旅行复审任务</button>')
+if(llDemo){
+ document.getElementById('ll-talk').onclick=()=>select('liuliang-koubo-edit')
+ document.getElementById('ll-travel').onclick=()=>select('liuliang-vlog')
+ $('#brief').addEventListener('input',()=>{
+  const stored=JSON.parse(localStorage.getItem(llKey+'.tasks')||'{}')
+  stored[current]=$('#brief').value;localStorage.setItem(llKey+'.tasks',JSON.stringify(stored))
+ })
+}
 async function boot(){
  counts=await (await fetch('/skills')).json()
  const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])

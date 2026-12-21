@@ -23,8 +23,10 @@ type Filters = { usage: string; sourceCategory: string; mediaKind: string; sourc
 
 
 const emptyFilters: Filters = { usage: "", sourceCategory: "", mediaKind: "", sourceGroup: "", atlasKind: "", decade: "", chapter: "", pack: "", subcategory: "", artistStyle: "", artistName: "", license: "", zone: "" };
-const LIBRARY_VIEW_KEY = "liuliang-visual-view-v1";
-const LIBRARY_BEHAVIOR_KEY = "yingxu-library-behavior-v1";
+const llDemoMode=localStorage.getItem('ll.sandbox.yx')!=='personal'
+const demoPrefix=llDemoMode?'demo.':''
+const LIBRARY_VIEW_KEY = demoPrefix+"liuliang-visual-view-v1";
+const LIBRARY_BEHAVIOR_KEY = demoPrefix+"yingxu-library-behavior-v1";
 type SortMode = "recommended" | "recent" | "official";
 type UsageEntry = { count: number; lastUsed: number };
 type LibraryBehavior = { favorites: string[]; usage: Record<string, UsageEntry>; sortModes: Partial<Record<Section, SortMode>> };
@@ -169,9 +171,9 @@ export default function Gallery() {
   const [queries, setQueries] = useState<Partial<Record<Section, string>>>(initialView.queries);
   const [filters, setFilters] = useState<Partial<Record<Section, Filters>>>(initialView.filters);
   const [selectedIds, setSelectedIds] = useState<string[]>(()=>{
-    try {const saved=JSON.parse(localStorage.getItem('ll-director-picks-v1')||'[]');return Array.isArray(saved)?saved.slice(0,5):[]}catch{return []}
+    try {const saved=JSON.parse(localStorage.getItem(demoPrefix+'ll-director-picks-v1')||'[]');return Array.isArray(saved)?saved.slice(0,5):[]}catch{return []}
   });
-  useEffect(()=>{try{localStorage.setItem('ll-director-picks-v1',JSON.stringify(selectedIds))}catch{/* storage disabled */}},[selectedIds]);
+  useEffect(()=>{try{localStorage.setItem(demoPrefix+'ll-director-picks-v1',JSON.stringify(selectedIds))}catch{/* storage disabled */}},[selectedIds]);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [candidates, setCandidates] = useState<LocalCandidate[]>([]);
@@ -452,6 +454,10 @@ export default function Gallery() {
   const quick = category === 'director' || category === 'engineering' || category === 'styles'
   const optionGroup = (category==='engineering' ? '形态' : '分类')
   return <div className="ll-gallery">
+    <div style={{display:'flex',padding:10,gap:14,alignItems:'center',flexWrap:'wrap'}}>
+     {llDemoMode&&<><strong>演示空间 · 可编辑分镜与素材收藏</strong><button onClick={()=>{for(const k of [LIBRARY_VIEW_KEY,LIBRARY_BEHAVIOR_KEY,'demo.ll-director-picks-v1','demo.ll-director-desk-v1'])localStorage.removeItem(k);location.reload()}}>恢复演示数据</button></>}
+     <button onClick={()=>{localStorage.setItem('ll.sandbox.yx',llDemoMode?'personal':'demo');location.reload()}}>{llDemoMode?'使用我的数据':'体验演示数据'}</button>
+    </div>
     <header className="ll-mast">
       <div className="ll-wrap ll-mast-in">
         <Link to="/library/director" className="ll-logo" aria-label="刘量 · 导演与动效素材库">

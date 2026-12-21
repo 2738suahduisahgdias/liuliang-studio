@@ -24,8 +24,20 @@ function comparison(){const groups=data.comparison_groups|| (data.notes.length==
 function exportCsv(){
  const qs=v=>{let s=String(v??'');if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const lines=[['用户','角色','原评论','帖子标题','评论ID','主议题','全部议题','情绪','表达性质','沟通判断'],...rows().map(c=>{const x=im().get(c.id);return [c.user,c.is_author?'作者回复':'消费者',c.text,note(c.note_id).title,c.id,x.primary_topic,x.topics.join('、'),x.emotion,x.expression,x.route];})];const blob=new Blob(['\ufeff'+lines.map(r=>r.map(qs).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=(data.brand||'品牌')+'-当前筛选评论.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function clearFilters(){filters={q:'',note:'all',role:'all',topic:'all',emotion:'all',expression:'all'};page=1}
+
+const llKey='ll.sandbox.brand',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+const llBase=llDemo?'/demo':''
+llBar(()=>api('reset',{}))
 async function api(path,body){
- const r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':context.key},body:JSON.stringify(body)}:{});
+ const r=await fetch(llBase+'/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':context.key},body:JSON.stringify(body)}:{});
  const v=await r.json();if(!r.ok)throw Error(v.error);return v;
 }
 function fail(e){$('#status').textContent=e.message}

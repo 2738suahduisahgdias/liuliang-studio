@@ -12,6 +12,32 @@ ADDR=f'127.0.0.1:{PORT}'
 ORIGIN='http://'+ADDR
 KEY=secrets.token_hex(32)
 WEB=Path(__file__).resolve().parent/'static'
+
+import importlib.util, tempfile, threading
+_spec=importlib.util.spec_from_file_location("demo_engine",research.__file__)
+sample=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sample)
+sample_dir=WEB.parent/'.demo-v1'
+sample_dir.mkdir(exist_ok=True)
+def restore():
+    with sample.LOCK:
+        folder=Path(tempfile.mkdtemp(dir=sample_dir))
+        source=json.loads((WEB.parent/'sample.json').read_text())
+        sample.ROOT=folder
+        sample.calculate(source)
+
+from pathlib import Path
+def resume():
+    previous=sorted(sample_dir.glob('tmp*'),key=lambda p:p.stat().st_ctime)
+    if not previous:return restore()
+    folder=previous[-1]
+    if hasattr(sample,'ST'):
+        sample.ST=folder/'studio'
+        sample.OUT=folder/'images'
+        sample.R=folder/'versions'
+    else:sample.ROOT=folder
+resume()
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,fmt,*a):pass
     def send(self,body,mime='application/json',code=200,download=None):
@@ -24,11 +50,14 @@ class Handler(BaseHTTPRequestHandler):
     def valid(self):return self.headers.get('Host')==ADDR and self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none')
     def do_GET(self):
         path=urlsplit(self.path).path
+        demo=path.startswith('/demo/')
+        if demo:path=path[5:]
+        engine=sample if demo else research
         if self.headers.get('Host')!=ADDR or path not in ("/","/research") and not self.valid():return self.send({'error':'仅限本机访问'},code=403)
         try:
             if path=='/health':return self.send({'service':'liuliang-brand-local','version':'0.5.1-local'})
-            if path=='/api/index':return self.send(dict(key=KEY,**research.catalog()))
-            if path.startswith('/api/study/'):return self.send(research.load(path.split('/')[-1]))
+            if path=='/api/index':return self.send(dict(key=KEY,**engine.catalog()))
+            if path.startswith('/api/study/'):return self.send(engine.load(path.split('/')[-1]))
             for name,mime in [('index.html','text/html'),('app.js','text/javascript'),('style.css','text/css')]:
                 if path=='/'+name or (path in ('/','/research') and name=='index.html'):
                     return self.send((WEB/name).read_bytes(),mime+'; charset=utf-8')
@@ -41,12 +70,19 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.valid() or self.headers.get('Origin')!=ORIGIN or not secrets.compare_digest(self.headers.get('X-Local-Key',''),KEY) or self.headers.get_content_type()!='application/json':
             return self.send({'error':'请从本地后台刷新后重新操作'},code=403)
+        demo=self.path.startswith('/demo/')
+        engine=sample if demo else research
+        if demo:self.path=self.path[5:]
+        if demo and self.path=='/api/reset':
+            self.close_connection=True
+            restore()
+            return self.send({'ok':True})
         try:
             if self.path not in ('/api/import','/api/annotate'):return self.send({'error':'不存在'},code=404)
             n=int(self.headers['Content-Length'])
             if not 1<=n<=8000000:raise ValueError('单次导入最多 8 MB')
             data=json.loads(self.rfile.read(n))
-            self.send(research.import_csv(data) if self.path=='/api/import' else research.annotate(data))
+            self.send(engine.import_csv(data) if self.path=='/api/import' else engine.annotate(data))
         except csv.Error:self.send({'error':'CSV 格式不正确，请检查引号和换行。'},code=400)
         except Exception as e:self.failure(e)
 if __name__=='__main__':

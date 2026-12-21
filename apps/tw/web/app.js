@@ -165,8 +165,20 @@
 /* LL_THEME_END */
 const el=id=>document.getElementById(id);
 let key='', version='', selected='', dirty=false;
+
+const llKey='ll.sandbox.tw',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+const llBase=llDemo?'/demo':''
+llBar(()=>api('/api/reset',{}))
 async function api(path,body){
-  const res=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':key},body:JSON.stringify(body)}:{});
+  const res=await fetch(llBase+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':key},body:JSON.stringify(body)}:{});
   const data=await res.json();
   if(!res.ok)throw Error(data.error);
   return data;
@@ -208,11 +220,11 @@ function preview(p){
   const path=p.date+'/'+version;
   for(const [name,suffix] of [['全部下载',''],['小红书','/xhs'],['公众号','/news'],['公众号贴图','/newspic']]){
     if(suffix==='/newspic'&&!p.wxpic)continue;
-    const a=document.createElement('a');a.href='/bundle/'+path+suffix+'.zip';a.textContent=name;el('links').append(a);
+    const a=document.createElement('a');a.href=llBase+'/bundle/'+path+suffix+'.zip';a.textContent=name;el('links').append(a);
   }
   const images=['wx',...p.xhs.cards.map((_,i)=>'0'+(i+1)),...(p.wxpic?.cards||[]).map((_,i)=>'wxpic-'+(i+1))];
   for(const id of images){
-    const a=document.createElement('a');a.href='/images/'+path+'/'+id+'.png';a.target='_blank';a.rel='noopener';
+    const a=document.createElement('a');a.href=llBase+'/images/'+path+'/'+id+'.png';a.target='_blank';a.rel='noopener';
     const img=new Image();img.src=a.href;img.alt=id==='wx'?'公众号封面':id.startsWith('wxpic')?'公众号贴图 '+id.slice(6):'小红书图卡 '+id;
     a.append(img);el('preview').append(a);
   }
@@ -236,7 +248,7 @@ async function initialize(){
   const data=await api('/api/index');key=data.key;
   for(const date of data.dates)el('saved').add(new Option(date,date));
   el('date').defaultValue=data.today;
-  await openDraft(data.dates.includes(data.today)?data.today:'');
+  await openDraft(llDemo?data.dates[0]:data.dates.includes(data.today)?data.today:'');
 }
 el('saved').onchange=async()=>{
   if(dirty&&!confirm('放弃尚未保存的改动？')){el('saved').value=selected;return}

@@ -4,7 +4,25 @@ const icons={all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',star:'M12 
 const icon=k=>k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>':''
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';'),btn=(name,act,ic='',cl='',tip='')=>'<button type="button" data-do="'+esc(act)+'" class="'+cl+'" title="'+esc(tip||name)+'" aria-label="'+esc(tip||name)+'">'+icon(ic)+esc(name)+'</button>',tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>',opts=(l,v)=>l.map(t=>'<option '+(t===v?'selected':'')+'>'+esc(t)+'</option>').join('')
 const tm=t=>[Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t)%60].slice(t>=3600?0:1).map(n=>String(n).padStart(2,'0')).join(':'),key=a=>a.v+'-'+a.id+(a.evidenceTime!=null?'-at'+a.evidenceTime:a.markId?'-'+a.markId:''), img=id=>images[id]||(live?'/thumb?id='+Number(id):''),media=(i,cl='')=>'<img class="'+cl+'" src="'+img(i)+'" loading="lazy" alt="">'
-const storage='jingxun-demo-20261213-v2', init={stars:{},notes:[],links:[],flags:{},rights:{},projects:['旅行项目'],project:'旅行项目',cuts:[],used:[],queries:[],feedback:[],review:{},draft:'',locked:{},picks:{},avoid:{},archives:[],offline:[],labels:{},tasks:{},sort:'推荐顺序',log:[]}
+
+const llKey='ll.sandbox.jx',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+async function llClips(){
+ return Promise.all([["ll0.mp4", "眨眼", "derived-motion-blink"], ["ll1.mp4", "搜索路径", "derived-motion-search"], ["ll2.mp4", "生成路径", "derived-motion-generate"], ["ll3.mp4", "发布路径", "derived-motion-publish"]].map(async ([file,title,id])=>{
+  const r=await fetch('/media/'+file)
+  if(!r.ok)throw Error('读取素材失败')
+  return new File([await r.blob()],'小黑猫 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
+ }))
+}
+
+const storage=(llDemo?'llsample.':'')+'jingxun-demo-20261213-v2', init={stars:{},notes:[],links:[],flags:{},rights:{},projects:['旅行项目'],project:'旅行项目',cuts:[],used:[],queries:[],feedback:[],review:{},draft:'',locked:{},picks:{},avoid:{},archives:[],offline:[],labels:{},tasks:{},sort:'推荐顺序',log:[]}
 let S=JSON.parse(JSON.stringify(init))
 try{Object.assign(S,JSON.parse(localStorage.getItem(storage)||'{}'))}catch(e){}
 let tab='all',layout='all',hits=[],query='',scope='全部来源',orient='全部画幅',duration='全部时长',permit='全部状态',page=18,sel=null,view='证据',range=[0,0],project=()=>S.cuts.filter(c=>c.project===S.project),pending=0,notice='',moreFilters=false,loop=false,proxy=false,chosen=null,dialog=$('#modal'),temp=[],focusId='',draftRows=[],statusTimer,activeReq='',rdFilter='',rdSearch='',flagFilter='',sort=S.sort,assetDir='',basketMode=false,aiError=false
@@ -509,7 +527,7 @@ $('#files').onchange=async e=>{
  else if(!audio){const cv=document.createElement('canvas');cv.width=360;cv.height=Math.max(1,Math.round(360*tag.videoHeight/tag.videoWidth));cv.getContext('2d').drawImage(tag,0,0,cv.width,cv.height);images[v]=cv.toDataURL()}
  temp.unshift({v,id:v,t:0,frames:[[v,0]],w:tag.videoWidth||tag.width||1,h:tag.videoHeight||tag.height||1,file:f.name,title:f.name,dur:tag.duration||0,local:url,origin:'未知',dir:'临时预览',drive:'本地',audio,still})
  }
- go('all');flash('临时文件仅用于预览，刷新后释放')
+ go('all');if(!llDemo)flash('临时文件仅用于预览，刷新后释放')
 }
 document.addEventListener('keydown',e=>{if(dialog.open||e.target.closest('input,textarea,select'))return
  if(e.key==='Escape'&&sel)handle('back')
@@ -533,3 +551,9 @@ function route(){
 }
 addEventListener('hashchange',route)
 route()
+
+;llBar(()=>localStorage.removeItem(storage),'<button id="ll-find">查找小黑猫动效</button>')
+if(llDemo){
+ document.getElementById('ll-find').onclick=()=>lookup('小黑猫')
+ llClips().then(files=>document.getElementById('files').onchange({target:{files}})).catch(()=>flash('素材无法载入，请在本地工作台中打开'))
+}
