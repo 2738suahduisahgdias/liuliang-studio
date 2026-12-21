@@ -324,3 +324,47 @@ setInterval(() => {
 }, 2000);
 
 }
+
+;;(()=>{
+const [id,steps,example]=["capture", ["在同一 Chrome 配置内登录有管理权限的创作者后台。", "先选一个平台采集，出现登录或验证提示时由本人完成。", "导出 JSON 文件，在刘量 · 图文运营工作台个人空间导入。"], "切换平台、排序、导出匿名作品。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(demo){
+ const {report:r,separatePost:p,recommendation,scope}={"report": {"start": "2026-11-13", "end": "2026-12-12", "exposure": 5085, "views": 785, "ctr": 5.8, "avgSeconds": 23.2, "likes": 14, "comments": 3, "saves": 13, "shares": 11, "published": 11}, "separatePost": {"date": "2026-11-24", "asOf": "2026-12-09", "ctr": 7.9, "ctrMedian": 20.1, "interaction": 13.1, "interactionMedian": 5.1}, "recommendation": "这篇图文的互动率高于同类中位数，封面点击率偏低。下次保留正文结构，先测试更具体的封面问题。", "scope": "诊断是同一工作台的历史账号数据。图文工坊草稿晚于诊断周期，不能把历史表现归因给这篇草稿。"}
+ add('button','复盘自有账号',e=>{
+ e.target.disabled=true
+ add('p',r.start+' 至 '+r.end+' · 曝光 '+r.exposure+' · 阅读 '+r.views+' · 封面点击率 '+r.ctr+'%')
+ add('p',p.date+' 单篇 · 互动率 '+p.interaction+'%（同类 '+p.interactionMedian+'%） · 封面点击率 '+p.ctr+'%（同类 '+p.ctrMedian+'%）')
+ add('p',recommendation+scope)
+ 
+ })
+}
+
+})()
+

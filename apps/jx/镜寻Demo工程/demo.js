@@ -1,5 +1,5 @@
 'use strict'
-const {base,images,req,tests,songs,sings}=DATA, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], live=location.protocol==='http:'&&location.hostname==='127.0.0.1'
+const {base,images,req,tests,songs,sings}=DATA, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], live=localStorage.getItem('ll.sandbox.jx')==='personal'&&location.protocol==='http:'&&location.hostname==='127.0.0.1'
 const icons={all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',star:'M12 3l3 6 6.6 1-4.8 4.5 1.2 6.4-6-3-6 3 1.2-6.4L2.4 10 9 9Z',web:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3',stack:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',basket:'M3 8h18l-2 12H5zM8 8l3-5M16 8l-3-5M10 12v4M14 12v4',disk:'M3 15l3-11h12l3 11v5H3zM3 14h18M16 17h1',script:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4',settings:'M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3M7 6a2 2 0 104 0 2 2 0 10-4 0M14 12a2 2 0 104 0 2 2 0 10-4 0M13 18a2 2 0 104 0 2 2 0 10-4 0',plus:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5L5 19',menu:'M3 5h18M3 12h18M3 19h18',search:'M17 10a7 7 0 11-14 0 7 7 0 1114 0M15 15l6 6',spark:'M10 4q1 9 8 9-7 1-8 9-1-8-8-9 7 0 8-9ZM19 2q.4 4 4 4-3.6.5-4 4-.5-3.5-4-4 3.5 0 4-4Z',list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',play:'M7 4l13 8-13 8z',copy:'M9 8h11v13H9zM15 5V3H4v13h2',folder:'M3 6a2 2 0 012-2h5l2 3h7a2 2 0 012 2v9a2 2 0 01-2 2H5z',image:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M15 8h.1',add:'M5 4h14v16l-7-4-7 4zM9 10h6M12 7v6',link:'M9 8l3-3a5 5 0 017 7l-3 3M8 9l-3 3a5 5 0 107 7l3-3M8 16l8-8',right:'M9 5l7 7-7 7',check:'M4 12l5 5L20 6',down:'M12 3v12M6 10l6 6 6-6M4 17v4h16v-4',time:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M12 7v5l3 2',film:'M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M17 10h4M3 14h4M17 14h4',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',note:'M4 4h16v13l-4 4H4zM8 9h8M8 13h5',people:'M16 20v-2a6 5 0 00-13 0v2M13 7a3.5 3.5 0 11-7 0 3.5 3.5 0 117 0M16 4q6 3 0 6M18 14q4 1 3 6'}
 const icon=k=>k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>':''
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';'),btn=(name,act,ic='',cl='',tip='')=>'<button type="button" data-do="'+esc(act)+'" class="'+cl+'" title="'+esc(tip||name)+'" aria-label="'+esc(tip||name)+'">'+icon(ic)+esc(name)+'</button>',tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>',opts=(l,v)=>l.map(t=>'<option '+(t===v?'selected':'')+'>'+esc(t)+'</option>').join('')
@@ -10,15 +10,15 @@ function llBar(reset,extra=''){
  const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
  b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
  b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
- b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ b.querySelector('#ll-mode').onclick=()=>{document.cookie='ll_jx_personal='+(llDemo?'1':'0')+'; SameSite=Strict; Path=/; Max-Age=31536000';localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
  if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
 }
 
 async function llClips(){
- return Promise.all([["ll0.mp4", "眨眼", "derived-motion-blink"], ["ll1.mp4", "搜索路径", "derived-motion-search"], ["ll2.mp4", "生成路径", "derived-motion-generate"], ["ll3.mp4", "发布路径", "derived-motion-publish"]].map(async ([file,title,id])=>{
+ return Promise.all([["fx0.mp4", "AI 响应汇入", "shotcraft-ai-stream-response"], ["fx1.mp4", "骨架装配落字", "shotcraft-assemble-then-type-flyin"], ["fx2.mp4", "对焦框轮换", "shotcraft-avatar-bracket-carousel"], ["fx3.mp4", "分环生长染色", "shotcraft-avatar-grid-radial-build-colorize"], ["fx4.mp4", "空间步进演示", "shotcraft-basic-3d-scene"], ["fx5.mp4", "递进硬切串", "shotcraft-beat-cut-accelerando"], ["fx6.mp4", "逐词模糊入场", "shotcraft-blur-slide"], ["fx7.mp4", "底推换章", "shotcraft-bottom-push-stack-wipe"]].map(async ([file,title,id])=>{
   const r=await fetch('/media/'+file)
   if(!r.ok)throw Error('读取素材失败')
-  return new File([await r.blob()],'小黑猫 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
+  return new File([await r.blob()],'动效 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
  }))
 }
 
@@ -26,7 +26,7 @@ const storage=(llDemo?'llsample.':'')+'jingxun-demo-20261213-v2', init={stars:{}
 let S=JSON.parse(JSON.stringify(init))
 try{Object.assign(S,JSON.parse(localStorage.getItem(storage)||'{}'))}catch(e){}
 let tab='all',layout='all',hits=[],query='',scope='全部来源',orient='全部画幅',duration='全部时长',permit='全部状态',page=18,sel=null,view='证据',range=[0,0],project=()=>S.cuts.filter(c=>c.project===S.project),pending=0,notice='',moreFilters=false,loop=false,proxy=false,chosen=null,dialog=$('#modal'),temp=[],focusId='',draftRows=[],statusTimer,activeReq='',rdFilter='',rdSearch='',flagFilter='',sort=S.sort,assetDir='',basketMode=false,aiError=false
-const inventory=window.JXC||{notes:{},items:[],points:{},status:{}}
+const inventory=(!llDemo&&window.JXC)||{notes:{},items:[],points:{},status:{}}
 function fromCatalog([v,file,path,drive,size,dur,w,h,codec,proxy]){
  const id=500000+v,dir=path.split('/').pop()
  return {v,file,path,dir,drive,size,dur,w,h,codec,proxy,id,t:0,origin:'本机',title:file.replace(/\.[^.]+$/,''),tags:dir,frames:[[id,0],...(inventory.points[v]||[])]}
@@ -552,8 +552,46 @@ function route(){
 addEventListener('hashchange',route)
 route()
 
-;llBar(()=>localStorage.removeItem(storage),'<button id="ll-find">查找小黑猫动效</button>')
+;llBar(()=>localStorage.removeItem(storage),'<button id="ll-find">查找素材库动效</button>')
 if(llDemo){
- document.getElementById('ll-find').onclick=()=>lookup('小黑猫')
+ document.getElementById('ll-find').onclick=()=>lookup('动效')
  llClips().then(files=>document.getElementById('files').onchange({target:{files}})).catch(()=>flash('素材无法载入，请在本地工作台中打开'))
 }
+
+;;(()=>{
+const [id,steps,example]=["jx", ["选择下方本机目录临时导入预览。需要持续索引时，用 start.py --videos 指向自己的素材文件夹。", "首次索引请保持硬盘连接，完成后搜索人物动作或镜头。", "设置入点和出点，加入选片单后导出。"], "检索素材库动效，选择片段加入选片单。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(!demo){
+ const pick=add('input','');pick.type='file';pick.webkitdirectory=true;pick.multiple=true
+ pick.onchange=()=>{const files=[...pick.files].filter(f=>f.type.startsWith('video/'));add('p','找到 '+files.length+' 个视频，临时预览前 12 个。');document.getElementById('files').onchange({target:{files}})}
+}
+
+})()
+

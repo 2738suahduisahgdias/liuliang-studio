@@ -285,3 +285,43 @@ list().catch(fail);
     else doc.addEventListener('DOMContentLoaded',mount,{once:true})
   }else mount()
 })();
+
+;;(()=>{
+const [id,steps,example]=["brand", ["准备 UTF-8 CSV，保留帖子标题、原评论两列。", "输入品牌，导入文件后选择两篇笔记对照。", "筛选议题、修订标注，导出当前结果。"], "打开喜纯历史研究，按议题标注或比较竞品。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(demo){
+ const entries=[{"brand": "喜纯", "notes": 41, "comments": 25, "median_likes": 53.0, "like_samples": 40, "co_mentions": 0, "status": "含两篇的评论"}, {"brand": "固本堂", "notes": 3, "comments": 0, "median_likes": 6, "like_samples": 3, "co_mentions": 0, "status": "未采集评论"}, {"brand": "老金磨方", "notes": 5, "comments": 0, "median_likes": 31, "like_samples": 5, "co_mentions": 0, "status": "未采集评论"}]
+ add('p',"品牌库中各自搜索结果的可用样本，仅描述已采笔记。竞品未采评论，不能比较购买意向或推算市场份额。")
+ const summary=add('p','')
+ for(const v of entries)add('button','对照 '+v.brand,()=>{summary.textContent=[entries[0],v].filter((x,i,a)=>a.indexOf(x)===i).map(x=>x.brand+' · 笔记 '+x.notes+' · 评论 '+x.comments+' · 点赞中位数 '+(x.median_likes??'—')).join(' / ')})
+}
+
+})()
+

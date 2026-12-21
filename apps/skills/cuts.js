@@ -188,3 +188,41 @@ async function boot(){
  await select(ids.includes(location.hash.slice(1))?location.hash.slice(1):ids.includes('liuliang-koubo-edit')?'liuliang-koubo-edit':ids[0])
 }
 boot().catch(()=>$('#error').textContent='读取失败，请确认本机服务已运行并保留完整技能目录。')
+
+;;(()=>{
+const [id,steps,example]=["cutskills", ["先选择片型，下载技能并放入页面列出的技能目录。", "指定获准使用的本机素材路径，编辑任务目标。", "复制任务给已配置的 Agent，核对视听依赖及审片结果。"], "选择真实初剪与返修参数，写入任务要求。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(demo)for(const [a,b] of [[{"genre": "真人口播", "goal": "从原始实录保留完整的一段论述，核实语意完整、嘴形与现场人声对齐。", "duration": 9.4, "cuts": []}, {"genre": "真人口播", "goal": "从原始实录保留完整的一段论述，核实语意完整、嘴形与现场人声对齐。", "duration": 9.4, "cuts": []}], [{"genre": "旅行", "goal": "用站台和车窗外的连续运动，交代旅途从出发到行进。", "duration": 6.8, "cuts": [3]}, {"genre": "旅行", "goal": "用站台和车窗外的连续运动，交代旅途从出发到行进。", "duration": 6.8, "cuts": [3]}], [{"genre": "项目纪实", "goal": "让观众先看见展厅空间，再看展出的制药工具。", "duration": 8.3, "cuts": [3.2]}, {"genre": "项目纪实", "goal": "让观众先看见展厅空间，再看展出的制药工具。", "duration": 8.3, "cuts": [3.2]}], [{"genre": "电影剧情", "goal": "用一个过门动作连接室内与雪地，制造走进冬天的联想。", "duration": 8.4, "cuts": [5.2]}, {"genre": "电影剧情", "goal": "用一个过门动作连接室内与雪地，制造走进冬天的联想。", "duration": 8.4, "cuts": [5.2]}], [{"genre": "品牌广告", "goal": "只用一次展馆实拍运镜，完成品牌形象片的开场。", "duration": 5.0, "cuts": []}, {"genre": "品牌广告", "goal": "只用一次展馆实拍运镜，完成品牌形象片的开场。", "duration": 5.0, "cuts": []}], [{"genre": "文生视频与动效", "goal": "同屏比较两种卡片出现方式，左边逐笔描画，右边横向展开。", "duration": 4.666667, "cuts": []}, {"genre": "文生视频与动效", "goal": "同屏比较两种卡片出现方式，左边逐笔描画，右边横向展开。", "duration": 4.666667, "cuts": []}], [{"genre": "软件教程", "goal": "展示如何填写检索条件并提交一次任务，停在等待执行状态。", "duration": 4.5, "cuts": []}, {"genre": "软件教程", "goal": "展示如何填写检索条件并提交一次任务，停在等待执行状态。", "duration": 4.5, "cuts": []}], [{"genre": "平台发布", "goal": "制作适合手机画幅的自然观察短片，检验从远处山林到近处枝头的视线切换。", "duration": 6.2, "cuts": [2.1]}, {"genre": "平台发布", "goal": "制作适合手机画幅的自然观察短片，检验从远处山林到近处枝头的视线切换。", "duration": 6.2, "cuts": [2.1]}], [{"genre": "口播解说与动效", "goal": "测试配音与图形动效在同一段解说中是否互相干扰。", "duration": 8.6, "cuts": [4]}, {"genre": "口播解说与动效", "goal": "测试配音与图形动效在同一段解说中是否互相干扰。", "duration": 8.6, "cuts": [4]}]])add('button',a.genre,()=>{
+ const field=document.querySelector('#brief');field.value='历史工程参数 · 不代表审片放行\n初剪 '+JSON.stringify(a)+'\n返修 '+JSON.stringify(b)+'\n'+field.value
+ field.dispatchEvent(new Event('input'));field.focus()
+})
+
+})()
+

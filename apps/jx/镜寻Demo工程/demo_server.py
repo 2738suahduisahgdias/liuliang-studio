@@ -92,9 +92,12 @@ class Demo(server.Handler):
    return self.send({'ok':not result.returncode},code=500 if result.returncode else 200)
   if loc.path=='/cleanup-trash':return trash_api.handle(self,URL,ca.watch)
   if loc.path=='/compare':return self.send(ca.audit())
-  if loc.path in ['/media/ll0.mp4', '/media/ll1.mp4', '/media/ll2.mp4', '/media/ll3.mp4']:return self.stream(str(BASE/loc.path[1:]))
+  if loc.path in ['/media/fx0.mp4', '/media/fx1.mp4', '/media/fx2.mp4', '/media/fx3.mp4', '/media/fx4.mp4', '/media/fx5.mp4', '/media/fx6.mp4', '/media/fx7.mp4'] or loc.path in ['/media/ll0.mp4', '/media/ll1.mp4', '/media/ll2.mp4', '/media/ll3.mp4']:return self.stream(str(BASE/loc.path[1:]))
   if loc.path=='/':
-   data=lib.page()
+   if self.headers.get('Cookie','').find('ll_jx_personal=1')>=0:
+    data=lib.page()
+   else:
+    data=(BASE.parent/'镜寻2.0-交互Demo.html').read_bytes()
    self.send_response(200)
    self.send_header('Content-Type','text/html;charset=utf-8')
    self.send_header('Cache-Control','no-store')

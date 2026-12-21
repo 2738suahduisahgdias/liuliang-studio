@@ -803,10 +803,10 @@ function llBar(reset,extra=''){
 }
 
 async function llClips(){
- return Promise.all([["ll0.mp4", "眨眼", "derived-motion-blink"], ["ll1.mp4", "搜索路径", "derived-motion-search"], ["ll2.mp4", "生成路径", "derived-motion-generate"], ["ll3.mp4", "发布路径", "derived-motion-publish"]].map(async ([file,title,id])=>{
+ return Promise.all([["fx0.mp4", "AI 响应汇入", "shotcraft-ai-stream-response"], ["fx1.mp4", "骨架装配落字", "shotcraft-assemble-then-type-flyin"], ["fx2.mp4", "对焦框轮换", "shotcraft-avatar-bracket-carousel"], ["fx3.mp4", "分环生长染色", "shotcraft-avatar-grid-radial-build-colorize"], ["fx4.mp4", "空间步进演示", "shotcraft-basic-3d-scene"], ["fx5.mp4", "递进硬切串", "shotcraft-beat-cut-accelerando"], ["fx6.mp4", "逐词模糊入场", "shotcraft-blur-slide"], ["fx7.mp4", "底推换章", "shotcraft-bottom-push-stack-wipe"]].map(async ([file,title,id])=>{
   const r=await fetch('/media/'+file)
   if(!r.ok)throw Error('读取素材失败')
-  return new File([await r.blob()],'小黑猫 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
+  return new File([await r.blob()],'动效 · '+title+' · '+id+'.mp4',{type:'video/mp4'})
  }))
 }
 
@@ -815,6 +815,48 @@ async function llTimeline(){
  if(!desk.open)launch(1,'none',{files,target:6,llSeed:true})
 }
 window.addEventListener('load',()=>{
- llBar(()=>{},'<button id="ll-open">打开小黑猫动效时间线</button>')
- if(llDemo){document.getElementById('ll-open').onclick=llTimeline;llTimeline().catch(()=>document.getElementById('ll-open').textContent='重新加载演示时间线')}
+ llBar(()=>{},'<button id="ll-open">打开素材库动效时间线</button>')
+ if(llDemo){document.getElementById('ll-open').onclick=llTimeline}
+})
+
+window.addEventListener('load',()=>{
+
+;;(()=>{
+const [id,steps,example]=["edit", ["选择口播、批量快剪或品牌短片，导入本机视频。", "确认声音和画幅，调整时间线入点、出点和顺序。", "先预览再导出，正式交付仍需要视听审片。"], "点击打开素材库动效时间线，可调整片段顺序和入出点。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(!demo){
+ const files=add('input','');files.type='file';files.accept='video/*';files.multiple=true
+ files.onchange=()=>{if(files.files.length)launch(1,'none',{files:[...files.files]})}
+}
+
+})()
+
+
 })

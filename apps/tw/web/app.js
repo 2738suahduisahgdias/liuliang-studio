@@ -176,7 +176,7 @@ function llBar(reset,extra=''){
 }
 
 const llBase=llDemo?'/demo':''
-llBar(()=>api('/api/reset',{}))
+llBar(async()=>{await api('/api/reset',{});dirty=false})
 async function api(path,body){
   const res=await fetch(llBase+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':key},body:JSON.stringify(body)}:{});
   const data=await res.json();
@@ -270,3 +270,66 @@ el('edit').onsubmit=async event=>{
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initialize().catch(e=>notice(e.message));
+
+;;(()=>{
+const [id,steps,example]=["tw", ["填写自己的选题或导入本机 TXT、Markdown 文稿。微信 Claw 和自动发稿服务需另行连接。", "填写公众号和小红书标题、正文及图卡，选择排期。", "保存排版并下载，发布前核对账号。点击下方导入插件 JSON 查看历史表现。"], "编辑美发店双平台稿件，或查看独立的历史账号复盘。"]
+const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const key='ll.guide.v3.'+id+(demo?'.example':'.own')
+const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
+const box=document.createElement('section')
+box.style.cssText='padding:12px;line-height:1.65;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;overflow-wrap:anywhere'
+root.append(box)
+function add(tag,text,click){
+ const node=document.createElement(tag);node.textContent=text
+ if(click){node.type='button';node.onclick=click;node.style.cssText='margin:5px;padding:6px 12px;cursor:pointer;border:1px solid #bbb;border-radius:6px;color:inherit;background:transparent'}
+ box.append(node);return node
+}
+let step=Number(localStorage.getItem(key)||0)
+function go(n){step=n;localStorage.setItem(key,String(n));draw()}
+function draw(){
+ box.replaceChildren()
+ if(step>=steps.length){add('button','重新查看接入指南',()=>go(0));return}
+ add('strong',demo?'演示空间 · '+example:'接入我的数据 · '+(step+1)+' / '+steps.length)
+ if(demo)add('button','切换到个人空间',()=>document.getElementById('ll-mode')?.click())
+ else{
+ add('p',steps[step])
+ if(step)add('button','上一步',()=>go(step-1))
+ add('button',step===steps.length-1?'完成阅读':'下一步',()=>go(step+1))
+ }
+ add('button','收起指南',()=>go(steps.length))
+ const a=add('a','联系刘量定制接入');a.href='https://llmseeding.cn/';a.target='_blank';a.rel='noopener noreferrer'
+}
+draw()
+
+if(demo){
+ const {report:r,separatePost:p,recommendation,scope}={"report": {"start": "2026-11-13", "end": "2026-12-12", "exposure": 5085, "views": 785, "ctr": 5.8, "avgSeconds": 23.2, "likes": 14, "comments": 3, "saves": 13, "shares": 11, "published": 11}, "separatePost": {"date": "2026-11-24", "asOf": "2026-12-09", "ctr": 7.9, "ctrMedian": 20.1, "interaction": 13.1, "interactionMedian": 5.1}, "recommendation": "这篇图文的互动率高于同类中位数，封面点击率偏低。下次保留正文结构，先测试更具体的封面问题。", "scope": "诊断是同一工作台的历史账号数据。图文工坊草稿晚于诊断周期，不能把历史表现归因给这篇草稿。"}
+ add('button','复盘自有账号',e=>{
+ e.target.disabled=true
+ add('p',r.start+' 至 '+r.end+' · 曝光 '+r.exposure+' · 阅读 '+r.views+' · 封面点击率 '+r.ctr+'%')
+ add('p',p.date+' 单篇 · 互动率 '+p.interaction+'%（同类 '+p.interactionMedian+'%） · 封面点击率 '+p.ctr+'%（同类 '+p.ctrMedian+'%）')
+ add('p',recommendation+scope)
+ add('button','用优化方向新建选题',async()=>{if(dirty){notice('请先保存正在编辑的稿件');return}await openDraft('');el('topic').value=recommendation;changed();el('topic').focus()})
+ })
+}
+
+if(!demo){
+ const file=add('input','');file.type='file';file.accept='.txt,.md,.json'
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return
+  try{
+   const txt=await f.text()
+   if(f.name.endsWith('.json')){
+    const data=JSON.parse(txt)
+    for(const [k,v] of Object.entries(data.platforms||data)){
+     const rows=Array.isArray(v)?v:v.items
+     if(!Array.isArray(rows))continue
+     add('p',k+' · '+rows.length+' 篇')
+     for(const x of [...rows].sort((a,b)=>(b.metrics?.views||0)-(a.metrics?.views||0)).slice(0,5))add('button',(x.title||'无标题')+' · 阅读或播放 '+(x.metrics?.views??'—'),()=>{el('topic').value=x.title||'';changed()})
+    }
+   }else if(!el('wxBody').value){el('wxBody').value=txt;el('topic').value=f.name;changed()}else notice('请先新建空白稿件')
+  }catch{notice('请使用文本稿或采集插件导出的 JSON')}
+ }
+}
+
+})()
+
