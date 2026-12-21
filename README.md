@@ -1,5 +1,8 @@
 <a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/selected.jpg"><img width="100%" src="docs/catalog/selected.webp" alt="01 照片拼成水母 · 03 网点凝成人像 · 04 笔触重绘长椅 · 05 森林映入人像 · 09 粒子球变螺旋"></picture></a>
 
+[下载后打开 examples/index.html，离线查看脱敏实测记录](examples/index.html)
+
+
 **刘量 · AI 导演工作台与视频特效动效素材库**
 
 原站预览　[02 雨夜霓虹穿城 ↗](https://motiongit.com/nxxxxxx/neon-rain-city)　·　[11 光带凝成文字 ↗](https://motiongit.com/thepandaq/light-ribbon-word)
