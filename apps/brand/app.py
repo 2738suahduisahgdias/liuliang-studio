@@ -39,6 +39,12 @@ def resume():
 resume()
 
 class Handler(BaseHTTPRequestHandler):
+    @property
+    def addr(self):return '127.0.0.1:'+str(self.server.server_port)
+    @property
+    def sample_only(self):return self.server.server_port==PORT
+    @property
+    def nonce(self):return self.server.workspace_key
     def log_message(self,fmt,*a):pass
     def send(self,body,mime='application/json',code=200,download=None):
         if mime=='application/json':body=json.dumps(body,ensure_ascii=False,allow_nan=False).encode()
@@ -47,20 +53,21 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(name,value)
         if download:self.send_header('Content-Disposition','attachment; filename="'+download+'"')
         self.end_headers();self.wfile.write(body)
-    def valid(self):return self.headers.get('Host')==ADDR and self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none')
+    def valid(self):return self.headers.get('Host')==self.addr and self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none')
     def do_GET(self):
         path=urlsplit(self.path).path
         demo=path.startswith('/demo/')
         if demo:path=path[5:]
+        if (path.startswith(('/api/','/images/','/bundle/')) or demo) and demo!=self.sample_only:return self.send({'error':'空间不匹配'},code=403)
         engine=sample if demo else research
-        if self.headers.get('Host')!=ADDR or path not in ("/","/research") and not self.valid():return self.send({'error':'仅限本机访问'},code=403)
+        if self.headers.get('Host')!=self.addr or path not in ("/","/research") and not self.valid():return self.send({'error':'仅限本机访问'},code=403)
         try:
             if path=='/health':return self.send({'service':'liuliang-brand-local','version':'0.5.1-local'})
-            if path=='/api/index':return self.send(dict(key=KEY,**engine.catalog()))
+            if path=='/api/index':return self.send(dict(key=self.nonce,**engine.catalog()))
             if path.startswith('/api/study/'):return self.send(engine.load(path.split('/')[-1]))
             for name,mime in [('index.html','text/html'),('app.js','text/javascript'),('style.css','text/css')]:
                 if path=='/'+name or (path in ('/','/research') and name=='index.html'):
-                    return self.send((WEB/name).read_bytes(),mime+'; charset=utf-8')
+                    return self.send((WEB/name).read_bytes().replace(b'__LL_PORT__',str(PORT).encode()),mime+'; charset=utf-8')
             self.send({'error':'文件不存在'},code=404)
         except Exception as e:self.failure(e)
     def failure(self,e):
@@ -68,10 +75,11 @@ class Handler(BaseHTTPRequestHandler):
         print(type(e).__name__,note[:180],file=sys.stderr)
         self.send({'error':note[:230]},code=400)
     def do_POST(self):
-        if not self.valid() or self.headers.get('Origin')!=ORIGIN or not secrets.compare_digest(self.headers.get('X-Local-Key',''),KEY) or self.headers.get_content_type()!='application/json':
+        if not self.valid() or self.headers.get('Origin')!=('http://'+self.addr) or not secrets.compare_digest(self.headers.get('X-Local-Key',''),self.nonce) or self.headers.get_content_type()!='application/json':
             return self.send({'error':'请从本地后台刷新后重新操作'},code=403)
         demo=self.path.startswith('/demo/')
         engine=sample if demo else research
+        if demo!=self.sample_only:return self.send({'error':'空间不匹配'},code=403)
         if demo:self.path=self.path[5:]
         if demo and self.path=='/api/reset':
             self.close_connection=True
@@ -86,7 +94,10 @@ class Handler(BaseHTTPRequestHandler):
         except csv.Error:self.send({'error':'CSV 格式不正确，请检查引号和换行。'},code=400)
         except Exception as e:self.failure(e)
 if __name__=='__main__':
-    with ThreadingHTTPServer(('127.0.0.1',PORT),Handler) as server:
+    with ThreadingHTTPServer(('127.0.0.1',PORT),Handler) as server, ThreadingHTTPServer(('127.0.0.1',PORT+10000),Handler) as own:
+        server.workspace_key=secrets.token_hex(32)
+        own.workspace_key=secrets.token_hex(32)
+        threading.Thread(target=own.serve_forever,daemon=True).start()
         print('刘量 · 品牌洞察 '+ORIGIN,flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

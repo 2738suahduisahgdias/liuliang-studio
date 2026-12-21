@@ -188,6 +188,13 @@ class Api(BaseHTTPRequestHandler):
    return self.reply({'id':identifier,'media':m})
   need(0<=size<=65536 and self.headers.get('Content-Type')=='application/json','请求格式无效。')
   o=json.loads(self.rfile.read(size));need(type(o)==dict,'请求数据无效。')
+  if route=='/api/video-publish':
+   import publisher
+   identifier=o['id'];job=record(identifier);file=safe_dir(identifier)/'成片.mp4'
+   need(job['state']=='done' and not file.is_symlink() and av.verified(file,file.parent/'视听验收'),'仅允许通过本机视听验收的成片')
+   digest=w.sha(file)
+   need(digest==job.get('digest'),'成片和验收记录不匹配')
+   return self.reply(publisher.execute(identifier,file,o,digest))
   if route=='/api/plan':
    import director
    return self.reply(director.plan(o))
@@ -225,7 +232,34 @@ class Api(BaseHTTPRequestHandler):
     j.av_consent=True
     return self.reply(begin(j))
   return self.reply({},404)
+"""Additional loopback origin. Serves only packaged application assets. No business API."""
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+import threading,mimetypes
+def launch_example(port,root,index,assets):
+    class Static(BaseHTTPRequestHandler):
+        def log_message(self,*a):pass
+        def do_GET(self):
+            if self.headers.get('Host')!=f'127.0.0.1:{port+10000}':return self.send_error(403)
+            path=urlsplit(self.path).path.lstrip('/') or index
+            if path not in assets:return self.send_error(404)
+            p=root/path
+            if not p.is_file() or p.resolve()!=p:return self.send_error(404)
+            data=p.read_bytes()
+            if p.suffix in ('.html','.js'):
+                data=data.replace(b'false/*LL_EXAMPLE*/',b'true/*LL_EXAMPLE*/')
+            self.send_response(200)
+            self.send_header('Content-Type',mimetypes.guess_type(path)[0] or 'application/octet-stream')
+            self.send_header('Content-Length',str(len(data)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' blob: data:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
+            self.end_headers();self.wfile.write(data)
+    server=ThreadingHTTPServer(('127.0.0.1',port+10000),Static)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    print('演示空间 http://127.0.0.1:'+str(port+10000)+'/',flush=True)
+
 def serve():
+ launch_example(PORT,WEB,"index.html",['edit.js', 'studio.css', 'll-studio.js', 'work.css', 'produce.js', 'produce.css', 'roles.css', 'desk.css', 'll-studio.css', 'main.js', 'mark.svg', 'compare.js', 'work.js', 'index.html', 'media/fx0.mp4', 'media/fx1.mp4', 'media/fx2.mp4', 'media/fx3.mp4', 'media/fx4.mp4', 'media/fx5.mp4', 'media/fx6.mp4', 'media/fx7.mp4'])
  class Server(ThreadingHTTPServer):
   daemon_threads=True
  with Server(('127.0.0.1',PORT),Api) as server:

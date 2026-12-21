@@ -13,6 +13,32 @@ from core import np
 PORT=int(os.environ.get('JX_PORT','17864'))
 URL='http://127.0.0.1:'+str(PORT)
 paths=json.loads((BASE/'paths.json').read_text())
+"""Additional loopback origin. Serves only packaged application assets. No business API."""
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+import threading,mimetypes
+def launch_example(port,root,index,assets):
+    class Static(BaseHTTPRequestHandler):
+        def log_message(self,*a):pass
+        def do_GET(self):
+            if self.headers.get('Host')!=f'127.0.0.1:{port+10000}':return self.send_error(403)
+            path=urlsplit(self.path).path.lstrip('/') or index
+            if path not in assets:return self.send_error(404)
+            p=root/path
+            if not p.is_file() or p.resolve()!=p:return self.send_error(404)
+            data=p.read_bytes()
+            if p.suffix in ('.html','.js'):
+                data=data.replace(b'false/*LL_EXAMPLE*/',b'true/*LL_EXAMPLE*/')
+            self.send_response(200)
+            self.send_header('Content-Type',mimetypes.guess_type(path)[0] or 'application/octet-stream')
+            self.send_header('Content-Length',str(len(data)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' blob: data:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
+            self.end_headers();self.wfile.write(data)
+    server=ThreadingHTTPServer(('127.0.0.1',port+10000),Static)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    print('演示空间 http://127.0.0.1:'+str(port+10000)+'/',flush=True)
+
 def ro():
  c=sqlite3.connect((BASE/'sample.sqlite').as_uri()+'?mode=ro&immutable=1',uri=True)
  c.row_factory=sqlite3.Row
@@ -94,10 +120,7 @@ class Demo(server.Handler):
   if loc.path=='/compare':return self.send(ca.audit())
   if loc.path in ['/media/fx0.mp4', '/media/fx1.mp4', '/media/fx2.mp4', '/media/fx3.mp4', '/media/fx4.mp4', '/media/fx5.mp4', '/media/fx6.mp4', '/media/fx7.mp4'] or loc.path in ['/media/ll0.mp4', '/media/ll1.mp4', '/media/ll2.mp4', '/media/ll3.mp4']:return self.stream(str(BASE/loc.path[1:]))
   if loc.path=='/':
-   if self.headers.get('Cookie','').find('ll_jx_personal=1')>=0:
-    data=lib.page()
-   else:
-    data=(BASE.parent/'镜寻2.0-交互Demo.html').read_bytes()
+   data=lib.page()
    self.send_response(200)
    self.send_header('Content-Type','text/html;charset=utf-8')
    self.send_header('Cache-Control','no-store')
@@ -167,6 +190,8 @@ if __name__=='__main__':
    if json.load(urllib.request.urlopen(URL+'/health',timeout=1))['app']=='jxDemo':
     subprocess.run(['open',URL]);sys.exit(0)
   except Exception:pass
+ subprocess.run([sys.executable,'-B','bundle.py','--preview'],cwd=BASE,check=True)
+ launch_example(PORT,BASE,'preview.html',['preview.html', 'media/fx0.mp4', 'media/fx1.mp4', 'media/fx2.mp4', 'media/fx3.mp4', 'media/fx4.mp4', 'media/fx5.mp4', 'media/fx6.mp4', 'media/fx7.mp4'])
  srv=LocalServer(('127.0.0.1',PORT),Demo)
  print('刘量 · 镜寻素材库 2.1 本机版',URL,'按 Control + C 退出',flush=True)
  if '--open' in sys.argv:subprocess.Popen(['open',URL])

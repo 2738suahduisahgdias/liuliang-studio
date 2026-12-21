@@ -23,7 +23,7 @@ type Filters = { usage: string; sourceCategory: string; mediaKind: string; sourc
 
 
 const emptyFilters: Filters = { usage: "", sourceCategory: "", mediaKind: "", sourceGroup: "", atlasKind: "", decade: "", chapter: "", pack: "", subcategory: "", artistStyle: "", artistName: "", license: "", zone: "" };
-const llDemoMode=localStorage.getItem('ll.sandbox.yx')!=='personal'
+const llDemoMode=document.body.dataset.space!=='personal'
 const demoPrefix=llDemoMode?'demo.':''
 const LIBRARY_VIEW_KEY = demoPrefix+"liuliang-visual-view-v1";
 const LIBRARY_BEHAVIOR_KEY = demoPrefix+"yingxu-library-behavior-v1";
@@ -456,7 +456,7 @@ export default function Gallery() {
   return <div className="ll-gallery">
     <div style={{display:'flex',padding:10,gap:14,alignItems:'center',flexWrap:'wrap'}}>
      {llDemoMode&&<><strong>晴波 · 编辑真实分镜、运镜和声音设计</strong><button onClick={()=>{for(const k of [LIBRARY_VIEW_KEY,LIBRARY_BEHAVIOR_KEY,'demo.ll-director-picks-v1','demo.ll-director-desk-v1'])localStorage.removeItem(k);location.reload()}}>恢复演示数据</button></>}
-     <button onClick={()=>{localStorage.setItem('ll.sandbox.yx',llDemoMode?'personal':'demo');location.reload()}}>{llDemoMode?'使用我的数据':'体验演示数据'}</button>
+     <button onClick={()=>{location.href='http://127.0.0.1:'+(Number(location.port)+(llDemoMode?-10000:10000))+'/library/director'}}>{llDemoMode?'使用我的数据':'体验演示数据'}</button>
     </div>
     {!llDemoMode&&<section style={{padding:12}}>首次创作　① 选择片型，新建项目　② 输入产品卖点、文稿与时长　③ 按分镜选择运镜和特效，导出执行单。原始素材请保留在自己的项目目录。</section>}
     <header className="ll-mast">

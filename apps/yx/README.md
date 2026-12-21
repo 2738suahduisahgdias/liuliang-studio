@@ -35,3 +35,7 @@ python3 -B start.py
 工作台自有程序遵循仓库 AGPL-3.0。外部资源及 API 按其原有许可处理。本仓库不分发第三方模板、视频、预览文件、外部素材库或字体。界面的来源链接仅供核对与进一步阅读，不构成使用许可。
 
 依赖通过 npm 按 package.json 安装。React、React Router、Radix、clsx、esbuild 与 Tailwind 系列使用 MIT，lucide-react 使用 ISC，Mediabunny 使用 MPL-2.0。FFmpeg 由使用者另行安装。发布构建产物前请查阅实际安装版本的许可、署名和源代码分发要求。
+
+## 个人空间与演示空间
+
+个人和演示使用独立本机端口，默认分别为 8765、18765。切换空间后请核对浏览器地址。在个人空间可选择非敏感字段，导出共享配置 JSON 并在其他工作台导入。

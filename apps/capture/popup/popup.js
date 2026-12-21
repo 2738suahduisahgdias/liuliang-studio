@@ -154,6 +154,7 @@ function renderPreview(preview) {
   const tbody = document.createElement('tbody');
   const sort = document.getElementById('sort').value;
   const items = [...preview.items];
+  const result=document.createElement('p');result.textContent=diagnose(items);container.append(result)
   if (sort === 'views' || sort === 'likes') {
     items.sort((a, b) => Number(b.metrics?.[sort] ?? -1) - Number(a.metrics?.[sort] ?? -1));
   }
@@ -368,3 +369,67 @@ if(demo){
 
 })()
 
+
+function diagnose(rows){
+ const metrics=rows.filter(r=>Number.isFinite(r.metrics?.views)&&r.metrics.views>0)
+ const rates=metrics.filter(r=>Number.isFinite(r.metrics.likes))
+ const median=xs=>{xs.sort((a,b)=>a-b);return (xs[Math.floor(xs.length/2)]+xs[Math.floor((xs.length-1)/2)])/2}
+ if(metrics.length<3)return '有播放或阅读数据的作品不足 3 条，暂不作判断。'
+ const m=median(metrics.map(r=>r.metrics.views))
+ if(rates.length<3)return '播放或阅读中位数 '+m+'，点赞数据不足。'
+ const rate=r=>100*r.metrics.likes/r.metrics.views
+ const mid=median(rates.map(rate))
+ const focus=rates.filter(r=>r.metrics.views<m&&rate(r)>mid).sort((a,b)=>b.metrics.views-a.metrics.views)[0]
+ return '同平台样本 '+metrics.length+' 条 · 播放或阅读中位数 '+m+' · 点赞率中位数 '+mid.toFixed(2)+'%。'+(focus?'《'+focus.title+'》点赞率 '+rate(focus).toFixed(2)+'%，但触达低于中位数。下轮保留内容方向，对照测试标题和封面。':'暂未发现低触达且高点赞率的作品。')+' 仅比较本次样本，不代表因果。'
+}
+
+window.addEventListener('load',()=>{
+;(()=>{
+ const id='capture'
+ const target=document.querySelector('#ll-seed')
+ if(!target||llDemo)return
+ const key='ll.personal.preferences.v1.'+id
+ const labels={brand:'品牌或门店名称',audience:'目标客户',voice:'内容风格',region:'服务区域',topic:'重点选题',competitor:'竞争品牌'}
+ const section=document.createElement('section')
+ target.after(section)
+ function add(type,title){const e=document.createElement(type);e.textContent=title;section.append(e);return e}
+ function action(title,fn){const b=add('button',title);b.type='button';b.onclick=fn}
+ const fields={}
+ add('strong','跨工作台共享配置 · 仅个人空间')
+ const status=add('p','只共享勾选字段。下载后在其他工作台导入同一份 JSON，请勿填写密码、密钥或客户联系方式。')
+ for(const [k,v] of Object.entries(labels)){
+  const check=add('input','');check.type='checkbox';check.setAttribute('aria-label','共享'+v)
+  const input=add('input','');input.placeholder=v;input.maxLength=120;input.setAttribute('aria-label',v)
+  fields[k]={check,input}
+ }
+ function apply(d){
+  for(const [k,f] of Object.entries(fields))f.input.value=typeof d[k]==='string'?d[k].slice(0,120):''
+ }
+ function collect(share=false){return Object.fromEntries(Object.entries(fields).filter(([,f])=>!share||f.check.checked).map(([k,f])=>[k,f.input.value.trim()]))}
+ apply(JSON.parse(localStorage.getItem(key)||'{}'))
+ function save(){localStorage.setItem(key,JSON.stringify(collect()));status.textContent='已保存到当前工作台。'}
+ action('保存本机配置',save)
+ action('导出选中字段',()=>{
+  const data=collect(true);if(!Object.keys(data).length){status.textContent='请先勾选允许共享的字段';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'ll.preferences.1',data})],{type:'application/json'}));a.download='刘量-共享配置.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const file=add('input','');file.type='file';file.accept='.json';file.setAttribute('aria-label','导入共享配置')
+ file.onchange=async()=>{try{
+  const f=file.files[0];if(!f||f.size>8192)throw Error()
+  const obj=JSON.parse(await f.text());if(obj.schema!=='ll.preferences.1')throw Error()
+  apply({...collect(),...obj.data});status.textContent='已填入配置，请核对后保存。'
+ }catch{status.textContent='请选择工作台导出的共享配置 JSON'}}
+ action('用于当前任务',()=>{
+  const d=collect(),desc=Object.keys(d).filter(k=>d[k]).map(k=>labels[k]+' · '+d[k]).join('\n')
+  const el=document.querySelector(({tw:'#topic',brand:'#brand',cutskills:'#brief',red:'#query',jx:'#q',edit:'#source',yx:'textarea'})[id]||'#ll-unused')
+  if(!el){status.textContent='进入对应编辑区后可手动复制以下内容。';const t=add('textarea',desc);t.select();return}
+  const val=id==='brand'?d.brand: ['tw','red','jx'].includes(id)?d.topic||d.brand:desc
+  if(!val)return
+  if(el.value&&id!=='cutskills'){status.textContent='当前输入框有内容，已保留原文。';return}
+  const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value')?.set
+  setter.call(el,(el.value?el.value+'\n':'')+val);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()
+ })
+ action('清除本机配置',()=>{localStorage.removeItem(key);apply({});status.textContent='已清除当前工作台配置。'})
+})()
+
+})

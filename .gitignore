@@ -25,3 +25,10 @@
 *.zip
 *.pem
 *.key
+
+**/.demo-v1/
+**/local/
+**/video-publish/
+**/personal/
+**/session.json
+**/刘量-共享配置.json

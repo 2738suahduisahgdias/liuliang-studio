@@ -166,12 +166,12 @@
 const el=id=>document.getElementById(id);
 let key='', version='', selected='', dirty=false;
 
-const llKey='ll.sandbox.tw',llDemo=localStorage.getItem(llKey)!=='personal'
+const llKey='ll.sandbox.tw',llDemo=Number(location.port)===Number('__LL_PORT__')
 function llBar(reset,extra=''){
  const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
  b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
  b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
- b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ b.querySelector('#ll-mode').onclick=()=>{location.href='http://127.0.0.1:'+(Number('__LL_PORT__')+(llDemo?10000:0))+'/'}
  if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
 }
 
@@ -272,8 +272,8 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 initialize().catch(e=>notice(e.message));
 
 ;;(()=>{
-const [id,steps,example]=["tw", ["填写自己的选题或导入本机 TXT、Markdown 文稿。微信 Claw 和自动发稿服务需另行连接。", "填写公众号和小红书标题、正文及图卡，选择排期。", "保存排版并下载，发布前核对账号。点击下方导入插件 JSON 查看历史表现。"], "编辑美发店双平台稿件，或查看独立的历史账号复盘。"]
-const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const [id,steps,example]=["tw", ["填写自己的选题或导入本机 TXT、Markdown 文稿。可在下方配对微信，配置发布所需的账号。", "填写公众号和小红书标题、正文及图卡，选择排期。", "保存排版并下载，发布前核对账号。点击下方导入插件 JSON 查看历史表现。"], "编辑美发店双平台稿件，或查看独立的历史账号复盘。"]
+const demo=llDemo
 const key='ll.guide.v3.'+id+(demo?'.example':'.own')
 const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
 const box=document.createElement('section')
@@ -323,7 +323,16 @@ if(!demo){
     for(const [k,v] of Object.entries(data.platforms||data)){
      const rows=Array.isArray(v)?v:v.items
      if(!Array.isArray(rows))continue
-     add('p',k+' · '+rows.length+' 篇')
+     add('p',k+' · '+rows.length+' 篇');add('p',diagnose(rows))
+     add('button','将前 200 条匿名指标交给本机 Kimi Code 复盘（可能联网）',async e=>{
+      e.target.disabled=true
+      try{
+       const data=rows.slice(0,200).map(r=>Object.fromEntries(['views','likes','comments','shares','collects'].filter(k=>Number.isFinite(r.metrics?.[k])).map(k=>[k,r.metrics[k]])))
+       const result=await api('/api/personal/diagnose',{rows:data})
+       add('p',result.report)
+       add('button','作为新选题依据',()=>{if(el('topic').value)return notice('请先新建空白稿件');el('topic').value=result.report.slice(0,120);changed()})
+      }catch(err){notice(err.message)}finally{e.target.disabled=false}
+     })
      for(const x of [...rows].sort((a,b)=>(b.metrics?.views||0)-(a.metrics?.views||0)).slice(0,5))add('button',(x.title||'无标题')+' · 阅读或播放 '+(x.metrics?.views??'—'),()=>{el('topic').value=x.title||'';changed()})
     }
    }else if(!el('wxBody').value){el('wxBody').value=txt;el('topic').value=f.name;changed()}else notice('请先新建空白稿件')
@@ -333,3 +342,136 @@ if(!demo){
 
 })()
 
+;(()=>{
+if(llDemo)return
+const host=document.querySelector('#ll-seed'),pane=document.createElement('section')
+host.after(pane)
+const node=(type,text,parent=pane)=>{const e=document.createElement(type);e.textContent=text;parent.append(e);return e}
+const status=node('p','正在读取本机配置…')
+const call=(path,data={})=>api('/api/personal/'+path,data)
+function button(text,task,parent){
+ const b=node('button',text,parent);b.type='button'
+ b.onclick=async()=>{b.disabled=true;try{await task()}catch(e){status.textContent=e.message}finally{b.disabled=false}}
+ return b
+}
+function input(hint){const v=node('input','');v.placeholder=hint;v.setAttribute('aria-label',hint);return v}
+async function check(){
+ if(!key)return
+ const state=await call('dependencies')
+ status.textContent=Object.entries(state).map(([k,v])=>k+(v?' ✓':' 缺失')).join(' · ')
+}
+button('重新检测依赖',check)
+node('h2','微信 Claw 选题收件箱')
+const login=node('p','请配对自己的微信，勿与其他收件程序同时连接同一个机器人。')
+const img=node('img','');img.hidden=true;img.width=200;img.alt='微信配对二维码'
+const code=input('需要时输入微信验证码');code.hidden=true
+const inbox=node('div','')
+async function load(){
+ const data=await call('claw/inbox')
+ inbox.replaceChildren()
+ if(!data.items.length)node('p','暂无来稿，配对后发送文字或链接。',inbox)
+ for(const item of data.items){
+  const text=item.text||item.url||''
+  const row=node('div',item.received_at+' · '+(text.slice(0,120)||item.kind)+' '+item.error,inbox)
+  if(text)button('用作选题',()=>{if(el('topic').value.trim())throw Error('请先新建空白稿件，保留已有选题');el('topic').value=text.slice(0,120);changed();el('topic').focus()},row)
+ }
+}
+let timer
+async function pair(action){
+ clearTimeout(timer)
+ const state=await call('claw/'+action,action==='poll'?{code:code.value}:{})
+ code.value='';code.hidden=state.status!=='need_verifycode'
+ login.textContent=state.error||({connected:'已连接',scaned:'请在微信确认',need_verifycode:'请输入验证码',wait:'请扫码',expired:'已过期',disconnected:'已断开'})[state.status]||state.status
+ img.hidden=!state.qr;if(state.qr)img.src=state.qr;else img.removeAttribute('src')
+ if(['wait','scaned'].includes(state.status))timer=setTimeout(()=>pair('poll').catch(e=>login.textContent=e.message),2000)
+ if(state.status==='connected')await load()
+}
+button('扫码或恢复接收',()=>pair('login'))
+button('提交验证码',()=>pair('poll'))
+button('断开微信',()=>pair('disconnect'))
+button('刷新收件箱',load)
+node('h2','按已保存版本全自动发布')
+node('p','只填写需要发布的平台账号。确认后由本机发布代理按顺序执行，需保持服务运行并在浏览器登录。未核实结果请回平台查验。')
+const wx=input('公众号账号全名'),red=input('小红书账号全名'),confirmText=input('输入「立即发布」确认')
+const records=node('div','')
+async function history(){
+ const d=await call('history');records.replaceChildren()
+ for(const r of d.items)node('p',[r.date,r.platform,r.account,r.title,r.status,r.receipt].join(' · '),records)
+}
+button('提交所选平台',async()=>{
+ if(dirty||!selected||!version)throw Error('请先保存并检查预览')
+ const accounts={}
+ if(wx.value.trim())accounts['公众号']=wx.value.trim()
+ if(red.value.trim())accounts['小红书']=red.value.trim()
+ const confirm=confirmText.value;confirmText.value=''
+ const result=await call('publish',{date:selected,version,accounts,confirm})
+ status.textContent='已排队 '+result.queued+' 个平台，尚未确认发布。';await history()
+})
+button('刷新发布记录',history)
+const wait=setInterval(()=>{if(key){clearInterval(wait);Promise.all([check(),history(),load()]).catch(e=>status.textContent=e.message)}},400)
+setTimeout(()=>clearInterval(wait),30000)
+})()
+
+function diagnose(rows){
+ const metrics=rows.filter(r=>Number.isFinite(r.metrics?.views)&&r.metrics.views>0)
+ const rates=metrics.filter(r=>Number.isFinite(r.metrics.likes))
+ const median=xs=>{xs.sort((a,b)=>a-b);return (xs[Math.floor(xs.length/2)]+xs[Math.floor((xs.length-1)/2)])/2}
+ if(metrics.length<3)return '有播放或阅读数据的作品不足 3 条，暂不作判断。'
+ const m=median(metrics.map(r=>r.metrics.views))
+ if(rates.length<3)return '播放或阅读中位数 '+m+'，点赞数据不足。'
+ const rate=r=>100*r.metrics.likes/r.metrics.views
+ const mid=median(rates.map(rate))
+ const focus=rates.filter(r=>r.metrics.views<m&&rate(r)>mid).sort((a,b)=>b.metrics.views-a.metrics.views)[0]
+ return '同平台样本 '+metrics.length+' 条 · 播放或阅读中位数 '+m+' · 点赞率中位数 '+mid.toFixed(2)+'%。'+(focus?'《'+focus.title+'》点赞率 '+rate(focus).toFixed(2)+'%，但触达低于中位数。下轮保留内容方向，对照测试标题和封面。':'暂未发现低触达且高点赞率的作品。')+' 仅比较本次样本，不代表因果。'
+}
+
+window.addEventListener('load',()=>{
+;(()=>{
+ const id='tw'
+ const target=document.querySelector('#ll-seed')
+ if(!target||llDemo)return
+ const key='ll.personal.preferences.v1.'+id
+ const labels={brand:'品牌或门店名称',audience:'目标客户',voice:'内容风格',region:'服务区域',topic:'重点选题',competitor:'竞争品牌'}
+ const section=document.createElement('section')
+ target.after(section)
+ function add(type,title){const e=document.createElement(type);e.textContent=title;section.append(e);return e}
+ function action(title,fn){const b=add('button',title);b.type='button';b.onclick=fn}
+ const fields={}
+ add('strong','跨工作台共享配置 · 仅个人空间')
+ const status=add('p','只共享勾选字段。下载后在其他工作台导入同一份 JSON，请勿填写密码、密钥或客户联系方式。')
+ for(const [k,v] of Object.entries(labels)){
+  const check=add('input','');check.type='checkbox';check.setAttribute('aria-label','共享'+v)
+  const input=add('input','');input.placeholder=v;input.maxLength=120;input.setAttribute('aria-label',v)
+  fields[k]={check,input}
+ }
+ function apply(d){
+  for(const [k,f] of Object.entries(fields))f.input.value=typeof d[k]==='string'?d[k].slice(0,120):''
+ }
+ function collect(share=false){return Object.fromEntries(Object.entries(fields).filter(([,f])=>!share||f.check.checked).map(([k,f])=>[k,f.input.value.trim()]))}
+ apply(JSON.parse(localStorage.getItem(key)||'{}'))
+ function save(){localStorage.setItem(key,JSON.stringify(collect()));status.textContent='已保存到当前工作台。'}
+ action('保存本机配置',save)
+ action('导出选中字段',()=>{
+  const data=collect(true);if(!Object.keys(data).length){status.textContent='请先勾选允许共享的字段';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'ll.preferences.1',data})],{type:'application/json'}));a.download='刘量-共享配置.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const file=add('input','');file.type='file';file.accept='.json';file.setAttribute('aria-label','导入共享配置')
+ file.onchange=async()=>{try{
+  const f=file.files[0];if(!f||f.size>8192)throw Error()
+  const obj=JSON.parse(await f.text());if(obj.schema!=='ll.preferences.1')throw Error()
+  apply({...collect(),...obj.data});status.textContent='已填入配置，请核对后保存。'
+ }catch{status.textContent='请选择工作台导出的共享配置 JSON'}}
+ action('用于当前任务',()=>{
+  const d=collect(),desc=Object.keys(d).filter(k=>d[k]).map(k=>labels[k]+' · '+d[k]).join('\n')
+  const el=document.querySelector(({tw:'#topic',brand:'#brand',cutskills:'#brief',red:'#query',jx:'#q',edit:'#source',yx:'textarea'})[id]||'#ll-unused')
+  if(!el){status.textContent='进入对应编辑区后可手动复制以下内容。';const t=add('textarea',desc);t.select();return}
+  const val=id==='brand'?d.brand: ['tw','red','jx'].includes(id)?d.topic||d.brand:desc
+  if(!val)return
+  if(el.value&&id!=='cutskills'){status.textContent='当前输入框有内容，已保留原文。';return}
+  const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value')?.set
+  setter.call(el,(el.value?el.value+'\n':'')+val);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()
+ })
+ action('清除本机配置',()=>{localStorage.removeItem(key);apply({});status.textContent='已清除当前工作台配置。'})
+})()
+
+})

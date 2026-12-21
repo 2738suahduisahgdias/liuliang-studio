@@ -1,16 +1,16 @@
 'use strict'
-const {base,images,req,tests,songs,sings}=DATA, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], live=localStorage.getItem('ll.sandbox.jx')==='personal'&&location.protocol==='http:'&&location.hostname==='127.0.0.1'
+const {base,images,req,tests,songs,sings}=DATA, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], live=!false/*LL_EXAMPLE*/&&location.protocol==='http:'&&location.hostname==='127.0.0.1'
 const icons={all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',star:'M12 3l3 6 6.6 1-4.8 4.5 1.2 6.4-6-3-6 3 1.2-6.4L2.4 10 9 9Z',web:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3',stack:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',basket:'M3 8h18l-2 12H5zM8 8l3-5M16 8l-3-5M10 12v4M14 12v4',disk:'M3 15l3-11h12l3 11v5H3zM3 14h18M16 17h1',script:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4',settings:'M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3M7 6a2 2 0 104 0 2 2 0 10-4 0M14 12a2 2 0 104 0 2 2 0 10-4 0M13 18a2 2 0 104 0 2 2 0 10-4 0',plus:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5L5 19',menu:'M3 5h18M3 12h18M3 19h18',search:'M17 10a7 7 0 11-14 0 7 7 0 1114 0M15 15l6 6',spark:'M10 4q1 9 8 9-7 1-8 9-1-8-8-9 7 0 8-9ZM19 2q.4 4 4 4-3.6.5-4 4-.5-3.5-4-4 3.5 0 4-4Z',list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',play:'M7 4l13 8-13 8z',copy:'M9 8h11v13H9zM15 5V3H4v13h2',folder:'M3 6a2 2 0 012-2h5l2 3h7a2 2 0 012 2v9a2 2 0 01-2 2H5z',image:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M15 8h.1',add:'M5 4h14v16l-7-4-7 4zM9 10h6M12 7v6',link:'M9 8l3-3a5 5 0 017 7l-3 3M8 9l-3 3a5 5 0 107 7l3-3M8 16l8-8',right:'M9 5l7 7-7 7',check:'M4 12l5 5L20 6',down:'M12 3v12M6 10l6 6 6-6M4 17v4h16v-4',time:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M12 7v5l3 2',film:'M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M17 10h4M3 14h4M17 14h4',expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',note:'M4 4h16v13l-4 4H4zM8 9h8M8 13h5',people:'M16 20v-2a6 5 0 00-13 0v2M13 7a3.5 3.5 0 11-7 0 3.5 3.5 0 117 0M16 4q6 3 0 6M18 14q4 1 3 6'}
 const icon=k=>k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>':''
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';'),btn=(name,act,ic='',cl='',tip='')=>'<button type="button" data-do="'+esc(act)+'" class="'+cl+'" title="'+esc(tip||name)+'" aria-label="'+esc(tip||name)+'">'+icon(ic)+esc(name)+'</button>',tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>',opts=(l,v)=>l.map(t=>'<option '+(t===v?'selected':'')+'>'+esc(t)+'</option>').join('')
 const tm=t=>[Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t)%60].slice(t>=3600?0:1).map(n=>String(n).padStart(2,'0')).join(':'),key=a=>a.v+'-'+a.id+(a.evidenceTime!=null?'-at'+a.evidenceTime:a.markId?'-'+a.markId:''), img=id=>images[id]||(live?'/thumb?id='+Number(id):''),media=(i,cl='')=>'<img class="'+cl+'" src="'+img(i)+'" loading="lazy" alt="">'
 
-const llKey='ll.sandbox.jx',llDemo=localStorage.getItem(llKey)!=='personal'
+const llKey='ll.sandbox.jx',llDemo=false/*LL_EXAMPLE*/
 function llBar(reset,extra=''){
  const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
  b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
  b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
- b.querySelector('#ll-mode').onclick=()=>{document.cookie='ll_jx_personal='+(llDemo?'1':'0')+'; SameSite=Strict; Path=/; Max-Age=31536000';localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ b.querySelector('#ll-mode').onclick=()=>{location.href='http://127.0.0.1:'+(Number(location.port)+(llDemo?-10000:10000))+'/'}
  if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
 }
 
@@ -560,7 +560,7 @@ if(llDemo){
 
 ;;(()=>{
 const [id,steps,example]=["jx", ["选择下方本机目录临时导入预览。需要持续索引时，用 start.py --videos 指向自己的素材文件夹。", "首次索引请保持硬盘连接，完成后搜索人物动作或镜头。", "设置入点和出点，加入选片单后导出。"], "检索素材库动效，选择片段加入选片单。"]
-const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const demo=llDemo
 const key='ll.guide.v3.'+id+(demo?'.example':'.own')
 const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
 const box=document.createElement('section')
@@ -595,3 +595,54 @@ if(!demo){
 
 })()
 
+
+window.addEventListener('load',()=>{
+;(()=>{
+ const id='jx'
+ const target=document.querySelector('#ll-seed')
+ if(!target||llDemo)return
+ const key='ll.personal.preferences.v1.'+id
+ const labels={brand:'品牌或门店名称',audience:'目标客户',voice:'内容风格',region:'服务区域',topic:'重点选题',competitor:'竞争品牌'}
+ const section=document.createElement('section')
+ target.after(section)
+ function add(type,title){const e=document.createElement(type);e.textContent=title;section.append(e);return e}
+ function action(title,fn){const b=add('button',title);b.type='button';b.onclick=fn}
+ const fields={}
+ add('strong','跨工作台共享配置 · 仅个人空间')
+ const status=add('p','只共享勾选字段。下载后在其他工作台导入同一份 JSON，请勿填写密码、密钥或客户联系方式。')
+ for(const [k,v] of Object.entries(labels)){
+  const check=add('input','');check.type='checkbox';check.setAttribute('aria-label','共享'+v)
+  const input=add('input','');input.placeholder=v;input.maxLength=120;input.setAttribute('aria-label',v)
+  fields[k]={check,input}
+ }
+ function apply(d){
+  for(const [k,f] of Object.entries(fields))f.input.value=typeof d[k]==='string'?d[k].slice(0,120):''
+ }
+ function collect(share=false){return Object.fromEntries(Object.entries(fields).filter(([,f])=>!share||f.check.checked).map(([k,f])=>[k,f.input.value.trim()]))}
+ apply(JSON.parse(localStorage.getItem(key)||'{}'))
+ function save(){localStorage.setItem(key,JSON.stringify(collect()));status.textContent='已保存到当前工作台。'}
+ action('保存本机配置',save)
+ action('导出选中字段',()=>{
+  const data=collect(true);if(!Object.keys(data).length){status.textContent='请先勾选允许共享的字段';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'ll.preferences.1',data})],{type:'application/json'}));a.download='刘量-共享配置.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const file=add('input','');file.type='file';file.accept='.json';file.setAttribute('aria-label','导入共享配置')
+ file.onchange=async()=>{try{
+  const f=file.files[0];if(!f||f.size>8192)throw Error()
+  const obj=JSON.parse(await f.text());if(obj.schema!=='ll.preferences.1')throw Error()
+  apply({...collect(),...obj.data});status.textContent='已填入配置，请核对后保存。'
+ }catch{status.textContent='请选择工作台导出的共享配置 JSON'}}
+ action('用于当前任务',()=>{
+  const d=collect(),desc=Object.keys(d).filter(k=>d[k]).map(k=>labels[k]+' · '+d[k]).join('\n')
+  const el=document.querySelector(({tw:'#topic',brand:'#brand',cutskills:'#brief',red:'#query',jx:'#q',edit:'#source',yx:'textarea'})[id]||'#ll-unused')
+  if(!el){status.textContent='进入对应编辑区后可手动复制以下内容。';const t=add('textarea',desc);t.select();return}
+  const val=id==='brand'?d.brand: ['tw','red','jx'].includes(id)?d.topic||d.brand:desc
+  if(!val)return
+  if(el.value&&id!=='cutskills'){status.textContent='当前输入框有内容，已保留原文。';return}
+  const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value')?.set
+  setter.call(el,(el.value?el.value+'\n':'')+val);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()
+ })
+ action('清除本机配置',()=>{localStorage.removeItem(key);apply({});status.textContent='已清除当前工作台配置。'})
+})()
+
+})

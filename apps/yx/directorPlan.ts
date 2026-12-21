@@ -14,7 +14,7 @@ export type Scene={
 }
 export type Project={id:string;lead?:string;look?:Ref;genre:string;subject:string;goal:string;tone:string;seconds:number;ratio:string;fps:number;scenes:Scene[];active:number}
 export type Desk={projects:Project[];id:string}
-export const bookKey=(localStorage.getItem('ll.sandbox.yx')==='personal'?'':'demo.')+'ll-director-desk-v1'
+export const bookKey=(document.body.dataset.space==='personal'?'':'demo.')+'ll-director-desk-v1'
 export const presetFor=(id:string)=>presets.find(p=>p.id===id) || presets[0]
 export function createProject(genre:string,example=true):Project{
   const p=presetFor(genre)

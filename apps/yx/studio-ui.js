@@ -159,3 +159,54 @@
     else doc.addEventListener('DOMContentLoaded',mount,{once:true})
   }else mount()
 })();
+
+window.addEventListener('load',()=>{
+;(()=>{
+ const id='yx'
+ const target=document.querySelector('#ll-seed')
+ if(!target||document.body.dataset.space!=='personal')return
+ const key='ll.personal.preferences.v1.'+id
+ const labels={brand:'品牌或门店名称',audience:'目标客户',voice:'内容风格',region:'服务区域',topic:'重点选题',competitor:'竞争品牌'}
+ const section=document.createElement('section')
+ target.after(section)
+ function add(type,title){const e=document.createElement(type);e.textContent=title;section.append(e);return e}
+ function action(title,fn){const b=add('button',title);b.type='button';b.onclick=fn}
+ const fields={}
+ add('strong','跨工作台共享配置 · 仅个人空间')
+ const status=add('p','只共享勾选字段。下载后在其他工作台导入同一份 JSON，请勿填写密码、密钥或客户联系方式。')
+ for(const [k,v] of Object.entries(labels)){
+  const check=add('input','');check.type='checkbox';check.setAttribute('aria-label','共享'+v)
+  const input=add('input','');input.placeholder=v;input.maxLength=120;input.setAttribute('aria-label',v)
+  fields[k]={check,input}
+ }
+ function apply(d){
+  for(const [k,f] of Object.entries(fields))f.input.value=typeof d[k]==='string'?d[k].slice(0,120):''
+ }
+ function collect(share=false){return Object.fromEntries(Object.entries(fields).filter(([,f])=>!share||f.check.checked).map(([k,f])=>[k,f.input.value.trim()]))}
+ apply(JSON.parse(localStorage.getItem(key)||'{}'))
+ function save(){localStorage.setItem(key,JSON.stringify(collect()));status.textContent='已保存到当前工作台。'}
+ action('保存本机配置',save)
+ action('导出选中字段',()=>{
+  const data=collect(true);if(!Object.keys(data).length){status.textContent='请先勾选允许共享的字段';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'ll.preferences.1',data})],{type:'application/json'}));a.download='刘量-共享配置.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const file=add('input','');file.type='file';file.accept='.json';file.setAttribute('aria-label','导入共享配置')
+ file.onchange=async()=>{try{
+  const f=file.files[0];if(!f||f.size>8192)throw Error()
+  const obj=JSON.parse(await f.text());if(obj.schema!=='ll.preferences.1')throw Error()
+  apply({...collect(),...obj.data});status.textContent='已填入配置，请核对后保存。'
+ }catch{status.textContent='请选择工作台导出的共享配置 JSON'}}
+ action('用于当前任务',()=>{
+  const d=collect(),desc=Object.keys(d).filter(k=>d[k]).map(k=>labels[k]+' · '+d[k]).join('\n')
+  const el=document.querySelector(({tw:'#topic',brand:'#brand',cutskills:'#brief',red:'#query',jx:'#q',edit:'#source',yx:'textarea'})[id]||'#ll-unused')
+  if(!el){status.textContent='进入对应编辑区后可手动复制以下内容。';const t=add('textarea',desc);t.select();return}
+  const val=id==='brand'?d.brand: ['tw','red','jx'].includes(id)?d.topic||d.brand:desc
+  if(!val)return
+  if(el.value&&id!=='cutskills'){status.textContent='当前输入框有内容，已保留原文。';return}
+  const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value')?.set
+  setter.call(el,(el.value?el.value+'\n':'')+val);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()
+ })
+ action('清除本机配置',()=>{localStorage.removeItem(key);apply({});status.textContent='已清除当前工作台配置。'})
+})()
+
+})

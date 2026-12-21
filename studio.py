@@ -91,6 +91,27 @@ def start(key):
             break
         time.sleep(.15)
 
+def requirements(key):
+    import shutil
+    checks={'Python 3.10+':sys.version_info>=(3,10)}
+    keys=[key] if key else [k for k in APPS if folder(k).is_dir()]
+    for k in keys:
+        root=folder(k)
+        for dep in {'jx':['python3.12','xcode-select','ffmpeg','ffprobe'],'edit':['ffmpeg','ffprobe'],'yx':['node','npm','ffmpeg'],'tw':['node','npm']}.get(k,[]):
+            checks[dep]=bool(shutil.which(dep))
+        if k=='jx':
+            checks['macOS']=sys.platform=='darwin'
+            for file in ['镜寻/models/model_quantized.onnx','镜寻Demo工程/D06/models/ggml-base.bin']:
+                checks[file.split('/')[-1]]=(root/file).is_file()
+        if k=='tw':
+            for dep in ('sharp','qrcode-terminal'):checks[dep]=(root/'node_modules'/dep/'package.json').is_file()
+        if k=='yx':checks['导演工作台前端依赖']=(root/'node_modules').is_dir()
+        if k=='cutskills':checks['技能文件']=(HOME/'skills').is_dir()
+        if k in ('tw','edit'):
+            checks['Kimi Code（发布）']=bool(shutil.which('kimi') or (Path.home()/'.kimi-code/bin/kimi').is_file())
+            checks['刘量发布技能']=any((Path.home()/base/'skills/liuliang-publish/SKILL.md').is_file() for base in ['.agents','.codex'])
+    return '<section><h2>本机依赖检测</h2><p>仅检查文件和命令是否存在，不会安装软件或登录账号。</p>'+''.join('<div>'+html.escape(k)+(' · 已找到' if ok else ' · 未找到，请按 README 配置')+'</div>' for k,ok in checks.items())+'</section>'
+
 def page(key):
     status = check(key) if key else None
     title = APPS[key][0] if key else '刘量 Studio'
@@ -113,7 +134,7 @@ def page(key):
         body += f'<a href="/app/{key}">重新检查</a><a href="{info}#install">安装说明</a><a href="/">其他产品</a>'
     return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{html.escape(title)}</title><style>body{{font:17px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;background:#faf8f6;color:#222031;margin:10vh auto;padding:0 22px;max-width:680px}}article{{border:1px solid #dedbe3;border-radius:22px;background:white;padding:28px}}h1{{font-size:30px;margin:0}}a,button{{display:inline-block;font:inherit;padding:9px 16px;border-radius:12px;background:#ffead6;color:#823309;margin:8px 9px 0 0;border:0;text-decoration:none;cursor:pointer}}button{{background:#9a4106;color:white}}footer{{font-size:14px;margin-top:25px}}</style>
-    <article><h1>{html.escape(title)}</h1>{body}</article><footer>仅本机运行 · 保持终端开启 <a href="{REPO}">源码与许可</a></footer></html>'''
+    <article><h1>{html.escape(title)}</h1>{body}{requirements(key)}</article><footer>仅本机运行 · 保持终端开启 <a href="{REPO}">源码与许可</a></footer></html>'''
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):

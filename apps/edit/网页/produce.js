@@ -173,3 +173,27 @@ async function connect(){
 }
 function fail(e){hide('connect',false);hide('app');put('connection','尚未连接');put('connError',e.message?'本机连接未完成。请检查工作室是否运行及浏览器的本地网络权限。':'')}
 connect().catch(fail);
+
+;(()=>{
+
+ const box=el('section','');$('result').append(box)
+ box.append(el('h3','全自动多平台发布'),el('p','仅填写本次要发布的平台。请先核对当前成片、账号和文案。由本机发布代理逐个平台执行，使用片中画面作封面。'))
+ const fields={}
+ function field(placeholder){const n=el('input','');n.placeholder=placeholder;n.setAttribute('aria-label',placeholder);box.append(n);return n}
+ for(const platform of ['抖音','视频号','小红书','哔哩哔哩']){
+  box.append(el('h4',platform))
+  fields[platform]={account:field(platform+'账号'),title:field('平台标题'),body:field('发布文案')}
+ }
+ const confirm=field('输入立即发布'),msg=el('p','')
+ for(const action of ['publish','history']){
+  const btn=el('button',action==='publish'?'发布当前已审成片':'读取发布记录');btn.type='button';box.append(btn)
+  btn.onclick=guarded(async()=>{
+   const targets={}
+   for(const [p,v] of Object.entries(fields))if(v.account.value.trim())targets[p]={account:v.account.value,title:v.title.value,body:v.body.value}
+   const request={id:current,targets,action,confirm:confirm.value};confirm.value=''
+   const result=await call('video-publish',request)
+   msg.textContent=result.items?result.items.map(x=>[x.platform,x.account,x.status,x.receipt].join(' ')).join(' / ')||'暂无记录':'已排队 '+result.queued+' 个任务，请核实后台结果。'
+  })
+ }
+ box.append(msg)
+})()

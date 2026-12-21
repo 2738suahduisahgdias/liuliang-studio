@@ -89,6 +89,8 @@ class App(BaseHTTPRequestHandler):
         return travel_review.handle(self, args.port, LOCAL, travel_review.TOKEN)
 
     def do_GET(self):
+        demo=self.server.server_port==args.port+10000
+        host='127.0.0.1:'+str(self.server.server_port)
         path=unquote(urlsplit(self.path).path)
         landing = (self.command == 'GET' and self.path == '/library/director' and
                    self.headers.get('Sec-Fetch-Mode') == 'navigate' and
@@ -100,6 +102,7 @@ class App(BaseHTTPRequestHandler):
             self.send_header('Location','/library/director')
             self.end_headers()
             return
+        if demo and path==travel_review.ROOT:return self.send_error(403)
         if path==travel_review.ROOT:
             return self.send_data(json.dumps({'csrf':travel_review.TOKEN}).encode(),'application/json')
         if path=='/session-bootstrap':
@@ -114,10 +117,12 @@ class App(BaseHTTPRequestHandler):
             return self.send_data('请联系原授权服务完成激活。'.encode(),'text/plain; charset=utf-8')
         if re.fullmatch('/library/(director|styles|motion|camera-light|engineering|favorites|mix)/?',path):
             html=(ROOT/'index.html').read_text().replace('<body>', '<body data-online="yes">' if args.online else '<body>')
+            html=html.replace('<body', '<body data-space="'+('demo' if demo else 'personal')+'"',1)
             return self.send_data(html.encode(),'text/html; charset=utf-8')
         if path=='/liuliang/catalog.js':
-            return self.send_data(catalog_js,'text/javascript')
+            return self.send_data(b'window.__library={"items":[]};' if demo else catalog_js,'text/javascript')
         file,mime=files.get(path,(None,None))
+        if demo and not path.startswith(('/fx/','/liuliang/')):return self.send_error(403)
         if not file and path.startswith(('/library/','/assets/yingxu-travel-fx/')):
             parts=path.strip('/').split('/')
             if any(not p or p.startswith('.') or '\0' in p for p in parts):
@@ -197,7 +202,9 @@ if __name__=='__main__':
         if kind:files['/fx/'+relative]=(p,kind)
     for name,mime in [('gallery.js','text/javascript'),('gallery.css','text/css'),('beat.m4a','audio/mp4')]:
         files['/liuliang/'+name]=(WEB/name,mime)
-    with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd:
+    import threading
+    with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd, ThreadingHTTPServer(('127.0.0.1',args.port+10000),App) as demo_server:
+        threading.Thread(target=demo_server.serve_forever,daemon=True).start()
         print('刘量 · 导演与动效素材库 http://'+host+'/library/director',flush=True)
         try:httpd.serve_forever()
         except KeyboardInterrupt:pass
