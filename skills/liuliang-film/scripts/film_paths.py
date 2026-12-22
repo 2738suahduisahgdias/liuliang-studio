@@ -17,6 +17,14 @@ def discover_studio_root():
     return None
 
 
+def _default_jx_url():
+    if os.getenv("LIULIANG_JX_URL"):
+        return os.getenv("LIULIANG_JX_URL").rstrip("/")
+    if os.getenv("JX_PORT"):
+        return f"http://127.0.0.1:{os.getenv('JX_PORT').strip()}"
+    return None
+
+
 HOME = Path.home() / ".local/share/liuliang-film"
 STUDIO_ROOT = discover_studio_root()
 FX_ROOT = (
@@ -32,4 +40,9 @@ _DEFAULT_LIB = BASE / "library"
 LIBRARY = Path(os.getenv("LIULIANG_LIBRARY_ROOT", _DEFAULT_LIB if _DEFAULT_LIB.exists() else (FX_ROOT or _DEFAULT_LIB))).expanduser().resolve()
 _DEFAULT_SFX = BASE / "刘量导演与动效素材库/local-previews"
 SFX = Path(os.getenv("LIULIANG_SFX_ROOT", _DEFAULT_SFX if _DEFAULT_SFX.exists() else ((FX_ROOT / "audio") if FX_ROOT else _DEFAULT_SFX))).expanduser().resolve()
-JX_URL = os.getenv("LIULIANG_JX_URL", "http://127.0.0.1:17864").rstrip("/")
+JX_URL = _default_jx_url()
+JX_CANDIDATES = (
+    (JX_URL,)
+    if JX_URL
+    else ("http://127.0.0.1:17864", "http://127.0.0.1:17863")
+)

@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from film_paths import FX_ROOT, JX_URL, STUDIO_ROOT
+from film_paths import FX_ROOT, JX_CANDIDATES, JX_URL, STUDIO_ROOT
 
 DEFAULT = Path(os.environ.get("YINGXU_ROOT") or STUDIO_ROOT or Path.cwd())
 INDEX = {
@@ -157,26 +157,38 @@ def search_studio_fx(fx_root, terms, library=None, limit=None):
     )
 
 
-def search_jx(terms, limit=None, jx_url=JX_URL):
+def search_jx(terms, limit=None, jx_url=None):
     query = " ".join(terms).strip()
+    urls = [jx_url.rstrip("/")] if jx_url else list(JX_CANDIDATES)
     if not query:
-        return dict(available=False, url=jx_url, items=[], error="镜寻检索需要提供关键词")
-    try:
-        req = urllib.request.Request(
-            f"{jx_url}/search?" + urllib.parse.urlencode({"q": query}),
-            headers={"Accept": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode("utf-8", "replace"))
-        items = data.get("items") or []
-        return dict(
-            available=True,
-            url=jx_url,
-            matched=len(items),
-            items=items[:limit] if limit is not None else items,
-        )
-    except (OSError, urllib.error.URLError, ValueError) as exc:
-        return dict(available=False, url=jx_url, items=[], error=f"镜寻未连接（{exc}）")
+        return dict(available=False, url=urls[0], items=[], error="镜寻检索需要提供关键词")
+    last_err = None
+    for base in urls:
+        if not base.startswith(("http://", "https://")):
+            return dict(available=False, url=base, items=[], error="镜寻地址须以 http:// 或 https:// 开头")
+        try:
+            req = urllib.request.Request(
+                f"{base}/search?" + urllib.parse.urlencode({"q": query}),
+                headers={"Accept": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            items = data.get("items") or []
+            return dict(
+                available=True,
+                url=base,
+                matched=len(items),
+                items=items[:limit] if limit is not None else items,
+            )
+        except (OSError, urllib.error.URLError, ValueError) as exc:
+            last_err = exc
+    return dict(
+        available=False,
+        url=urls[0],
+        tried=urls,
+        items=[],
+        error=f"镜寻未连接（已尝试 {', '.join(urls)}：{last_err}；可用 --jx-url 或 LIULIANG_JX_URL / JX_PORT 指定）",
+    )
 
 
 def search(root, terms, library=None, limit=None):
@@ -235,7 +247,8 @@ def main():
     parser.add_argument("--root", type=Path, default=DEFAULT, help="仓库根目录、apps/yx/fx 或完整版 webapp 目录")
     parser.add_argument("--library", help="按分库筛选，如 video-shotcraft / audio / cat / projects / motion-prompt")
     parser.add_argument("--limit", "-n", type=int, default=None, help="默认显示全部命中。指定上限时截断，0 仅统计")
-    parser.add_argument("--jx", action="store_true", help="同时查询本机镜寻素材库（默认 127.0.0.1:17864）")
+    parser.add_argument("--jx", action="store_true", help="同时查询本机镜寻素材库（自动探测 17864/17863，或读取 LIULIANG_JX_URL / JX_PORT）")
+    parser.add_argument("--jx-url", help="显式指定镜寻服务地址，如 http://127.0.0.1:17863")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 0:
@@ -245,8 +258,8 @@ def main():
         root /= "webapp"
     terms = " ".join(args.keywords).casefold().split()
     result = search(root, terms, args.library, args.limit)
-    if args.jx:
-        result["jingxun"] = search_jx(terms, limit=args.limit)
+    if args.jx or args.jx_url:
+        result["jingxun"] = search_jx(terms, limit=args.limit, jx_url=args.jx_url)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
