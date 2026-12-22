@@ -54,3 +54,7 @@ description: 按老王栋见《如何打造个人口播IP》的方法，为刘�
 ## 随附工具
 
 在技能目录运行 `python3 scripts/koubo.py --help`。用 `budget` 按本人试读估容量，用 `check` 对齐已提取好的纯口播稿和 SRT。工具会保留标点和数字，忽略排版换行。它无法证明声音念得正确，仍要核听。
+## 本地素材库与动效库
+
+- 若工作区或完整包内存在 `apps/yx/fx/index.json`，可运行 `python3 -B ../liuliang-film/scripts/yingxu.py <关键词> --limit 6 --json` 检索本地动效、音效与工程文件（支持 `--library video-shotcraft/audio/cat/projects`）。
+- 若本机已启动镜寻（默认 `http://127.0.0.1:17864`），追加 `--jx` 可同步检索本地实拍素材库。

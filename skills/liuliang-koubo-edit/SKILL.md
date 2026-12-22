@@ -67,3 +67,7 @@ python3 "$K" shot 时间线.json demo f30 f180 --context 12 --dir 镜头一 --no
 ## 收片
 
 电影制作先用 shot.py 生成预演和核对记录。两个技能在同一技能目录时，主剪运行 `python3 scripts/merge.py 交接.json 镜头.json 预演目录/核对.json 新的回看.mp4`。它会重验依赖、授权、声轨与时码，只合成带余量的该段。用 `liuliang-review` 的 scan 对比基准与回看。回看余量可能落在字中间，供核对剪口。展示版另取完整一句，最终正式合入用主时间线和原声母轨。
+## 本地素材库与动效库
+
+- 若工作区或完整包内存在 `apps/yx/fx/index.json`，可运行 `python3 -B ../liuliang-film/scripts/yingxu.py <关键词> --limit 6 --json` 检索本地动效、音效与工程文件（支持 `--library video-shotcraft/audio/cat/projects`）。
+- 若本机已启动镜寻（默认 `http://127.0.0.1:17864`），追加 `--jx` 可同步检索本地实拍素材库。

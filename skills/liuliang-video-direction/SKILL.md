@@ -26,3 +26,7 @@ description: 刘量视频导演与独立审片。用于刘量视频的前期创�
 ## 程序检查
 
 在技能目录使用 python3 -B scripts/check_direction.py --example 获取记录字段。制作前运行 python3 -B scripts/check_direction.py preflight 记录.json。受托终审时运行 python3 -B scripts/check_direction.py review 记录.json --media 实际视频 --av-dir 证据目录。获准后可加 --authorize-proxy --project 工程清单.json 实际执行，程序将按动作和转场清单加密核对并校验实际文件。明确无声的作品同时填写“明确无声”为 true、加 --silent-requested，并实测无音轨。审片意见须由实际审片得出，严禁编造记录。
+## 本地素材库与动效库
+
+- 若工作区或完整包内存在 `apps/yx/fx/index.json`，可运行 `python3 -B ../liuliang-film/scripts/yingxu.py <关键词> --limit 6 --json` 检索本地动效、音效与工程文件（支持 `--library video-shotcraft/audio/cat/projects`）。
+- 若本机已启动镜寻（默认 `http://127.0.0.1:17864`），追加 `--jx` 可同步检索本地实拍素材库。

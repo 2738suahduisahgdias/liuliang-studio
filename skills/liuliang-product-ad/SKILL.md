@@ -41,3 +41,7 @@ description: 刘量产品广告。为具体商品制作或返修以实物、包�
 ## 交付
 
 先给可播放文件，再给实际采用的方案、来源、复核记录和仍需核实的内容。准确说明程序完成的部分与专门制作的部分。安装和外部依赖见 [README](README.md)。按用户要求保留可编辑工程，未经委托不发布。
+## 本地素材库与动效库
+
+- 若工作区或完整包内存在 `apps/yx/fx/index.json`，可运行 `python3 -B ../liuliang-film/scripts/yingxu.py <关键词> --limit 6 --json` 检索本地动效、音效与工程文件（支持 `--library video-shotcraft/audio/cat/projects`）。
+- 若本机已启动镜寻（默认 `http://127.0.0.1:17864`），追加 `--jx` 可同步检索本地实拍素材库。
