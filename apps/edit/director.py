@@ -14,7 +14,7 @@ import tempfile
 import threading
 import time
 
-from local_agent import _EXE, _FLAGS, _HOME, _parse
+from local_agent import invoke_readonly_json
 
 _ROLES = (
     "剪辑师。按题意给出分镜或精剪方案。写明景别、运动、动作接点和声桥。动画要有空间关系及起落动作。",
@@ -38,7 +38,7 @@ class _Problem(Exception):
 
 def _read(payload):
     if type(payload) is not dict or payload.get("confirm") is not True:
-        raise _Problem("请先确认将填写的创作简述交给本机 Codex 生成分镜。")
+        raise _Problem("请先确认将填写的创作简述交给本机模型生成分镜。")
     if set(payload) != _KEYS:
         raise _Problem("仅支持文字简述、创作场景、目标秒数和确认选项。")
     brief, role, seconds = (payload[k] for k in ("brief", "role", "seconds"))
@@ -118,61 +118,16 @@ def _validate(data, seconds):
 
 
 def _call(brief, role, seconds, meter):
-    env = {"HOME": str(_HOME), "CODEX_HOME": str(_HOME / ".codex"),
-           "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
-           "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8"}
-    # The output contract is the only transient file we create. No brief, reply,
-    # media, or project path goes into it. Each invocation has an empty cwd.
-    with tempfile.TemporaryDirectory(prefix="ll-plan-") as cwd:
-        options = dict(cwd=cwd, env=env, capture_output=True, text=True)
-        identity = subprocess.run([_EXE, "--no-daemon", "login", "status"],
-                                  stdin=subprocess.DEVNULL, timeout=8, **options)
-        if identity.returncode or "Logged in using ChatGPT" not in identity.stderr + identity.stdout:
-            raise _Problem("请先在这台 Mac 的 Codex 中登录 ChatGPT。")
-        schema = Path(cwd) / "response.json"
-        schema.write_text(json.dumps(_schema(seconds)), encoding="utf-8")
-        args = [_EXE, "--no-daemon", "-a", "never", "exec", "--ephemeral",
-                "--ignore-user-config", "--skip-git-repo-check", "--sandbox",
-                "read-only", "--no-subagents", "--json", "--enable",
-                "skip_host_skill_discovery", "--output-schema", str(schema)]
-        for flag in _FLAGS:
-            args.extend(["--disable", flag])
-        for setting in ('mcp_servers={}', 'project_doc_max_bytes=0', 'web_search="disabled"',
-                        'model_reasoning_effort="low"', 'history.persistence="none"'):
-            args.extend(["-c", setting])
-        run = subprocess.run([*args, "-"], input=_prompt(brief, role, seconds),
-                             timeout=75, **options)
     try:
-        reply = _parse(run.stdout, meter)
+        data, meta = invoke_readonly_json(_prompt(brief, role, seconds), _schema(seconds), timeout=75)
     except RuntimeError:
         raise _Problem("检测到超出文字分镜范围的工具事件，结果已拒绝。") from None
-    # This CLI can emit an item.completed/error diagnostic alongside a
-    # successful turn. Require a completed turn, a zero exit code, validated
-    # JSON, and no external action. Never reuse text from a failed turn.
-    completed = False
-    for line in run.stdout.splitlines():
-        if not line.startswith("{"):
-            continue
-        event = json.loads(line)
-        kind = event.get("type")
-        if kind == "turn.completed":
-            completed = True
-        if kind == "turn.failed":
-            reply = None
-        if kind in ("item.started", "item.updated", "item.completed"):
-            name = (event.get("item") or {}).get("type")
-            if name not in ("reasoning", "agent_message", "warning", "error"):
-                raise _Problem("检测到未识别的模型事件，未采用此次结果。")
-    if run.returncode or not reply or not completed:
-        message = (run.stdout + run.stderr).lower()
-        if "usage_limit" in message or "rate limit" in message:
-            raise _Problem("本机 Codex 额度或调用频率受限，请稍后重试。")
-        if "operation not permitted" in message or "permission denied" in message:
-            raise _Problem("本机 Codex 权限不足，无法生成分镜。")
-        if "connect" in message or "network" in message:
-            raise _Problem("本机 Codex 未能连接模型，请检查网络。")
-        raise _Problem("本机 Codex 未返回有效分镜，请检查登录与 CLI 版本。")
-    return _validate(json.loads(reply), seconds)
+    except LookupError as exc:
+        raise _Problem(str(exc)[:180] or "请先在本机登录视频理解 CLI（Codex / Gemini / Qwen / Kimi 等）或配置 API Key。") from None
+    meter["tokens"] = meta.get("tokens")
+    meter["model"] = meta.get("model")
+    meter["provider"] = meta.get("provider")
+    return _validate(data, seconds)
 
 
 def _reserve():
@@ -203,9 +158,9 @@ def plan(payload):
     except _Problem as exc:
         reason = str(exc)
     except FileNotFoundError:
-        reason = "未找到本机 Codex，请检查安装。"
+        reason = "未找到本机视频理解模型 CLI，请检查安装。"
     except subprocess.TimeoutExpired:
-        reason = "本机 Codex 响应超时，本次没有生成可用分镜。"
+        reason = "本机模型响应超时，本次没有生成可用分镜。"
     except (ValueError, TypeError, AttributeError):
         reason = "模型返回的分镜格式不符合要求，没有采用。"
     except Exception:

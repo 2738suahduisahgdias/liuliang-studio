@@ -4,7 +4,7 @@ const put=(el,v)=>$(el).textContent=v,hide=(el,v=true)=>$(el).hidden=v;
 const el=(tag,txt,cls)=>{const x=document.createElement(tag);x.textContent=txt;if(cls)x.className=cls;return x};
 const err=e=>put('error',e?.message||String(e));
 const guarded=fn=>async ev=>{put('error','');try{await fn(ev)}catch(e){err(e)}};
-let token='',page=0,current='',details,timer,busy=false,file,clipUrl,chosen,cuts=[],query='',searchID=0;
+let token='',page=0,current='',details,timer,busy=false,file,clipUrl,chosen,cuts=[],query='',searchID=0,pendingAudio=false;
 async function call(action,data={},raw=false){
  const res=await fetch(base+'/api/'+action,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',headers:{'Content-Type':raw?'application/octet-stream':'application/json','X-LL-Session':token||'open',...(['start','resume'].includes(action)&&data?.avConsent===true?{'X-LL-AV-Consent':'upload-six-v2'}:{})},body:raw?data:JSON.stringify(data)});
  const o=await res.json();if(!res.ok)throw Error(o.error||'本机请求未完成。');return o
@@ -15,8 +15,11 @@ function refreshButton(){$('start').disabled=busy||!file||!details?.skills.every
 function mode(){put('chosen',chosen?.name||'图文推入');refreshButton()}
 async function info(){
  details=await call('info');busy=details.busy;const h=$('health');h.replaceChildren();
- const ok=[...details.skills,details.codex];
- ['刘量口播剪辑','刘量电影制作','刘量审片','Codex 本机调用'].forEach((name,i)=>{const p=el('div',name,'service');p.append(el('span',ok[i]?(i===3?'已安装':'就绪'):'未检测到',ok[i]?'good':'warn'));h.append(p)});
+ const pv=details.provider||{ready:details.codex,label:'Codex',tier:'av'};
+ const ok=[...details.skills,pv.ready];
+ const pvName=pv.ready?('视频理解 · '+pv.label):'视频理解模型';
+ const pvBadge=pv.ready?(pv.tier==='vision'?'画面+人工复听':'已就绪'):'未检测到';
+ ['刘量口播剪辑','刘量电影制作','刘量审片',pvName].forEach((name,i)=>{const p=el('div',name,'service');p.append(el('span',ok[i]?(i===3?pvBadge:'就绪'):'未检测到',ok[i]?'good':'warn'));h.append(p)});
  put('space',details.storage+' GB 可用');
  const hist=$('history');hist.replaceChildren();
  for(const j of details.jobs){
@@ -70,8 +73,16 @@ function render(j){
   row.append(el('small',passed?description:now?(stop?'暂停':j.written?'已写入 '+j.written+' MB':'进行中'):'等待'));$('steps').append(row)
  });
  put('live',j.message);
+ pendingAudio=Boolean(j.state==='held'&&j.pendingHumanAudio);
+ put('resume',pendingAudio?'已人工复听原声 · 签收并导出成片':'继续制作');
  hide('cancel',stop);hide('avAgain',!['held','cancelled'].includes(j.state));hide('resume',!['held','cancelled'].includes(j.state));
  const opinions=$('opinions');opinions.replaceChildren();
+ if(pendingAudio&&j.preview){
+  const box=el('section',''),player=el('video','');
+  player.controls=true;player.playsInline=true;player.preload='metadata';player.src=base+j.preview;player.style.maxWidth='100%';
+  box.append(el('strong','待人工复听签收'),el('p','当前模型已完成全部画面审片与本地声学电平检查，但未直听原声。请播放复听无误后勾选下方授权并点击「已人工复听原声 · 签收并导出成片」。'),player);
+  opinions.append(box)
+ }
  for(let [name,data] of Object.entries(j.agents)){
   const c=el('section',''),count=data.tokens!=null?data.tokens.toLocaleString('zh-CN')+' tokens':'用量未核实';
   c.append(el('strong',name+'智能体'),el('small',count),el('p',data.reason||data.summary));opinions.append(c)
@@ -121,7 +132,7 @@ $('start').onclick=guarded(async()=>{
   const j=await call('start',opts);busy=true;await openJob(j.id);await info()
  }finally{refreshButton()}
 });
-$('resume').onclick=guarded(async()=>{const r=await call('resume',{id:current,avConsent:consent('avResume')});await openJob(r.id)});
+$('resume').onclick=guarded(async()=>{const r=await call('resume',{id:current,avConsent:consent('avResume'),humanAudioVerified:pendingAudio});await openJob(r.id)});
 $('cancel').onclick=guarded(async()=>{await call('cancel',{id:current});put('live','正在停止任务…')});
 $('pick').onclick=()=>{$('library').scrollIntoView();};
 const pop=$('detail');

@@ -35,6 +35,11 @@ def info(path):
         j=json.loads(subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file','-format_whitelist',SAFE,'-show_entries','stream=codec_type,duration:format=duration','-of','json',str(path)],stderr=subprocess.DEVNULL,timeout=45))
         a=[x for x in j['streams'] if x.get('codec_type')=='audio']
         return len(a),float((a[0].get('duration') if a else None) or j['format']['duration'])
+    except (av.reader.HandoffPendingError,av.reader.PendingHumanAudioError,av.reader.TechnicalDraftOnlyError) as e:
+        if proof['status'] not in ('pending_human_audio',):
+            proof.update(status='handoff_pending' if isinstance(e,av.reader.HandoffPendingError) else 'draft_technical_only',why=str(e)[:256])
+            writer(result,proof)
+        raise
     except Exception as e:raise ValueError('缺有效音轨或无法确定实际时长') from e
 
 def prepare(av,path,project,cuts,silent):
@@ -126,7 +131,10 @@ def proxy(source,dest,n,role=None,box=None):
 def inspect(av,path,folder,mode,context='',cuts=None,start=0,seconds=None,check=None,stage='source'):
     reader=av.reader
     with focus(reader,mode,context):
-        r=reader.inspect_video(path,folder,stage=stage,enabled=True,check=check,cuts=cuts or [],start=start,seconds=seconds)
+        try:
+            r=reader.inspect_video(path,folder,stage=stage,enabled=True,check=check,cuts=cuts or [],start=start,seconds=seconds)
+        except reader.PendingHumanAudioError:
+            r=reader.latest(folder)
     return av._detail(folder,r)
 
 def read_unit(av,work,job,check):
@@ -146,7 +154,7 @@ def read_unit(av,work,job,check):
         desc=mode=='stem' and x['role'] or ''
         return inspect(av,media,work,mode,desc,check=check)
 def evidence(av,d,mode):
-    need(d['analysis'] and d['windows']>0 and d['status'] in ('observed','passed','rejected'),'缺真实工具回执')
+    need(d['analysis'] and d['windows']>0 and d['status'] in ('observed','passed','rejected','pending_human_audio'),'缺真实工具回执')
     need(d['hasAudio'] or mode!='stem','未听见独立分轨')
     if mode=='stem':
         need(all(q['frames']==0 and q['audio'] is True for a in d['analysis'] for q in a['receipts']),'独听必须只请求音频')
@@ -154,16 +162,18 @@ def evidence(av,d,mode):
     av.cover([(x['start'],x['end']) for x in d['analysis']],d['start'],d['end'])
     if len(d['analysis'])>1 or mode in ('guided','blind'):
         av.cover([(x['start'],min(x['end'],x['start']+x['duration']+1e-6)) for x in d['analysis']],d['start'],d['end'])
+    audio_verified=d.get('audioVerified',True) is not False
     for part in d['analysis']:
-        if mode=='guided':rules28.review_window(part,d['hasAudio'])
+        if mode=='guided':rules28.review_window(part,d['hasAudio'],audio_verified=audio_verified)
         if not d['issues']:need(not part['issues'],'窗口仍有未解决的问题')
         need(abs(part['duration']-part['end']+part['start'])<=.10,'片段与原件时长不符')
         for key in ('visual','heard','judgement'):
             value=part[key]
-            need(isinstance(value,str) and value.strip() and not any(t in value for t in ('未实听','未实看','无法读取','未能听到','未收到音频','未完成审片')),'缺少模型实看实听的依据')
+            bad=('未实看','无法读取','未完成审片') if (key=='heard' and not audio_verified) else ('未实听','未实看','无法读取','未能听到','未收到音频','未完成审片')
+            need(isinstance(value,str) and value.strip() and not any(t in value for t in bad),'缺少模型实看实听的依据')
         if mode!='stem':
             av.cover([(q['start'],min(q['end'],part['duration'])) for q in part['receipts'] if q['frames']>0],0,part['duration'])
-        if d['hasAudio']:
+        if d['hasAudio'] and audio_verified:
             av.cover([(q['start'],min(q['end'],part['duration'])) for q in part['receipts'] if q['audio'] is True],0,part['duration'])
     need(sum(len(x['receipts']) for x in d['analysis'])==d['windows'],'视听记录读取次数不符')
     return d
@@ -185,8 +195,11 @@ def record(av,box,key,signature,task,mode):
 
 def parts(av,project,path,box,check=None,workers=2):
     sha=av.reader.digest(Path(path))
+    vision_only=(av.reader.provider_tier()=='vision')
+    handoff_mode=(av.reader._detect_provider()=='agent')
     jobs={'source'+str(i):('source',r) for i,r in enumerate(project['sources'])}
-    jobs.update({k:('stem',dict(v,role=k)) for k,v in project['tracks'].items()})
+    if not vision_only:
+        jobs.update({k:('stem',dict(v,role=k)) for k,v in project['tracks'].items()})
     if project['regions']:
         jobs.update({'region'+str(i):('region',dict(path=str(path),seconds=project['duration'],box=b,sha256=sha)) for i,b in enumerate(project['regions'])})
     def one(key):
@@ -197,6 +210,16 @@ def parts(av,project,path,box,check=None,workers=2):
             need(data['sha256']==x['sha256'] and abs(data['start']-x['start'])<=.001 and abs(data['end']-x['start']-x['seconds'])<=.001,'原片与确认时段不符')
         else:need(abs(data['end']-data['start']-x['seconds'])<.12,'分轨或区域长度不匹配')
         return key,data
+    if handoff_mode:
+        out={};handoff_err=None
+        for k in jobs:
+            try:
+                _,val=one(k);out[k]=val
+            except av.reader.HandoffPendingError as exc:
+                handoff_err=exc
+        if handoff_err is not None:
+            raise handoff_err
+        return out
     if workers==1:return dict(one(k) for k in jobs)
     with ThreadPoolExecutor(max_workers=workers) as pool:return dict(pool.map(one,jobs))
 
@@ -431,8 +454,14 @@ def stage_data(av,path,folder,cfg,stage,check,prior=None,callbacks=(None,None)):
     before,after=callbacks
     if check:check()
     # Blind run is isolated. Only a neutral clip, never the goal, filename, EDL, flags or prior finding, enters this session.
-    blind=record(av,box,'blind',sha,lambda:inspect(av,path,box/'calls/blind','blind',check=check),'blind')
-    need(blind['sha256']==sha,'盲审与当前文件版本不符')
+    handoff_mode=(av.reader._detect_provider()=='agent')
+    blind_err=None
+    try:
+        blind=record(av,box,'blind',sha,lambda:inspect(av,path,box/'calls/blind','blind',check=check),'blind')
+        need(blind['sha256']==sha,'盲审与当前文件版本不符')
+    except av.reader.HandoffPendingError as exc:
+        if not handoff_mode:raise
+        blind_err=exc
     blind_done=time.time_ns()
     if prior and fingerprint(cfg)==prior['cfgHash']:
         observed={k:v for k,v in prior['observations'].items() if not k.startswith('region')}
@@ -447,7 +476,12 @@ def stage_data(av,path,folder,cfg,stage,check,prior=None,callbacks=(None,None)):
                 key='source'+str(i)
                 data=prior['observations'][key]
                 av.reader.write(box/(key+'.json'),dict(id=fingerprint([VERSION,key,source]),digest=fingerprint(data),data=data))
-        observed=parts(av,cfg,path,box,check,1 if check or before or after else 2)
+        try:
+            observed=parts(av,cfg,path,box,check,1 if check or before or after or handoff_mode else 2)
+        except av.reader.HandoffPendingError as exc:
+            raise exc
+    if blind_err is not None:
+        raise blind_err
     audio=audio_stats(path,cfg) if cfg['sound'] else {}
     visual=motion(path,cfg,audio)
     continuity=long_review(av,path,cfg)
@@ -466,8 +500,9 @@ def stage_data(av,path,folder,cfg,stage,check,prior=None,callbacks=(None,None)):
     n=cfg['duration']
     if audio:
         for role in cfg['tracks']:
-            for row in observed[role]['issues']:
-                problems.append(dict(row,reason=role+' 独听，'+row['reason']))
+            if role in observed:
+                for row in observed[role]['issues']:
+                    problems.append(dict(row,reason=role+' 独听，'+row['reason']))
         if abs(audio['gainChangeDB'])>12:
             problems.append(issue('成片相对已配平分轨总和的增益变化为 '+str(audio['gainChangeDB'])+' dB，须重新核对混音',n))
         if audio['alignment']<.12:
@@ -491,8 +526,11 @@ def stage_data(av,path,folder,cfg,stage,check,prior=None,callbacks=(None,None)):
                    cautions=observed['source'+str(i)]['issues']) for i,src in enumerate(cfg['sources'])]
     logs={k:review_log(d) for k,d in dict(observed,blind=blind,guided=guided).items()}
     for i,item in enumerate(prior.get('_comparisons',[]) if prior else []):logs['compare'+str(i)]=review_log(item['report'])
+    vision_only=(guided.get('audioVerified',True) is False or blind.get('audioVerified',True) is False)
+    human_signed=bool(getattr(av.reader._REQUEST,'human_audio_verified',False))
     return dict(stage=stage,sha256=sha,selection=decision,continuity=continuity,log=logs,elapsedSeconds=round((time.time_ns()-t0)/1e9,3),project=cfg,cfgHash=fingerprint(cfg),pictureHash=picture_hash(path),started=t0,
                 blindDone=blind_done,guidedStarted=first,blind=blind,observations=observed,audio=audio,motion=visual,guided=guided,
+                visionOnly=vision_only,humanAudioVerified=human_signed,
                 comparisons=prior.get('_comparisons',[]) if prior else [],issues=problems)
 def picture_hash(path):
     return ff(*inp(path),'-map','0:v','-an','-f','hash','-hash','sha256','-').decode().strip()
@@ -525,7 +563,13 @@ def audit_record(av,fold,stage,actual,report,proof):
     for i,s in enumerate(cfg['sources']):
         unit=evidence(av,x['observations']['source'+str(i)],'source')
         need(unit['sha256']==s['sha256'] and abs(unit['start']-s['start'])<.0001 and abs(unit['end']-s['start']-s['seconds'])<.0001,'原片区间未覆盖')
+    human_audio=(x.get('visionOnly') is True and x.get('humanAudioVerified') is True and report.get('audioVerification')=='human_signed')
+    if cfg['sound'] and not human_audio:
+        need(x['guided'].get('audioVerified',True) is not False and x['blind'].get('audioVerified',True) is not False,'模型未完成原声实听且未经人工复听签收')
     for k in cfg['tracks']:
+        if human_audio and k not in x['observations']:
+            need(k in x['audio'].get('tracks',{}),'缺分轨本地声学核验记录')
+            continue
         unit=evidence(av,x['observations'][k],'stem')
         need(not unit['issues'] and abs(unit['end']-cfg['duration'])<.12,'独听未通过')
     if cfg['regions']:
@@ -562,13 +606,32 @@ def execute(av,path,folder,stage,project,cuts,silent,check,repair_to,before=None
         current=path
         for attempt in range(2):
             record=stage_data(av,current,folder,cfg,stage,check,prior,(before,after))
+            needs_human_audio=bool(cfg['sound'] and record.get('visionOnly') and not record.get('humanAudioVerified'))
+            if record['issues']:
+                proof_status='rejected'
+            elif needs_human_audio:
+                proof_status='pending_human_audio'
+            else:
+                proof_status='passed'
+            if proof_status=='passed' and record.get('visionOnly'):
+                record['guided']=dict(record['guided'],status='passed',humanAudioVerified=True,audioVerification='human_signed')
             proof['rounds'].append(record)
             proof['issues']=record['issues']
-            proof['status']='rejected' if record['issues'] else 'passed'
+            proof['status']=proof_status
             writer(result,proof)
             guided=record['guided']
+            if proof_status=='pending_human_audio':
+                msg='画面审片与本地声学电平检查已通过；当前模型为纯视觉模型（未实听原声），请人工复听确认后加 --human-audio-verified 签收放行。'
+                r={k:v for k,v in guided.items() if k!='analysis'}
+                r.update(status='pending_human_audio',audioVerified=False,humanAudioVerified=False,audioVerification='pending_human',summary=msg)
+                writer(folder/'视频理解'/(r['record']+'.json'),dict(r,analysis=guided['analysis']))
+                writer(folder/'视频理解.json',r)
+                raise av.reader.PendingHumanAudioError(msg)
             if not record['issues']:
                 r={k:v for k,v in guided.items() if k!='analysis'}
+                r['status']='passed'
+                if record.get('visionOnly'):
+                    r.update(audioVerified=False,humanAudioVerified=True,audioVerification='human_signed')
                 if current!=path:
                     r['repaired']=str(current)
                     revised=dict(p,tracks=cfg['tracks'],sources=cfg['sources'],cuts=cfg['cuts'],events=cfg['events'])
@@ -597,6 +660,11 @@ def execute(av,path,folder,stage,project,cuts,silent,check,repair_to,before=None
             prior['_comparisons']=comparison(av,previous,current,record['issues'],folder/'six/compare',check,cfg)
         writer(folder/'视频理解.json',dict(status='rejected',stage=stage,issues=proof['issues'],summary='六项审片退回，见逐项时码'))
         raise ValueError('六项审片退回，'+str(proof['issues'][0]['reason'])[:160])
+    except (av.reader.HandoffPendingError,av.reader.PendingHumanAudioError,av.reader.TechnicalDraftOnlyError) as e:
+        if proof['status'] not in ('pending_human_audio',):
+            proof.update(status='handoff_pending' if isinstance(e,av.reader.HandoffPendingError) else 'draft_technical_only',why=str(e)[:256])
+            writer(result,proof)
+        raise
     except Exception as e:
         if proof['status']!='rejected' or len(proof['rounds'])<2 and (repair_to and '六项审片退回' not in str(e)):
             proof.update(status='error',why=str(e)[:256])

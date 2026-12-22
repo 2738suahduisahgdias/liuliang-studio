@@ -149,14 +149,14 @@ def seven(scores,issues):
         need(type(row)==dict and row.get('结论') in ('通过','退回','不适用') and text(row.get('证据')),'缺少具体证据 '+k)
         if row['结论']=='不适用':need(k=='人声','仅无口播项目可说明人声不适用')
         if row['结论']=='退回':need(issues,'退回项未写入返修清单 '+k)
-def review_window(part,sound):
+def review_window(part,sound,audio_verified=True):
     seven(part.get('七项'),part['issues'])
     if sound:
         end=0
         for q in sorted(part['receipts'],key=lambda q:q['start']):
-            if q['frames']>0 and q['audio'] is True:
+            if q['frames']>0 and (q['audio'] is True or not audio_verified):
                 need(q['start']<=end+.04,'联合视听有缺口');end=max(end,q['end'])
-        need(end>=part['duration']-.04,'必须同窗读取画面与声音')
+        need(end>=part['duration']-.04,'必须同窗读取画面与声音' if audio_verified else '画面读取未覆盖完整时段')
 def deliverable(path,cfg):
     w,h,n=media(path)
     need(min(w,h)>=1080 and (w==h or w*3==h*4 or max(w,h)>=1920),'正式成片须达到全高清或4:3/1:1标准，低清仅作预览')

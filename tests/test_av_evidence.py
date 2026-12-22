@@ -96,18 +96,159 @@ class ReviewEvidence(unittest.TestCase):
   import os
   from unittest import mock
   from ll_av_gate import reader as r
+  r._clear_provider_cache()
   with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'kimi'},clear=False):
    self.assertEqual(r._detect_provider(),'kimi')
+   self.assertEqual(r.provider_tier(),'vision')
+  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'qwen-omni-api'},clear=False):
+   self.assertEqual(r.provider_tier(),'av')
   with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'unknown-xyz'},clear=False):
    with self.assertRaises(ValueError):r._detect_provider()
-  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':''},clear=False):
+  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'','GEMINI_API_KEY':'','GOOGLE_API_KEY':'','DASHSCOPE_API_KEY':'','OPENAI_API_KEY':'','ARK_API_KEY':'','MOONSHOT_API_KEY':''},clear=False):
    with mock.patch.object(r,'_find_cli',side_effect=lambda name: '/usr/bin/gemini' if name=='gemini' else None):
     self.assertEqual(r._detect_provider(),'gemini')
    with mock.patch.object(r,'_find_cli',return_value=None):
     with mock.patch.dict(os.environ,{'GEMINI_API_KEY':'test-key'},clear=False):
      self.assertEqual(r._detect_provider(),'gemini-api')
+    with mock.patch.dict(os.environ,{'DASHSCOPE_API_KEY':'ds-key'},clear=False):
+     self.assertEqual(r._detect_provider(),'qwen-omni-api')
   parsed=r._validate_report_json('```json\n{"visual":"画面正常","heard":"人声清晰","judgement":"通过","issues":[]}\n```',5.0,5.0)
   self.assertEqual(parsed['issues'],[])
+
+ def test_unlogged_cli_fallback(self):
+  import os, tempfile
+  from unittest import mock
+  from ll_av_gate import reader as r
+  r._clear_provider_cache()
+  with tempfile.TemporaryDirectory() as td:
+   fake_codex = Path(td)/'codex'
+   fake_codex.write_text('#!/bin/sh\nexit 1\n')
+   fake_codex.chmod(0o755)
+   with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'','GEMINI_API_KEY':'g-key','GOOGLE_API_KEY':'','DASHSCOPE_API_KEY':'','OPENAI_API_KEY':''},clear=False):
+    with mock.patch.object(r,'_find_cli',side_effect=lambda name: fake_codex if name=='codex' else None):
+     # codex binary exists on disk, but login status exits 1 -> must automatically fall back to gemini-api
+     self.assertFalse(r._is_provider_ready('codex'))
+     self.assertEqual(r._detect_provider(),'gemini-api')
+
+ def test_handoff_two_phase_and_honest_capability_grading(self):
+  import json, os, subprocess, tempfile
+  from unittest import mock
+  import ll_av_gate as av
+  av.reader._clear_provider_cache()
+  with tempfile.TemporaryDirectory() as td:
+   td = Path(td)
+   src = td/'raw.mp4'
+   fin = td/'final.mp4'
+   stem = td/'voice.wav'
+   subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','testsrc=size=1920x1080:rate=30:duration=2',
+                   '-f','lavfi','-i','sine=frequency=440:duration=2','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',str(src)],check=True)
+   subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','testsrc2=size=1920x1080:rate=30:duration=2',
+                   '-f','lavfi','-i','sine=frequency=440:duration=2','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',str(fin)],check=True)
+   subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-vn','-ac','2','-ar','48000','-c:a','pcm_s16le',str(stem)],check=True)
+
+   # 1) L3 text-only model: must stop at draft_technical_only and NEVER approve
+   out_text = td/'out_text'
+   with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'text-only'},clear=False):
+    with self.assertRaises(av.reader.TechnicalDraftOnlyError):
+     av.run(src,out_text,stage='source',consent=True,human_audio_verified=True)
+    self.assertFalse(av.verified(src,out_text,'source'))
+    self.assertEqual(json.loads((out_text/'视频理解.json').read_text())['status'],'draft_technical_only')
+
+   # 2) Two-phase --handoff on source video (Pass 1 slices persistent package, Pass 2 validates subagent response)
+   out_src = td/'out_src'
+   with self.assertRaises(av.reader.HandoffPendingError):
+    av.run(src,out_src,stage='source',consent=True,handoff=True)
+   self.assertFalse(av.verified(src,out_src,'source'))
+   manifest = json.loads((out_src/'handoff/manifest.json').read_text())
+   self.assertEqual(manifest['pending_count'],1)
+   win = manifest['windows'][0]
+   self.assertTrue(Path(win['clip_file']).is_file())
+   self.assertTrue(Path(win['frames_dir']).is_dir())
+   Path(win['response_file']).write_text(json.dumps({
+    'visual':'0至2秒测试彩条连续运动无遮挡',
+    'heard':'0至2秒440Hz连续正弦音无杂音',
+    'judgement':'测试信号声画连续可用',
+    'issues':[],
+    'audio_heard':True,
+   },ensure_ascii=False),encoding='utf-8')
+   av.run(src,out_src,stage='source',consent=True,handoff=True)
+   self.assertTrue(av.verified(src,out_src,'source'))
+
+   # 3) L2 vision-only grading on final deliverable: must NEVER fake audio=True, must pause at pending_human_audio, then pass with human_audio_verified=True
+   proj = {
+    'genre':'产品短片','goal':'验证诚实分级门禁','script':'两秒测试画面与正弦基准音',
+    'sources':[{'path':str(src),'start':0,'seconds':2.0,'at':0,'intent':'主镜头'}],
+    'tracks':{'voice':str(stem)},
+    'cuts':[],'regions':[[0,0,1,1]],
+   }
+   seven = {k:{'结论':'通过','证据':'0.0-2.0秒画面清晰稳定（原声转人工复听）'} for k in '人声 创意 画面 节奏 产品表达 素材利用 技术质量'.split()}
+   out_l2 = td/'out_l2'
+   with mock.patch.dict(os.environ,{'LL_AV_AGENT_TIER':'vision'},clear=False):
+    # Pass 1 of handoff in vision tier: slices blind + source0 + region0 (no fake stem job!)
+    with self.assertRaises(av.reader.HandoffPendingError):
+     av.run(fin,out_l2,stage='final',consent=True,project=proj,handoff=True)
+    m1 = json.loads((out_l2/'handoff/manifest.json').read_text())
+    self.assertFalse(any(w['mode']=='stem' for w in m1['windows']))
+    for w in m1['windows']:
+     Path(w['response_file']).write_text(json.dumps({
+      'visual':'0至2秒测试图案运动正常',
+      'heard':'本通道仅核验画面，原声由本地声学引擎与人工复听独立签收',
+      'judgement':'画面连续无异常',
+      'issues':[],
+      'audio_heard':False,
+     },ensure_ascii=False),encoding='utf-8')
+    # Pass 2 slices guided window
+    with self.assertRaises(av.reader.HandoffPendingError):
+     av.run(fin,out_l2,stage='final',consent=True,project=proj,handoff=True)
+    m2 = json.loads((out_l2/'handoff/manifest.json').read_text())
+    for w in m2['windows']:
+     if w['status']!='completed':
+      Path(w['response_file']).write_text(json.dumps({
+       'visual':'0至2秒成片画面连续清晰',
+       'heard':'本通道仅核验画面，原声由本地声学引擎与人工复听独立签收',
+       'judgement':'0至2秒画面与目标一致',
+       'issues':[],
+       '七项':seven,
+       'audio_heard':False,
+      },ensure_ascii=False),encoding='utf-8')
+    # Pass 3 without human_audio_verified MUST hold at PendingHumanAudioError and keep approved=False
+    with self.assertRaises(av.reader.PendingHumanAudioError):
+     av.run(fin,out_l2,stage='final',consent=True,project=proj,handoff=True,human_audio_verified=False)
+    self.assertFalse(av.verified(fin,out_l2,'final'))
+    rep_pending = json.loads((out_l2/'视频理解.json').read_text())
+    self.assertEqual(rep_pending['status'],'pending_human_audio')
+    self.assertFalse(rep_pending['audioVerified'])
+    detail_pending = av._detail(out_l2,rep_pending)
+    self.assertTrue(all(q['audio'] is False for win_item in detail_pending['analysis'] for q in win_item['receipts']))
+    # Pass 4 WITH human_audio_verified=True signs off cleanly while keeping receipt audio=False truthful
+    av.run(fin,out_l2,stage='final',consent=True,project=proj,handoff=True,human_audio_verified=True)
+    self.assertTrue(av.verified(fin,out_l2,'final'))
+    rep_done = json.loads((out_l2/'视频理解.json').read_text())
+    self.assertEqual(rep_done['audioVerification'],'human_signed')
+    self.assertFalse(rep_done['audioVerified'])
+
+ def test_workbench_local_agent_and_wechat_inbox(self):
+  import json, os, subprocess, tempfile
+  from unittest import mock
+  edit_dir = Path(__file__).resolve().parents[1]/'apps/edit'
+  if str(edit_dir) not in sys.path:
+   sys.path.insert(0,str(edit_dir))
+  import local_agent
+  with tempfile.TemporaryDirectory() as td:
+   with mock.patch.object(local_agent,'invoke_readonly_json',return_value=({'decision':'proceed','summary':'帧数与音轨校验一致'},{'provider':'gemini-api','model':'gemini-2.5-flash','tokens':42})):
+    for role in ('liuliang-koubo-edit','liuliang-film','liuliang-review'):
+     res = local_agent.advise(role,{'frames':300,'fps':30,'passed':True},td)
+     self.assertTrue(res['ok'],res)
+     self.assertEqual(res['provider'],'gemini-api')
+   # WeChat topic inbox zero-config local SQLite test
+   db_path = Path(td)/'inbox.sqlite3'
+   bridge = Path(__file__).resolve().parents[1]/'skills/wechat-topic-inbox/scripts/wechat_inbox_bridge.py'
+   env = {k:v for k,v in os.environ.items() if not k.startswith('CONTENT_AGENT_')}
+   env['TOPIC_INBOX_DB'] = str(db_path)
+   out = subprocess.check_output([sys.executable,str(bridge),json.dumps({'msgid':'m-1001','message_type':'text','text':'测试选题'})],env=env,text=True)
+   self.assertEqual(json.loads(out)['status'],'saved')
+   out_dup = subprocess.check_output([sys.executable,str(bridge),json.dumps({'msgid':'m-1001','message_type':'text','text':'测试选题'})],env=env,text=True)
+   self.assertEqual(json.loads(out_dup)['status'],'duplicate')
 
 
 if __name__=='__main__':unittest.main()

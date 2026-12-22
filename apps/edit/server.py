@@ -71,6 +71,8 @@ def details(id):
  if j['state'] in ARMED and active and active.d==d:
   file=d/'净剪.mp4'
   if file.is_file() and not (d/'时间线.json').exists():j['written']=int(file.stat().st_size/1048576)
+ if j['state']=='held' and j.get('pendingHumanAudio') and (d/'待审.mp4').is_file():
+  j['preview']=stream_id(d/'待审.mp4')
  if j['state']=='done':
   checks=load(d/'审片结果.json')
   notes=d/'审片/复核意见.json'
@@ -209,7 +211,7 @@ class Api(BaseHTTPRequestHandler):
     data={k:str(item.get(k) or '') for k in ['name','usage','source','id','library','restrictions']}
     for kind in ('poster','preview'):
      src=Path(item.get(kind) or '')
-     if src.is_file() and src.suffix.lower() in ('.webp','.png','.mp4','.jpg','.webm','.mov','.jpeg') and any(src.resolve().is_relative_to(p.resolve()) for p in [w.yx.DEFAULT/'public/assets',w.yx.DEFAULT/'public/library',w.yx.DEFAULT/'public/library/video-shotcraft',w.yx.DEFAULT/'public/library/lieflat-lens']):data[kind]=stream_id(src)
+     if src.is_file() and src.suffix.lower() in ('.webp','.png','.mp4','.jpg','.webm','.mov','.jpeg') and any(src.resolve().is_relative_to(p.resolve()) for p in w.fx_roots()):data[kind]=stream_id(src)
     rows.append(data)
    return self.reply(dict(items=rows,matches=result['matched'],total=sum(z['total'] for z in result['counts'].values()),previews=sum(z['previews'] for z in result['counts'].values()),missing=len(result['errors'])))
   if route=='/api/job':return self.reply(details(o['id']))
@@ -230,6 +232,7 @@ class Api(BaseHTTPRequestHandler):
      need(auth and auth[0]==token and auth[1]>time.time(),'请重新导入素材。');pending.pop(d.name)
      j=Job(d,opts)
     j.av_consent=True
+    j.human_audio_verified=bool(route=='/api/resume' and o.get('humanAudioVerified') is True)
     return self.reply(begin(j))
   return self.reply({},404)
 """Additional loopback origin. Serves only packaged application assets. No business API."""

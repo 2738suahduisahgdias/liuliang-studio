@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+import hashlib
 import json
 import os
+import secrets
 import sqlite3
 import sys
 import urllib.error
@@ -9,6 +11,50 @@ import urllib.parse
 from pathlib import Path
 
 ENDPOINT = "http://127.0.0.1:8765/api/topics/wechat/messages"
+
+
+def _repo_tw_personal():
+    tw = Path(__file__).resolve().parents[3] / "apps/tw"
+    if not tw.is_dir() or tw.is_symlink():
+        return None
+    personal = tw / "runtime/personal"
+    personal.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if personal.is_symlink():
+        return None
+    return personal
+
+
+def _default_local_db():
+    personal = _repo_tw_personal()
+    if personal is not None:
+        return personal / "topic_inbox.sqlite3"
+    fallback = Path.home() / ".local/share/liuliang-studio"
+    fallback.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return fallback / "topic_inbox.sqlite3"
+
+
+def _mirror_tw_inbox(data):
+    personal = _repo_tw_personal()
+    if personal is None:
+        return
+    inbox = personal / "inbox"
+    inbox.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if inbox.is_symlink():
+        return
+    key = hashlib.sha256(str(data["msgid"]).encode("utf-8")).hexdigest()
+    dest = inbox / f"{key}.json"
+    if dest.exists() or dest.is_symlink():
+        return
+    item = {
+        "text": str(data.get("text") or ""),
+        "url": str(data.get("original_url") or ""),
+        "received_at": str(data.get("received_at") or ""),
+        "kind": str(data.get("message_type") or "text"),
+        "error": "",
+    }
+    tmp = inbox / f".{secrets.token_hex(8)}.tmp"
+    tmp.write_text(json.dumps(item, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, dest)
 
 def endpoint():
     configured = os.environ.get("CONTENT_AGENT_WECHAT_ENDPOINT")
@@ -60,6 +106,8 @@ def store_local(filename, data):
                 raise ValueError("选题字段必须是文本或消息编号")
             saved = db.execute("INSERT OR IGNORE INTO topic_inbox(msgid,message_type,text,original_url,received_at) VALUES (?,?,?,?,?)", values).rowcount
             row = db.execute("SELECT id,category FROM topic_inbox WHERE msgid=?", (values[0],)).fetchone()
+            if saved:
+                _mirror_tw_inbox(data)
             print(json.dumps({"status": "saved" if saved else "duplicate", "id": row[0], "category": row[1]}, ensure_ascii=False))
         return 0
     finally:
@@ -70,6 +118,12 @@ def main():
     local = os.environ.get("TOPIC_INBOX_DB")
     token = os.environ.get("CONTENT_AGENT_WECHAT_TOKEN", "")
     sender_id = os.environ.get("CONTENT_AGENT_WECHAT_SENDER_ID", "")
+    has_remote_cfg = any(os.environ.get(k) for k in (
+        "CONTENT_AGENT_WECHAT_TOKEN", "CONTENT_AGENT_WECHAT_SENDER_ID",
+        "CONTENT_AGENT_WECHAT_ENDPOINT", "CONTENT_AGENT_ROOT",
+    ))
+    if not local and not has_remote_cfg:
+        local = str(_default_local_db())
     if not local and (not token or not sender_id):
         return fail("WECHAT_BRIDGE_CONFIG_MISSING", "桥接缺少本机凭据或本人微信 ID", "在 Gateway 环境配置 CONTENT_AGENT_WECHAT_TOKEN 和 CONTENT_AGENT_WECHAT_SENDER_ID")
     if len(sys.argv) != 2:

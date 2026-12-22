@@ -16,9 +16,15 @@ def main():
         for rel, h in files.items():
             p = ROOT / 'skills' / sk / rel
             assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == h, f'Manifest drift: {sk}/{rel}'
-    for fname in ('ll_av_reader.py', 'll_rules28.py', 'll_review_input.py'):
+    for fname in ('ll_av_reader.py', 'll_av_six.py', 'll_rules28.py', 'll_review_input.py'):
         hashes = {hashlib.sha256(p.read_bytes()).hexdigest() for p in ROOT.rglob(fname) if '.git' not in p.parts}
         assert len(hashes) == 1, f'Module drift in {fname}: {len(hashes)} variants'
+    gate_non_film = {
+        hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in ROOT.rglob('ll_av_gate.py')
+        if '.git' not in p.parts and 'liuliang-film' not in p.parts
+    }
+    assert len(gate_non_film) == 1, f'Module drift in non-film ll_av_gate.py: {len(gate_non_film)} variants'
     subprocess.run([sys.executable, '-B', '-m', 'unittest', 'tests/test_av_evidence.py', '-v'], cwd=ROOT, check=True)
     print('verify_repo.py: ALL CHECKS PASSED')
 

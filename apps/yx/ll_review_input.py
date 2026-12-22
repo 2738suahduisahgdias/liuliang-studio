@@ -149,6 +149,12 @@ def final(path,folder,project,*,consent,check=None,repair_to=None,**options):
     try:
         return av.run(path,folder,stage='final',consent=consent,cuts=project['cuts'],check=check,
                       project=project,repair_to=repair_to,**options)
+    except av.reader.PendingHumanAudioError as exc:
+        return dict(stage='final',status='pending_human_audio',issues=[],summary=str(exc)[:300],
+                    sha256=av.reader.digest(Path(path)))
+    except av.reader.HandoffPendingError as exc:
+        return dict(stage='final',status='handoff_pending',issues=[],summary=str(exc)[:300],
+                    sha256=av.reader.digest(Path(path)))
     except ValueError:
         if result.is_file() and not result.is_symlink() and (result.stat().st_mtime_ns,result.stat().st_ino)!=before:
             r=json.loads(result.read_text())
@@ -164,7 +170,7 @@ def final(path,folder,project,*,consent,check=None,repair_to=None,**options):
                 return r
         raise
 
-def candidate(path,folder,project,*,consent,check=None):
+def candidate(path,folder,project,*,consent,check=None,**options):
     """Only for a workbench's own provisional render, never an input, user edit or delivered file."""
     import shutil
     path=Path(path)
@@ -173,7 +179,7 @@ def candidate(path,folder,project,*,consent,check=None):
     root.mkdir(mode=0o700)
     output=root/'重混待审.mp4'
     original=av.reader.digest(path)
-    result=final(path,folder,project,consent=consent,check=check,repair_to=output)
+    result=final(path,folder,project,consent=consent,check=check,repair_to=output,**options)
     if result.get('status')!='passed' or not result.get('repaired'):return result
     need(Path(result['repaired']).resolve()==output.resolve() and not output.is_symlink()
          and av.verified(output,folder),'重混与复审指纹不一致。')

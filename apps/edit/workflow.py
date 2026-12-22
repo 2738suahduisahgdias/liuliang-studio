@@ -33,7 +33,8 @@ def sha(p):
 def need(v,why):
  if not v:raise ValueError(why)
 def summary():
- return dict(skills=[(d.parent/'SKILL.md').exists() and (d/sc).exists() for d,sc in [(K,'koubo.py'),(F,'shot.py'),(R,'review.py')]],codex=bool(shutil.which('codex')),storage=round(shutil.disk_usage(HERE).free/1e9,1))
+ p=av.reader.provider_status()
+ return dict(skills=[(d.parent/'SKILL.md').exists() and (d/sc).exists() for d,sc in [(K,'koubo.py'),(F,'shot.py'),(R,'review.py')]],codex=bool(p['ready']),provider=p,storage=round(shutil.disk_usage(HERE).free/1e9,1))
 def probe(src):
  q=sp.check_output(['ffprobe','-v','error','-protocol_whitelist','file','-format_whitelist','mov','-show_streams','-of','json',src],timeout=50)
  streams=json.loads(q)['streams']
@@ -44,10 +45,14 @@ def probe(src):
  return dict(fps=int(fps),width=v['width'],height=v['height'],frames=int(v['nb_frames']),seconds=float(v['duration']))
 def media_file(folder):
  return folder/'原片.mp4'
+def fx_roots():
+ base=Path(yx.DEFAULT).parent if Path(yx.DEFAULT).is_file() else Path(yx.DEFAULT)
+ return [p for p in (base/'files',base/'public',base/'public/assets',base/'public/library',base/'public/library/video-shotcraft',base/'public/library/lieflat-lens') if p.exists()]
 def library(query,limit=15,lib=None):
  # Each built-in card maps to an actual title renderer in custom.select().
  terms=query.casefold().split()
- result=(yx.search(yx.DEFAULT,terms,lib,limit) if os.environ.get('YINGXU_ROOT') else dict(counts={},matched=0,items=[],errors=[]))
+ has_lib=bool(os.environ.get('YINGXU_ROOT') or Path(yx.DEFAULT).exists())
+ result=(yx.search(yx.DEFAULT,terms,lib,limit) if has_lib else dict(counts={},matched=0,items=[],errors=[]))
  cards=[]
  for key,name,use in [
     ('push','图文推入','字幕、对话开场'),('bounce','弹性落版','鼓点式强调'),('film','相纸滑入','旅行胶片开场'),
@@ -66,6 +71,7 @@ def clean_error(e):
 class Job:
  def __init__(self,d,options=None):
   self.av_consent=False
+  self.human_audio_verified=False
   self.d=d; self.path=d/'任务.json';self.cancelled=threading.Event()
   self.lock=threading.RLock(); self.procs=set()
   if options is not None:
@@ -119,9 +125,9 @@ class Job:
   save(self.d/(title+'意见.json'),a)
   with (self.d/'智能体记录.jsonl').open('a') as f:f.write(json.dumps(dict(time=stamp(),role=role,**a),ensure_ascii=False)+'\n')
   with self.lock:
-   self.s['agents'][title]={k:a.get(k) for k in ('ok','decision','summary','tokens','model','reason')}
+   self.s['agents'][title]={k:a.get(k) for k in ('ok','decision','summary','tokens','model','provider','reason')}
    self.event(self.s['stage'],title+'智能体 · '+str(a.get('summary') or a.get('reason') or '未返回意见')[:140])
-  need(a.get('ok'),title+'智能体未成功返回，本次未放行。可检查本机 Codex 登录后继续。')
+  need(a.get('ok'),title+'智能体未成功返回，本次未放行。可检查本机视频理解模型登录或 API Key 后继续。')
   need(a.get('decision')=='proceed',title+'智能体要求复核，保留当前结果。')
  def archive(self,*names):
   hold=self.d/('上次运行-'+secrets.token_hex(4))
@@ -154,7 +160,7 @@ class Job:
     chosen=lookup(ref);need(chosen,'所选案例已离线。');result['items']=[chosen]+[x for x in result['items'] if x['id']!=ref]
    need(result['items'],'导演与动效素材库没有读到对应案例，请检查素材盘。')
    sel=result['items'][0]
-   if sel.get('preview') and Path(sel['preview']).resolve().is_relative_to((yx.DEFAULT/'public').resolve()):self.cmd('动效预览抽帧','ffmpeg','-nostdin','-v','error','-y','-protocol_whitelist','file','-i',sel['preview'],'-frames:v','1','-vf','scale=480:-2',d/'选材.jpg')
+   if sel.get('preview') and any(Path(sel['preview']).resolve().is_relative_to(r.resolve()) for r in fx_roots()):self.cmd('动效预览抽帧','ffmpeg','-nostdin','-v','error','-y','-protocol_whitelist','file','-i',sel['preview'],'-frames:v','1','-vf','scale=480:-2',d/'选材.jpg')
    save(d/'选材.json',result)
    self.event(2,'已选择「'+sel['name']+'」作为动作参考，保留素材来源',reference={k:sel[k] for k in ('name','id','library')})
    self.event(3,'刘量口播剪辑 · 校准原片和剪辑表')
@@ -206,7 +212,11 @@ class Job:
    project=ri.speech(d,src,rows,fps,self.opts['title'],points)
    if len(rows)==1 and not rows[0]['source_start'] and rows[0]['source_end']==media['frames']:
     project['sources'][0]['evidence']=str(gate/'原片')
-   review=ri.candidate(candidate,gate,project,consent=self.av_consent,check=self.check)
+   review=ri.candidate(candidate,gate,project,consent=self.av_consent,check=self.check,human_audio_verified=self.human_audio_verified)
+   if review.get('status')=='pending_human_audio':
+    self.event(5,'画面审片与本地声学电平已通过 · 当前模型未直听原声，请在下方复听后签收导出',state='held',review=False,pendingHumanAudio=True)
+    return
+   self.s.pop('pendingHumanAudio',None)
    need(review.get('status')=='passed' and av.verified(candidate,gate),'成片视听未通过，仅保留未审稿。')
    if review.get('repaired'):
     self.archive('审片结果.json','初检.log','解码复核.log','视频包A.log','视频包B.log')

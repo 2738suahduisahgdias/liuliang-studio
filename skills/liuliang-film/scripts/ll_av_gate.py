@@ -81,6 +81,10 @@ def _validate(path,folder,r,stage,allow_silent=False,start=0,seconds=None,cuts=N
         _need(start==0 and end>=duration-1e-6,'成片须覆盖实际完整时长')
     _need(_number(r.get('start')) and _number(r.get('end')) and abs(r['start']-start)<=1e-6 and abs(r['end']-end)<=1e-6,'回执与待验区间不同')
     detail=_detail(folder,r)
+    audio_verified=r.get('audioVerified',True) is not False
+    human_signed=(r.get('audioVerification')=='human_signed' and r.get('humanAudioVerified') is True)
+    if stage!='source' and sound and not audio_verified:
+        _need(human_signed,'当前模型未直听原声，须人工复听后加 --human-audio-verified 签收')
     spans=[]; count=0; dense=[]
     for window in detail['analysis']:
         a,b=window['start'],window['end']
@@ -90,7 +94,8 @@ def _validate(path,folder,r,stage,allow_silent=False,start=0,seconds=None,cuts=N
         _need(isinstance(window.get('issues'),list) and (stage=='source' or not window['issues']),'片段仍有未解决的问题')
         for k in ('visual','heard','judgement'):
             s=window[k]
-            _need(isinstance(s,str) and s.strip() and not any(x in s for x in ('未核实','未实听','未实看','无法读取','无法听到','无法确认是否有声音','未能听到','未完成审片')),'缺少真实的画面、声音或对应判断')
+            bad=('未实看','无法读取','未完成审片') if (k=='heard' and not audio_verified) else ('未核实','未实听','未实看','无法读取','无法听到','无法确认是否有声音','未能听到','未完成审片')
+            _need(isinstance(s,str) and s.strip() and not any(x in s for x in bad),'缺少真实的画面、声音或对应判断')
         pictures=[];audio=[];frames=0
         for x in window['receipts']:
             left,right=x['start'],x['end']
@@ -105,7 +110,8 @@ def _validate(path,folder,r,stage,allow_silent=False,start=0,seconds=None,cuts=N
             if x['audio']:audio.append((left,right))
         _need(frames>=min(8,max(1,int(length*2))),'实际画面样本不足')
         cover(pictures,0,length)
-        if sound:cover(audio,0,length)
+        if sound and audio_verified:cover(audio,0,length)
+        elif sound and stage!='source':_need(human_signed,'缺少真实音频覆盖或人工复听签收')
     _need(count==r['windows'],'读取次数与回执不符')
     cover(spans,start,end)
     for t in cuts or []:
@@ -133,7 +139,9 @@ def accept(path,folder,report,stage='final',*,allow_silent=False,start=0,seconds
         current=_load(Path(folder)/'视频理解.json')
         _need(current==report,'本轮审片结果已变更')
         reader.write(marker,dict(version=1,approved=True,record=report['record'],sha256=report['sha256'],
-                                  stage=stage,start=start,seconds=seconds,cuts=cuts or [],allow_silent=allow_silent is True))
+                                  stage=stage,start=start,seconds=seconds,cuts=cuts or [],allow_silent=allow_silent is True,
+                                  audioVerified=report.get('audioVerified',True) is not False,
+                                  humanAudioVerified=report.get('humanAudioVerified') is True))
         return report
     except (OSError,TypeError,KeyError,IndexError,AttributeError) as e:
         raise ValueError('缺少可核实的视听证据，保留为未审稿') from e
@@ -160,7 +168,7 @@ def verified(path,folder,stage='final',*,start=0,seconds=None,cuts=None):
     except (OSError,ValueError,KeyError,TypeError,IndexError,AttributeError,OverflowError):
         return False
 
-def run(path,folder,stage='final',consent=False,cuts=None,allow_silent=False,check=None,start=0,seconds=None,project=None,repair_to=None,before_window=None,after_window=None):
+def run(path,folder,stage='final',consent=False,cuts=None,allow_silent=False,check=None,start=0,seconds=None,project=None,repair_to=None,before_window=None,after_window=None,handoff=False,human_audio_verified=False):
     marker=_marker(folder,stage)
     reader.write(marker,{'approved':False})
     if stage!='source':_production_lock(path)
@@ -171,14 +179,38 @@ def run(path,folder,stage='final',consent=False,cuts=None,allow_silent=False,che
     _need(stage=='source' or (start==0 and (seconds is None or seconds>=duration)),'终审不可只审片段')
     cuts=list(cuts or [])
     _need(all(_number(t) for t in cuts),'无效剪口')
-    if stage!='source':
-        _need(seconds is None or abs(duration-seconds)<.0001,'终审请提交完整视频')
-        r=six.execute(_api(),path,folder,stage,project,cuts,allow_silent,check,repair_to,before_window,after_window)
-        path=Path(r.get('repaired',path))
-        cuts=_load(Path(folder)/'six/result.json')['rounds'][-1]['project']['cuts']
-        return accept(path,folder,r,stage,allow_silent=allow_silent,cuts=cuts)
-    r=reader.inspect_video(Path(path).resolve(),folder,stage=stage,enabled=True,check=check,cuts=cuts,start=start,seconds=seconds,before_window=before_window,after_window=after_window)
-    return accept(path,folder,r,stage,allow_silent=allow_silent,start=start,seconds=seconds,cuts=cuts)
+    prev_state=(getattr(reader._REQUEST,'handoff',False),getattr(reader._REQUEST,'handoff_dir',None),getattr(reader._REQUEST,'human_audio_verified',False))
+    reader._REQUEST.handoff=bool(handoff)
+    if handoff:
+        reader._REQUEST.handoff_dir=Path(folder).resolve()/'handoff'
+    reader._REQUEST.human_audio_verified=bool(human_audio_verified)
+    try:
+        if not handoff and reader._detect_provider()=='text-only':
+            ac={};mo={}
+            if stage!='source' and project is not None:
+                cfg=six.prepare(_api(),path,project,cuts,allow_silent)
+                ac=six.audio_stats(Path(path).resolve(),cfg) if sound else {}
+                mo=six.motion(Path(path).resolve(),cfg,ac)
+            msg='纯文本模型无视觉/听觉能力：已完成本地技术与声学预检，停在「技术预检通过，待人工看听」草稿状态，严禁宣称通过视听终审。'
+            draft=dict(status='draft_technical_only',stage=stage,provider='text-only',providerTier='text',
+                       sha256=reader.digest(Path(path)),hasAudio=sound,audio=ac,motion=mo,issues=[],summary=msg)
+            reader.write(Path(folder)/'视频理解.json',draft)
+            reader.write(marker,{'approved':False,'status':'draft_technical_only'})
+            raise reader.TechnicalDraftOnlyError(msg)
+        if stage!='source':
+            _need(seconds is None or abs(duration-seconds)<.0001,'终审请提交完整视频')
+            r=six.execute(_api(),path,folder,stage,project,cuts,allow_silent,check,repair_to,before_window,after_window)
+            path=Path(r.get('repaired',path))
+            cuts=_load(Path(folder)/'six/result.json')['rounds'][-1]['project']['cuts']
+            return accept(path,folder,r,stage,allow_silent=allow_silent,cuts=cuts)
+        r=reader.inspect_video(Path(path).resolve(),folder,stage=stage,enabled=True,check=check,cuts=cuts,start=start,seconds=seconds,before_window=before_window,after_window=after_window)
+        return accept(path,folder,r,stage,allow_silent=allow_silent,start=start,seconds=seconds,cuts=cuts)
+    except (reader.HandoffPendingError,reader.PendingHumanAudioError):
+        st='handoff_pending' if isinstance(sys.exc_info()[1],reader.HandoffPendingError) else 'pending_human_audio'
+        reader.write(marker,{'approved':False,'status':st})
+        raise
+    finally:
+        reader._REQUEST.handoff,reader._REQUEST.handoff_dir,reader._REQUEST.human_audio_verified=prev_state
 
 def require_output(path,stage='final',cuts=None,allow_silent=False):
     """原有制作和发布工具的出口。只有指定本次文件的明确授权才自动调用。"""
@@ -208,6 +240,8 @@ def main():
     p.add_argument('--start',type=float,default=0)
     p.add_argument('--seconds',type=float)
     p.add_argument('--authorize-proxy',action='store_true')
+    p.add_argument('--handoff',action='store_true',help='启用宿主 Agent 子智能体接管模式，切出隔离代理任务包写入 <out>/handoff/')
+    p.add_argument('--human-audio-verified',action='store_true',help='纯视觉模型完成画面审片与声学检查后，由人工复听原声确认签收')
     p.add_argument('--silent-requested',action='store_true')
     p.add_argument('--verify-only',action='store_true')
     p.add_argument('--project',type=Path,help='含本版制作目标、选镜、轨道、区域与剪口的可信工程 JSON')
@@ -224,7 +258,7 @@ def main():
                 x=_load(a.out/'six/result.json')['rounds'][-1]
                 _need(six.fingerprint(six.prepare(_api(),a.file,a.project,a.cut,a.silent_requested))==x['cfgHash'],'工程或分轨已改变')
         else:
-            r=run(a.file,a.out,a.stage,a.authorize_proxy,a.cut,a.silent_requested,start=a.start,seconds=a.seconds,project=a.project,repair_to=a.repair_to)
+            r=run(a.file,a.out,a.stage,a.authorize_proxy,a.cut,a.silent_requested,start=a.start,seconds=a.seconds,project=a.project,repair_to=a.repair_to,handoff=a.handoff,human_audio_verified=a.human_audio_verified)
             a.file=Path(r.get('repaired',a.file))
         if a.deliver:deliver(a.file,a.out,a.deliver,a.cut or None)
         if a.stage=='source':
