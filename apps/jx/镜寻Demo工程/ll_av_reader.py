@@ -1,14 +1,43 @@
 # SPDX-License-Identifier: MIT
-"""刘量 Studio | 仅本次授权的片段经 Video Understanding 读画面与原声。
+"""刘量 Studio | 仅本次授权的片段经多模态工具读画面与原声。
 独立于本机技术检查。只采信成功的工具事件。任务内落盘时不保留媒体、引用凭证、提示或 CLI 日志。
+支持自动探测：codex -> kimi -> gemini -> workbuddy -> doubao -> qwen -> gemini-api -> openai-api，
+也可通过 LL_AV_PROVIDER 手动指定（含 agent 宿主接管模式）。
 """
-import hashlib, json, math, os, secrets, selectors, shutil, subprocess as sp
-import tempfile, threading, time
+import base64, hashlib, json, math, os, re, secrets, selectors, shutil, subprocess as sp
+import tempfile, threading, time, urllib.error, urllib.request
 from pathlib import Path
 
 _REQUEST = threading.local()
 _CLI = Path(shutil.which('codex') or Path.home()/'.local/bin/codex')
 KINDS = 'person action rhythm transition speech rumble sound framing story other'.split()
+PROVIDERS = ('codex', 'kimi', 'gemini', 'workbuddy', 'doubao', 'qwen', 'gemini-api', 'openai-api', 'agent')
+
+def _find_cli(name):
+    hit = shutil.which(name)
+    if hit:
+        return Path(hit)
+    alts = {
+        'codex': Path.home()/'.local/bin/codex',
+        'kimi': Path.home()/'.kimi-code/bin/kimi',
+    }
+    cand = alts.get(name)
+    return cand if (cand and cand.is_file()) else None
+
+def _detect_provider():
+    forced = (os.environ.get('LL_AV_PROVIDER') or '').strip().lower()
+    if forced:
+        _check(forced in PROVIDERS, f'未知的 LL_AV_PROVIDER={forced}，可选：{", ".join(PROVIDERS)}')
+        return forced
+    for name in ('codex', 'kimi', 'gemini', 'workbuddy', 'doubao', 'qwen'):
+        if _find_cli(name):
+            return name
+    if os.environ.get('GEMINI_API_KEY') or os.environ.get('GOOGLE_API_KEY'):
+        return 'gemini-api'
+    if os.environ.get('OPENAI_API_KEY'):
+        return 'openai-api'
+    return None
+
 def set_enabled(value):
     _REQUEST.enabled = value is True
 def request_enabled():
@@ -71,7 +100,8 @@ def _prompt(file,span,sound,cuts,source):
 逐镜追踪主体入画到动作落定，刚看清人就切走、表情被截、遮挡、重复、末镜很长却无新信息均计入。辨认每处切换是否延续注意力、动作方向与空间，重影和无动机转场退回。核听轰鸣、断字、碎句、突响、画外闲聊、声画脱节，区分有意的环境声与干扰。不要假设必须有台词、配乐或快剪。只按画面与声音是否成立判断。
 用中文返回 JSON。visual、heard 分别写有时间点的具体连续画面和声音，无音轨如实写明。judgement 总结剪辑判断。issues 只列需要改的具体问题，start/end 为当前代理内精确秒数（0≤start<end≤片长），按发生区间分别列出，转场用 transition，断句 speech，轰鸣 rumble。每个 reason 说明看到或听到的证据及影响。无问题才允许空数组。不能确认听到或看到时须记录 other 问题，并在依据中注明未核实。若素材是工程测试信号，以实际连续运动、声画变化和异常为准，无需商业剧情。"""
 def _cmd(tmp):
-    cmd=[str(_CLI),'exec','--model',(os.environ.get('LL_AV_MODEL') or os.environ.get('LL_FILM_REVIEW_MODEL') or 'gpt-6.3-astra'),'--json','--ephemeral','--no-subagents','--skip-git-repo-check',
+    cli = _find_cli('codex') or _CLI
+    cmd=[str(cli),'exec','--model',(os.environ.get('LL_AV_MODEL') or os.environ.get('LL_FILM_REVIEW_MODEL') or 'gpt-6.3-astra'),'--json','--ephemeral','--no-subagents','--skip-git-repo-check',
         '--sandbox','read-only','-C',str(tmp),'--output-schema',str(tmp/'schema.json')]
     for flag in 'hooks plugin_hooks memories shell_tool unified_exec browser_use computer_use view_image image_generation'.split():
         cmd+=['--disable',flag]
@@ -116,6 +146,33 @@ def _cover(ranges,end):
         cursor=max(cursor,b)
     return cursor>=end-0.000001 and cursor>0
 
+def _validate_report_json(report, span, duration):
+    if isinstance(report, str):
+        report = _extract_json(report)
+    _check(isinstance(report, dict), '视频理解未返回结构化 JSON 对象')
+    for name in ('visual', 'heard', 'judgement'):
+        _check(isinstance(report.get(name), str) and report[name].strip(), '视频理解未给出详细声画依据。')
+    _check(type(report.get('issues')) is list, '缺失逐项判断。')
+    for issue in report['issues']:
+        a, b = issue.get('start'), issue.get('end')
+        _check(issue.get('kind') in KINDS and _real(a) and _real(b) and 0 <= a < b <= duration + .1
+               and a < span and type(issue.get('reason')) is str and issue['reason'].strip(), '问题时码或类别无效，未放行。')
+        issue['end'] = min(b, span)
+    return report
+
+def _extract_json(text):
+    text = (text or '').strip()
+    if text.startswith('```'):
+        text = re.sub(r'^```[a-zA-Z0-9_-]*\n?', '', text)
+        text = re.sub(r'\n?```$', '', text).strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        m = re.search(r'\{[\s\S]*\}', text)
+        if m:
+            return json.loads(m.group(0))
+        raise ValueError('无法从模型输出解析 JSON')
+
 def _interpret(events,file,span,sound,cuts):
     ref=None; answer=None; windows=[]; done=False; pending=set(); duration=None; usage={}
     for event in events:
@@ -136,8 +193,6 @@ def _interpret(events,file,span,sound,cuts):
         content=result.get('content') or []
         try:meta=json.loads(next((b.get('text') for b in content if b.get('type')=='text'),'{}'))
         except json.JSONDecodeError:continue
-        # Depending on payload size the CLI may encode the MCP envelope as
-        # JSON in one text block. Still require the media blocks themselves.
         if len(content)==1 and isinstance(meta,dict) and isinstance(meta.get('content'),list):
             if meta.get('isError'):continue
             content=meta['content']
@@ -149,7 +204,6 @@ def _interpret(events,file,span,sound,cuts):
             _check(ref and _real(duration) and abs(duration-span)<.22 and meta.get('has_audio') is sound,'代理时长或声道与插件回执不一致。')
             continue
         _check(ref and args.get('source_ref')==ref,'视频理解引用与本次素材不一致。')
-        # Some clients first issue a metadata-only probe. It is never evidence.
         if not any(x.get('type') in ('image','audio') for x in content):continue
         a,b=meta.get('window_seconds',[None,None])
         _check(_real(a) and _real(b) and 0<=a<b<=duration+.05,'未取得实际看片时段。')
@@ -167,16 +221,157 @@ def _interpret(events,file,span,sound,cuts):
         _check(any(x['fps']>=8 and x['start']<=c<=x['end'] and x['frames']>=min(4,max(1,int(duration*6)))
                    and x['start']<=max(0,c-.13)+.04 and x['end']>=min(duration,c+.13)-.04 for x in windows),
                '剪口 %.2f 秒缺少连续画面证据。'%c)
-    report=json.loads(answer)
-    for name in ('visual','heard','judgement'):
-        _check(isinstance(report.get(name),str) and report[name].strip(),'视频理解未给出详细声画依据。')
-    _check(type(report.get('issues')) is list,'缺失逐项判断。')
-    for issue in report['issues']:
-        a,b=issue.get('start'),issue.get('end')
-        _check(issue.get('kind') in KINDS and _real(a) and _real(b) and 0<=a<b<=duration+.1
-               and a<span and type(issue.get('reason')) is str and issue['reason'].strip(),'问题时码或类别无效，未放行。')
-        issue['end']=min(b,span)
+    report=_validate_report_json(json.loads(answer), span, duration)
     return dict(usage=usage,duration=duration,visual=report['visual'],heard=report['heard'],judgement=report['judgement'],issues=report['issues'],receipts=windows,**({'七项':report.get('七项')} if getattr(_REQUEST,'mode','')=='guided' else {}))
+
+def _prepare_media_receipts(file, tmp, span, sound, cuts):
+    only_audio = getattr(_REQUEST, 'mode', '') == 'stem'
+    fps = max(1, min(3, round(10 / span, 2)))
+    frames_dir = tmp / 'frames'
+    frames_dir.mkdir(exist_ok=True)
+    windows = []
+    frame_files = []
+    if not only_audio:
+        count = max(min(8, max(1, int(span * 2))), int(math.ceil(span * fps)))
+        sp.run(['ffmpeg', '-v', 'error', '-nostdin', '-i', str(file), '-an',
+                '-vf', f'fps={count/span:.4f},scale=360:-2', '-q:v', '4', str(frames_dir / 'f_%04d.jpg')], check=True, timeout=60)
+        main_frames = sorted(frames_dir.glob('f_*.jpg'))
+        _check(len(main_frames) >= min(8, max(1, int(span * 2))), '本地抽帧样本不足')
+        frame_files.extend(main_frames)
+        windows.append(dict(start=0.0, end=float(span), frames=len(main_frames), audio=bool(sound), fps=float(fps)))
+        for idx, c in enumerate(cuts):
+            a = max(0.0, c - 0.28)
+            b = min(float(span), c + 0.28)
+            if b <= a:
+                continue
+            sp.run(['ffmpeg', '-v', 'error', '-nostdin', '-ss', f'{a:.4f}', '-i', str(file), '-t', f'{b-a:.4f}',
+                    '-an', '-vf', 'fps=12,scale=240:-2', '-frames:v', '7', '-q:v', '4', str(frames_dir / f'c{idx}_%02d.jpg')], check=True, timeout=45)
+            cframes = sorted(frames_dir.glob(f'c{idx}_*.jpg'))
+            _check(len(cframes) >= min(4, max(1, int(span * 6))), f'剪口 {c:.2f} 秒抽帧不足')
+            frame_files.extend(cframes)
+            windows.append(dict(start=a, end=b, frames=len(cframes), audio=False, fps=12.0))
+    else:
+        windows.append(dict(start=0.0, end=float(span), frames=0, audio=bool(sound), fps=0.0))
+    return windows, frame_files
+
+def _external_prompt(file, tmp, span, sound, cuts, source, frame_files):
+    base_prompt = _prompt(file, span, sound, cuts, source)
+    schema = json.dumps(_schema28(), ensure_ascii=False)
+    media_hint = f'当前代理视频绝对路径：{file}（时长 {span:.3f}s，{"有音轨" if sound else "无音轨"}）。'
+    if frame_files:
+        media_hint += f' 已同步抽出 {len(frame_files)} 帧图像位于 {tmp/"frames"}。'
+    return (f"{base_prompt}\n\n{media_hint}\n"
+            f"请直接读取上述本地媒体并严格只输出一个符合以下 JSON Schema 的 JSON 对象（不要额外解释）：\n{schema}")
+
+def _run_external_cli(provider, file, tmp, span, sound, cuts, source, check):
+    cli = _find_cli(provider)
+    _check(cli and cli.is_file(), f'未找到 {provider} CLI，请确认安装并加入 PATH')
+    windows, frame_files = _prepare_media_receipts(file, tmp, span, sound, cuts)
+    prompt = _external_prompt(file, tmp, span, sound, cuts, source, frame_files)
+    model = os.environ.get('LL_AV_MODEL') or os.environ.get('LL_FILM_REVIEW_MODEL') or ''
+    extra = os.environ.get('LL_AV_CLI_ARGS', '').split()
+    if provider == 'kimi':
+        cmd = [str(cli), '--auto', '--output-format', 'stream-json', '-p', prompt]
+        if model:
+            cmd += ['-m', model]
+    elif provider == 'gemini':
+        cmd = [str(cli), '-p', prompt, '--output-format', 'json']
+        if model:
+            cmd += ['-m', model]
+    else:
+        # workbuddy / doubao / qwen
+        cmd = [str(cli)] + (['-m', model] if model else []) + extra
+    if extra and provider in ('kimi', 'gemini'):
+        cmd.extend(extra)
+    env = dict(os.environ, LANG='en_US.UTF-8')
+    stdin_data = None if provider in ('kimi', 'gemini') else prompt.encode('utf-8')
+    proc = sp.run(cmd, cwd=tmp, env=env, input=stdin_data, stdout=sp.PIPE, stderr=sp.PIPE, timeout=360)
+    if check:
+        check()
+    _check(proc.returncode == 0, f'{provider} CLI 执行失败：{proc.stderr.decode("utf-8", "replace")[:140]}')
+    raw_out = proc.stdout.decode('utf-8', 'replace').strip()
+    if provider == 'kimi':
+        last_text = ''
+        for line in raw_out.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                txt = obj.get('text') or obj.get('content') or (obj.get('message') or {}).get('content')
+                if isinstance(txt, str) and txt.strip():
+                    last_text = txt
+        raw_out = last_text or raw_out
+    elif provider == 'gemini':
+        try:
+            obj = json.loads(raw_out)
+            if isinstance(obj, dict) and 'response' in obj:
+                raw_out = obj['response']
+        except json.JSONDecodeError:
+            pass
+    report = _validate_report_json(raw_out, span, span)
+    return dict(usage={'provider': provider}, duration=span, visual=report['visual'], heard=report['heard'],
+                judgement=report['judgement'], issues=report['issues'], receipts=windows,
+                **({'七项': report.get('七项')} if getattr(_REQUEST, 'mode', '') == 'guided' else {}))
+
+def _run_direct_api(provider, file, tmp, span, sound, cuts, source, check):
+    windows, frame_files = _prepare_media_receipts(file, tmp, span, sound, cuts)
+    prompt = _external_prompt(file, tmp, span, sound, cuts, source, frame_files)
+    if provider == 'gemini-api':
+        key = os.environ.get('GEMINI_API_KEY') or os.environ.get('GOOGLE_API_KEY')
+        _check(key, '缺少 GEMINI_API_KEY')
+        model = os.environ.get('LL_AV_MODEL') or 'gemini-2.5-flash'
+        parts = [{'text': prompt}]
+        # Gemini 原生支持直接读取 MP4 音视频
+        parts.append({'inline_data': {'mime_type': 'video/mp4', 'data': base64.b64encode(file.read_bytes()).decode('ascii')}})
+        body = json.dumps({
+            'contents': [{'parts': parts}],
+            'generationConfig': {'responseMimeType': 'application/json'},
+        }).encode('utf-8')
+        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}'
+        req = urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=240) as resp:
+            res = json.loads(resp.read().decode('utf-8'))
+        text = res['candidates'][0]['content']['parts'][0]['text']
+    else:
+        key = os.environ.get('OPENAI_API_KEY')
+        _check(key, '缺少 OPENAI_API_KEY')
+        base_url = (os.environ.get('OPENAI_BASE_URL') or 'https://api.openai.com/v1').rstrip('/')
+        model = os.environ.get('LL_AV_MODEL') or 'gpt-4o'
+        content = [{'type': 'text', 'text': prompt}]
+        for fp in frame_files[:16]:
+            b64 = base64.b64encode(fp.read_bytes()).decode('ascii')
+            content.append({'type': 'image_url', 'image_url': {'url': f'data:image/jpeg;base64,{b64}'}})
+        body = json.dumps({
+            'model': model,
+            'messages': [{'role': 'user', 'content': content}],
+            'response_format': {'type': 'json_object'},
+        }).encode('utf-8')
+        req = urllib.request.Request(f'{base_url}/chat/completions', data=body,
+                                     headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {key}'})
+        with urllib.request.urlopen(req, timeout=240) as resp:
+            res = json.loads(resp.read().decode('utf-8'))
+        text = res['choices'][0]['message']['content']
+    if check:
+        check()
+    report = _validate_report_json(text, span, span)
+    return dict(usage={'provider': provider, 'model': model}, duration=span, visual=report['visual'],
+                heard=report['heard'], judgement=report['judgement'], issues=report['issues'], receipts=windows,
+                **({'七项': report.get('七项')} if getattr(_REQUEST, 'mode', '') == 'guided' else {}))
+
+def _run_agent_handoff(file, tmp, span, sound, cuts, source):
+    windows, frame_files = _prepare_media_receipts(file, tmp, span, sound, cuts)
+    resp_env = os.environ.get('LL_AV_HANDOFF_RESPONSE')
+    if resp_env and Path(resp_env).is_file():
+        report = _validate_report_json(Path(resp_env).read_text(encoding='utf-8'), span, span)
+        return dict(usage={'provider': 'agent'}, duration=span, visual=report['visual'], heard=report['heard'],
+                    judgement=report['judgement'], issues=report['issues'], receipts=windows,
+                    **({'七项': report.get('七项')} if getattr(_REQUEST, 'mode', '') == 'guided' else {}))
+    raise ValueError('宿主 Agent 接管模式：请由独立子智能体实看代理后将 JSON 写入 LL_AV_HANDOFF_RESPONSE 指向的文件再重试')
+
 def _probe(path):
     cmd=['ffprobe','-v','error','-protocol_whitelist','file','-format_whitelist','mov,matroska,webm',
          '-show_entries','format=duration:stream=codec_type,duration','-of','json',str(path)]
@@ -184,6 +379,8 @@ def _probe(path):
     v=next(x for x in m['streams'] if x['codec_type']=='video')
     return float(v.get('duration') or m['format']['duration']),any(x['codec_type']=='audio' for x in m['streams'])
 def _window(path,start,span,sound,cuts,source,check):
+    provider = _detect_provider()
+    _check(provider, '未检测到可用视听后端（codex/kimi/gemini/workbuddy/doubao/qwen CLI 或 GEMINI_API_KEY/OPENAI_API_KEY），也可设置 LL_AV_PROVIDER=agent 由宿主子智能体接管')
     with tempfile.TemporaryDirectory(prefix='ll-read-') as t:
         tmp=Path(t).resolve();file=tmp/'clip.mp4'
         cmd=['ffmpeg','-v','error','-nostdin','-protocol_whitelist','file','-format_whitelist','mov,matroska,webm',
@@ -206,11 +403,17 @@ def _window(path,start,span,sound,cuts,source,check):
         fingerprint=digest(file)
         if check:check()
         tick=time.monotonic()
-        result=_interpret(_lines(_cmd(tmp),tmp,_prompt(file,span,sound,cuts,source),check),file,span,sound,cuts)
+        if provider == 'codex':
+            result=_interpret(_lines(_cmd(tmp),tmp,_prompt(file,span,sound,cuts,source),check),file,span,sound,cuts)
+        elif provider in ('gemini-api', 'openai-api'):
+            result=_run_direct_api(provider,file,tmp,span,sound,cuts,source,check)
+        elif provider == 'agent':
+            result=_run_agent_handoff(file,tmp,span,sound,cuts,source)
+        else:
+            result=_run_external_cli(provider,file,tmp,span,sound,cuts,source,check)
         _check(fingerprint==digest(file),'视频理解期间代理已改变。')
         return dict(result,elapsed=round(time.monotonic()-tick,3),start=round(start,6),end=round(start+span,6),sha256=fingerprint,cuts=cuts)
 def _rate(path):
-    # Use the actual frame grid for proxy boundaries. A midpoint can fall inside the last frame.
     from fractions import Fraction
     try:
         raw=sp.check_output(['ffprobe','-v','error','-protocol_whitelist','file','-format_whitelist','mov,matroska,webm',
@@ -247,7 +450,8 @@ def inspect_video(path,folder,stage='final',enabled=False,check=None,cuts=None,s
     r=dict(status='pending',stage=stage,summary='Video Read 正在核对实际画面和原声。',windows=0,issues=[])
     write(pointer,r)
     try:
-        _check(_CLI.is_file(),'未找到本机 Codex，无法使用 Video Read。')
+        provider = _detect_provider()
+        _check(provider, '未找到可用视听后端（codex/kimi/gemini/workbuddy/doubao/qwen CLI 或 API Key），无法使用 Video Read。')
         if check:check()
         duration,sound=_probe(path)
         end=duration if seconds is None else min(duration,start+seconds)

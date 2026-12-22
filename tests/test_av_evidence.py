@@ -92,6 +92,22 @@ class ReviewEvidence(unittest.TestCase):
   with self.assertRaises(ValueError):six.evidence(av,dict(analysis=[],windows=0,status='passed'),'blind')
   with self.assertRaises(ValueError):six.audit_record(av,None,None,None,{},dict(schema='old'))
   with self.assertRaises(ValueError):six.prepare(av,None,None,None,False)
+ def test_provider_routing_and_json_validation(self):
+  import os
+  from unittest import mock
+  from ll_av_gate import reader as r
+  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'kimi'},clear=False):
+   self.assertEqual(r._detect_provider(),'kimi')
+  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':'unknown-xyz'},clear=False):
+   with self.assertRaises(ValueError):r._detect_provider()
+  with mock.patch.dict(os.environ,{'LL_AV_PROVIDER':''},clear=False):
+   with mock.patch.object(r,'_find_cli',side_effect=lambda name: '/usr/bin/gemini' if name=='gemini' else None):
+    self.assertEqual(r._detect_provider(),'gemini')
+   with mock.patch.object(r,'_find_cli',return_value=None):
+    with mock.patch.dict(os.environ,{'GEMINI_API_KEY':'test-key'},clear=False):
+     self.assertEqual(r._detect_provider(),'gemini-api')
+  parsed=r._validate_report_json('```json\n{"visual":"画面正常","heard":"人声清晰","judgement":"通过","issues":[]}\n```',5.0,5.0)
+  self.assertEqual(parsed['issues'],[])
 
 
 if __name__=='__main__':unittest.main()
