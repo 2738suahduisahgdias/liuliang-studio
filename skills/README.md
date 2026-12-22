@@ -6,6 +6,7 @@
 
 | 任务 | 技能 |
 | --- | --- |
+| 统筹前期创意、分镜设计与视听验收 | [视频导演与审片](liuliang-video-direction/) |
 | 写一段可以直接录制的口播稿 | [刘量口播](liuliang-koubo/) |
 | 净剪真人对白，保住原声和剪点 | [口播精剪](liuliang-koubo-edit/) |
 | 用人物反应、现场声和动作组织行程 | [旅行 Vlog](liuliang-vlog/) |

@@ -2,7 +2,7 @@
 
 主仓库提供六个可启动的工作台和两个浏览器扩展。获客雷达免费版及其扩展在独立仓库维护，专业版及其执行器单独提供。
 
-[主仓库技能目录](skills/)收录 13 项技能。[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish)独立维护。
+[主仓库技能目录](skills/)收录 14 项技能。[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish)独立维护。
 
 ## 在电脑上开始
 
@@ -50,4 +50,4 @@ python3 -B studio.py
 
 工作台、本机助手、插件和配套程序由刘量提供，采用 [AGPL-3.0-only](https://github.com/2738suahduisahgdias/liuliang-studio/blob/main/LICENSE)。[skills](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills) 中独立发布的自有技能采用 [MIT](https://github.com/2738suahduisahgdias/liuliang-studio/blob/main/skills/LICENSE)。封面及作品素材的权利归原作者所有。外链接项目、使用者提供的媒体及第三方依赖按各自授权使用。
 
-欢迎通过 [Issues](https://github.com/2738suahduisahgdias/liuliang-studio/issues) 反馈可以复现的问题。请勿公开账号、密钥、原片或客户记录。业务合作请[扫码咨询](README.md#合作咨询)。
+欢迎通过 [Issues](https://github.com/2738suahduisahgdias/liuliang-studio/issues) 反馈可以复现的问题。请勿公开账号、密钥、原片或客户记录。业务合作请[扫码咨询](README.md#联系作者)。

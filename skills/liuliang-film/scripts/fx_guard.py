@@ -75,7 +75,10 @@ def verify(config,base,modes):
         prior=read(p)
         for rows in prior.values():
             excluded.update(a['sha256'] for r in rows for line in r.get('rows',[[r]]) for a in line)
-    import visual28
+    try:
+        import visual28
+    except ModuleNotFoundError:
+        return {m:check(config.get('shots',[]),base,m,excluded) for m in modes}
     return visual28.build(config,base,modes,excluded)
 
 def main():

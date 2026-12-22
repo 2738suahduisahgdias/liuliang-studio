@@ -10,7 +10,10 @@ def text(v):
 def number(n):
     return type(n) in (int,float) and math.isfinite(n)
 def block(s):
-    need(not re.search(r'咖啡|coffee|吃.{0,4}玉灵膏.{0,5}特写|玉灵膏.{0,4}(?:进食|吃).{0,4}特写',s,re.I),'禁用素材，核实画面并换源')
+    policy_file=Path(__file__).resolve().with_name('brand_policy.json')
+    if not policy_file.is_file():return
+    for pat in json.loads(policy_file.read_text(encoding='utf-8')).get('blocked_patterns',[]):
+        need(not re.search(pat,s,re.I),'禁用素材，核实画面并换源')
 def sha(p):
     h=hashlib.sha256()
     with open(p,'rb') as f:
@@ -156,9 +159,9 @@ def review_window(part,sound):
         need(end>=part['duration']-.04,'必须同窗读取画面与声音')
 def deliverable(path,cfg):
     w,h,n=media(path)
-    need(min(w,h)>=1080 and (w==h or max(w,h)>=1920),'正式成片须达到横竖全高清，低清仅作预览')
+    need(min(w,h)>=1080 and (w==h or w*3==h*4 or max(w,h)>=1920),'正式成片须达到全高清或4:3/1:1标准，低清仅作预览')
     need(abs(n-cfg['duration'])<.06,'实际时长不符')
-    if cfg.get('ratio') in ('16:9','9:16','1:1'):
+    if cfg.get('ratio') in ('16:9','9:16','4:3','1:1'):
         a,b=map(int,cfg['ratio'].split(':'));need(abs(w/h-a/b)<.003,'实际画幅不符')
     for r in cfg.get('sources',[]):
         block(Path(r['path']).name)

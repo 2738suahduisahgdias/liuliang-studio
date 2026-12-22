@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import hashlib
 import subprocess as sp
 import tempfile
 
@@ -73,11 +74,18 @@ def run():
     if min(tw,th)<2 or tw*th>50000000:
         p.error('Label must be at least 2x2 and no more than 50 megapixels')
     out.parent.mkdir(parents=True, exist_ok=True)
+    cpp_src=Path(__file__).with_suffix('.cpp')
+    cache_dir=Path.home()/'.cache'/'liuliang-product-ad'
+    cache_dir.mkdir(parents=True,exist_ok=True)
+    cpp_hash=hashlib.sha256(cpp_src.read_bytes()).hexdigest()[:16]
+    exe=cache_dir/f'pack-{cpp_hash}'
+    if not exe.is_file():
+        tmp_exe=cache_dir/f'.pack-{os.getpid()}'
+        sp.run([cc,'-O3','-std=c++17','-pthread',str(cpp_src),'-o',str(tmp_exe)],check=True)
+        tmp_exe.replace(exe)
     with tempfile.TemporaryDirectory(prefix='.pack-',dir=out.parent) as folder:
         root=Path(folder)
-        exe,raw,clip=root/'pack',root/'art.rgba',root/'shot.mp4'
-        sp.run([cc,'-O3','-std=c++17','-pthread',str(Path(__file__).with_suffix('.cpp')),
-                '-o',str(exe)],check=True)
+        raw,clip=root/'art.rgba',root/'shot.mp4'
         sp.run(ff+['-noautorotate','-f',decoder+'_pipe','-i',str(art),
                    '-frames:v','1','-pix_fmt','rgba','-f','rawvideo',str(raw)],check=True)
         if raw.stat().st_size!=tw*th*4:
@@ -100,7 +108,11 @@ def run():
             'stream=width,height,nb_read_frames,avg_frame_rate',str(clip)]))['streams'][0]
         if (check['width'],check['height'],int(check['nb_read_frames']),check['avg_frame_rate']) != (w,h,a.frames,f'{a.fps}/1'):
             raise ValueError('Frame count, size or rate mismatch')
-        os.link(clip,out)
+        try:
+            os.link(clip,out)
+        except OSError:
+            with clip.open('rb') as s_fp, out.open('xb') as d_fp:
+                shutil.copyfileobj(s_fp, d_fp, 1024*1024)
         print(json.dumps(dict(out=str(out),**check),ensure_ascii=False))
 
 

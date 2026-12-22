@@ -71,7 +71,7 @@ def _prompt(file,span,sound,cuts,source):
 逐镜追踪主体入画到动作落定，刚看清人就切走、表情被截、遮挡、重复、末镜很长却无新信息均计入。辨认每处切换是否延续注意力、动作方向与空间，重影和无动机转场退回。核听轰鸣、断字、碎句、突响、画外闲聊、声画脱节，区分有意的环境声与干扰。不要假设必须有台词、配乐或快剪。只按画面与声音是否成立判断。
 用中文返回 JSON。visual、heard 分别写有时间点的具体连续画面和声音，无音轨如实写明。judgement 总结剪辑判断。issues 只列需要改的具体问题，start/end 为当前代理内精确秒数（0≤start<end≤片长），按发生区间分别列出，转场用 transition，断句 speech，轰鸣 rumble。每个 reason 说明看到或听到的证据及影响。无问题才允许空数组。不能确认听到或看到时须记录 other 问题，并在依据中注明未核实。若素材是工程测试信号，以实际连续运动、声画变化和异常为准，无需商业剧情。"""
 def _cmd(tmp):
-    cmd=[str(_CLI),'exec','--model',os.environ.get('LL_FILM_REVIEW_MODEL','gpt-6.3-astra'),'--json','--ephemeral','--no-subagents','--skip-git-repo-check',
+    cmd=[str(_CLI),'exec','--model',(os.environ.get('LL_AV_MODEL') or os.environ.get('LL_FILM_REVIEW_MODEL') or 'gpt-6.3-astra'),'--json','--ephemeral','--no-subagents','--skip-git-repo-check',
         '--sandbox','read-only','-C',str(tmp),'--output-schema',str(tmp/'schema.json')]
     for flag in 'hooks plugin_hooks memories shell_tool unified_exec browser_use computer_use view_image image_generation'.split():
         cmd+=['--disable',flag]
@@ -80,7 +80,7 @@ def _cmd(tmp):
     return cmd+['-']
 def _lines(cmd,tmp,prompt,check):
     env=dict(HOME=str(Path.home()),CODEX_HOME=str(Path.home()/'.codex'),LANG='en_US.UTF-8',
-             PATH='/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin')
+             PATH=os.environ.get('PATH','')+':/usr/local/bin:/opt/homebrew/bin')
     deadline=time.monotonic()+360
     with sp.Popen(cmd,cwd=tmp,env=env,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL) as p:
         try:
