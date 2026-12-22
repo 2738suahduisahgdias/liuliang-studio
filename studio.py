@@ -130,7 +130,8 @@ def page(key):
         elif status=='busy':
             body = '<p>没有确认该端口上的应用身份。请检查是否有其他服务占用端口。</p>'
         else:
-            body = '<p>暂未连接。若已安装，请先启动工作台。尚未安装可查看对应产品的安装方式。</p>'
+            note = '（正式版默认 8793；开源脱敏演示请进入 apps/pro 运行 python3 start.py，端口 18793）' if key == 'pro' else ''
+            body = f'<p>暂未连接。若已安装，请先启动工作台。尚未安装可查看对应产品的安装方式。{note}</p>'
         body += f'<a href="/app/{key}">重新检查</a><a href="{info}#install">安装说明</a><a href="/">其他产品</a>'
     return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{html.escape(title)}</title><style>body{{font:17px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;background:#faf8f6;color:#222031;margin:10vh auto;padding:0 22px;max-width:680px}}article{{border:1px solid #dedbe3;border-radius:22px;background:white;padding:28px}}h1{{font-size:30px;margin:0}}a,button{{display:inline-block;font:inherit;padding:9px 16px;border-radius:12px;background:#ffead6;color:#823309;margin:8px 9px 0 0;border:0;text-decoration:none;cursor:pointer}}button{{background:#9a4106;color:white}}footer{{font-size:14px;margin-top:25px}}</style>

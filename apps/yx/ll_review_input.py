@@ -83,7 +83,13 @@ def timeline(folder,title,script,clips,span,cuts,genre='多轨剪辑'):
 
 def speech(folder,original,rows,fps,title,cuts,script='',additional=None):
     d=Path(folder)
-    tracks={'voice':d/'净剪.mp4'}
+    # A title-free edit copies the clean take byte for byte. The pre-mix stem is
+    # decoded from the editor's unscored dialogue timeline, never from its export.
+    need(rows and fps>0,'口播剪点或帧率缺失。')
+    span=rows[-1]['end_frame']/fps
+    dry=d/'净剪.mp4'
+    need(abs(audio_info(dry)[1]-span)<=.10,'净剪人声与实际剪点时长不一致。')
+    tracks={'voice':stem(d,'voice',[(dry,0,span,0,1)],span)}
     if (d/'独立配乐.wav').is_file():tracks['music']=d/'独立配乐.wav'
     goal=f'保留说话人原速、气口、语气与完整句意。核对字幕、画面、重音和人声可懂度。{title}'
     sources=[source(original,r['source_start']/fps,(r['source_end']-r['source_start'])/fps,

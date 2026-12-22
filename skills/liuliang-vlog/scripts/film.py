@@ -8,12 +8,29 @@ cv.setNumThreads(2)
 W,H,F=1440,1080,30
 ink='#112d35'; lake='#076a70'; cream='#fff6da'; red='#cb422c'; gold='#ffd95b'
 fontdir=Path('/System/Library/Fonts')
+def _find_font(name, idx):
+    candidates = [
+        fontdir / name,
+        Path('/Library/Fonts') / name,
+        Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'),
+        Path('/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc'),
+        Path('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'),
+        Path('C:/Windows/Fonts/msyh.ttc'),
+    ]
+    for cand in candidates:
+        if cand.is_file():
+            try:
+                return cand, idx if cand.parent == fontdir else 0
+            except OSError:
+                continue
+    raise FileNotFoundError(f'未找到可用中文字体（{name}），请通过 LIULIANG_FONT 指定字体文件路径')
 @lru_cache(180)
 def font(n,kind='cn'):
-    name,idx={'cn':('Hiragino Sans GB.ttc',2),'light':('Hiragino Sans GB.ttc',0),'roman':('Avenir Next.ttc',8),'jp':(next(fontdir.glob('* W7.ttc'),fontdir/'Hiragino Sans GB.ttc').name,0),'mono':('Menlo.ttc',1),'it':('Avenir Next.ttc',9)}[kind]
+    name,idx={'cn':('Hiragino Sans GB.ttc',2),'light':('Hiragino Sans GB.ttc',0),'roman':('Avenir Next.ttc',8),'jp':(next(fontdir.glob('* W7.ttc'),fontdir/'Hiragino Sans GB.ttc').name if fontdir.is_dir() else 'Hiragino Sans GB.ttc',0),'mono':('Menlo.ttc',1),'it':('Avenir Next.ttc',9)}[kind]
     custom=os.environ.get('LIULIANG_FONT')
     if custom:return ImageFont.truetype(custom,n)
-    return ImageFont.truetype(str(fontdir/name),n,index=idx)
+    path, use_idx = _find_font(name, idx)
+    return ImageFont.truetype(str(path),n,index=use_idx)
 def tx(d,x,y,s,n,color=ink,kind='cn',maxw=0,anchor='lm'):
     f=font(n,kind)
     if maxw:
@@ -46,7 +63,8 @@ def media(q,N,w=W,h=H):
     if q.get('start',0):args+=['-ss',str(q['start'])]
     vf=f"fps=30,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}:(iw-ow)*{x}:(ih-oh)*{y},setsar=1"
     if q.get('lut'):
-        vf+=","+"scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=gbrp,lut3d='"+str(q['lut'])+"',scale=out_color_matrix=bt709"
+        lut_esc = str(q['lut']).replace('\\', '\\\\').replace(':', '\\:').replace("'", "\\'")
+        vf += f",scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=gbrp,lut3d='{lut_esc}',scale=out_color_matrix=bt709"
     sz=w*h*3
     with sp.Popen(args+['-i',str(path),'-an','-map','0:v:0','-vf',vf,'-frames:v',str(1 if still else N),'-pix_fmt','bgr24','-f','rawvideo','-'],stdout=sp.PIPE) as p:
         for k in range(N):
