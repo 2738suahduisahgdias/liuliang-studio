@@ -127,6 +127,7 @@ def accept(path,folder,report,stage='final',*,allow_silent=False,start=0,seconds
     """只接收可信服务进程保存在工作目录的回执。不可把 HTTP 请求体当成 report。"""
     marker=_marker(folder,stage)
     reader.write(marker,{'approved':False})
+    if stage!='source':_production_lock(path)
     try:
         _validate(path,folder,report,stage,allow_silent,start,seconds,cuts)
         current=_load(Path(folder)/'视频理解.json')
@@ -137,8 +138,15 @@ def accept(path,folder,report,stage='final',*,allow_silent=False,start=0,seconds
     except (OSError,TypeError,KeyError,IndexError,AttributeError) as e:
         raise ValueError('缺少可核实的视听证据，保留为未审稿') from e
 
+def _production_lock(path):
+    spec=importlib.util.spec_from_file_location('ll_entry',Path(__file__).resolve().with_name('ll_entry.py'))
+    m=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.gate(path)
+
 def verified(path,folder,stage='final',*,start=0,seconds=None,cuts=None):
     try:
+        if stage!='source':_production_lock(path)
         m=_load(_marker(folder,stage))
         if m.get('approved') is not True or m['stage']!=stage:return False
         if stage!='source' and cuts is not None:
@@ -155,6 +163,7 @@ def verified(path,folder,stage='final',*,start=0,seconds=None,cuts=None):
 def run(path,folder,stage='final',consent=False,cuts=None,allow_silent=False,check=None,start=0,seconds=None,project=None,repair_to=None,before_window=None,after_window=None):
     marker=_marker(folder,stage)
     reader.write(marker,{'approved':False})
+    if stage!='source':_production_lock(path)
     _need(consent is True,'未授权本次代理交给视听工具。仅可保留未审草稿，不能通过验收')
     duration,sound=probe(path)
     _need(sound or allow_silent is True,'无音轨且未明确指定无声作品')
@@ -176,6 +185,7 @@ def require_output(path,stage='final',cuts=None,allow_silent=False):
     import os
     path=Path(path).absolute()
     folder=path.with_name(path.name+'.av')/stage
+    if stage!='source':_production_lock(path)
     if verified(path,folder,stage,cuts=cuts):
         return
     if stage!='publish' and os.environ.get('LL_AV_AUTHORIZED_FILE')==str(path):
@@ -187,16 +197,7 @@ def require_output(path,stage='final',cuts=None,allow_silent=False):
     raise ValueError(f'仅保留为未审稿。请在获准后运行 python3 -B scripts/ll_av_gate.py "{path}" --stage {stage} --out "{folder}" --authorize-proxy{extra}{"" if stage=="source" else " --project 工程清单.json"}，完成核验后重试。')
 
 def deliver(path,folder,out,cuts=None):
-    import shutil, tempfile, os
-    path,folder,out=map(Path,(path,folder,out))
-    _need(verified(path,folder,'final',cuts=cuts),'只有本版终审合格的实际文件才可交付')
-    _need(out.suffix.lower()==path.suffix.lower(),'请保留实际文件格式')
-    _need(not out.exists() and not out.is_symlink(),'请使用新的交付位置')
-    with tempfile.TemporaryDirectory(dir=out.parent) as d:
-        tmp=Path(d)/'checked'
-        shutil.copyfile(path,tmp)
-        _need(verified(tmp,folder,'final',cuts=cuts),'复制期间发生换版，停止交付')
-        six.install_copy(tmp,out)
+    raise ValueError("正式交付仅可使用 studio.py release")
 
 def main():
     p=argparse.ArgumentParser(allow_abbrev=False,description="真实视听检查。仅 --authorize-proxy 才传本次代理。失败时不通过。")

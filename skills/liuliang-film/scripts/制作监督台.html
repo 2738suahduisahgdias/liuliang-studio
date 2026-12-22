@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>刘量 Studio · 刘量电影制作 · 监督台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fa;color:#222438;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}header{height:72px;background:white;border-bottom:1px solid #e6e6ee;display:flex;align-items:center;justify-content:space-between;padding:0 4%}header strong{font-size:20px;letter-spacing:.5px}header b{background:#5947e8;color:white;border-radius:10px;padding:7px 10px;margin-right:12px}main{width:92%;max-width:1480px;margin:32px auto}h1{font-size:30px;margin:0 0 20px}h2{font-size:18px;margin:0 0 14px}small,.muted{color:#666b83;font-size:13px}section{border:1px solid #e5e4ed;border-radius:19px;background:white;padding:24px;min-width:0}article{display:grid;grid-template-columns:minmax(320px,37%) 1fr;gap:22px;align-items:start}label{display:block;font-weight:550;margin:14px 0 5px}input,textarea,select,button{font:inherit;color:inherit;border:1px solid #dcdfeb;padding:10px 12px;border-radius:9px;max-width:100%;background:#fff}input:not([type=checkbox]),textarea,form select{width:100%}input:focus,textarea:focus{outline:2px solid #9e93ff}textarea{resize:vertical}input[type=file]{font-size:12px;background:#fafaff;padding:8px}input::file-selector-button{background:#eceaff;border:none;color:#5141ce;border-radius:6px;padding:6px}button{background:#5744dc;color:white;border:0;font-weight:600;cursor:pointer;width:100%;margin-top:18px;padding:13px}button:disabled{opacity:.6}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.pill{background:#f0eeff;color:#5342c4;border-radius:30px;padding:5px 12px}#steps{display:flex;gap:6px;margin:22px 0}#steps div{flex:1;text-align:center;border-top:5px solid #edeef5;padding:9px 0 0;color:#797d8d;font-size:12px}#steps .hit{border-color:#725ff4;color:#4839c5}video{width:100%;max-height:370px;background:#f3f2f9;border-radius:12px}audio{width:100%;height:38px}details{border-bottom:1px solid #ecebf3;padding:12px 0;overflow-wrap:anywhere}summary{cursor:pointer}summary time{font:12px monospace;color:#83879e;margin-right:14px}summary b{display:inline-block;font-size:13px;color:#5845cb;margin-right:12px}pre{font:13px/1.8 inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#faf9ff;padding:14px;border-radius:8px}#err{color:#b44130;white-space:pre-wrap;overflow-wrap:anywhere}#timeline{display:flex;gap:4px;margin:12px 0;overflow:auto}#timeline div{background:#eeecff;color:#4236ab;padding:9px;border-radius:7px;min-width:112px}#timeline div:nth-child(even){background:#fff0df;color:#a55018}#timeline small{display:block}#history{max-width:64%}a{color:#5744dc}#drop{margin:24px 0;padding:38px 16px;background:linear-gradient(120deg,#eeedff,#fff5e9);border-radius:14px;text-align:center}#folder{overflow-wrap:anywhere}input[type=checkbox]{accent-color:#5744dc} @media(max-width:850px){article{grid-template-columns:1fr}section{padding:16px}header strong{font-size:17px}header small{font-size:11px}h1{font-size:24px}}
+fieldset{border:0;padding:6px 0;margin:0}fieldset label{display:inline-flex;gap:4px;margin:5px 12px 5px 0;align-items:center}input[type=radio]{width:auto;padding:0}#history{display:flex;gap:6px;overflow:auto}#history button{background:#f1f3fc;color:#353958;margin:4px 0;white-space:nowrap;padding:6px 12px;width:auto}#history button[aria-pressed=true]{background:#4055bd;color:white}</style>
+<header><strong><b>▶</b>刘量 Studio</strong><small>刘量 · AI 视频制作与场景化剪辑技能库</small></header>
+<main><h1>刘量电影制作 · 监督台</h1><article>
+<section><h2>01　你提供的内容</h2><form id="form">
+<label>项目名称</label><input name="title" required placeholder="例如　产品功能介绍">
+<input type="hidden" name="skill" id="skills" value="liuliang-film">
+<div id="filmSettings">
+<fieldset><legend>画幅</legend>
+<label><input type="radio" name="ratio" value="16:9" checked> 横版 16:9</label>
+<label><input type="radio" name="ratio" value="9:16"> 竖版 9:16</label></fieldset>
+<fieldset id="takeKind"><legend>配音来源</legend>
+<label><input type="radio" name="takeKind" value="external" checked> 一般干声</label>
+<label><input type="radio" name="takeKind" value="recording"> 真人原始录音</label>
+<label><input type="radio" name="takeKind" value="synthesized"> 合成配音</label></fieldset>
+<small>实录请上传一条与定稿逐句一致的原声。实拍竖版需可裁出 1080 × 1920 的原片。</small>
+<h3>三维折叠机分镜</h3>
+<label for="cameraPlan">导入分镜 JSON</label><input type="file" id="cameraPlan" accept="application/json,.json">
+<small>读取文案、机位和时轴。请另选对应原片和声音，录音需上传完整干声。导入时不读取工程里的文件路径和联网选项。</small>
+<div id="planHint" role="status"></div></div>
+<label>受众、风格与重点</label><input name="intent" placeholder="要给谁看，重点展示什么，节奏与情绪">
+<label>定稿文案</label><textarea name="copy" required rows="5" placeholder="每行一个镜头，按原文顺序填写"></textarea>
+<label>原片或口播实录 · 可多选</label><input type="file" name="video" accept="video/*" multiple required>
+<div class="split"><div><label>独立配音</label><input type="file" name="voice" accept="audio/*"></div><div><label>配乐候选</label><input type="file" name="music" accept="audio/*" multiple></div></div>
+<div class="split"><div><label>音效候选</label><input type="file" name="effects" accept="audio/*" multiple></div><div><label>无配音时长（秒）</label><input name="seconds" type="number" min=".1" step=".1" placeholder="单片用原长，多片按文案"></div></div>
+<label><input type="checkbox" name="autoSound" checked> 依据动作选音效，未选文件时使用音效库</label>
+<label><input type="checkbox" name="syncSound" checked> 混入现场声</label>
+<label><input type="checkbox" name="online"> 本次使用 Video Read 与音频理解</label>
+<small>勾选后将源片代理和声音分段上传给视频理解工具，使用当前账户额度。关闭时仅在本地提取动作与声音特征。</small>
+<button id="run">开始制作草稿　→</button><div id="msg"></div></form></section>
+<section><div class="row"><h2>02　我的制作进度</h2></div><div id="history" aria-label="项目记录"></div><div class="row"><strong id="current">等待输入</strong><span id="state" class="pill">未开始</span></div>
+<div id="steps"></div><div id="drop">选入素材并开始后，这里会显示真实制作记录</div><div id="media"></div><div id="timeline"></div><div id="err"></div><button type="button" id="resume" hidden>从已有素材记录继续</button><div id="sourceNote" class="muted"></div><div id="info"></div><div id="entries"></div><p id="folder" class="muted"></p></section></article></main>
+<script>
+const $=s=>document.getElementById(s),el=(tag,text)=>{let n=document.createElement(tag);n.textContent=text;return n}
+const roles=['video','voice','music','effects'],steps=['文案','素材理解','智能选片','剪辑','混音','画面','制作草稿']
+let inputDirty=false,filledId="";$("form").addEventListener("input",()=>inputDirty=true);let id='',last='',timer
+const skills={'liuliang-film':'刘量电影制作'}
+let shotPlan=null
+$('cameraPlan').onchange=async e=>{
+ const file=e.target.files[0]
+ shotPlan=null
+ $('planHint').textContent=''
+ if(!file)return
+ try{
+  if(file.size>750000)throw Error('分镜文件过大')
+  const src=JSON.parse(await file.text())
+  if(src.scene3D?.kind!=='foldable'||!Array.isArray(src.shotDesigns)||src.shotDesigns.length<2||src.shotDesigns.some(s=>!Array.isArray(s.camera)||!s.cameraFX)||!['9:16','16:9'].includes(src.ratio)||src.copy?.split('\n').length!==src.shotDesigns.length)throw Error('请使用包含原文、画幅和逐镜机位的折叠机工程')
+  const form=$('form').elements
+  for(const key of ['title','intent','copy','ratio'])if(src[key])form[key].value=src[key]
+  form.takeKind.value=src.recording?'recording':src.voiceOrigin==='synthesized'?'synthesized':'external'
+  form.syncSound.checked=!!src.syncSound
+  form.autoSound.checked=src.autoSound!==false
+  shotPlan=Object.fromEntries(['shotDesigns','scene3D','videoWindow','cutFrames','fps','tail','audience','copy','ratio','sourceNotes'].filter(k=>k in src).map(k=>[k,src[k]]))
+  $('planHint').textContent=src.ratio+' · '+src.shotDesigns.length+' 镜 · '+(src.fps||30)+' fps'
+  filmSettings()
+ }catch(err){e.target.value='';$('planHint').textContent=err.message}
+}
+function filmSettings(){
+ const film=$('skills').value==='liuliang-film'
+ $('filmSettings').hidden=!film
+ $('form').elements.voice.required=film && $('form').elements.takeKind.value==='recording'
+}
+$('skills').onchange=filmSettings
+$('takeKind').onchange=filmSettings
+async function api(route,body,headers={}){let r=await fetch('/'+route,body===undefined?{}:{method:'POST',body,headers:{'X-Session':'__TOKEN__',...headers}});if(!r.ok)throw Error((await r.text()).slice(0,360));return r.json()}
+function detail(label,data){let d=el('details','');d.append(el('summary',label),el('pre',typeof data==='string'?data:JSON.stringify(data,null,2)));return d}
+function describe(step,data){
+ if(!Array.isArray(data))return data
+ return data.map(x=>x.visual?'画面　'+x.visual+'\n声音　'+x.heard+'\n剪辑　'+x.judgement:x.clip?x.copy+'\n原片　'+x.clip.file+'\n区间　'+x.clip.sourceIn+' – '+x.clip.sourceOut+' 秒\n画面　'+x.action+'\n音效　'+(x.cue?x.cue.file+' · '+x.cue.at+' 秒':'未添加'):x.file+'　'+x.score+(typeof x.score==='number'?' 分　':'　')+x.start+' – '+x.end+' 秒').join('\n\n')
+}
+async function poll(){
+ clearTimeout(timer);if(!id)return;const k=id,d=await api('status/'+k);if(k!==id)return
+ let key=k+d.state+d.events.length+d.error
+ if(last!==key){
+ last=key;$('state').textContent=d.state;$('drop').hidden=true;$('err').textContent=d.error
+ $('resume').hidden=d.state!=='已停止'||id==='demo'||id.startsWith('cli-');$('current').textContent=d.events.at(-1)?.message||'正在读取项目'
+ $('steps').replaceChildren(...steps.map(s=>{let n=el('div',s);if(d.events.some(x=>x.step===s))n.className='hit';return n}))
+ if(!inputDirty && !new URL(location.href).searchParams.get('skill') && id.startsWith('cli-') && filledId!==id){
+  for(const name of ['title','intent','skill','copy'])if(d.info[name])$('form').elements[name].value=d.info[name]
+  $('form').elements.ratio.value=d.info.ratio||'16:9'
+  $('form').elements.takeKind.value=['recording','synthesized'].includes(d.info.voiceOrigin)?d.info.voiceOrigin:'external'
+  filmSettings()
+  filledId=id
+ }
+ $('sourceNote').textContent=[...(d.info.voice||[]).map(x=>'原声 · '+x.split('/').pop()), ...(d.info.music||[]).map(x=>'配乐 · '+x.split('/').pop())].join('　')
+ $('folder').textContent='项目目录　'+d.folder
+ $('info').replaceChildren(detail('本次输入 · '+(skills[d.info.skill]||d.info.skill||''),d.info))
+ $('entries').replaceChildren();$('timeline').replaceChildren()
+ for(let [i,e] of d.events.entries()){
+ let row=detail('',describe(e.step,e.detail)||e.message);row.firstChild.append(el('time',e.time),el('b',e.step),document.createTextNode(e.message))
+ if(Array.isArray(e.detail)&&e.step==='剪辑')for(let s of e.detail){let n=el('div',s.copy);n.style.flex=s.stop-s.start;n.append(el('small',(s.start/(d.info.fps||30)).toFixed(2)+' — '+(s.stop/(d.info.fps||30)).toFixed(2)+' s'));$('timeline').append(n)}
+ $('entries').prepend(row)}
+ if(d.done){let v=el('video','');v.controls=true;v.src='/draft/'+id;let a=el('audio','');a.controls=true;a.src='/mix/'+id;$('media').replaceChildren(v,el('small','独立混音'),a)}else $('media').replaceChildren()
+ }
+ if(!d.done&&!d.error&&d.state==='制作中')timer=setTimeout(()=>poll().catch(fail),1800)
+}
+function fail(e){$('msg').textContent=e.message}
+async function refresh(key){
+ const list=await api('jobs')
+ id=list.some(x=>x.id===key)?key:(list[0]?.id||'')
+ $('history').replaceChildren(...list.map(x=>{
+  const b=el('button',x.title)
+  b.type='button'
+  b.setAttribute('aria-pressed',String(id===x.id))
+  b.onclick=()=>refresh(x.id).catch(fail)
+  return b
+ }))
+ await poll()
+}
+$('form').onsubmit=async e=>{e.preventDefault();$('run').disabled=true
+try{let f=e.target,cfg={},k=(await api('new','')).id
+for(let a of f.elements)if(a.name&&!roles.includes(a.name)&&(a.type!=="radio"||a.checked))cfg[a.name]=a.type==='checkbox'?a.checked:a.value
+if($('cameraPlan').files.length&&!shotPlan)throw Error('请先检查分镜文件')
+if(cfg.skill==='liuliang-film'&&shotPlan){
+ if(cfg.ratio!==shotPlan.ratio||cfg.copy!==shotPlan.copy)throw Error('画幅或文案已变，请重新导入匹配分镜')
+ if(f.elements.video.files.length!==1)throw Error('三维双屏需要一条连续原片')
+ Object.assign(cfg,shotPlan)
+}
+for(let role of roles)for(let file of f.elements[role].files){$('msg').textContent='复制到本机项目 · '+file.name;await api('upload/'+k,file,{'X-Role':role,'X-Ext':file.name.split('.').pop(),'X-Name':encodeURIComponent(file.name.replace(/\.[^.]+$/,''))})}
+await api('run/'+k,JSON.stringify(cfg));f.elements.online.checked=false;$('msg').textContent='已开始，进度自动更新';await refresh(k)
+}catch(e){fail(e)}finally{$('run').disabled=false}}
+$('resume').onclick=async()=>{try{await api('resume/'+id,'',{'X-Read':$('form').elements.online.checked?'once':'local'});$('form').elements.online.checked=false;last='';await poll()}catch(e){$('err').textContent=e.message}}
+const preset=new URL(location.href).searchParams.get('skill');if(preset in skills)$('skills').value=preset;filmSettings();refresh(new URL(location.href).searchParams.get("job")).catch(fail)
+</script></html>

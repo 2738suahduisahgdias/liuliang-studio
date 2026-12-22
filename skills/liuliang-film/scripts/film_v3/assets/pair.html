@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:">
+<title>镜头运动对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#212f51;--paper:#f9fbff;--dim:#536380;--edge:#d7deec;--hot:#b94b12;--jade:#355fcf}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1088px,95vw);margin:auto;padding:3.5vh 0 32px}
+h1,h2,p,figure{margin:0;font:inherit}
+h1{font-size:clamp(23px,3vw,32px);font-weight:500;letter-spacing:-.03em}
+header,h2,.bar,.facts,footer{display:flex;align-items:center;gap:12px}
+header,footer,.facts{justify-content:space-between}
+header{margin-bottom:20px;align-items:baseline}
+header span,.facts,footer,summary,p,.bar label{font-size:13px;color:var(--dim)}
+.faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+h2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:9px;margin:0 0 10px}
+h2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h2 b{color:var(--jade);font-weight:600}
+h2 small,.facts,output,.bar button{font-variant-numeric:tabular-nums}
+h2 small{font-size:14px}
+.frame{display:grid;place-items:center;position:relative;background:#eef2fb;overflow:hidden;height:min(41vh,30vw,360px)}
+.frame canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.facts{gap:4px;padding-top:5px;flex-wrap:wrap;font-size:12px;min-height:26px}
+.graph{position:relative;margin:17px 0 0}
+.legend{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;margin-bottom:5px}
+.legend span:first-child{color:var(--jade)}
+#range{margin-left:auto;font-variant-numeric:tabular-nums}
+#trace{display:block;width:100%;height:82px}
+#seek{display:block;margin:0;width:100%;height:24px;cursor:pointer;accent-color:var(--hot)}
+.bar{margin:6px 0 22px;gap:8px;flex-wrap:wrap}
+output{color:var(--hot);margin-right:auto;min-width:100px;font-size:16px}
+button,select{background:#fff;border:1px solid #cad5ed;color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+button:hover,select:hover{background:#e9eeff}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+#play{background:var(--text);color:var(--paper);min-width:78px}
+#anchor{color:var(--hot)}
+#anchor.on{border-color:var(--hot)}
+#trace{cursor:crosshair}
+.frame canvas.edit{cursor:crosshair;touch-action:none}
+.frame canvas.edit:focus-visible{outline-offset:-3px}
+#hint{margin:0 0 12px;color:var(--jade);font-size:13px}
+#part{font:inherit;font-size:13px;min-height:32px;padding:5px 8px}
+.legend span{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.bar label,input{vertical-align:middle}
+[type=checkbox]{accent-color:var(--jade);width:16px;height:16px;margin:0 5px 2px 0}
+footer{border-top:1px solid var(--edge);padding-top:12px;align-items:start;gap:14px;flex-wrap:wrap}
+p{margin-top:7px;max-width:80ch}
+#problem{color:var(--hot)}
+@media(max-width:680px){
+  main{padding-top:10px;width:92vw}
+  .faces{grid-template-columns:1fr;gap:12px}
+  .frame{height:min(24vh,50vw)}
+  .bar,header{gap:6px}
+  h2{margin-bottom:4px}
+  header{margin-bottom:10px}
+  header span{font-size:11px}
+  .bar button,.bar select{padding:7px 10px}
+  .graph{margin-top:10px}
+  .legend{gap:7px;flex-wrap:wrap}
+  #part{order:-1}
+  #range{font-size:11px}
+  .facts{font-size:11px}
+  #trace{height:56px}
+  #play{min-width:65px}
+  .bar{margin-bottom:14px}
+  output{order:-1}
+}
+
+:root{color-scheme:light}
+body{font-family:system-ui,"PingFang SC",sans-serif;letter-spacing:0}
+.options,.switch .options{display:flex;gap:5px;flex-wrap:wrap;min-width:0;max-width:100%}
+.options button,.switch .options button,.bar .options button{border-radius:8px;border:1px solid #d9e0ef;padding:7px 11px;min-height:36px;height:auto;width:auto;max-width:100%;font-size:14px;line-height:1.4;background:#fff;color:#324261;overflow-wrap:anywhere}
+.options button:hover,.switch .options button:hover,.bar .options button:hover{background:#f1f4ff}
+.options button[aria-pressed=true],.switch .options button[aria-pressed=true],.bar .options button[aria-pressed=true]{background:#e9eeff;color:#234ab6;border-color:#9fb6ff}
+button:focus-visible,a:focus-visible{outline:3px solid #586bd8;outline-offset:2px}
+#play,#play:hover{color:#fff;background:#3156c6}
+[hidden]{display:none!important}
+button{touch-action:manipulation}
+h1,#heading,.compare>span:first-child,h2 span{letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.guide{flex:1;min-width:0;text-align:left;font-size:14px}
+.guide h3{font-size:15px;color:#253557;margin:0}
+.guide p{margin:7px 0;line-height:1.65}
+@media(max-width:700px){header,footer,.transport,.switch,.score,.legend{flex-wrap:wrap}.transport{height:auto;padding:9px 0;row-gap:6px}.lead{align-items:flex-start;flex-wrap:wrap}.options button{min-height:40px}#heading{font-size:17px}}
+</style>
+<main>
+<header><h1>镜头运动对照</h1><span>本地复审 · 缩小预览</span></header>
+<div class="faces">
+  <figure id="a">
+    <h2><b>A</b><span></span><small></small></h2>
+    <div class="frame"><canvas aria-label="影片 A"></canvas></div>
+    <figcaption class="facts"><span></span><span></span></figcaption>
+  </figure>
+  <figure id="b">
+    <h2><b>B</b><span></span><small></small></h2>
+    <div class="frame"><canvas aria-label="影片 B"></canvas></div>
+    <figcaption class="facts"><span></span><span></span></figcaption>
+  </figure>
+</div>
+<p role="alert" id="problem" hidden></p>
+<div class="graph">
+  <div class="legend"><span>上方 A</span><span>下方 B</span><div role="group" class="options" id="part" aria-label="对比区域" title="切换测量区域（D）"><button type="button" value="area">全画面</button><button type="button" value="inside">框内</button><button type="button" value="outside">框外</button></div><span id="range"></span></div>
+  <p id="hint" hidden>在两幅画面上分别拖动选框，按 D 切换测量区域。</p>
+  <canvas id="trace" aria-label="画面变化比例，橙线标示两个镜头的对齐位置。"></canvas>
+  <input type="range" min="0" max="1" value="0" step="1" id="seek" aria-label="当前步数">
+</div>
+<div class="bar">
+  <output for="seek"></output>
+  <button id="prev" title="上一步（左箭头）" aria-label="Previous step">←</button>
+  <button id="play" title="空格">循环</button>
+  <button id="next" title="下一步（右箭头）" aria-label="Next step">→</button>
+  <button id="anchor" title="回到对齐位置（0）">对齐点</button>
+  <div role="group" class="options" id="rate" aria-label="循环速度">
+    <button type="button" value=".25">¼×</button><button type="button" value=".5" data-current>½×</button><button type="button" value="1">1×</button>
+  </div>
+  <div role="group" class="options" id="sound" aria-label="声轨" hidden><button type="button" value="">静音</button></div>
+</div>
+<footer>
+  <section class="guide">
+    <h3>如何比较两段画面</h3>
+    <p>左右箭头按原始时间戳逐步查看。对齐点将两帧同步到 0 毫秒，空格循环，帧号从零开始。</p>
+    <p>两条曲线记录相对上一帧的变化面积。任一色彩通道差值至少为 22 时计入，圆点标记变化中心。</p>
+    <p>分别拖动选框对比框内与框外变化，按 D 切换。Shift 加方向键调整位置，再按 Alt 调整边缘。</p>
+    <p>有声音时显示区间峰值。浏览器可能跳帧或延迟，请结合原片核对，仅供本地复审。</p>
+  </section>
+  <label><input id="dot" type="checkbox">变化中心</label>
+</footer>
+</main>
+<script>
+"use strict";
+/* Inline choices, including keyboard access, with a shared selection model. */
+for (const group of document.querySelectorAll('.options')) {
+ const buttons=()=>Array.from(group.children);
+ let chosen=0;
+ function paintChoice(){
+  buttons().forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+ }
+ Object.defineProperties(group,{
+  selectedIndex:{get:()=>chosen,set:i=>{chosen=i;paintChoice()}},
+  value:{get:()=>group.children[chosen]?.value,set:v=>{
+   const i=buttons().findIndex(b=>b.value===v);if(i>=0)group.selectedIndex=i
+  }}
+ });
+ group.addChoice=(label,value)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.value=value;group.append(b);paintChoice()
+ };
+ group.onclick=e=>{
+   const i=buttons().indexOf(e.target);
+   if(i<0)return;
+   group.selectedIndex=i;
+   group.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ const initial=buttons().findIndex(b=>b.hasAttribute('data-current'));
+ group.selectedIndex=Math.max(0,initial);
+}
+
+const data = /*PAIR*/;
+const $ = s=>document.querySelector(s), {tracks,steps,start_us:start,stop_us:end,anchor} = data;
+const keys = ["a","b"], views = {}, sheets = new Map(), audio = {};
+const seek = $("#seek"), trace = $("#trace"), speed = $("#rate"), sound = $("#sound");
+let index = anchor, running = false, baseTime = 0, tick = 0;
+const clamp = i=>Math.min(Math.max(0,i),steps.length-1);
+const time = us=> (us>0?"+":us<0?"−":"")+(Math.abs(us)/1000).toFixed(us?2:0)+" ms";
+function warn(message){
+  $("#problem").hidden=false;
+  $("#problem").textContent=message;
+}
+for(const k of keys){
+  const film = tracks[k], host = $("#"+k), canvas = host.querySelector("canvas");
+  [canvas.width,canvas.height] = film.preview;
+  const name = host.querySelector("h2 span");
+  const pane={tl:"Top left",tr:"Top right",bl:"Bottom left",br:"Bottom right"}[film.view];
+  name.textContent=(pane?pane+" · ":"")+film.file;
+  name.title=film.file+"  ·  "+film.source.join(" × ")+"  ·  "+film.frames+" frames";
+  const [change,level] = host.querySelectorAll(".facts span");
+  views[k] = {ctx:canvas.getContext("2d"), f:host.querySelector("small"), change,level};
+  if(film.audio){
+    const player = new Audio(film.audio);
+    player.preload="auto";
+    player.preservesPitch=false;
+    player.onerror=()=>warn("A sound excerpt is missing. Check the files alongside this page.");
+    audio[k]=player;
+    sound.addChoice("声轨 "+k.toUpperCase(),k);
+    sound.hidden=false;
+  }
+}
+// Compare independently selected details, even from a local file with no server.
+// Counts arrive with the study. A prefix sum makes each drag proportional to the
+// number of distinct pictures, independent of the size of the selected boxes.
+const part=$("#part"), fragment=new URLSearchParams(location.hash.slice(1));
+let ceiling, active=null;
+const tile=data.tile;
+function initArea(k){
+  const film=tracks[k], [w,h]=film.preview, view=views[k];
+  const nx=Math.ceil(w/tile), ny=Math.ceil(h/tile), stride=nx+1;
+  const canvas=view.ctx.canvas;
+  const parsed=(fragment.get(k)||"").split(",").map(Number);
+  const initial=parsed.length===4 && parsed.every(n=>n>=0&&n<=1) &&
+    parsed[0]<parsed[2] && parsed[1]<parsed[3] ? parsed : [.27,.415,.73,.585];
+  const left=Math.min(nx-1,Math.floor(initial[0]*w/tile));
+  const top=Math.min(ny-1,Math.floor(initial[1]*h/tile));
+  view.box=[left,top,Math.max(left+1,Math.ceil(initial[2]*w/tile)),Math.max(top+1,Math.ceil(initial[3]*h/tile))];
+  const sums=new Map();
+  function summed(f){
+    if(!film.tiles[f])return null;
+    if(sums.has(f))return sums.get(f);
+    const cells=atob(film.tiles[f]);
+    const q=new Uint32Array((ny+1)*stride);
+    for(let i=1;i<=ny;i++){
+      let row=0;
+      for(let j=1;j<=nx;j++){
+        row+=cells.charCodeAt((i-1)*nx+j-1);
+        q[i*stride+j]=q[(i-1)*stride+j]+row;
+      }
+    }
+    sums.set(f,q);
+    return q;
+  }
+  view.rect=()=>{
+    const [l,t,r,b]=view.box;
+    return [l*tile,t*tile,Math.min(w,r*tile),Math.min(h,b*tile)];
+  };
+  view.measure=()=>{
+    const [a,b,c,d]=view.rect(), inside=(c-a)*(d-b), outside=w*h-inside;
+    const [l,t,r,v]=view.box;
+    for(const step of steps){
+      const s=step[k], m=summed(s.frame);
+      const n=m?m[v*stride+r]-m[v*stride+l]-m[t*stride+r]+m[t*stride+l]:0;
+      s.inside=n/inside;
+      s.outside=outside?((m?m[m.length-1]:0)-n)/outside:null;
+    }
+  };
+  function where(e){
+    const bounds=canvas.getBoundingClientRect();
+    const z=Math.min(bounds.width/w,bounds.height/h);
+    const x=(e.clientX-bounds.left-bounds.width/2)/z+w/2;
+    const y=(e.clientY-bounds.top-bounds.height/2)/z+h/2;
+    if(!active&&(x<0||x>w||y<0||y>h))return;
+    return [Math.max(0,Math.min(nx-1,Math.floor(x/tile))),
+            Math.max(0,Math.min(ny-1,Math.floor(y/tile)))];
+  }
+  function drawArea(e){
+    if(!active || e.pointerId!==active.id || active.key!==k)return;
+    const [x,y]=where(e),[a,b]=active.from;
+    view.box=[Math.min(a,x),Math.min(b,y),Math.max(a,x)+1,Math.max(b,y)+1];
+    view.measure();
+    updateArea();
+  }
+  canvas.onpointerdown=e=>{
+    if(part.value==="area" || active || e.button!==0)return;
+    const from=where(e);
+    if(!from)return;
+    stop();
+    canvas.setPointerCapture(e.pointerId);
+    canvas.focus({preventScroll:true});
+    active={key:k,id:e.pointerId,from,prior:view.box};
+    drawArea(e);
+  };
+  canvas.onpointermove=drawArea;
+  canvas.onpointerup=e=>{
+    if(active && active.key===k && active.id===e.pointerId){
+      drawArea(e);
+      active=null;
+    }
+  };
+  canvas.onlostpointercapture=canvas.onpointercancel=e=>{
+    if(active && active.key===k && active.id===e.pointerId){
+      view.box=active.prior;
+      active=null;
+      view.measure();
+      updateArea();
+    }
+  };
+  canvas.onkeydown=e=>{
+    if(!e.shiftKey || e.ctrlKey || e.metaKey || part.value==="area")return;
+    const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(!moves[e.key])return;
+    e.preventDefault();e.stopPropagation();
+    const [dx,dy]=moves[e.key], [l,t,r,b]=view.box;
+    const a=e.altKey?l:l+dx, c=e.altKey?t:t+dy;
+    if(a>=0&&c>=0&&r+dx<=nx&&b+dy<=ny&&a<r+dx&&c<b+dy){
+      view.box=[a,c,r+dx,b+dy];
+      view.measure();updateArea();
+    }
+  };
+}
+function updateArea(){
+  const mode=part.value, measuring=mode!=="area";
+  $("#hint").hidden=!measuring;
+  for(const k of keys){
+    const view=views[k], c=view.ctx.canvas;
+    c.classList.toggle("edit",measuring);
+    c.tabIndex=measuring?0:-1;
+    if(measuring&&steps[0][k].inside===undefined)view.measure();
+  }
+  ceiling=Math.ceil(20*Math.max(.05,...steps.flatMap(s=>keys.map(k=>s[k][mode]||0))))/20;
+  $("#range").textContent="0–"+Math.round(100*ceiling)+"% 变化";
+  show(index);
+}
+for(const k of keys)initArea(k);
+if(["inside","outside"].includes(fragment.get("part")))part.value=fragment.get("part");
+part.onchange=updateArea;
+function picture(row,img){
+  if(row !== steps[index] || !img.naturalWidth)return;
+  for(const k of keys){
+    const s = row[k], {ctx} = views[k];
+    const [w,h] = tracks[k].preview, [x,y] = s.crop_xy;
+    ctx.drawImage(img,x,y,w,h,0,0,w,h);
+    if(part.value!=="area"){
+      const [l,t,r,b]=views[k].rect();
+      ctx.save();
+      const bounds=[l-.5,t-.5,r-l+1,b-t+1];
+      ctx.lineWidth=3;ctx.strokeStyle="#121417a3";
+      ctx.strokeRect(...bounds);
+      ctx.lineWidth=1;ctx.strokeStyle="#ffffff";
+      ctx.strokeRect(...bounds);
+      ctx.restore();
+    }
+    if($("#dot").checked && s.center && !s.held){
+      const [u,v] = s.center;
+      ctx.beginPath();
+      ctx.arc(u*w,v*h,Math.max(1.5,Math.min(w,h)*.021),0,Math.PI*2);
+      ctx.strokeStyle="#141516";
+      ctx.lineWidth=2;
+      ctx.stroke();
+      ctx.fillStyle="#b94b12";
+      ctx.fill();
+    }
+  }
+}
+function sheet(name){
+  if(!sheets.has(name)){
+    const img = new Image();
+    img.onload=()=>{if(steps[index].sheet===name)picture(steps[index],img)};
+    img.onerror=()=>warn("A sheet is missing. Check the files alongside this page.");
+    sheets.set(name,img);
+    img.src=name;
+    // Keep only nearby sheets for long or high-frame-rate excerpts.
+    if(sheets.size>7)sheets.delete(sheets.keys().next().value);
+  }
+  return sheets.get(name);
+}
+function graph(){
+  const scale=Math.min(2,window.devicePixelRatio || 1);
+  const w=Math.round(trace.clientWidth*scale), h=Math.round(trace.clientHeight*scale);
+  if(w!==trace.width)trace.width=w;
+  if(h!==trace.height)trace.height=h;
+  const ctx=trace.getContext("2d"), x=t=>(t-start)/(end-start)*w;
+  ctx.clearRect(0,0,w,h);
+  for(const [j,k] of keys.entries()){
+    const bottom=(j+1)*h/2-2*scale;
+    ctx.fillStyle="#eef2fa";
+    ctx.fillRect(0,bottom-(h/2-3*scale),w,h/2-3*scale);
+    ctx.fillStyle=j?"#8762c5":"#355fcf";
+    steps.forEach((s,i)=>{
+      const left=x(s.us), right=x(steps[i+1]?.us ?? end);
+      const amount=(s[k].held?0:s[k][part.value] || 0)*(h/2-4*scale)/ceiling;
+      ctx.fillRect(left,bottom-amount,Math.max(.7,right-left-.33*scale),amount);
+    });
+  }
+  ctx.fillStyle="#2341b099";
+  ctx.fillRect(x(steps[index].us),0,2*scale,h);
+  ctx.fillStyle="#b94b12";
+  ctx.fillRect(x(0),0,1.7*scale,h);
+}
+function show(i){
+  index=clamp(i);
+  const row=steps[index];
+  seek.value=row.us-start;
+  seek.setAttribute("aria-valuetext",time(row.us));
+  $("output").textContent=time(row.us);
+  $("#anchor").classList.toggle("on",index===anchor);
+  for(const k of keys){
+    const v=views[k], s=row[k];
+    v.f.textContent="f "+s.frame;
+    const percent=n=>n===null?"—":(n*100).toFixed(1)+"%";
+    v.change.textContent=s.held?"停留":s.area===null?"首帧":part.value==="area"
+      ? percent(s.area)+" changed":percent(s.inside)+" inside · "+percent(s.outside)+" outside";
+    v.level.textContent=s.peak_dbfs===undefined?"":s.peak_dbfs<=-160?"无声":s.peak_dbfs.toFixed(1)+" dBFS";
+  }
+  const img=sheet(row.sheet);
+  picture(row,img);
+  const near=steps[clamp(i+8)].sheet;
+  if(near!==row.sheet)sheet(near);
+  graph();
+}
+function locate(us){
+  let a=0,b=steps.length;
+  while(a+1<b){
+    const m=(a+b)>>1;
+    if(steps[m].us<=us)a=m;
+    else b=m;
+  }
+  return a;
+}
+function stop(){
+  running=false;
+  cancelAnimationFrame(tick);
+  for(const player of Object.values(audio))player.pause();
+  $("#play").textContent="循环";
+}
+function jump(n){
+  stop();
+  show(n);
+}
+function loop(){
+  stop();
+  running=true;
+  $("#play").textContent="暂停";
+  const player=audio[sound.value], mult=Number(speed.value);
+  const span=end-start;
+  baseTime=performance.now()-(steps[index].us-start)/(1000*mult);
+  if(player){
+    player.loop=true;
+    player.playbackRate=mult;
+    player.currentTime=(steps[index].us-start)/1e6;
+    player.play().catch(()=>{if(running && player===audio[sound.value] && player.paused){
+      stop();
+      warn("Playback was blocked. Press Loop to retry or choose Muted.");
+    }});
+  }
+  const run=now=>{
+    if(!running)return;
+    const pos=player?player.currentTime*1e6:Math.max(0,now-baseTime)*1000*mult;
+    const step=locate(start+(pos%span));
+    if(index!==step)show(step);
+    tick=requestAnimationFrame(run);
+  };
+  tick=requestAnimationFrame(run);
+}
+function toggle(){if(running)stop();else loop()}
+seek.max=end-start;
+seek.oninput=()=>jump(locate(start+Number(seek.value)));
+$("#prev").onclick=()=>jump(index-1);
+$("#next").onclick=()=>jump(index+1);
+$("#play").onclick=toggle;
+$("#anchor").onclick=()=>jump(anchor);
+$("#dot").onchange=()=>show(index);
+speed.onchange=sound.onchange=()=>{if(running)loop()};
+trace.onclick=e=>jump(locate(start+e.offsetX/trace.clientWidth*(end-start)));
+window.onresize=graph;
+window.addEventListener("keydown",event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||active)return;
+  if(event.key.toLowerCase()==="d"){
+    event.preventDefault();
+    if(!event.repeat){part.selectedIndex=(part.selectedIndex+1)%3;updateArea()}
+    return;
+  }
+  if(event.target.matches("select"))return;
+  if(event.key==="ArrowLeft")jump(index-1);
+  else if(event.key==="ArrowRight")jump(index+1);
+  else if(event.key==="0")jump(anchor);
+  else if(event.key==="Home")jump(0);
+  else if(event.key==="End")jump(steps.length-1);
+  else if(event.key===" "&&!event.target.matches("button,summary,[type=checkbox]"))toggle();
+  else return;
+  event.preventDefault();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+window.addEventListener("pagehide",stop);
+updateArea();
+</script>
+</html>

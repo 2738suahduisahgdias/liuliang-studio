@@ -54,6 +54,56 @@ def matrix(rows):
             block(str(r.get('title',''))+' '+g)
         need(len(groups)==1,'同排混类')
     return len(seen)
+
+def type_motion(s,start,end):
+    events=s.get('字效事件',[])
+    need(isinstance(events,list),'字效事件须为列表')
+    required=set()
+    for key,kind in [('数字文案','数字'),('画面文字','文字')]:
+        values=s.get(key,[])
+        if isinstance(values,str):values=[values]
+        need(isinstance(values,list) and all(isinstance(x,str) and x.strip() for x in values),'逐项列出'+key)
+        required.update((kind,x) for x in values)
+    if s.get('中央强调'):
+        need(events and text(s.get('动态底层')) and text(s.get('前景保护')),'中央强调缺动态底层、前景或事件')
+    found=set()
+    for e in events:
+        need(isinstance(e,dict) and e.get('类别') in ('数字','文字') and isinstance(e.get('原文'),str) and e['原文'].strip(),'字效缺原文或类别')
+        need(text(e.get('动作')) and e['动作'] not in ('静态','无动效','仅背景动','仅平移','仅缩放','硬切'),'缺独立文字或数字动作')
+        for field in ('动效ID','音效ID'):
+            need(text(e.get(field)), '字效缺'+field)
+        a,b,c,t=[e.get(k) for k in ('入场帧','落定帧','退场帧','音效帧')]
+        need(all(type(x)==int for x in (a,b,c,t)) and start<=a<b<c<=end,'字效帧顺序或范围错误')
+        need(a<=t<c and min(abs(t-a),abs(t-b),abs(t-c+1))<=1,'字效音效未对齐关键帧')
+        found.add((e['类别'],e['原文']))
+    if s.get('数量展示'):need(any(k=='数字' for k,x in found),'数量展示缺数字动效')
+    need(not required-found,'缺字效事件 '+str(sorted(required-found)))
+
+
+def sound_type_plan(d):
+    shots=d.get('分镜',d.get('shots',[]))
+    plan=d.get('声音字体设计')
+    if plan is None and not (d.get('中央强调') or any(s.get('中央强调') or any(e.get('重点') for e in s.get('字效事件',[]) if isinstance(e,dict)) for s in shots)):return
+    need(isinstance(plan,dict),'缺声音字体设计')
+    for key in ('人声约束','音乐编排','音效检索','实听方法'):need(text(plan.get(key)),'声音方案缺 '+key)
+    faces=plan.get('标题候选')
+    need(isinstance(faces,list) and all(text(v) for v in faces) and len(set(faces))>=2,'主标题需比较不同字形')
+    need(plan.get('选定字体') in faces and text(plan.get('选择理由')) and text(plan.get('单位与字幕')),'字体设计缺选型、理由或单位与字幕')
+    rows=plan.get('事件')
+    need(isinstance(rows,list) and rows,'缺逐词声音事件')
+    pairs=set()
+    for e in rows:
+        need(isinstance(e,dict) and text(e.get('原词')) and text(e.get('动作')),'声音缺原词或动作')
+        if text(e.get('留白理由')):continue
+        for field in ('选用ID','选用理由','避让','预期听感'):need(text(e.get(field)),'逐词声音缺 '+field)
+        options=e.get('候选ID')
+        need(isinstance(options,list) and all(text(v) for v in options) and len(set(options))>=2 and e['选用ID'] in options,'需比较不同声音候选并选择其中一项')
+        a=e.get('目标帧');b=e.get('瞬态帧')
+        need(type(a)==type(b)==int and min(a,b)>=0 and (abs(a-b)<=1 or text(e.get('偏差复核'))),'需复核音画落点')
+        pairs.add((e['原词'],a))
+    if plan.get('双重音'):
+        need(any(k=='开源' and h=='免费' and a!=b for k,a in pairs for h,b in pairs),'开源与免费需分开设计两击')
+
 def pre(d):
     need(d.get('状态','制作') not in ('暂停','停止','只讨论','只写规则','先查原因','只选材'),'当前未进入正式制作阶段')
     for k in ('目标观众','核心卖点','情绪','黄金三秒','视觉风格','选材依据','技术方案'):
@@ -70,11 +120,13 @@ def pre(d):
         for h in d['动作和转场']:
             need(h['对应拍点'] in m['拍点'],'拍点不在音乐分析内')
             need(abs(h['时间']-h['对应拍点'])<=1/d.get('fps',30) or text(h.get('偏差复核')),'动作偏拍需复核')
+    sound_type_plan(d)
     cur=0;lines=[]
     for s in d['分镜']:
         need(number(s['起']) and number(s['止']) and abs(cur-s['起'])<.0001 and s['止']>s['起'],'分镜必须从零连续覆盖')
         cur=s['止']
         for k in ('文案或意图','主体动作和结果','原件实看','运镜','来源'):need(text(s.get(k)),'逐句分镜缺 '+k)
+        type_motion(s,round(s['起']*d.get('fps',30)),round(s['止']*d.get('fps',30)))
         lines.append(s.get('原文',''))
         if s.get('成批') or s.get('转牌'):
             r=s.get('分排');n=matrix(r)
@@ -127,7 +179,7 @@ def project(project,data,path):
     deliverable(path,data)
     data['rules']=VERSION
 def prompt():
-    return ('按28章审查实际画面和声音。先隔离音频静看前三秒与主体动作，再同窗听看。按文案核对真实官网原生运动、真实点击和反馈、同任务结果与个人合集区别。数量需数字变化和同类多排动态原件。禁止旧片补位、吃玉灵膏特写、咖啡、数字人冒充真人、截图漂浮、暗重绿色主题、PPT大字报、糊图、拥挤字标。逐处听刘量的量为第四声，核对原速与呼吸、鼓点转场及音效。七项逐一填时间和可见或可听证据，无人声才能说明不适用。任何一项不合格填退回并给带时间的问题，整体创意失败须重做分镜。只评价实际要求，无需无关的特效与界面。')
+    return ('按28章审查实际画面和声音。按语义和动作逐词听辨主音效；若本段设计开源免费双击，分别描述两次落字的听感、音乐避让与人声清晰度，只有微弱点击、低频被盖或合成一击需记时码退回。核对标题字形与场景、数字和单位间距、双语基线、缺字或伪粗。普通字幕允许留白。未听的轨道和设备不虚构。允许核心词在动态实录或作品矩阵上短时用正中央立体大字领画，数字递变、独立层次、重拍音效、原文和品牌前景均须核对；不可仅因居中或字号大判为PPT。禁止静态单底轮播和挡住关键操作。逐项检查新增文字图层、数字本身的变化和对应音效。数量、价格范围、时间、比例核对原文、单位、终值与可读停留。标题、卖点、章节和字幕检查语义分组、动效和可读性，固定品牌和实录内原字除外。普通字幕不逐字响。核听关键动作音效，不能拿BGM代替。将同窗时码、看见的变化和听到的瞬态写入画面和节奏证据。静态贴字、只动背景、漏音、错拍、盖人声或终值错误必须写入issues并退回。先隔离音频静看前三秒与主体动作，再同窗听看。按文案核对真实官网原生运动、真实点击和反馈、同任务结果与个人合集区别。数量需数字变化和同类多排动态原件。禁止旧片补位、吃玉灵膏特写、咖啡、数字人冒充真人、截图漂浮、暗重绿色主题、PPT大字报、糊图、拥挤字标。逐处听刘量的量为第四声，核对原速与呼吸、鼓点转场及音效。七项逐一填时间和可见或可听证据，无人声才能说明不适用。任何一项不合格填退回并给带时间的问题，整体创意失败须重做分镜。只评价实际要求，无需无关的特效与界面。')
 def voice_check(cfg,report):
     if 'voice' in cfg['tracks']:
         need(any(p['七项']['人声']['结论']!='不适用' for p in report['analysis']),'人声轨未获独立判断')
@@ -138,9 +190,11 @@ def board(brief):
     if d.get('ratio'):need(d['ratio']==brief['ratio'],'请按指定画幅制作')
     if number(brief.get('seconds')):need(abs(brief['seconds']-d['duration'])<=1/d['fps'],'时长与需求不符')
     need(d.get('voiceSpeed',1)==1,'禁止调整人声速度')
+    sound_type_plan(d)
     cursor=0
     for s in d['shots']:
         need(s['startFrame']==cursor and s['endFrame']>cursor,'分镜不连续')
+        type_motion(s,cursor,s['endFrame'])
         cursor=s['endFrame']
         block(' '.join(str(s.get(k,'')) for k in ['file','assetName','title']))
         if s.get('分排'):matrix(s['分排'])

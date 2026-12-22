@@ -8,6 +8,27 @@ description: "刘量电影制作。用于导演和制作原创影片、电影感
 
 # 刘量电影制作
 
+## 电影制作 V3
+
+制作前先读 [安装与外部资源](README.md) 和 [原片制作 V3](references/电影制作V3.md)。用 `scripts/produce_sources.py` 调用本技能的 `scripts/studio.py`。本机监督台和 `ll_entry.py` 共用这一入口。纯分析只读原件，预演和检查脚本不能放行。下文历史案例与旧工具说明不得覆盖本节、画面选材规则和用户最新要求。
+
+按本次素材选择横竖画幅，逐镜设计取景。三维分支支持折叠机，屏幕使用本次连续原片。真人原声用 recording 导入并保留原始采样依据。缺少对应录音时标明缺口，不能把合成声音或现场声标为真人口播。
+
+## 刘量视频制作强制规则 · LL8
+
+适用于所有刘量视频制作、新对话、不同模型、本地脚本和网页演示。与项目的 28 章规则一起执行。仅制作视频时适用，单独查看、整理或分析素材保持原件只读。
+
+1. 唯一成片入口为 `scripts/studio.py`。依次使用 lock、voice、prepare、render、release。其他制作器仅作素材处理、工程和草稿插件。
+2. 禁止通过临时 Python、FFmpeg、Remotion、手改清单、改名或复制文件冒充正式交付。程序不支持的设计在统一入口扩展。不得直接分享未放行文件为正式成片。
+3. 催促加速或停掉额外审片仅影响对应步骤，不改变范围、文案、自然语速、创意预检和交付隔离。不得私自覆盖、降级或关闭机制。
+4. 原文、顺序和范围按用户指定文件锁定。修改必须有用户明确指示并另开版本。
+5. 人声用本人自然表达。原件及声轨锁定。禁止为目标时长、画面或音乐改变语速、气口或停顿。
+6. 必须先形成导演表，每段有文案依据、受众、卖点、动作、真实来源、组合、空间关系与音乐落点。未通过禁止进入成片渲染。
+7. 渲染前查单源轮播、固定构图和假运镜，渲染后分析真实像素变化、整体平移和独立运动。仅换字、单图漂移、重复构图一律退回。
+8. 只有统一程序核对本轮锁、实际媒体指纹、制作记录及必要视听回执后才能生成正式交付。未达标只存草稿。用户要求跳过的额外审片不能标为已通过。不得为了交付改低标准或生成虚假记录。
+
+刘量 Studio 宣传片全程保护「刘量 Studio」标识和小黑猫。两者始终在最高前景层，最后逐帧合成，包含转场和片尾。其他图层可自由穿过其下方，不得遮盖、裁切或预留空白。
+
 ## 画面选材规则
 
 - 制作视频、GitHub 页面、官网、样片、预览、转场、封面或其他特效展示，新增特效只用「刘量 · AI 导演工作台与视频特效动效素材库」中可核对编号和来源的现成特效。禁止用自己制作的视频、旧成片或旧广告补位。裁切、改名、变速、截图、重编码、嵌进模板和拿旧片当背景都属于复用。下文的历史样片只可分析节奏与方法，不进入新画面。只审片、单纯分析原件时不改变原件。
@@ -36,7 +57,7 @@ description: "刘量电影制作。用于导演和制作原创影片、电影感
 
 ### 实际文件验收
 
-每次用到视频时，选镜和交付分别执行同目录 scripts/ll_av_gate.py。准备 Python 3.10+、FFmpeg、ffprobe 和登录后能使用 Video Understanding 的 Codex CLI。逐项确认当次原片选段、分轨、视频代理、脚本及审片资料获准交给工具后，才能加 --authorize-proxy。不要把密钥、客户资料或未授权原件写入工程。仅写稿、查技术参数或检索时不传媒体，也不能宣称审片通过。
+选镜可调用 scripts/ll_av_gate.py。V3 的终审与放行从制作入口发起。准备 Python 3.12、FFmpeg、ffprobe 和登录后能使用 Video Understanding 的 Codex CLI。逐项确认当次原片选段、分轨、视频代理、脚本及审片资料获准交给工具后，才能加 --authorize-proxy。不要把密钥、客户资料或未授权原件写入工程。仅写稿、查技术参数或检索时不传媒体，也不能宣称审片通过。
 
 1. 先看原件再选镜。记录主体、人物情绪、动作起止、事件结果、原声和可用时间码，缺失信息如实说明。可用 --start 与 --seconds 限制选段。无原片的程序生成画面需在工程中注明 generated 为 true 并给出生成说明。
 2. 将实际使用的人声干轨、音乐、现场声、音效分别导出为同起点、同长度的独立文件，保留停顿与空白。分别原速实听，再对照混音。没有使用的轨道不虚构。仅有现场原声的单一原片直剪允许 singleTake 配合 original，路径、入点和时长要与原片一致。只有明确要求无声且实测无音轨时用空 tracks 与 --silent-requested。
@@ -53,12 +74,14 @@ description: "刘量电影制作。用于导演和制作原创影片、电影感
 
 ```sh
 python3 -B scripts/ll_av_gate.py "$原片" --stage source --out "$原片.av/source" --authorize-proxy
-python3 -B scripts/ll_av_gate.py "$视频" --stage final --project "$工程" --out "$视频.av/final" --authorize-proxy --repair-to "$返修新路径"
-python3 -B scripts/ll_av_gate.py "$通过的版本" --stage final --out "$视频.av/final" --verify-only --deliver "$交付新路径"
-python3 -B scripts/ll_av_gate.py "$通过的版本" --stage publish --project "$对应工程" --out "$通过的版本.av/publish" --authorize-proxy
+# 进入本轮 V3 工程目录后，从已安装技能调用
+film="$HOME/.agents/skills/liuliang-film/scripts/produce_sources.py"
+python3 -B "$film" --audit --authorize-proxy
+python3 -B "$film" --release
+python3 -B "$(dirname "$film")/ll_av_gate.py" "$通过的版本" --stage publish --project "$对应工程" --out "$通过的版本.av/publish" --authorize-proxy
 ```
 
-按阶段调用。查看 six/result.json 的版本、问题与审核记录。保留证据目录，返修后使用新文件与 six/revised-project.json。制作脚本需要读取同名文件旁的 .av/final 目录，指定文件自动发起检查时同时设置 LL_AV_AUTHORIZED_FILE 与 LL_AV_PROJECT。登记与打包只复核本版 .av/publish 记录。
+V3 终审结果保存在本轮工程的视听验收目录。返修需另开版本重走制作和审片。发布另需授权。
 
 ## 先定范围
 
