@@ -1,7 +1,7 @@
 {
   "liuliang-koubo-edit": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "cf5a1c46cf013cce1d7dc1c9106171e526a92a6c539b7a9b52a39084fa5946a8",
+    "README.md": "c1506b489e01848fe51be17ee94e224ed001794bacdcd889348777ae22e11073",
     "SKILL.md": "0f52ca9000fc1b768b108c772654e911e840d87e68f62dad545cc37a8dd3c908",
     "agents/openai.yaml": "52f3b40b73e0f16cbf024ca1028008ffd603ff4081f25374487904f4ce4ecb5f",
     "references/rules28.md": "d0b9d431dcd46538a88d885f73f3ef4f5a907a1cac92dc22c1a89ad044cf5dcb",
@@ -17,7 +17,7 @@
   },
   "liuliang-vlog": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "d93b12a40b789fa71756a7646df723964b6a49b936230675ee2c7ef1aff87a42",
+    "README.md": "6b9a30f7e8bc58d378b49817b27585b893256e5289da7d651503154be66b5ca9",
     "SKILL.md": "1f51ef299f2506095446e1609cc73d0a51cf6f5004924d7282d8267a7296f5cb",
     "agents/openai.yaml": "e5350900aa869f9b74905d88c70cf123b3fb261fe6b9954fb3ef89984236bf17",
     "references/evidence.md": "5c55f3137891b458d077971927f8aa1b3f62d3a0be105ef1279cdc226529510c",
@@ -34,7 +34,7 @@
   },
   "liuliang-film": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "12c3e51cf0c52e0d25e94663f6a40d186afabb77711931926e2099d98c6516e0",
+    "README.md": "f62ef7c39dacc75e0b2bed54c9c98a6759f82b71e86d4a351535e941447090cd",
     "SKILL.md": "6bef6a0003bcd11da3a82b60713c17597ce63eb27125d92a8a9ab30c4db882af",
     "agents/openai.yaml": "dceeaf689ef78a902ebfa4ac79fa249858434001b9fe0496f62d43a571922d97",
     "references/crew.md": "35bb37af525bdbe04568e7236c30b6b6b0efedaa62cfe60690c59d99f1cded3c",
@@ -102,7 +102,7 @@
   },
   "liuliang-product-ad": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "327d1e90b77987b4888d5a8d55bdd161ab048f149c1490eed5b91d7a5e57796f",
+    "README.md": "03f5087b20488a19b782fd5c68795edde68b20b1048eb7fb2683daee8f897573",
     "SKILL.md": "041c157079a5059f7d11fa6e15c7b2a5fd414c6399663dabe2ce8aae82f13ba3",
     "agents/openai.yaml": "553588dfddac06aa965e5b7e62a15c4128a57b4ad403ef58867fca4a55caf96c",
     "references/craft.md": "ba45c1efee6749dc4962a668f3fcc439719efd204561d8e729bc63d7165f9290",
@@ -125,7 +125,7 @@
   },
   "liuliang-review": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "a855668c6a2ea9c23db731a008f58577c03d5205fc8c16675d0c8c7bb5d3bcb4",
+    "README.md": "70377ca770d91fc43b381e9b3b8042d7064e096db392610ee1fe9a3f269c41a5",
     "SKILL.md": "79b7a2033b8d728b8bdd8a0a279a4caaaf943d7bf68e7c54acabf87dcea02747",
     "agents/openai.yaml": "4a4006a67b551fcd9b9a24f6fca73a9890f8bd5c41f72a8916a3e812e0510afb",
     "assets/report.html": "613d97bcb4657743fb1f44f164d068793b38f4232469a1a7a5e265119631110c",
@@ -147,7 +147,7 @@
   },
   "liuliang-koubo": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "9db8437591ba8e0fccc909666e28c6d64fc6354ab9015ad63eb91ea22ad59b70",
+    "README.md": "6540baddea82a2394496519d8f578fc08175ea4c3dd0c1065602a496e1ac4c7a",
     "SKILL.md": "7fb78903294848f6de4be94fbe33a50c63bcd5f0af533765ecdedf0057c0f811",
     "agents/openai.yaml": "b217165018abea78b1634f70a74c0febbfcea8e4fe28d767494217b025aad508",
     "references/lesson.md": "d867e2cbd3fae1fd75211e5861b2a9405a75abd82571a09afb678cacfdee8f06",
@@ -161,7 +161,7 @@
   },
   "video-edit-review": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "22b3298850ca2da2765af8dab9707095d0e7db2d78828826efdbed15d2c85b2b",
+    "README.md": "6a8cba14e231b65c865f769d487ca5799f3b028af62e8c282c49710bf31464a7",
     "SKILL.md": "f3e87c7b5a63670f4f56d5ec8dcb7ec568de155a092f057e4de696f90432787c",
     "agents/openai.yaml": "d1661b2765b8f10cebac9d17c65ff94a1a5414458ff669b50a6ca8ebb4cbbb16",
     "references/inputs.md": "4a9c7bfb723cb7c02ff3d573da709b1ede40b6e575e135ca6eb715a292961ca4",
@@ -177,7 +177,7 @@
   },
   "project-vlog-editor": {
     "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
-    "README.md": "83b3ef0afa02bd852d00e6eb463b9f6a8ef07ba113c0a6a4a6880d97e6e18788",
+    "README.md": "086cbccb9eb5a7649ef2bb3aa4190877e1031d19b22c0fbc5475cd0ea1423e0a",
     "SKILL.md": "b389b1f792f241403cbae99d8efbe2ae613c38d192826124cb849f859a49e66a",
     "agents/openai.yaml": "a55b09dd2130c7833da2fe3a4d21c5a5dfb5522b3384d83b76518789d655a3e3",
     "references/rules28.md": "d0b9d431dcd46538a88d885f73f3ef4f5a907a1cac92dc22c1a89ad044cf5dcb",

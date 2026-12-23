@@ -3,6 +3,8 @@ name: practical-writing-techniques
 description: 面向中文短视频和知识文章的实用写作技巧
 ---
 
+# 刘量 · AI 脚本与文章构思技能
+
 写作时根据内容类型应用：
 
 - 开头先出现一个具体痛点、冲突、结果或常见误区，不用长背景铺垫。
