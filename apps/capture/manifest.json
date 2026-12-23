@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "刘量 · 账号数据采集器",
+  "name": "刘量 · AI 账号采集与复盘插件",
   "version": "1.2.2",
   "description": "采集抖音创作者中心、视频号助手、小红书创作服务平台、微信公众号后台的作品与公开数据，支持分类导出。",
   "minimum_chrome_version": "111",
@@ -20,7 +20,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "刘量 · 账号数据采集器",
+    "default_title": "刘量 · AI 账号采集与复盘插件",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

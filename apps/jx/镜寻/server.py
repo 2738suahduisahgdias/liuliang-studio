@@ -219,7 +219,7 @@ if __name__=='__main__':
     engine=Search(CLIP())
     worker=threading.Thread(target=monitor,daemon=True)
     worker.start()
-    print('刘量 · 镜寻 AI 视频素材管理与智能选片系统  '+URL+'   按 Control + C 退出',flush=True)
+    print('刘量 · AI 视频素材管理工作台  '+URL+'   按 Control + C 退出',flush=True)
     if '--open' in sys.argv:sp.Popen(['open',URL])
     try:server.serve_forever()
     except KeyboardInterrupt:pass

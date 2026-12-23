@@ -1,4 +1,4 @@
-"""刘量 · 剪辑室的固定任务流。网页不能指定命令、模型参数、磁盘路径或脚本。"""
+"""刘量 · AI 视频剪辑工作台的固定任务流。网页不能指定命令、模型参数、磁盘路径或脚本。"""
 from pathlib import Path
 import os,sys,json,subprocess as sp,time,datetime,hashlib,shutil,signal,threading,re,secrets,math
 from fractions import Fraction

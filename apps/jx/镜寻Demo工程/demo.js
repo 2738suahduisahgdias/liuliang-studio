@@ -1484,7 +1484,7 @@ async function handle(action){
  case 'resetfilter':rdSearch=flagFilter=rdFilter='';return settings()
  case 'backup':return download('镜寻-本机记录.json',JSON.stringify(S,null,2),'application/json')
  case 'restore':return restoreRecords()
- case 'outlog':return download('镜寻-评审记录.md',['# 刘量 · 镜寻 AI 视频素材管理与智能选片系统 2.1 评审记录','## 评审反馈',...S.feedback.map(f=>'- '+[f.time,f.id,f.kind,f.text,f.done?'已处理':'待处理'].join('　')),'## 验收计划',...tests.map(t=>'- '+t[0]+' '+t[2]+'　'+(S.review[t[0]]||'待验收')),'## 本机操作',...S.log.map(l=>'- '+l.join('　'))].join('\n'))
+ case 'outlog':return download('镜寻-评审记录.md',['# 刘量 · AI 视频素材管理工作台 2.1 评审记录','## 评审反馈',...S.feedback.map(f=>'- '+[f.time,f.id,f.kind,f.text,f.done?'已处理':'待处理'].join('　')),'## 验收计划',...tests.map(t=>'- '+t[0]+' '+t[2]+'　'+(S.review[t[0]]||'待验收')),'## 本机操作',...S.log.map(l=>'- '+l.join('　'))].join('\n'))
  case 'notesout':return download('镜寻-片段笔记.md',S.notes.filter(inLibrary).map(m=>'- '+stamp(getByKey(m.key))+'　'+m.text).join('\n'))
  case 'close':return endTask()
  }

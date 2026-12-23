@@ -1,4 +1,4 @@
-"""刘量 · 品牌洞察，独立本地研究。沿用原有统计、快照及存储约定。"""
+"""刘量 · AI 品牌洞察工作台，独立本地研究。沿用原有统计、快照及存储约定。"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path

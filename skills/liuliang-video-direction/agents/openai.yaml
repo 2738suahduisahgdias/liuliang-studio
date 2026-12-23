@@ -1,4 +1,4 @@
 interface:
-  display_name: "刘量视频导演与独立审片"
+  display_name: "刘量 · AI 视频导演与视听审片技能"
   short_description: "先听人声，再按文案选画面、按音乐编排视觉动作与转场，分项验收成片"
   default_prompt: "使用 $liuliang-video-direction 制作或复核这条视频，遵守本次指定的画幅和交付范围。"

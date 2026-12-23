@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "收藏到刘量 · 镜寻 AI 视频素材管理与智能选片系统",
+  "name": "刘量 · AI 素材收藏插件",
   "version": "2.1.0",
   "permissions": [
     "activeTab"
   ],
   "action": {
-    "default_title": "收藏到刘量 · 镜寻 AI 视频素材管理与智能选片系统",
+    "default_title": "刘量 · AI 素材收藏插件",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

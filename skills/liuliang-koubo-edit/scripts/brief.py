@@ -56,7 +56,7 @@ def convert(brief, source):
     require(isinstance(brief, dict) and brief.get('schema') == 'liuliang.brief.v1'
             and brief.get('owner') == 'liuliang-koubo-edit'
             and brief.get('role') == '自媒体创作者'
-            and brief.get('clock') == 'seconds, out exclusive', '只接受「刘量 · 剪辑室」的单源真人口播秒制交接单')
+            and brief.get('clock') == 'seconds, out exclusive', '只接受「刘量 · AI 视频剪辑工作台」的单源真人口播秒制交接单')
     clips = brief.get('clips')
     require(isinstance(clips, list) and clips, '交接单无剪辑段')
     for i, clip in enumerate(clips, 1):
@@ -87,7 +87,7 @@ def convert(brief, source):
 
 
 def main():
-    p = argparse.ArgumentParser(description='读取「刘量 · 剪辑室」的单源口播交接单，仅生成候选 CSV，不渲染')
+    p = argparse.ArgumentParser(description='读取「刘量 · AI 视频剪辑工作台」的单源口播交接单，仅生成候选 CSV，不渲染')
     p.add_argument('brief', type=Path)
     p.add_argument('source', type=Path)
     p.add_argument('--out', type=Path, required=True)

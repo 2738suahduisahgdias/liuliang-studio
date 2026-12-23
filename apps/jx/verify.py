@@ -12,7 +12,7 @@ for directory in [root, app, root / '镜寻']:
             compile(source.read_bytes(), str(source), 'exec')
 subprocess.run([sys.executable, '-B', 'bundle.py', '--preview'], cwd=app, check=True)
 page = (app / 'preview.html').read_text()
-assert '<title>刘量 · 镜寻 AI 视频素材管理与智能选片系统</title>' in page
+assert '<title>刘量 · AI 视频素材管理工作台</title>' in page
 assert all(token not in page for token in ('/*ORGANIZE*/', '/*CSS*/', '/*JS*/', '/*DATA*/', 'LOGO_HERE'))
 scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', page, re.I | re.S)
 for source in scripts:

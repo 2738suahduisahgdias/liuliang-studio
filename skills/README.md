@@ -6,20 +6,20 @@
 
 | 任务 | 技能 |
 | --- | --- |
-| 统筹前期创意、分镜设计与视听验收 | [视频导演与审片](liuliang-video-direction/) |
-| 写一段可以直接录制的口播稿 | [刘量口播](liuliang-koubo/) |
-| 净剪真人对白，保住原声和剪点 | [口播精剪](liuliang-koubo-edit/) |
-| 用人物反应、现场声和动作组织行程 | [旅行 Vlog](liuliang-vlog/) |
-| 用节点和现场镜头讲清项目过程 | [项目纪实](project-vlog-editor/) |
-| 从导演分镜到合成 | [电影制作](liuliang-film/) |
-| 制作圆罐与纸盒的三维包装镜头，按帧配音效、合成广告 | [产品广告](liuliang-product-ad/) |
-| 按交付要求做技术预检 | [剪辑预检](video-edit-review/) |
-| 独立看听，定位返修点 | [独立审片](liuliang-review/) |
+| 统筹前期创意、分镜设计与视听验收 | [刘量 · AI 视频导演与视听审片技能](liuliang-video-direction/) |
+| 写一段可以直接录制的口播稿 | [刘量 · AI 真人口播脚本创作技能](liuliang-koubo/) |
+| 净剪真人对白，保住原声和剪点 | [刘量 · AI 真人口播视频精剪技能](liuliang-koubo-edit/) |
+| 用人物反应、现场声和动作组织行程 | [刘量 · AI 旅行 Vlog 剪辑技能](liuliang-vlog/) |
+| 用节点和现场镜头讲清项目过程 | [刘量 · AI 项目纪实视频剪辑技能](project-vlog-editor/) |
+| 从导演分镜到合成 | [刘量 · AI 电影感短片制作技能](liuliang-film/) |
+| 制作圆罐与纸盒的三维包装镜头，按帧配音效、合成广告 | [刘量 · AI 品牌产品广告片制作技能](liuliang-product-ad/) |
+| 按交付要求做技术预检 | [刘量 · AI 视频剪辑交付预检技能（旧版）](video-edit-review/) |
+| 独立看听，定位返修点 | [刘量 · AI 视频独立审片与返修复审技能](liuliang-review/) |
 
-[刘量 · 剪辑技能库](../apps/skills/) 提供原文预览、编写任务和逐项下载。
+[刘量 · AI 视频创作技能库](../apps/skills/) 提供原文预览、编写任务和逐项下载。
 
 ## 配套文字、运营与复盘
 
-[微信选题收件箱](wechat-topic-inbox/) · [实用写作](practical-writing-techniques/) · [中文改稿](de-ai-writing/) · [图文运营](liuliang-graphic/) · [创作报表导入](creator-data-import/)
+[刘量 · AI 微信 Claw 选题接收与归档技能](wechat-topic-inbox/) · [刘量 · AI 脚本与文章构思技能](practical-writing-techniques/) · [刘量 · AI 中文文稿去套话与润色技能](de-ai-writing/) · [刘量 · AI 多平台图文创作与排版技能](liuliang-graphic/) · [刘量 · AI 自媒体账号后台数据导入与复盘技能](creator-data-import/)
 
-[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish) 保持独立维护。
+[刘量 · AI 全自动多平台内容发布技能](https://github.com/2738suahduisahgdias/liuliang-publish) 保持独立维护。

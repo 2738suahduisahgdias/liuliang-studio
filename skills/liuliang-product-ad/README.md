@@ -17,7 +17,7 @@
 
 ## 可选扩展
 
-- 自动匹配本地素材和导入 `project.json` 需要自备兼容的完整版「刘量 · 导演与动效素材库」。用 `--gallery` 指向受信任的安装目录。脚本会加载其中的 `tools/auto-brief.mjs`，使用 `items`、`createProject`、`copyStoryboard`、`autoCast` 和 `handoff` 接口。普通素材文件夹和不含这个模块的工作台无法自动选材。
+- 自动匹配本地素材和导入 `project.json` 需要自备兼容的完整版「刘量 · AI 导演与特效工作台」。用 `--gallery` 指向受信任的安装目录。脚本会加载其中的 `tools/auto-brief.mjs`，使用 `items`、`createProject`、`copyStoryboard`、`autoCast` 和 `handoff` 接口。普通素材文件夹和不含这个模块的工作台无法自动选材。
 - `finish.py --scan` 额外调用刘量审片。将 `liuliang-review` 安装在本技能同级目录，或用 `--review-root` 指向自己核验过的该技能目录。该模式需要 Bash 和带 NumPy 的 Python，可通过 `REVIEW_PYTHON` 单独指定解释器。
 - `scripts/check_cut.py` 取自同系列 MIT 技能刘量电影制作，已随包提供。基础逐帧核验不需要安装其他技能。技术检查不能代替核对包装、授权、成片观感和实际复听。
 

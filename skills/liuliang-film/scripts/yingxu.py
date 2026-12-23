@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在「刘量 · AI 导演工作台与视频特效动效素材库」及本机「镜寻」素材库中只读检索。
+"""在「刘量 · AI 导演与特效工作台」及本机「镜寻」素材库中只读检索。
 支持仓库自带的 apps/yx/fx/index.json，也兼容完整版 webapp/ 目录与本机镜寻服务（--jx）。
 示例：python3 yingxu.py 口播 --limit 5 --json
 """

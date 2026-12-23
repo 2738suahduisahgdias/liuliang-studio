@@ -250,7 +250,7 @@ def verify(token, keys, installation, now=None):
                     "LICENSE_SIGNATURE", "授权签名无效，内容可能被修改，请重新导入"
                 )
         if data["productId"] != PRODUCT:
-            raise DomainError("LICENSE_PRODUCT", "此授权不属于刘量 · 导演与动效素材库")
+            raise DomainError("LICENSE_PRODUCT", "此授权不属于刘量 · AI 导演与特效工作台")
         if data["installationId"] != installation:
             raise DomainError(
                 "LICENSE_DEVICE", "此授权属于另一台安装，请发送本机申请码重新发码"

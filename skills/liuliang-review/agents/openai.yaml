@@ -1,4 +1,4 @@
 interface:
-  display_name: "刘量审片"
+  display_name: "刘量 · AI 视频独立审片与返修复审技能"
   short_description: "独立看听影片，定位版本改动与疑点，生成可回放的审片单"
   default_prompt: "用 $liuliang-review 独立审片，先看听再对照要求，给我能点回原片的时间码和未核范围。"

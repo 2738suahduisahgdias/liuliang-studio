@@ -1,6 +1,6 @@
 ;(function createBar(){
   'use strict'
-  const config = {"id": "cutskills", "name": "刘量 · AI 视频制作与场景化剪辑技能库", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "刘量 · AI 智能视频剪辑工作台", "http://127.0.0.1:8867/"], ["yx", "刘量 · AI 导演工作台与视频特效动效素材库", "http://127.0.0.1:8765/library/director"], ["jx", "刘量 · 镜寻 AI 视频素材管理与智能选片系统", "http://127.0.0.1:17864/"], ["tw", "刘量 · 图文运营工作台", "http://127.0.0.1:17638/"], ["brand", "刘量 · 品牌声量监测与竞争对手洞察系统", "http://127.0.0.1:8794/"], ["red", "刘量 · 获客雷达免费版｜小红书市场调研与客户需求分析工具", "http://127.0.0.1:8795/"], ["cutskills", "刘量 · AI 视频制作与场景化剪辑技能库", "http://127.0.0.1:17867/"]]}
+  const config = {"id": "cutskills", "name": "刘量 · AI 视频创作技能库", "home": "https://llmseeding.cn/", "localHome": "http://127.0.0.1:17866/", "localLinks": [["edit", "刘量 · AI 视频剪辑工作台", "http://127.0.0.1:8867/"], ["yx", "刘量 · AI 导演与特效工作台", "http://127.0.0.1:8765/library/director"], ["jx", "刘量 · AI 视频素材管理工作台", "http://127.0.0.1:17864/"], ["tw", "刘量 · AI 图文运营工作台", "http://127.0.0.1:17638/"], ["brand", "刘量 · AI 品牌洞察工作台", "http://127.0.0.1:8794/"], ["red", "刘量 · AI 市场调研工作台（免费版）", "http://127.0.0.1:8795/"], ["cutskills", "刘量 · AI 视频创作技能库", "http://127.0.0.1:17867/"]]}
   const doc=document,root=doc.documentElement
   const app=config?.id||root.dataset.llApp||({'8765':'yx','17865':'hub','17638':'tw','17864':'jx','8794':'brand','8793':'pro','8795':'red'})[location.port]||'hub'
   if(root.hasAttribute('data-ll-installed'))return

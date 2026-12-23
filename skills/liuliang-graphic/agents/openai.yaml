@@ -1,4 +1,4 @@
 interface:
-  display_name: "刘量图文运营官"
+  display_name: "刘量 · AI 多平台图文创作与排版技能"
   short_description: "为门店整理图文选题、分平台写稿并用同周期指标复盘"
   default_prompt: "使用 $liuliang-graphic 为本次选题准备小红书和公众号贴图，按已有数据提出修改建议。"

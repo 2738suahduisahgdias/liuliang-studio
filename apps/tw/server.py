@@ -112,6 +112,6 @@ if __name__=='__main__':
         server.workspace_key=secrets.token_hex(32)
         own.workspace_key=secrets.token_hex(32)
         threading.Thread(target=own.serve_forever,daemon=True).start()
-        print('刘量 · 图文运营工作台 '+ORIGIN,flush=True)
+        print('刘量 · AI 图文运营工作台 '+ORIGIN,flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

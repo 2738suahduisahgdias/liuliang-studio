@@ -269,7 +269,7 @@ def serve():
   for old in jobs():
    if old['state'] in ARMED:
     j=Job(safe_dir(old['id']));j.event(j.s['stage'],'本机服务曾中断，可从已完成阶段继续。',state='held')
-  print('刘量 · AI 智能视频剪辑工作台 '+ORIGIN+'/',flush=True)
+  print('刘量 · AI 视频剪辑工作台 '+ORIGIN+'/',flush=True)
   try:server.serve_forever()
   finally:
    if active:active.cancel()

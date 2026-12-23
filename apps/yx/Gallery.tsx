@@ -257,7 +257,7 @@ export default function Gallery() {
     setNotice('')
     setDetailId(null)
     window.scrollTo({top:0})
-    document.title = title + ' · 刘量 · 导演与动效素材库'
+    document.title = title + ' · 刘量 · AI 导演与特效工作台'
   },[category,directorView])
   // 验收清单可按原始模板 ID 直接定位到对应播放器，不依赖用户当前的排序或筛选。
   const linked = template ? libraryItems.find(item => item.category === 'engineering' &&
@@ -461,8 +461,8 @@ export default function Gallery() {
     {!llDemoMode&&<section style={{padding:12}}>首次创作　① 选择片型，新建项目　② 输入产品卖点、文稿与时长　③ 按分镜选择运镜和特效，导出执行单。原始素材请保留在自己的项目目录。</section>}
     <header className="ll-mast">
       <div className="ll-wrap ll-mast-in">
-        <Link to="/library/director" className="ll-logo" aria-label="刘量 · 导演与动效素材库">
-          <span><Clapperboard size={22} strokeWidth={2.1}/></span>刘量 · 导演与动效素材库
+        <Link to="/library/director" className="ll-logo" aria-label="刘量 · AI 导演与特效工作台">
+          <span><Clapperboard size={22} strokeWidth={2.1}/></span>刘量 · AI 导演与特效工作台
         </Link>
         <nav aria-label="素材分类">{sections.map(({id,title:label,icon:Icon}) =>
           <Link key={id} to={'/library/'+id} aria-current={category===id?'page':undefined}><Icon size={17}/>{label}</Link>

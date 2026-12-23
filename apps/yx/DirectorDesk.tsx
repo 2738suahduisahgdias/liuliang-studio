@@ -284,7 +284,7 @@ function ExportPanel({d}:{d:D}){
       {!single&&<button className="dd-btn" onClick={()=>saveFile(file+'.json',JSON.stringify(spec,null,2),'application/json')}><Download size={15}/>交接 JSON</button>}
     </div>
     {hint&&<b role="status">{hint}</b>}
-    <small>在本机整理分镜与参考，未附实拍片源。JSON 沿用「刘量 · 剪辑室」的交接格式，交由{spec.owner==='liuliang-film'?'刘量电影制作':'刘量口播剪辑'}处理，成片再送审。</small>
+    <small>在本机整理分镜与参考，未附实拍片源。JSON 沿用「刘量 · AI 视频剪辑工作台」的交接格式，交由{spec.owner==='liuliang-film'?'刘量电影制作':'刘量口播剪辑'}处理，成片再送审。</small>
   </div>
 }
 type OpenItem=(item:LibraryItem)=>void

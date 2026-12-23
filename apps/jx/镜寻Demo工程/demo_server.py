@@ -218,7 +218,7 @@ if __name__=='__main__':
   srv=LocalServer(('127.0.0.1',PORT),Demo,bind_and_activate=False)
   srv.socket.close();srv.socket=sock
  else:srv=LocalServer(('127.0.0.1',PORT),Demo)
- print('刘量 · 镜寻 AI 视频素材管理与智能选片系统 2.1 本机版',URL,'按 Control + C 退出',flush=True)
+ print('刘量 · AI 视频素材管理工作台 2.1 本机版',URL,'按 Control + C 退出',flush=True)
  if '--open' in sys.argv:subprocess.Popen(['open',URL])
  lib.folder_rules.setup()
  lib.track_arrivals()

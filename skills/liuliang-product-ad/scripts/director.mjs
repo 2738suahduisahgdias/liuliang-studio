@@ -11,7 +11,7 @@ const check = (test, msg) => { if (!test) fail(msg) }
 const knownFps = [24,25,30,50,60]
 const ratios = ['16:9','9:16','1:1']
 const {values:a}=parseArgs({options:{in:{type:'string'},out:{type:'string'},gallery:{type:'string'},help:{type:'boolean'},standalone:{type:'boolean'}}})
-const help = 'node director.mjs --in plan.json --out 新目录 [--gallery 素材库目录 | --standalone]。也可导入「刘量 · 导演与动效素材库」的 brief.json 或 project.json。'
+const help = 'node director.mjs --in plan.json --out 新目录 [--gallery 素材库目录 | --standalone]。也可导入「刘量 · AI 导演与特效工作台」的 brief.json 或 project.json。'
 
 function makePlan(data){
   const {fps=24,ratio='16:9',shots}=data
@@ -43,7 +43,7 @@ async function run(){
   check(!existsSync(out),'请指定尚不存在的输出目录，不覆盖原方案')
   let brief,project,plan,size=0,mode='导入原执行单'
   if(input.schema==='liuliang.brief.v1'){
-    check(input.direction&&['liuliang-product-ad','liuliang-film'].includes(input.owner)&&!input.clips?.length,'仅接收「刘量 · 导演与动效素材库」的原创片执行单。实录素材使用原剪辑流程。')
+    check(input.direction&&['liuliang-product-ad','liuliang-film'].includes(input.owner)&&!input.clips?.length,'仅接收「刘量 · AI 导演与特效工作台」的原创片执行单。实录素材使用原剪辑流程。')
     brief=input
   }else{
     const saved=Array.isArray(input.scenes)
@@ -53,9 +53,9 @@ async function run(){
       mode='独立时间线，未调用素材库'
     }else{
       const root=a.gallery||process.env.LIULIANG_GALLERY
-      check(root?.trim(),'请用 --gallery 指定受信任的完整版「刘量 · 导演与动效素材库」目录，或用 --standalone 编排独立时间线。')
+      check(root?.trim(),'请用 --gallery 指定受信任的完整版「刘量 · AI 导演与特效工作台」目录，或用 --standalone 编排独立时间线。')
       const mod=join(resolve(root),'tools','auto-brief.mjs')
-      if(!existsSync(mod))fail('未找到「刘量 · 导演与动效素材库」。可用 --gallery 指定位置，或用 --standalone 仅生成时间线。')
+      if(!existsSync(mod))fail('未找到「刘量 · AI 导演与特效工作台」。可用 --gallery 指定位置，或用 --standalone 仅生成时间线。')
       const desk=await import(pathToFileURL(mod).href)
       if(saved){
         check(input.genre!=='talk','实录口播不能改走广告自动配乐')
@@ -64,7 +64,7 @@ async function run(){
         mode='保留项目原选材'
       }else{
         check(plan.shots.length<=80 && plan.seconds>=1 && plan.seconds<=3600 && plan.shots.every(s=>s.endFrame-s.startFrame>=2),
-          '超出「刘量 · 导演与动效素材库」可编辑的项目范围，可加 --standalone 独立编排。')
+          '超出「刘量 · AI 导演与特效工作台」可编辑的项目范围，可加 --standalone 独立编排。')
         const base=desk.createProject('brand',false)
         const scenes=plan.shots.map((s,i)=>{
           const {number,startFrame,endFrame,foley,...fields}=s
@@ -76,7 +76,7 @@ async function run(){
         desk.copyStoryboard(p,'validation')
         project=desk.autoCast(p,desk.items)
         size=desk.items.length
-        mode='刘量 · 导演与动效素材库自动选材'
+        mode='刘量 · AI 导演与特效工作台自动选材'
       }
       brief=desk.handoff(project)
     }

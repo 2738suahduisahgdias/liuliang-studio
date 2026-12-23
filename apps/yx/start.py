@@ -182,7 +182,7 @@ class App(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     os.umask(0o077)
-    parser=argparse.ArgumentParser(description='刘量 · 导演与动效素材库')
+    parser=argparse.ArgumentParser(description='刘量 · AI 导演与特效工作台')
     parser.add_argument('--port',type=int,default=8765)
     parser.add_argument('--online',action='store_true',help='允许读取 Atlas 和 Motion Prompt 公开目录')
     args=parser.parse_args()
@@ -205,6 +205,6 @@ if __name__=='__main__':
     import threading
     with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd, ThreadingHTTPServer(('127.0.0.1',args.port+10000),App) as demo_server:
         threading.Thread(target=demo_server.serve_forever,daemon=True).start()
-        print('刘量 · 导演与动效素材库 http://'+host+'/library/director',flush=True)
+        print('刘量 · AI 导演与特效工作台 http://'+host+'/library/director',flush=True)
         try:httpd.serve_forever()
         except KeyboardInterrupt:pass

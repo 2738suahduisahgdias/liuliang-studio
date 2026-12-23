@@ -118,11 +118,11 @@ def bundle(d,only='all',version=None):
     d=day(d)
     if version is None:version=fingerprint(editor(d))  # Legacy links and local CLI.
     if not re.fullmatch(r'[0-9a-f]{16}',version):
-        raise ValueError('稿件版本无效，请刷新刘量 · 图文运营工作台')
+        raise ValueError('稿件版本无效，请刷新刘量 · AI 图文运营工作台')
     dest=OUT/d/version
     pack=read(dest/'原稿.json')
     if not pack or pack.get('date')!=d or fingerprint(pack)!=version:
-        raise ValueError('此预览版本已不可用，请刷新刘量 · 图文运营工作台后重新核对')
+        raise ValueError('此预览版本已不可用，请刷新刘量 · AI 图文运营工作台后重新核对')
     groups={'news':['wx.png','公众号.txt','公众号.html'],
             'xhs':['小红书.txt']+[f'{i+1:02}.png' for i in range(len(pack['xhs']['cards']))]}
     if pack.get('wxpic'):

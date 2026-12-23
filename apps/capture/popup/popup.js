@@ -327,7 +327,7 @@ setInterval(() => {
 }
 
 ;;(()=>{
-const [id,steps,example]=["capture", ["在同一 Chrome 配置内登录有管理权限的创作者后台。", "先选一个平台采集，出现登录或验证提示时由本人完成。", "导出 JSON 文件，在刘量 · 图文运营工作台个人空间导入。"], "切换平台、排序、导出匿名作品。"]
+const [id,steps,example]=["capture", ["在同一 Chrome 配置内登录有管理权限的创作者后台。", "先选一个平台采集，出现登录或验证提示时由本人完成。", "导出 JSON 文件，在刘量 · AI 图文运营工作台个人空间导入。"], "切换平台、排序、导出匿名作品。"]
 const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
 const key='ll.guide.v3.'+id+(demo?'.example':'.own')
 const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
