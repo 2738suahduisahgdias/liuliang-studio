@@ -1,0 +1,134 @@
+/* Home and the local storyboard workspace share the Studio theme. */
+.workshop .wrap{width:min(90%,1420px)}
+.workshop .bar nav{gap:clamp(22px,3vw,48px)}
+.workshop .bar .brand{font-size:1.15rem}
+.workshop h2{font-size:clamp(1.35rem,1.9vw,1.8rem);letter-spacing:-.025em}
+.workshop #machine{height:36px;font-size:.9rem;padding-inline:15px}
+.workshop #machine .icon{width:17px;height:17px}
+.workshop .hero{background:#0c0e10}
+.workshop .hero:before{background-position:50% 47%;bottom:0}
+.workshop .hero:after{background:linear-gradient(90deg,#04090fc7,#070c1275 40%,transparent 73%),linear-gradient(0deg,#02050754,transparent 50%)}
+.workshop .heroBody{padding-block:clamp(37px,3.65vw,70px) clamp(41px,4vw,73px);position:relative}
+.workshop h1{font-size:clamp(2.95rem,4.35vw,4.8rem);font-weight:740;margin:0 0 12px;letter-spacing:-.055em;line-height:1.19}
+.workshop h1 span{color:var(--ll-lime)}
+.workshop .hero p{font-size:clamp(1rem,1.18vw,1.24rem);color:#faf9f7;line-height:1.65;letter-spacing:0}
+#pitch{margin-top:25px;display:flex;align-items:center;gap:9px;background:#111619c9;border:1px solid #fff5;backdrop-filter:blur(18px);padding:8px;border-radius:14px;width:min(620px,52vw);box-shadow:0 8px 30px #0002}
+#pitch:focus-within{border-color:var(--ll-lime)}
+#pitch textarea{background:transparent;color:#fff;border:0;resize:none;min-width:0;flex:1;padding:8px 10px;line-height:1.5;height:40px;outline:0!important;scrollbar-width:thin}
+#pitch textarea::placeholder{color:#e2e2e2}
+#pitch .btn{color:#191109;background:#ffb45f;font-weight:650;border-radius:8px;padding:0 16px;height:42px}
+#pitch .btn:hover{background:#ffc58a}
+#reel{position:absolute;right:0;bottom:clamp(26px,3vw,48px);display:flex;align-items:center;gap:8px;border:1px solid #fff5;background:#0007;color:white;padding:10px 14px;font-size:.9rem;border-radius:30px;backdrop-filter:blur(12px)}
+#reel:hover{background:#090b0dbb}
+#reel small{font: .8rem ui-monospace,monospace;color:#eee}
+#reel i,#reel i svg{width:16px;height:16px}
+.workshop .section,#scenes,#queue{padding:clamp(32px,3vw,50px) 0 0}
+.workshop .sectionHead{margin-bottom:19px;gap:12px}
+#scenes .sectionHead .link:hover,.workshop a.link:hover{color:var(--ll-brand)}
+#roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,23px)}
+.portal{background:var(--ll-surface);box-shadow:inset 0 0 0 1px var(--ll-border);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.portal:hover,.portal.over{box-shadow:inset 0 0 0 1px var(--ll-brand)}
+.portal.over .enter img,.portal .enter:hover img{transform:scale(1.055)}
+.portal .enter{isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:start;aspect-ratio:2.06;width:100%;min-height:127px;overflow:hidden;position:relative;padding:14px 17px;gap:22px;text-align:left;color:#fff}
+.portal .enter:focus-visible{outline-offset:-4px!important}
+.portal .enter img,.portal .enter:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s}
+.portal .enter:after{content:'';z-index:-1;background:linear-gradient(0deg,#030607e8,#080a0b12 65%),linear-gradient(110deg,#090a0c63,transparent 70%)}
+.portal:nth-child(2) .enter img{object-position:50% 30%}
+.persona{display:flex;align-items:center;gap:6px;font-size:.82rem;padding:4px 9px;line-height:1.5;background:#080b0eb0;border:1px solid #ffffff32;border-radius:6px;backdrop-filter:blur(10px)}
+.persona svg{width:15px;height:15px}
+.enter strong{font-size:clamp(1.35rem,1.76vw,1.8rem);font-weight:650;line-height:1.25}
+.underRole{padding:14px 17px 16px}
+.underRole p{font-size:.94rem;color:var(--ll-muted);line-height:1.65}
+.roleActionsHome{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:12px}
+.roleActionsHome button{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:36px;font-size:.875rem;font-weight:550}
+.roleActionsHome .pickSource{color:var(--ll-brand)}
+.roleActionsHome .demo{color:var(--ll-ink);background:var(--ll-raised);border:1px solid var(--ll-border);border-radius:7px;padding:0 10px}
+.roleActionsHome .demo svg{width:14px}
+.roleActionsHome .demo:hover{color:var(--ll-brand);border-color:var(--ll-brand)}
+.pickSource:hover{text-decoration:underline;text-underline-offset:4px}
+#stories .strip{width:100%;padding:22px 0 8px}
+#stories .ruler{background:repeating-linear-gradient(to right,var(--ll-faint) 0 1px,transparent 1px 5%),repeating-linear-gradient(to right,var(--ll-edge) 0 1px,transparent 1px 1%) top left/100% 4px no-repeat}
+.caseActions{margin-top:16px}
+.workshop .story article{padding:clamp(18px,2.4vw,42px)}
+#recent{border-block:1px solid var(--ll-border)}
+.jobline{display:flex;align-items:center;gap:16px;padding:15px 4px}
+.jobline+.jobline{border-top:1px solid var(--ll-border)}
+.jobname{flex:1;min-width:0}
+.jobname :is(small,strong){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jobname small{font-variant-numeric:tabular-nums;font-size:.85rem}
+.fileLogo{border-radius:9px;width:44px;height:44px;background:var(--ll-soft);color:var(--ll-brand);display:grid;place-items:center}
+.jobAction{color:var(--ll-brand);font-size:.92rem;font-weight:540}
+.briefbody{padding:24px}
+.briefbody label{display:block;font-size:.94rem;font-weight:600;flex:1}
+.pickline{display:flex;gap:14px;margin-bottom:15px}
+.briefbody :is(select,textarea,input){width:100%;background:var(--ll-field);border:1px solid var(--ll-border);border-radius:8px;padding:10px 12px;color:var(--ll-ink);font-size:1rem;font-weight:400;margin-top:7px}
+.briefbody textarea{resize:vertical;min-height:112px;max-height:38vh;line-height:1.65}
+.briefbody select{appearance:none;padding-right:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5L8 10L13 5' stroke='%2389919a' fill='none' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:right 10px center}
+#planfields .row{justify-content:space-between;margin-top:4px}
+#pairbox{padding:17px;background:var(--ll-raised);border-radius:10px;margin-block:16px}
+#pairbox p{color:var(--ll-muted);margin-top:5px}
+#pairbox input{flex:1;min-width:0;margin-top:0}
+#planJoin{margin-top:10px;gap:9px}
+#pairbox a,.briefbody .link,#planStatus{color:var(--ll-brand)}
+#planActions{margin:22px 0 12px}
+#planStatus:not(:empty){margin:13px 0;font-size:.93rem}
+#shotTitle{font-size:1.5rem;margin-bottom:12px}
+#shotList{margin-block:17px}
+.shot{display:grid;grid-template-columns:135px 1fr;gap:12px;border-block-start:1px solid var(--ll-border);padding-block:15px;overflow-wrap:anywhere}
+.shot code{color:var(--ll-brand);font-size:.9rem}
+.shot .sound{color:var(--ll-muted);margin-top:6px}
+#reviewNote{background:var(--ll-raised);padding:14px 16px;border-radius:10px}
+#shotPlan .row{margin:20px 0 12px}
+.workshop [hidden]{display:none!important}
+@media(min-width:961px) and (max-width:1200px){
+ .underRole{padding:12px}.roleActionsHome button{font-size:.81rem}.roleActionsHome .demo{padding-inline:6px}.portal .enter{padding:13px}.underRole p{min-height:46px;font-size:.9rem}
+}
+@media(max-width:960px){
+ #roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .workshop .bar nav{gap:16px}
+ #pitch{width:min(60vw,560px)}
+}
+@media(max-width:720px){
+ .workshop .wrap{width:92%}.workshop .bar .brand{font-size:1rem}
+ .workshop .heroBody{padding:34px 0 30px}.workshop .hero:before{background-position:68% 50%}
+ .workshop h1{font-size:2.4rem}.workshop .hero p{max-width:265px;font-size:1rem}
+ #reel{position:static;background:none;border:0;backdrop-filter:none;font-size:.84rem;padding:0;margin-top:18px;gap:5px}
+ #pitch{width:100%;margin-top:19px;padding:6px;gap:4px}
+ #pitch .btn{padding-inline:11px;gap:5px;height:39px;font-size:.875rem}
+ #pitch textarea{padding:8px 5px;font-size:1rem}
+ .workshop .section,#scenes,#queue{padding-top:26px}
+ .workshop .sectionHead{margin-bottom:15px}
+ #scenes .sectionHead .link{font-size:.84rem;gap:6px}
+ .workshop .sectionHead h2{font-size:1.25rem}
+ .portal .enter{min-height:115px;padding:12px;gap:20px}
+ .underRole{padding:10px 12px 12px}.underRole p{font-size:.875rem}
+ .roleActionsHome{flex-wrap:wrap;gap:6px;margin-top:6px}
+ .roleActionsHome button{font-size:.875rem;justify-content:center;min-height:34px}
+ .roleActionsHome .pickSource,.roleActionsHome .demo{width:100%}
+ .portal .persona{font-size:.75rem;padding:3px 6px;gap:4px}.portal .enter strong{font-size:1.22rem}
+ #roles{gap:12px}
+ .briefbody{padding:16px}.pickline{gap:8px}
+ .briefbody select{padding-left:8px;font-size:.9rem}
+ .shot{grid-template-columns:1fr;gap:6px}
+ .workshop footer{flex-wrap:wrap;gap:14px}#stories .filters button{padding:7px 13px;font-size:.88rem}
+ .jobline{gap:9px}
+}
+@media(max-width:375px){.workshop #machine{padding:0 9px}.persona .icon,#pitch .icon{display:none}.underRole p{font-size:.82rem}.portal .enter{padding:9px}.portal .enter strong{font-size:1.1rem}}
+
+#workspace[data-role="2"] .monitor{height:clamp(330px,56vh,565px)}
+#workspace[data-role="3"] .monitor{height:clamp(280px,47vh,520px)}
+#suggested{margin:18px 0;padding:14px;border:1px solid var(--ll-border);border-radius:10px}
+#suggested summary{cursor:pointer;color:var(--ll-brand);font-weight:600}
+.storyCues{max-height:252px;overflow:auto;margin:10px 0}
+.cueRow{width:100%;display:grid;grid-template-columns:85px 1fr;gap:4px;padding:10px 0;font-size:.94rem;text-align:left;border-bottom:1px solid var(--ll-border)}
+.cueRow b{color:var(--ll-brand);font-size:.87rem;grid-row:span 2}
+.cueRow:hover span{color:var(--ll-brand)}
+#durInfo{display:block;margin-top:9px}
+@media(min-width:961px) and (max-height:790px){
+ .workshop .heroBody{padding-block:32px 38px}
+ #scenes{padding-top:27px}
+ #pitch{margin-top:19px}
+ .workshop .sectionHead{margin-bottom:16px}
+}
+
+html[data-ll-theme]{--edit-nav-h:0px}#scenes .sectionHead .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}#scenes .sectionHead{flex-wrap:wrap}

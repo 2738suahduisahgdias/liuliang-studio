@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刘量 · AI 视频剪辑工作台</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFKUlEQVR4AbxWa1BVVRT+zrko7/fzAg1pYSXV9JhpQJseVjI02jhD2qAzBEJN4oCSQRYmgWJIPwoqozQrsxp1yAwnokmMHmjTMDolNumMyOvyEAi4vCa457TX4Z7NOZf7gDHcc9be31p77bW+u+8+ex0RmtZ8T0BAU0JE0cVlxtqmZRHdF5cb5f9DlFgUk8WmHJqU4ASalkckjXl7NAmisBMCVgqCEKZ1vB6sxKKYLDbloFxqPIXAXwnGRAHCt4AQiXlvQiTlUkmILQ/6B8qi/PG857VJIAAHmhL8gsQR2etZQDDCQVsQdTNIHEzPyuz7UBLCt+6y8WU7IXqnipDleJsZCAvdEZL+ImK/PodbjzQoQjgkLVeZs/V3pHvdm4BFB2sRvecjiAvcZ7qx3HQGdARELx/c8tlphGa8BLeQcL6IcGhmHhYfqoPo7cvtjkBIag5i3qmCx5K7FJd/O1uV0aaLFyEIMVpjRG6Jbssne7tAovosjF6E8OzXVdXuGJicjtDnt/M5acSMwZqjXOeA5Ra5woDo6w//pLUMTT3tBZm4vOY+RToKN00ZWR+wKgWilzdDM5+A1RtAP0I7Yyrdhsm+Hq2JYx0Bz9vu5hO0wFzP3kyrZejUCVgG+60a4BF7J8cq8E9MhjG/TFWV8dr+vTCfPqlge52OgCxZpn1keRqryOCmIrC/Dtrmt2I1IndUQGvvqdyD3k/L4azpCIxfusB96dD5Pvwk14PWZsDg48f18Ut/cuwTvwJRhfugS/5eMfoOvwtXTUdAGh5ih+UYXxNdcgCxxxuxpPoPhG/Rv8f0bpOj9wOP4KZSdo8ZDKQq0l1RiL4vKxXsqtMRIOeu8tcw0d0BtbmFGmEIDFFVPtJ2B6/fxJIfBNwWcDsl7z+6n+uugGjrQLtwJe1xDDf8YDuFkd/r+UEca2pE/1efYOhUNffreqsAc0lOC2cQIKNkHkRbfir+TlqK5vSVihBuzU3B1aw1GG38BS1bn4E8PgZTyRYMfHMYnXvz8E8V+ysowBxEdOYrmQdgGR1WhDD5CuxNsAwNEORiYYQhsvLCLbMHdgk4qgXhOcWIqTgG30dXIebtIxA8PBFZUI7gDZthzCsDXUKzTz3lOYOAs1oQtC4ThoBgZaVn3P0IZQXL77GnFJ0648tvIujpDIKzlhkE6BrVll+qAyS2EU27stHzfgnaXkkHJif4NJXdoHXPcd0V0BFwVgvo9dIGM//8naKO/PYj2rYzEpbpWzQ8pwhUkBQHF52OgLNaQK+XZXiQh9PWguGzdegoygL7tuDztJPB65mNW+wDHQGXtUCSpqMI+lM/VFcN0+4cHYmwrB0ITnlheo0dpCPgrBZQsTH4BfIQ2lqgGgdrq9BZlq+qyhi2eSfUa1sx2HQ6AnQLDtbYrwVRxR/wpQMnv4A0OsJ1LRio/hx0I2ptEdvegODppTVxLMqy3M01BlzVgglTK2wPJFume+hGvPZhKbe5BYfBj32YcoMVUG62A8J5q64MtAuOaoH5pxpcSX/C4a9XAli73kMVaMlOhvpXuS++3TqjHYTz7AKVdQTAmsSuVnu1oP3VDND3HXOZ1TN67gyaNyaivYBdTjaHlgIIkBkBCZUyoL/cMdUkVgvGL18ACeEp69x7c30Nevbt1i2knALLLd5xtusqAxt1szdCkaU0ys3OALD0TOdxGTL7/pJN859bNlGuuIbuE5RLIUAg7teuGs+R8ThZkosh43t2QnvIfr1C65VYFJPFphyUi+wk/wEAAP//un8DXQAAAAZJREFUAwBuLR3RU7awswAAAABJRU5ErkJggg=="><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="produce.css">
+<!-- LL_STUDIO_V2_START -->
+<link rel="stylesheet" href="./ll-studio.css">
+<script src="./ll-studio.js"></script>
+<!-- LL_STUDIO_V2_END -->
+<link rel="stylesheet" href="jingxun.css"><link rel="stylesheet" href="pair.css"><link rel="stylesheet" href="video-read.css">
+<script src="video-read.js"></script>
+</head>
+<body class="production">
+<main class="wrap">
+<div class="row backline"><a class="link" href="./">← 返回创作台</a><span id="connection" class="pill">正在连接</span></div>
+<section id="connect" hidden>
+ <div><h1>连接这台 Mac</h1><p>打开取码页即可看到 10 位配对码。确认后回到这里，或复制配对码手动连接。</p>
+ <a id="getMacCode" class="btn macGet" href="http://127.0.0.1:8867/pair.html" target="_blank" rel="noopener">获取本机配对码</a>
+ <form id="pair"><input aria-label="配对码" autocomplete="off" maxlength="12" spellcheck="false" required placeholder="粘贴 10 位配对码"><button class="btn border compact">配对</button></form>
+ <p id="connError" role="alert"></p>
+ <small>若取码页打不开，请先在这台 Mac 上双击「启动刘量剪辑室.command」。</small><br>
+ <a class="link" id="goLocal" href="http://127.0.0.1:8867/produce.html" target="_blank" rel="noreferrer">直接在本机制作，无需配对</a></div>
+</section>
+<div id="app" hidden>
+<div class="phead"><div><h1>本机制作</h1></div><div class="row"><button id="pairBtn" class="btn orange compact">获取本机配对码</button><button class="link" id="revoke">断开网站配对</button><button class="btn compact border" id="new">＋ 新建制作</button></div></div>
+<div id="codes" hidden></div>
+<div id="sources" class="row"><button id="ownTab" type="button">导入口播原片</button><button id="findTab" type="button">镜寻选镜与声音</button></div>
+<section id="jx" hidden></section>
+<div class="board" id="filePanel"><section class="column">
+<div id="create">
+<div id="own"><p class="beforeRecord">还没录口播？<a href="./#record" class="link">先用提词器录制 ↗</a></p>
+<label class="file"><b id="filename">选择已录好的口播视频</b><small>在本机读取 · 单路画面和原声 · 整数恒帧率 · 8 位 SDR</small><input id="original" type="file" accept="video/mp4,video/quicktime,.mov,.mp4"></label>
+<video id="sourceView" controls playsinline hidden></video>
+<div class="fields"><label>入点（秒）<input id="in" type="number" min="0" step=".001" value="0"></label><label>出点（秒）<input id="out" type="number" step=".001" min="0" placeholder="到片尾"></label><button id="addCut" class="btn border compact">添加选段</button></div>
+<div id="cutList"></div><small>按选段顺序合并。未添加选段时使用上方起止时间，默认整条。</small>
+<div class="fields"><label>开场片名（选填）<input id="headline" maxlength="48" placeholder="留空保留原画"></label><label>强调色<input type="color" id="accent" value="#ff6031"></label></div>
+<small>按源片画幅出片。映序案例用于选型，片名使用本机重做的动画，不嵌入参考原片。</small>
+</div>
+<div class="fieldline"><div><strong>映序参考</strong><span id="chosen">自动检索口播参考</span></div><button class="link" id="pick">查看映序</button></div>
+<div class="fieldline"><strong>技术检测</strong><div class="llvr llvr-technical"><div class="llvr-options" role="group" aria-label="技术检测"><button type="button" class="btn border compact" data-check="agents" aria-pressed="true">智能体复核与技能脚本</button><button type="button" class="btn border compact" data-check="scripts" aria-pressed="false">技能脚本</button></div></div></div>
+<p id="notice">将技术统计交给 Codex 复核，使用当前账号额度。声画审片单独选择。</p>
+<button id="start" class="btn orange">按选段制作口播</button>
+</div>
+<div id="progress" hidden>
+<div class="cardtitle"><h2 id="jobTitle"></h2><span class="pill" id="state"></span></div>
+<div class="result" hidden id="result"><video id="master" playsinline controls preload="metadata"></video><div><h3>成片与复核</h3><p id="facts"></p><div class="row"><button id="compare" class="btn border compact">同刻切换 A / B</button><a class="btn orange compact" id="saveMovie">保存成片</a></div><div id="segments"></div><div class="row small"><a id="dlqc">下载交付记录</a><a id="dledl">剪辑表</a><a id="dlscan">初检数据</a></div></div></div>
+<div id="jobRead" role="status" class="llvr-slot"></div>
+<div id="watchNotes" hidden></div><ol id="steps"></ol><p id="live" role="status"></p><div class="row"><button class="btn border compact" id="cancel">取消任务</button><button class="btn orange compact" id="resume">继续此任务</button></div>
+<div id="opinions"></div>
+<details><summary>任务日志</summary><div id="log"></div></details>
+</div>
+<div id="error" role="alert"></div></section>
+<aside>
+<section><div class="cardtitle"><h3>本机能力</h3><small id="space"></small></div><div id="health"></div></section>
+<section><div class="cardtitle"><h3>最近任务</h3><button class="link" id="reloadJobs">刷新</button></div><div id="history"></div></section>
+</aside></div>
+<section id="library"><div class="cardtitle"><div><h2>映序素材库</h2><small id="count"></small></div><form id="find"><input id="term" type="search" placeholder="搜索手法或场景" aria-label="搜索映序" maxlength="80"><button class="btn border compact">搜索</button></form></div>
+<div class="filters" id="suggest"></div><div id="matches"></div>
+<div class="row page"><button class="link" id="prev">上一页</button><small id="page"></small><button class="link" id="next">下一页</button></div><small>预览仅供内部选型。使用字体、音乐、模板和图像前需分别核实授权。</small></section>
+</div></main>
+<dialog id="detail"><button class="close" id="exit" aria-label="关闭">×</button><video id="demo" controls playsinline muted loop></video><article><h3 id="refTitle"></h3><p id="refDesc"></p><small id="refSource"></small><button class="btn orange compact" id="apply">用于我的口播</button></article></dialog>
+<script src="jingxun.js"></script><script src="pair-client.js"></script><script src="produce.js"></script></body></html>

@@ -1,0 +1,189 @@
+{
+  "schema": "liuliang.brief.v1",
+  "role": "导演",
+  "title": "雨夜在月台重逢的两个人",
+  "request": "导演执行单　雨夜在月台重逢的两个人 · 剧情短片\n\n观众要记住　让观众从一把伞的位置看出两个人愿意重新靠近\n\n基调　克制、留白，让小动作先于对白\n\n全片原则　给人物一个能做出来的选择，让站位和动作发生变化，再看这个选择留下的后果。\n\n16:9　30 秒　30 fps　出帧不含在本镜内。核对画幅内的视线、留白与字幕。\n\n交给 liuliang-film 制作，交给 liuliang-review 复核。先核对原片、原声与授权。以真实素材和确认版时间线为准。\n\n分镜为方案，示意图和参考资料不作为片源。镜头核对 0/4，成片另审。\n\n全片手法　铺垫与回收　在正常动作中带出一件能认出的物件、声音或话语，标好回收位置，让它在后文影响选择或结果。　避免　第一次出现就反复圈重点，回收时仅把原镜头再播一遍。　复核　观众二刷能找到前面的线索，首看也能理解它如何改变结局吗？　Candace Rose《FADE IN》· 第 7 章 铺垫与回收　https://pressbooks.palomar.edu/candacerose/chapter/chapter-7-manipulating-time/\n\n镜 01　把阻力摆进画面　0.00–6.90 秒　[0, 207) 帧\n目的　交代 雨夜在月台重逢的两个人 所处的位置和眼前的阻碍。\n文案 / 画面备注　雨落在站棚上。一个人撑着伞停在棚外，另一个人站在棚下没动。\n调度　让人物朝想去的方向走，在一道明确的边界前停下。把目标和阻碍都留在画内。\n摄影　全景固定，用前后层次或画面两侧分开人物和目标，留出可以越过的距离。\n声音　给场景一个可持续的底声。脚步停下时，底声继续。\n接续　人物停住后先看向目标，再顺着眼神切近。\n场面调度与走位　先排人物起点、转折处的走位和落点，再从取景器检查每次移动让谁进入视野、谁被挡住。\n避免　为让画面显得热闹，安排人物在没有动机时来回走动。\n[待核对] 静音看首镜，观众能指出人物想靠近什么、被什么拦住吗？　静音观看走位前后，能看出两人关系发生了什么变化吗？\n\n镜 02　只给他看见的部分　6.90–13.50 秒　[207, 405) 帧\n目的　限制观众知道的事情，把判断留到人物行动时。\n文案 / 画面备注　从伞沿下面看去，那只攥着车票的手松了一点。\n调度　先给一个试探的眼神，再给人物看见的细节。把决定性的反应暂时留在画外。\n摄影　站在撑伞人的视线一侧，从近处的伞沿移焦到车票。等手指放松，才让视线离开。\n声音　让人物正在听的那个声音抬出来，其他声音稍退，不用旋律提前表态。\n接续　看到关键细节就切回人物，留住作决定前的呼吸。\n叙事视点与信息差　指定本段跟随的人物，只给出他能察觉的线索。若要让观众先知道，单列一镜交代那条额外信息。\n避免　人物还在找答案，旁白、字幕或背景中的物件已经无意中揭底。\n运镜光影 · 拉焦　使用 Lieflat Lens #21 Rack focus（拉焦）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。\n来源　Lieflat Code Video · Lens #21 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权　https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html　PolyForm Noncommercial 1.0.0　#lieflat-lens-21\n[待核对] 观众知道这是从谁的位置看出去的吗？有没有提前泄露人物尚不知情的事？　暂停在发现前，分别能列出人物和观众已知的线索吗？\n\n镜 03　让选择变成动作　13.50–23.70 秒　[405, 711) 帧\n目的　让人物亲手改变局面。要传达的是「让观众从一把伞的位置看出两个人愿意重新靠近」。\n文案 / 画面备注　撑伞的人把伞递过去，停住。对方没有接伞，只往伞下迈了一步。\n调度　一镜内完成递伞、停顿和靠近。递伞的人不再向前，等对方自己跨过站棚的边界。\n摄影　中近景同时容纳手和回应。动作将成未成时守住机位，让演员自己决定停顿。\n声音　收清呼吸、衣料和接触声。对白有空隙时，让迟疑留在原声里。\n接续　等回应出现才切，不在动作刚开始时抢切反应。\n用动作动词导戏　给表演者一个对象和一个动作，如说服、安抚或试探。说清希望对方作何回应，给演员时间观察对方。\n避免　连续下达“再自然一点”“更有感染力”这类无法直接执行的要求。\n动效设计 · 一镜到底　使用 Lieflat Lens #63 One take（一镜到底）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。\n来源　Lieflat Code Video · Lens #63 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权　https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html　PolyForm Noncommercial 1.0.0　#lieflat-lens-63\n[待核对] 遮住表情或关掉对白，单看这次动作，能判断人物作了什么选择吗？　演员能用自己的话说出这一刻想让谁做什么，并根据回应改变策略吗？\n\n镜 04　回看那段距离　23.70–30.00 秒　[711, 900) 帧\n目的　让人物的新位置回答开头留下的问题。\n文案 / 画面备注　回到刚才的远景。伞往两人中间偏了偏，脚步声一前一后响起。\n调度　让同一处边界再出现。人物越过、停留或退开，动作完成后让空间再空一拍。\n摄影　复用首镜的机位和焦段，保持参照物不动，让人物关系的变化自己显出来。\n声音　回到开头的底声，留住最后一次动作的回响。需要音乐时，等选择已清楚再进。\n接续　收在人物完成决定后的第一个安静瞬间，省去重复解释的反应镜头。\n情绪与剪辑点　先静音找出人物态度变化的那一刻，试剪在它之前和之后。恢复原声，按呼吸、语义与反应选择切点。\n避免　按固定秒数或每个鼓点强行换镜，截断关键反应。\n[待核对] 把首镜和尾镜并排，两幅画面能说清局面发生了什么变化吗？　观众能看到态度从哪一刻改变，恢复原声后关键词和呼吸也完整吗？\n\n整片复核　连看相邻两镜，检查视线、动作落点和声桥。复听原声与尾音，核实开头的问题在结尾得到回应。\n\n方法参考　纽约电影学院 NYFA · 场面调度的五个阶段　https://www.nyfa.edu/film-school-blog/the-5-stages-of-blocking-a-scene/\n\n方法参考　博德维尔、汤普森《电影艺术》· 叙事信息的分配　https://uni.edu/fabos/ml/readings/Bordwell%26Thompson.pdf#page=18\n\n方法参考　导演 John Badham · 用动作动词指导演员　https://studentfilmmakers.com/techniques-for-successfully-collaborating-with-your-actors/\n\n方法参考　Walter Murch 与 Joy Katz 对谈 · 静音初剪与情绪　https://www.filmsound.org/murch/parnassus/",
+  "owner": "liuliang-film",
+  "review": "liuliang-review",
+  "ratio": "16:9",
+  "effect": "克制、留白，让小动作先于对白",
+  "clock": "seconds, out exclusive",
+  "clips": [],
+  "references": [
+    {
+      "id": "lieflat-lens-21",
+      "category": "运镜光影",
+      "title": "拉焦",
+      "source": "https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html",
+      "credit": "Lieflat Code Video · Lens #21 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权",
+      "rights": "PolyForm Noncommercial 1.0.0",
+      "direction": "使用 Lieflat Lens #21 Rack focus（拉焦）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。",
+      "check": "",
+      "shot": 2
+    },
+    {
+      "id": "lieflat-lens-63",
+      "category": "动效设计",
+      "title": "一镜到底",
+      "source": "https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html",
+      "credit": "Lieflat Code Video · Lens #63 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权",
+      "rights": "PolyForm Noncommercial 1.0.0",
+      "direction": "使用 Lieflat Lens #63 One take（一镜到底）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。",
+      "check": "",
+      "shot": 3
+    }
+  ],
+  "direction": {
+    "lead": {
+      "id": "setup",
+      "name": "铺垫与回收",
+      "do": "在正常动作中带出一件能认出的物件、声音或话语，标好回收位置，让它在后文影响选择或结果。",
+      "avoid": "第一次出现就反复圈重点，回收时仅把原镜头再播一遍。",
+      "check": "观众二刷能找到前面的线索，首看也能理解它如何改变结局吗？",
+      "source": "Candace Rose《FADE IN》· 第 7 章 铺垫与回收",
+      "url": "https://pressbooks.palomar.edu/candacerose/chapter/chapter-7-manipulating-time/"
+    },
+    "genre": "剧情短片",
+    "subject": "雨夜在月台重逢的两个人",
+    "goal": "让观众从一把伞的位置看出两个人愿意重新靠近",
+    "principle": "给人物一个能做出来的选择，让站位和动作发生变化，再看这个选择留下的后果。",
+    "fps": 30,
+    "duration": 30,
+    "shots": [
+      {
+        "number": 1,
+        "phase": 0,
+        "startFrame": 0,
+        "endFrame": 207,
+        "at": 0,
+        "out": 6.9,
+        "seconds": 6.9,
+        "title": "把阻力摆进画面",
+        "purpose": "交代 雨夜在月台重逢的两个人 所处的位置和眼前的阻碍。",
+        "line": "雨落在站棚上。一个人撑着伞停在棚外，另一个人站在棚下没动。",
+        "action": "让人物朝想去的方向走，在一道明确的边界前停下。把目标和阻碍都留在画内。",
+        "camera": "全景固定，用前后层次或画面两侧分开人物和目标，留出可以越过的距离。",
+        "sound": "给场景一个可持续的底声。脚步停下时，底声继续。",
+        "cut": "人物停住后先看向目标，再顺着眼神切近。",
+        "check": "静音看首镜，观众能指出人物想靠近什么、被什么拦住吗？",
+        "passed": false,
+        "refs": [],
+        "method": {
+          "id": "blocking",
+          "name": "场面调度与走位",
+          "do": "先排人物起点、转折处的走位和落点，再从取景器检查每次移动让谁进入视野、谁被挡住。",
+          "avoid": "为让画面显得热闹，安排人物在没有动机时来回走动。",
+          "check": "静音观看走位前后，能看出两人关系发生了什么变化吗？",
+          "source": "纽约电影学院 NYFA · 场面调度的五个阶段",
+          "url": "https://www.nyfa.edu/film-school-blog/the-5-stages-of-blocking-a-scene/"
+        }
+      },
+      {
+        "number": 2,
+        "phase": 1,
+        "startFrame": 207,
+        "endFrame": 405,
+        "at": 6.9,
+        "out": 13.5,
+        "seconds": 6.6,
+        "title": "只给他看见的部分",
+        "purpose": "限制观众知道的事情，把判断留到人物行动时。",
+        "line": "从伞沿下面看去，那只攥着车票的手松了一点。",
+        "action": "先给一个试探的眼神，再给人物看见的细节。把决定性的反应暂时留在画外。",
+        "camera": "站在撑伞人的视线一侧，从近处的伞沿移焦到车票。等手指放松，才让视线离开。",
+        "sound": "让人物正在听的那个声音抬出来，其他声音稍退，不用旋律提前表态。",
+        "cut": "看到关键细节就切回人物，留住作决定前的呼吸。",
+        "check": "观众知道这是从谁的位置看出去的吗？有没有提前泄露人物尚不知情的事？",
+        "passed": false,
+        "refs": [
+          {
+            "id": "lieflat-lens-21",
+            "category": "运镜光影",
+            "title": "拉焦",
+            "source": "https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html",
+            "credit": "Lieflat Code Video · Lens #21 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权",
+            "rights": "PolyForm Noncommercial 1.0.0",
+            "direction": "使用 Lieflat Lens #21 Rack focus（拉焦）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。",
+            "check": ""
+          }
+        ],
+        "method": {
+          "id": "pov",
+          "name": "叙事视点与信息差",
+          "do": "指定本段跟随的人物，只给出他能察觉的线索。若要让观众先知道，单列一镜交代那条额外信息。",
+          "avoid": "人物还在找答案，旁白、字幕或背景中的物件已经无意中揭底。",
+          "check": "暂停在发现前，分别能列出人物和观众已知的线索吗？",
+          "source": "博德维尔、汤普森《电影艺术》· 叙事信息的分配",
+          "url": "https://uni.edu/fabos/ml/readings/Bordwell%26Thompson.pdf#page=18"
+        }
+      },
+      {
+        "number": 3,
+        "phase": 2,
+        "startFrame": 405,
+        "endFrame": 711,
+        "at": 13.5,
+        "out": 23.7,
+        "seconds": 10.2,
+        "title": "让选择变成动作",
+        "purpose": "让人物亲手改变局面。要传达的是「让观众从一把伞的位置看出两个人愿意重新靠近」。",
+        "line": "撑伞的人把伞递过去，停住。对方没有接伞，只往伞下迈了一步。",
+        "action": "一镜内完成递伞、停顿和靠近。递伞的人不再向前，等对方自己跨过站棚的边界。",
+        "camera": "中近景同时容纳手和回应。动作将成未成时守住机位，让演员自己决定停顿。",
+        "sound": "收清呼吸、衣料和接触声。对白有空隙时，让迟疑留在原声里。",
+        "cut": "等回应出现才切，不在动作刚开始时抢切反应。",
+        "check": "遮住表情或关掉对白，单看这次动作，能判断人物作了什么选择吗？",
+        "passed": false,
+        "refs": [
+          {
+            "id": "lieflat-lens-63",
+            "category": "动效设计",
+            "title": "一镜到底",
+            "source": "https://github.com/larashero3-dotcom/lieflat-code-video/blob/main/lens/index.html",
+            "credit": "Lieflat Code Video · Lens #63 · PolyForm Noncommercial 1.0.0 · 非商业用途；商用另需授权",
+            "rights": "PolyForm Noncommercial 1.0.0",
+            "direction": "使用 Lieflat Lens #63 One take（一镜到底）作为镜头参考。先写本镜的信息目的、主角和与前后镜的连接对象，再只借鉴运动机制，不复制示例界面、配色、文字或品牌。公开 Lens 有对应生产映射；完整组件不在公开包。",
+            "check": ""
+          }
+        ],
+        "method": {
+          "id": "acting",
+          "name": "用动作动词导戏",
+          "do": "给表演者一个对象和一个动作，如说服、安抚或试探。说清希望对方作何回应，给演员时间观察对方。",
+          "avoid": "连续下达“再自然一点”“更有感染力”这类无法直接执行的要求。",
+          "check": "演员能用自己的话说出这一刻想让谁做什么，并根据回应改变策略吗？",
+          "source": "导演 John Badham · 用动作动词指导演员",
+          "url": "https://studentfilmmakers.com/techniques-for-successfully-collaborating-with-your-actors/"
+        }
+      },
+      {
+        "number": 4,
+        "phase": 3,
+        "startFrame": 711,
+        "endFrame": 900,
+        "at": 23.7,
+        "out": 30,
+        "seconds": 6.3,
+        "title": "回看那段距离",
+        "purpose": "让人物的新位置回答开头留下的问题。",
+        "line": "回到刚才的远景。伞往两人中间偏了偏，脚步声一前一后响起。",
+        "action": "让同一处边界再出现。人物越过、停留或退开，动作完成后让空间再空一拍。",
+        "camera": "复用首镜的机位和焦段，保持参照物不动，让人物关系的变化自己显出来。",
+        "sound": "回到开头的底声，留住最后一次动作的回响。需要音乐时，等选择已清楚再进。",
+        "cut": "收在人物完成决定后的第一个安静瞬间，省去重复解释的反应镜头。",
+        "check": "把首镜和尾镜并排，两幅画面能说清局面发生了什么变化吗？",
+        "passed": false,
+        "refs": [],
+        "method": {
+          "id": "rhythm",
+          "name": "情绪与剪辑点",
+          "do": "先静音找出人物态度变化的那一刻，试剪在它之前和之后。恢复原声，按呼吸、语义与反应选择切点。",
+          "avoid": "按固定秒数或每个鼓点强行换镜，截断关键反应。",
+          "check": "观众能看到态度从哪一刻改变，恢复原声后关键词和呼吸也完整吗？",
+          "source": "Walter Murch 与 Joy Katz 对谈 · 静音初剪与情绪",
+          "url": "https://www.filmsound.org/murch/parnassus/"
+        }
+      }
+    ]
+  }
+}

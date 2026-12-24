@@ -1,0 +1,114 @@
+{
+  "hitchcock": {
+    "file": "hitchcock.jpg",
+    "credit": "Fred Palumbo / NYWTS，1956",
+    "license": "美国公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Alfred_Hitchcock_NYWTS.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alfred_Hitchcock_NYWTS.jpg#Licensing"
+  },
+  "eisenstein": {
+    "file": "eisenstein.jpg",
+    "credit": "佚名，莫斯科，1920 年代初",
+    "license": "俄美公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Sergei_Eisenstein_03.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sergei_Eisenstein_03.jpg#Licensing"
+  },
+  "welles": {
+    "file": "welles.jpg",
+    "credit": "RKO Radio Pictures / Photoplay，1942",
+    "license": "美国公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Orson-Welles-RKO.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Orson-Welles-RKO.jpg#Licensing"
+  },
+  "kurosawa": {
+    "file": "kurosawa.jpg",
+    "credit": "《映画の友》，1953",
+    "license": "日美公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg#Licensing"
+  },
+  "chaplin": {
+    "file": "chaplin.jpg",
+    "credit": "Strauss-Peyton Studio，1921",
+    "license": "美国公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait.jpg#Licensing"
+  },
+  "lang": {
+    "file": "lang.jpg",
+    "credit": "Joost Evers / Anefo，1969",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fritz_Lang_%281969%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ozu": {
+    "file": "ozu.jpg",
+    "credit": "佚名，1950 年代初",
+    "license": "日美公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Yasujiro_Ozu.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Yasujiro_Ozu.jpg#Licensing"
+  },
+  "dreyer": {
+    "file": "dreyer.jpg",
+    "credit": "Peter Newland，约 1915",
+    "license": "公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Carl_Th._Dreyer_by_Newland.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Carl_Th._Dreyer_by_Newland.jpg#Licensing"
+  },
+  "scorsese": {
+    "file": "scorsese.jpg",
+    "credit": "Neil Grabowsky / Montclair Film，2023",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Martin_Scorsese_2023.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "wong": {
+    "file": "wong.jpg",
+    "credit": "Siebbi，2013，Commons 裁切版",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Wong_Kar-wai_Berlin_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "badham": {
+    "file": "badham.jpg",
+    "credit": "美国空军，爱德华兹空军基地，1974",
+    "license": "美国公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Badham_Palance_1974.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Badham_Palance_1974.jpg#Licensing"
+  },
+  "spielberg": {
+    "file": "spielberg.jpg",
+    "credit": "Gage Skidmore，2017",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_by_Gage_Skidmore.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "kubrick": {
+    "file": "kubrick.jpg",
+    "credit": "Phillip Harrington / LOOK，1949",
+    "license": "公版",
+    "url": "https://commons.wikimedia.org/wiki/File:Stanley_Kubrick_%281949_portrait_by_Phillip_Harrington%29.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Kubrick_%281949_portrait_by_Phillip_Harrington%29.jpg#Licensing"
+  },
+  "nolan": {
+    "file": "nolan.jpg",
+    "credit": "sbclick，2011",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Christopher_nolan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "murch": {
+    "file": "murch.jpg",
+    "credit": "Beatrice Murch，2008",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Walter_Murch.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "zemeckis": {
+    "file": "zemeckis.jpg",
+    "credit": "David Shankbone，2010",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Robert_Zemeckis_by_David_Shankbone.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

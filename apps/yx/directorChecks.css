@@ -1,0 +1,94 @@
+.dd-checks {
+  --check-line:1px solid var(--ll-border);
+  margin-block:16px;min-width:0;color:var(--ll-ink);font:14px/1.55 var(--ll-font);
+  background:var(--ll-surface);border:var(--check-line);border-radius:var(--ll-radius);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;container:checks / inline-size;
+}
+.dd-checks summary,.dd-checks .dc-toolbar,.dd-checks .dc-current {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.dd-checks summary {list-style:none;cursor:pointer;padding:13px 0}
+.dd-checks summary::-webkit-details-marker {display:none}
+.dd-checks summary svg {flex:none;color:var(--ll-brand)}
+.dd-checks details:not([open])>summary svg,.dd-checks:not([open])>summary svg:last-child {transform:rotate(-90deg)}
+.dd-checks>summary {padding:14px 18px;gap:8px}
+.dd-checks>summary strong {font-size:16px}
+.dd-checks>summary b {margin-left:auto;color:var(--ll-brand);font-weight:570}
+.dd-checks summary span,.dd-checks .dc-toolbar span,.dd-checks .dc-current span,.dd-checks .dc-time,.dd-checks p {font-size:13px;color:var(--ll-muted)}
+.dd-checks>section {border-top:var(--check-line);padding:0 18px;min-width:0}
+.dd-checks .dc-toolbar {padding:12px 0}
+.dd-checks .dc-toolbar button {margin-left:auto;font-size:13px;border:var(--check-line);border-radius:var(--ll-radius-sm);padding:7px 12px;min-height:36px}
+.dd-checks .dc-toolbar button:hover:not(:disabled) {border-color:var(--ll-brand)}
+.dd-checks .dc-scroll {overflow-x:auto;min-width:0;max-width:100%;padding-block:2px;scrollbar-width:thin}
+.dd-checks .dc-track {display:grid;border-radius:var(--ll-radius-sm);overflow:hidden}
+.dd-checks .dc-track button {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:7px 0;
+  min-width:0;overflow:hidden;white-space:nowrap;background:var(--ll-raised);border-radius:0;
+  box-shadow:inset -2px 0 var(--ll-surface);font-size:13px
+}
+.dd-checks .dc-track button:last-child {box-shadow:none}
+.dd-checks .dc-track button span {font-size:12px}
+.dd-checks .dc-track button:hover:not(:disabled) {background:var(--ll-soft);color:var(--ll-brand)}
+.dd-checks .dc-track button[aria-pressed=true],.dd-checks .dc-track button[aria-pressed=true]:hover:not(:disabled) {
+  background:var(--ll-brand);color:var(--ll-on-brand)
+}
+html[data-ll-theme] .dd-checks .dc-track button:focus-visible {outline-offset:-4px!important;outline-color:currentColor!important}
+.dd-checks .dc-time {position:relative;height:24px;font-size:12px}
+.dd-checks .dc-time span {position:absolute;padding-top:6px;transform:translateX(-50%)}
+.dd-checks .dc-time span::before {content:'';position:absolute;top:1px;left:50%;height:4px;border-left:1px solid var(--ll-edge)}
+.dd-checks .dc-time span:first-child {left:0;transform:none}
+.dd-checks .dc-time span:nth-child(2) {left:25%}
+.dd-checks .dc-time span:nth-child(3) {left:50%}
+.dd-checks .dc-time span:nth-child(4) {left:75%}
+.dd-checks .dc-time span:last-child {right:0;transform:none}
+.dd-checks .dc-time span:first-child::before {left:0}
+.dd-checks .dc-time span:last-child::before {left:auto;right:0}
+.dd-checks .dc-current {padding:10px 0 14px}
+.dd-checks .dc-current strong,.dd-checks .dc-issues b {color:var(--ll-brand)}
+.dd-checks details {border-top:var(--check-line)}
+.dd-checks .dc-issues,.dd-checks .dc-grid {overflow:auto;scrollbar-width:thin;margin-bottom:14px}
+.dd-checks .dc-issues {max-height:230px}
+.dd-checks .dc-issues button {
+  display:grid;grid-template-columns:46px 70px 1fr 16px;align-items:baseline;justify-content:start;
+  gap:4px 9px;width:100%;min-height:42px;font-size:13px;padding:10px;text-align:left;white-space:normal
+}
+.dd-checks .dc-issues :is(strong,b) {font-weight:600}
+.dd-checks .dc-issues svg {align-self:center}
+.dd-checks .dc-issues button:hover:not(:disabled) {color:var(--ll-ink);background:var(--ll-soft)}
+.dd-checks .dc-notes p {margin-bottom:14px}
+.dd-checks .dc-grid {max-height:min(60vh,580px);scroll-padding-top:42px;border:var(--check-line);border-radius:var(--ll-radius-sm)}
+.dd-checks table {width:100%;border-spacing:0;table-layout:fixed;border-collapse:separate;text-align:left;color:inherit;font-size:13px;line-height:1.65}
+.dd-checks col:nth-child(1) {width:17%}
+.dd-checks col:nth-child(2) {width:16%}
+.dd-checks col:nth-child(3) {width:25%}
+.dd-checks col:nth-child(4) {width:19%}
+.dd-checks table :is(th,td) {padding:11px;vertical-align:top;text-align:left;white-space:normal}
+.dd-checks thead th {position:sticky;top:0;z-index:1;background:var(--ll-raised);font-weight:600}
+.dd-checks tbody tr+tr>* {border-top:var(--check-line)}
+.dd-checks tbody th {font-weight:400}
+.dd-checks tbody span,.dd-checks tbody strong {display:block}
+.dd-checks tbody span {margin-top:4px;color:var(--ll-muted)}
+.dd-checks .dc-grid tbody button {font-weight:640;display:block;white-space:normal;min-height:26px;color:var(--ll-brand)}
+.dd-checks .dc-grid tbody button:hover {text-decoration:underline}
+.dd-checks tbody tr.is-current {background:var(--ll-soft)}
+.dd-checks tbody tr.is-current th {box-shadow:inset 3px 0 var(--ll-brand)}
+@container checks (max-width:780px){
+  .dd-checks .dc-grid {scroll-padding-top:0}
+  .dd-checks table,.dd-checks tbody,.dd-checks tr {display:block}
+  .dd-checks thead,.dd-checks colgroup {display:none}
+  .dd-checks tbody th {display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+  .dd-checks tbody tr+tr td {border:none}
+  .dd-checks tbody td {display:block;padding:4px 14px}
+  .dd-checks tbody td:last-of-type {padding-bottom:14px}
+  .dd-checks tbody td::before {content:attr(data-label) '　';color:var(--ll-muted)}
+  .dd-checks tbody strong {display:inline;margin-right:.75em}
+}
+@container checks (max-width:540px){
+  .dd-checks>summary {padding:12px;gap:5px}
+  .dd-checks>section {padding:0 12px}
+  .dd-checks summary span {order:1;flex-basis:100%;padding-left:22px}
+  .dd-checks .dc-current span:last-child {flex-basis:100%}
+  .dd-checks .dc-toolbar {gap:8px}
+  .dd-checks .dc-toolbar button {padding-inline:8px}
+  .dd-checks .dc-issues button {grid-template-columns:45px 1fr 16px;padding:9px 4px}
+  .dd-checks .dc-issues button span {grid-column:1/-1;grid-row:2}
+  .dd-checks .dc-issues button svg {grid-column:3;grid-row:1}
+}

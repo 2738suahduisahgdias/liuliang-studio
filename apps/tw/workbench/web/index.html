@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>刘量 · AI 图文运营工作台</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJklEQVR4AdRWTUsbURQ979lCumtdFNpq8wO66NIIClKchHbtrm1aW/VnCPorXCiCbgVx40cUEQSNK6PgXvELXYgrDWh83hsZDZM3M3fijJAhl5m597xzztzcGZ5GzdHTs/3WcYojFEuOs3nmZIsmlmAup0icxRHWqJHEo4Fv2c3vr16X96AwTJGFUu9rgc+6Zi4F4sQwa7CWy1c10Nu7lWuBmldKfXQLSZ1Zg7VcE7qra/ed0mYyKUE/Xm0wnstttOpU6uoPgT5Q1P26u1sxMf4VhaWO0HAX//r5yb0MPHMnKhWd1zQFGT9k/ncb2ttTfmVrPp9vQ1+f9Xnq8RoZDWN8DaTTb+oXCTJDg59lJkhbUyvSAs7IEIkJ1q6+BZHZhQskJhI1wD7DTMRuIJvbgjdmZk7ZizViN2BVCUjGZiDoWxGgT1+BoOoL1GLrQKNexQa8gxV2LzUkNiAljIprHgNBU26rSTvRPB2QPlFUnLgDYVPP9ajijBcbYHAS0TwGbJPuzTXSIW0MzhpZGMca1ua/oORHdnBw7VcS50M4SrQ9V74GpqaPcHxSFot5gYeHZTCHN+/eG6iSrrTcjVErLmE51tcv0N+/U7fD4VdOEv8HdsAcFmrajOOStfXaYue+gvpnAyWaM/jL2jwDWF7umK3A/DDGnCQqSuSswVorK5k5un3aEa0WOhdub1JfYDBKUaAenTPguVFdb8z5AydGWYO1qnkA9wAAAP//d9z2yQAAAAZJREFUAwDIvDICyqGfrgAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/claw.css">
+<link rel="stylesheet" href="/history.css">
+<link rel="stylesheet" href="/flow.css">
+<link rel="stylesheet" href="/date-range.css">
+<link rel="stylesheet" href="/quality.css">
+<link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/compare.css">
+<script src="/charts-vendor.js" defer></script>
+<script src="/symbols.js" defer></script>
+<script src="/history.js" defer></script>
+<script src="/claw.js" defer></script>
+<script src="/date-range.js" defer></script>
+<script src="/flow.js" defer></script>
+<script src="/quality.js" defer></script>
+<script src="/trends.js" defer></script>
+<script src="/navigation.js" defer></script>
+<script src="/dialogs.js" defer></script>
+<script src="/app.js" defer></script>
+<link rel="stylesheet" href="/operator.css">
+<script src="/operator.js" defer></script>
+<link rel="stylesheet" href="/wx-verify.css">
+<script src="/wx-verify.js" defer></script>
+</head>
+<body><a href="http://127.0.0.1:27638/" target="_blank" rel="noopener noreferrer" class="studio-sample-link">打开隔离演示数据 ↗</a>
+<button class="skip" id="skip">跳到主要内容</button>
+<header class="rail">
+<a href="#home" class="brand"><img src="/mark.svg" width="33" height="33" alt="">图文运营台</a>
+<nav id="nav" aria-label="主导航"></nav>
+</header>
+<div class="workspace">
+<div class="topbar"><div id="crumb"></div>
+<button id="navTools" class="button" data-jump="finder" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">全部功能</button>
+<button id="topSettings" data-a="connect" title="设置与数据同步" aria-label="设置与数据同步"></button></div>
+<aside id="wxVerify" class="wrap" aria-label="微信发表验证" hidden></aside>
+<main class="wrap" id="main" tabindex="-1">正在载入本机报表…</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,195 @@
+#board.wide{width:min(1460px,97vw);inset:0;max-height:96dvh}
+#board.wide .toolhead{padding:9px 22px}
+#board.wide .briefbody{padding-top:10px}
+#board #sheetTitle{margin:0}
+#board .sheetLayout{grid-template-columns:206px minmax(0,1fr);gap:18px}
+#board .shotEntry{padding:10px;gap:3px}
+#board .mtMini{display:block;height:4px;background:var(--ll-border);position:relative;border-radius:4px;margin-top:4px}
+.mtMini i{position:absolute;height:100%;background:var(--ll-success)}
+#board .shotEntry[aria-pressed=true] .mtMini i{background:var(--ll-brand)}
+#board #shotList{max-height:65vh;gap:6px;position:relative}
+.mtCols{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(290px,1fr);gap:18px;align-items:start}
+.mtLeft,.mtRight,.mtFields{min-width:0}
+.mtStage{position:relative;display:grid;place-items:center;background:#06090d;border-radius:11px;overflow:hidden;height:clamp(205px,33vh,440px)}
+.mtStage canvas{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;position:absolute;inset:0}
+.mtGap{color:#d3d9e0;background:#0e151ee0;border-radius:9px;padding:10px 14px;position:relative;font-size:.94rem}
+.mtTransport,.mtAdd,.mtTools,.mtOps,.mtTabs,.mtVolume,.mtShotOps,.mtModes,.mtFoot,.mtReviewTop,.mtPlanHead,.mtGroups,.mtGroups>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mtTransport{flex-wrap:nowrap;font-size:.86rem;gap:10px;margin-top:9px}
+.mtTransport output,.mtVolume output{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.84rem}
+.mtBtn,.mtText,.mtMore summary,.mtLabel,.mtTab,.mtReuse,.mtPop button,.mtModes button,.mtStrip button{font-size:.9rem;line-height:1.4;font-weight:500;white-space:nowrap;color:var(--ll-ink);cursor:pointer}
+.mtText,.mtMore summary{padding:4px;color:var(--ll-brand)}
+.mtBtn,.mtMore summary,.mtModes button{background:var(--ll-raised);border:1px solid var(--ll-border);border-radius:8px;padding:7px 11px}
+.mtTransport button:first-child,.mtFoot .mtBtn{background:var(--ll-brand);color:var(--ll-on-brand);border-color:transparent}
+.mtAdd{gap:6px;margin-bottom:10px}
+.mtAdd .mtBtn,#board .mtMore summary{font-size:.89rem;padding:7px 9px}
+.mtBtn:hover,.mtModes button:hover{border-color:var(--ll-brand)}
+.mtMore{position:relative}.mtMore>summary{list-style:none}.mtMore>summary::-webkit-details-marker{display:none}
+.mtMore>summary:after{content:"⌄";padding-left:6px}
+#board .mtMore summary{margin:0;color:var(--ll-ink)}
+.mtPop{position:absolute;right:0;z-index:4;display:flex;flex-direction:column;align-items:stretch;top:calc(100% + 5px);border:1px solid var(--ll-border);border-radius:11px;background:var(--ll-surface);box-shadow:var(--ll-shadow);padding:6px}
+.mtPop button,.mtReuse{padding:9px 12px;text-align:left;border-radius:7px;color:var(--ll-ink)}
+.mtPop button:hover,.mtReuse:hover{background:var(--ll-raised)}
+.mtTools{margin:14px 0 7px;padding-top:9px;border-top:1px solid var(--ll-border);gap:7px}
+.mtTools b{margin-right:auto;font-size:.93rem;font-weight:600}
+#board .mtText:disabled,.mtReview button:disabled{opacity:.46;cursor:default}
+.mtDanger{color:var(--ll-danger)}.mtTips,.mtGuide{color:var(--ll-muted);font-size:.87rem;line-height:1.6;padding-top:8px;display:block}
+#board .mtTransport input[type=range],.mtReview input[type=range],#board .mtVolume input[type=range]{flex:1;min-width:30px;width:50px;accent-color:var(--ll-brand);margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.mtLanes{display:grid;gap:5px;position:relative;--head:84px}
+.mtLane{display:grid;grid-template-columns:var(--head) minmax(0,1fr);align-items:center}
+.mtTicks{display:flex;justify-content:space-between;font-size:.75rem;line-height:22px;color:var(--ll-muted);font-variant-numeric:tabular-nums}
+.mtLabel{font-size:.8rem;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtLabel[aria-pressed=true]{color:var(--ll-brand)}
+.mtLine{position:relative;height:34px;background:var(--ll-raised);border-radius:6px;cursor:crosshair}
+.mtLane.talk{--t:#2548b5}.mtLane.screen{--t:#82456f}.mtLane.broll{--t:#475b87}.mtLane.voice{--t:#8b4e11}
+.mtBar{position:absolute;top:0;border-radius:6px;background:var(--t);color:#fff;height:100%;min-width:5px;display:flex;align-items:stretch;cursor:grab;touch-action:none;overflow:hidden;font-size:.82rem}
+.mtBar[aria-pressed=true]{outline:2px solid var(--ll-brand);outline-offset:1px}
+.mtBar.missing{background:repeating-linear-gradient(125deg,#545b65 0px,#545b65 6px,#39414d 6px,#39414d 12px)}
+.mtBar span{white-space:nowrap;text-align:left;align-self:center;flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0;pointer-events:none}
+.mtBar i{flex:0 0 min(12px,35%);cursor:ew-resize;display:grid;place-items:center}
+.mtBar i:after{content:"";display:block;width:2px;height:50%;background:#ffffff90;border-radius:3px}
+.mtLanes:after,.mtStrip:after{content:"";pointer-events:none;position:absolute;top:22px;bottom:-3px;left:calc(var(--head) + (100% - var(--head)) * var(--pct,0));width:2px;background:var(--ll-brand);z-index:2}
+.mtLanes:before{content:"";border:5px solid transparent;border-top:7px solid var(--ll-brand);position:absolute;top:18px;left:calc(var(--head) - 4px + (100% - var(--head)) * var(--pct,0));pointer-events:none;z-index:2}
+.mtRight{border:1px solid var(--ll-border);border-radius:12px;overflow:hidden}
+.mtTabs{gap:0;flex-wrap:nowrap;border-bottom:1px solid var(--ll-border)}
+.mtTab{flex:1;padding:10px 4px;color:var(--ll-muted);border-bottom:2px solid transparent}
+.mtTab[aria-pressed=true]{background:var(--ll-soft);color:var(--ll-brand);border-color:var(--ll-brand)}
+.mtFields{padding:15px;max-height:60vh;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+.mtFields p{font-size:.95rem;line-height:1.6;margin:10px 0;color:var(--ll-muted)}
+.mtFields .mtScript{padding:12px;background:var(--ll-raised);color:var(--ll-ink);border-radius:8px;margin:12px 0 0}
+.mtFields label{font-size:.88rem;font-weight:500;display:block;margin-bottom:11px;min-width:0}
+#board .mtFields :is(input,select,textarea){margin-top:4px;padding:7px 8px;font-size:.94rem}
+#board .mtFields select{padding-right:22px;background-position:right 5px center}
+.mtFields .findpanel{margin:0;padding:0;border:0}
+.mtFields .findpanel video{width:100%;max-height:200px}
+.mtChosen{display:grid;gap:3px;margin-bottom:12px}.mtChosen b{font-weight:600}
+.mtNumbers,.mtOptions,.mtPair{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mtPair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.mtVolume{margin:12px 0}.mtVolume output{min-width:38px}
+.mtOps{gap:4px 9px;margin:10px 0;padding-block:8px;border-block:1px solid var(--ll-border)}
+.mtOps .mtText{font-size:.88rem;padding:4px 0}.mtReuse{display:block;white-space:normal;overflow-wrap:anywhere;width:100%}
+#board .sheetBottom{margin-top:12px;padding-top:10px}
+.mtReview{width:min(1000px,95vw);padding:20px;inset:0;overflow:auto}
+.mtReviewTop{justify-content:space-between;margin-bottom:14px}.mtModes{gap:6px;margin-bottom:11px}
+.mtModes [aria-pressed=true]{color:var(--ll-brand);border-color:var(--ll-brand);background:var(--ll-soft)}
+.mtModes span{margin-left:auto;font-size:.9rem}
+.mtMonitor .mtStage{height:min(52vh,58vw)}
+.mtStrip{display:flex;margin:13px 0;position:relative;gap:2px}
+.mtStrip button{background:var(--ll-raised);overflow:hidden;padding:7px 0;min-width:0;border-radius:4px}
+.mtStrip:after{left:var(--at);top:0;bottom:0}.mtFoot span{flex:1;color:var(--ll-muted);font-size:.9rem;min-width:160px}
+#mtWork{border-block:1px solid var(--ll-border);padding:13px 0;margin:14px 0}
+.mtPlanHead{justify-content:space-between}.mtGroups{gap:10px 20px;margin:12px 0}.mtGroups>div{gap:6px;font-size:.88rem}
+.mtGroups .mtBtn{padding:4px 8px}.mtDecisions{display:grid;grid-template-columns:100px 1fr 1fr;font-size:.94rem;line-height:1.6;margin-bottom:10px}
+.mtDecisions>*{border-top:1px solid var(--ll-border);padding:9px;text-align:left;overflow-wrap:anywhere}
+.mtDecisions b{background:var(--ll-raised)}.mtDecisions small{display:block}
+@media(max-width:1130px){#board .sheetLayout{grid-template-columns:180px minmax(0,1fr);gap:12px}.mtCols{gap:12px;grid-template-columns:minmax(0,1fr) 310px}.mtAdd .mtBtn,#board .mtMore summary{padding:6px}}
+@media(max-width:980px){#board .sheetLayout{grid-template-columns:1fr}.mtCols{grid-template-columns:minmax(0,1.3fr) minmax(288px,1fr)}.sheetRail .sheetBtns{margin-top:4px}#board #shotList{margin:10px 0 0}.mtStage{height:27vh}}
+@media(max-width:760px){.mtCols{grid-template-columns:1fr}.mtFields{max-height:none}.mtDecisions{grid-template-columns:64px 1fr 1fr;font-size:.86rem}.mtDecisions>*{padding:7px}.mtLanes{--head:72px}.mtTransport{gap:5px}.mtTransport output{font-size:.74rem}.mtTransport .mtText{font-size:.8rem;padding:2px}.mtTransport .mtBtn{padding:6px}.mtAdd{gap:5px}.mtStage{height:52vw}.mtMore .mtPop{right:auto;left:0}.mtAdd .mtMore .mtPop{left:auto;right:0}.mtModes span{margin-left:0}.mtReview{padding:12px}.mtTools{gap:4px}.mtFields{padding:12px}}
+
+.mtCaptureBox{margin:5px 0 14px;font-size:.86rem}
+.mtChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:5px}
+.mtChoices .mtBtn[aria-pressed=true]{color:var(--ll-ink);border-color:var(--ll-brand);background:color-mix(in srgb,var(--ll-brand) 13%,transparent)}
+.mtChoices .mtBtn[aria-pressed=true]::before{content:'✓ ';color:var(--ll-brand)}
+/* Keep the first four lanes within reach on laptop displays. */
+@media(min-width:981px) and (max-height:900px){
+ #board.wide .toolhead{padding:5px 18px}
+ #board.wide .briefbody{padding:5px 18px 14px}
+ #board #prep{margin-top:5px}
+ #board #prep summary{margin:3px 0;font-size:.85rem}
+ #board .sheetLayout{margin-top:6px}
+ #board #shotFields{padding-top:10px}
+ #board #shotList{margin:10px 0 0;max-height:calc(96dvh - 235px);gap:5px}
+ #board .shotEntry{padding:6px 9px;gap:1px;line-height:1.36}
+ #board .shotEntry small{font-size:.8rem;line-height:1.35}
+ #board .mtFields{max-height:calc(96dvh - 225px)}
+ #board .mtAdd{margin-bottom:7px}
+ #board .mtTransport{margin-top:6px}
+ #board .mtTools{margin:7px 0 3px;padding-top:5px}
+ #board .mtLeft .mtStage{height:clamp(178px,calc(94dvh - 495px),340px)}
+ #board .mtLine{height:29px}
+ #board .mtLanes{gap:4px}
+}
+
+/* The script starts with its recording and visual coverage sheet. Selecting
+   a shot opens the same multitrack editor without dropping project state. */
+#board.mtScriptMode #mtWork:not([hidden])~:is(#prep,.sheetLayout,.sheetBottom){display:none}
+#board.mtScriptMode #mtWork{margin:10px 0;padding:12px 0}
+#board.mtScriptMode .mtInventoryNote{display:block;margin-top:6px}
+#board.mtScriptMode .mtGroups:not([hidden]){background:var(--ll-raised);padding:10px 12px;border-radius:10px;gap:9px 16px}
+#board.mtScriptMode .mtGroups .mtBtn{background:var(--ll-surface);min-height:32px}
+.mtInventory{margin:12px 0 8px;overflow-wrap:anywhere}
+.mtInventoryHead,.mtInventoryRow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(12px,2vw,38px);padding:14px 12px;line-height:1.56;font-size:.94rem}
+.mtInventoryHead{font-size:.87rem;background:var(--ll-raised);color:var(--ll-muted);padding-block:8px;border-radius:7px}
+.mtInventoryRow+.mtInventoryRow{border-top:1px solid var(--ll-border)}
+.mtInventoryRow p{margin:0;color:var(--ll-ink)}
+.mtInventoryRow>div{min-width:0}
+.mtInventoryRow .mtFirstMatch{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mtInventoryRow strong{font-weight:600;font-variant-numeric:tabular-nums}
+.mtInventoryRow small{display:block;margin-top:3px}
+.mtCueTitle,.mtCueActions{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;margin-bottom:5px}
+.mtCueTitle .mtText{font-size:1rem;font-weight:600;padding:2px 0;font-variant-numeric:tabular-nums}
+.mtInventoryRow .mtText:hover{text-decoration:underline;text-underline-offset:4px}
+.mtInventoryRow .mtBtn{background:var(--ll-surface);padding:6px 10px}
+.mtInventoryRow .mtBtn:hover{background:var(--ll-soft)}
+.mtFound .mtBtn{margin-top:6px}
+.mtInventoryRow .mtNeeded .mtBtn:first-child{color:var(--ll-brand);border-color:var(--ll-brand)}
+.mtInventoryRow.mtDeferred{color:var(--ll-muted)}
+.mtFileNames{overflow-wrap:anywhere}
+#board .mtFields .findpanel .jxHits .sheetBtns{gap:6px;align-items:center;margin-top:4px}
+#board .mtFields .findpanel .jxHits .sheetBtns label{flex:0 1 135px;margin:0}
+#board .mtFields .findpanel .hitView .btn{margin-top:7px}
+@media(max-width:760px){
+ .mtInventoryHead{display:none}
+ .mtInventoryRow{grid-template-columns:1fr;gap:10px;padding:14px 0}
+ .mtInventoryRow .mtFound{padding:10px 12px;border-radius:8px;background:var(--ll-raised)}
+ .mtInventoryRow :is(.mtBtn,.mtText),#board.mtScriptMode .mtGroups .mtBtn{min-height:38px}
+ #board.mtScriptMode .mtPlanHead{gap:6px}
+ #board.mtScriptMode .mtPlanHead .sheetBtns{gap:7px}
+}
+
+/* Scoped actions for saved projects, clip review and relinking. */
+#board #draftList{min-width:0;flex-basis:100%}
+#board #draftList .mtDraftRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch;gap:12px;border-top:1px solid var(--ll-border)}
+#board #draftList .mtDraftRow button{display:block;border-top:0;min-height:40px;margin:0;padding:8px 2px;text-align:left;overflow-wrap:anywhere;line-height:1.5}
+#board #draftList .mtDraftRow button:first-child{white-space:normal}
+.mtSpeechNote,.mtOriginNote{background:var(--ll-raised);margin:8px 0;padding:10px 12px;border-radius:8px;color:var(--ll-ink);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}
+.mtSpeechNote span{display:block}
+.mtSpeechNote .mtText{padding:6px 12px 0 0;white-space:normal}
+.mtOriginNote p{white-space:pre-line}
+dialog.mtReviewPrompt{width:min(550px,92vw);max-height:85dvh;padding:22px;border:1px solid var(--ll-border);border-radius:16px;background:var(--ll-surface);color:var(--ll-ink);line-height:1.6;overflow:auto;overflow-wrap:anywhere}
+.mtReviewPrompt::backdrop{background:#11152480;backdrop-filter:blur(3px)}
+.mtReviewPrompt h3{margin:0 0 14px}
+.mtReviewPrompt p{margin:9px 0;font-size:.95rem}
+.mtReviewPrompt .sheetBtns{position:sticky;bottom:-22px;background:var(--ll-surface);display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding:14px 0 6px;margin-top:8px}
+.mtReviewPrompt section{padding:12px 0}
+.mtReviewPrompt :is(audio,video){display:block;width:100%;max-height:220px;background:#111524;border-radius:10px;margin:8px 0}
+.mtReviewPrompt label{display:flex;gap:12px;align-items:center;padding:6px 0;cursor:pointer}
+.mtReviewPrompt label input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--ll-brand)}
+
+/* AI output opens as a reading view. Material actions still lead to the
+   corresponding shot and its real timeline. */
+#board.mtResult.wide{width:min(1100px,96vw)}
+#board.mtResult .briefbody{padding:10px clamp(14px,2vw,30px) 24px}
+#board.mtResult #mtWork{border:0;padding:0;margin:15px 0}
+#board.mtResult .mtIdea{padding:18px;background:var(--ll-raised);border-radius:14px;margin-bottom:18px}
+.mtIdea p{font-size:1.05rem;line-height:1.6;margin:0 0 13px;overflow-wrap:anywhere}
+.mtRedo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+#board .mtRedo input{margin:0;flex:1 1 300px;min-width:0;background:var(--ll-surface);font-size:.96rem;padding:11px 14px}
+.mtIdea>.mtText{margin-left:8px}
+#board.mtResult .mtInventoryHead{display:none}
+#board.mtResult .mtInventoryRow{border:1px solid var(--ll-border);border-radius:14px;margin-bottom:12px;padding:18px;grid-template-columns:minmax(0,1.75fr) minmax(175px,1fr);gap:12px clamp(16px,3vw,38px)}
+.mtResult .mtCue{grid-row:span 2}
+.mtResult .mtLead{font-weight:600;font-size:1.08rem;padding-bottom:4px}
+.mtSceneLine{display:grid;grid-template-columns:2.5em minmax(0,1fr);line-height:1.65;gap:6px;margin:6px 0}
+.mtSceneLine b{font-size:.88rem;font-weight:500;color:var(--ll-muted)}
+.mtResult .mtCue details summary{font-size:.88rem;color:var(--ll-muted);cursor:pointer}
+.mtResult .mtCueActions{margin-top:6px}
+.mtResult .mtFound{align-self:end}
+.mtResult .mtNeeded{align-self:start}
+.mtResult .mtDeferred{background:var(--ll-raised)}
+.mtResult .mtReviewHint{display:block;margin:18px 0 0}
+@media(max-width:760px){
+ #board.mtResult .mtInventoryRow{grid-template-columns:minmax(0,1fr);padding:14px;gap:8px}
+ .mtResult .mtCue{grid-row:auto}
+ .mtResult .mtIdea .btn{flex:1}
+ #board.mtResult .mtIdea{padding:12px}
+}

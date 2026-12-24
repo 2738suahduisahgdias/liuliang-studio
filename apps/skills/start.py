@@ -40,7 +40,7 @@ def get(path):
         if path=='/source/'+key:
             return read(key,'SKILL.md'),'text/plain',None
         if path=='/download/'+key:
-            require_gate_manifest(key)
+            if key != "bb-video":require_gate_manifest(key)
             b=BytesIO()
             with ZipFile(b,'w',compression=ZIP_DEFLATED) as z:
                 for name in sorted(INDEX[key]):

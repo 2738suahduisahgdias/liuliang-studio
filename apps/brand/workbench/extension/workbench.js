@@ -1,0 +1,1 @@
+window.addEventListener('message',e=>{if(e.source===window&&['http://127.0.0.1:8793','http://127.0.0.1:8794'].includes(e.origin)&&e.data?.type==='xhs-search-wake')chrome.runtime.sendMessage({kind:'wake'}).catch(()=>{});});

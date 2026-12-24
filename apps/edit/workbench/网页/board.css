@@ -1,0 +1,50 @@
+
+#board.wide{width:min(1240px,96vw)}
+#board :is(button,input,textarea,select):focus-visible{outline:2px solid var(--ll-focus);outline-offset:2px}
+#board .briefbody{max-width:none}
+.otherWork,.otherWork>div,.sheetBtns,.sheetbar,.sheetBottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.otherWork,.sheetbar,.sheetBottom{justify-content:space-between}
+.otherWork{font-size:.95rem;margin:19px 0}.otherWork b{color:var(--ll-muted);font-weight:500}
+.otherWork .link,#sheetMsg,.fileState,#routeHelp b{color:var(--ll-brand)}
+#routeHelp{background:var(--ll-raised);border-radius:12px;padding:16px;margin:0 0 15px}
+#routeHelp p,.videoWell p,#board small{font-weight:400;color:var(--ll-muted);font-size:.88rem;line-height:1.55}
+#routeHelp p{margin:6px 0}#oldWork{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+#oldWork>details[open]{width:100%}#draftList button{display:block;padding-top:10px}
+#board summary{cursor:pointer;color:var(--ll-muted);margin:6px 0;font-size:.92rem}
+#board.wide .briefbody{padding:14px 22px 20px}
+.sheetbar>div:first-child{flex:1;min-width:250px}
+#board input#sheetTitle{font-size:1.32rem;background:none;padding:4px 0;margin:0 0 5px;border:0;border-bottom:1px solid var(--ll-edge);border-radius:0;font-weight:600}
+#prep{margin-top:10px}
+#board.wide textarea{min-height:0;padding:8px 10px;line-height:1.48;font-size:.95rem}
+.sheetLayout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;border-top:1px solid var(--ll-border);margin-top:12px}
+.sheetRail,#shotFields,.shotGrid>div,.shotGrid .sheetBtns label{min-width:0}
+.sheetRail .sheetBtns{margin-top:12px}
+#shotList{display:grid;gap:8px;max-height:61vh;overflow:auto;margin:14px 0 0}
+.shotEntry{display:grid;gap:5px;padding:12px;text-align:left;border-radius:10px;background:var(--ll-raised);border:1px solid transparent;min-width:0;color:var(--ll-ink);width:100%}
+.shotEntry span,.shotEntry small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.shotEntry b{font-size:.83rem;font-weight:550;font-variant-numeric:tabular-nums}
+.shotEntry[aria-pressed=true]{border-color:var(--ll-brand);background:var(--ll-soft)}
+.shotEntry[aria-pressed=true] b,#board .warn{color:var(--ll-brand)}#board .ok{color:var(--ll-success)}
+#shotFields{padding-top:14px}#shotFields>.sheetBtns strong{margin-right:auto}
+.shotGrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:22px;margin-top:15px}
+.shotGrid label{font-weight:500;color:var(--ll-ink);display:block;margin:10px 0}
+.shotGrid label:first-child{margin-top:0}
+.shotGrid .sheetBtns label{margin:0;min-width:95px;flex:1}
+#board .shotGrid :is(input,select,textarea){margin-top:5px}.shotMedia,.shotCopy{overflow-wrap:anywhere}
+.shotMedia .sheetBtns,.findpanel{margin-top:12px}
+#board .sheetBtns button{font-size:.91rem}
+.videoWell{display:flex;min-height:170px;text-align:center;flex-direction:column;align-items:center;justify-content:center;background:var(--ll-raised);border:1px dashed var(--ll-edge);border-radius:12px;gap:9px;overflow:hidden}
+.videoWell:has(video){background:#090909;border:0}.videoWell p{padding:0 16px;max-width:360px}
+#board .shotGrid video{display:block;width:100%;max-height:242px;object-fit:contain;background:#0b0b0b}
+#board .shotGrid audio{width:100%;height:36px}
+#board .fileState{display:block;margin-top:8px;color:var(--ll-brand)}
+.findpanel{border-top:1px solid var(--ll-border);padding-top:10px}
+.jxHits:not(:empty){margin:10px 0;padding:11px;max-height:340px;overflow:auto;font-size:.92rem;background:var(--ll-raised);border-radius:10px}
+.hit{padding-block:10px;border-top:1px solid var(--ll-border)}.hit :is(small,strong){display:block}.hitView{margin-top:9px}
+.sheetBottom{margin:17px 0 9px;padding-top:13px;border-top:1px solid var(--ll-border)}
+#sheetMsg:not(:empty){position:sticky;bottom:0;background:var(--ll-surface);padding:.7em 0;z-index:3}
+@media(max-width:980px){.sheetLayout{grid-template-columns:minmax(0,1fr);gap:0}#shotList{display:flex;overflow:auto}.shotEntry{min-width:190px;max-width:230px}.sheetRail{display:grid}.sheetRail>.sheetBtns{justify-content:end}}
+@media(max-width:685px){.shotGrid{grid-template-columns:minmax(0,1fr);gap:13px}#board.wide .briefbody{padding:12px}.sheetBtns,.otherWork>div,.sheetbar{gap:10px}.sheetbar>.sheetBtns{width:100%;justify-content:space-between}#board .sheetBtns button{font-size:.85rem}.pickline{flex-wrap:wrap}.pickline label{min-width:142px}.briefbody{padding:15px}.otherWork>div b{width:100%}.briefbody .row{flex-wrap:wrap}}
+
+
+.editSkills section{border-top:1px solid var(--ll-border);margin:16px 0;padding:16px 0 5px}.editSkills section small{margin-left:12px}.editSkills small{color:var(--ll-muted)}.editSkills section .link{color:var(--ll-brand);margin-top:8px}

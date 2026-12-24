@@ -1,36 +1,91 @@
+import {codeOf,spec,options,type FxOptions} from './video-fx/options'
+import {productionRoute} from './productionRoute'
 import type { LibraryItem, WhiteModel, LocalCandidate } from '@/pages/materialLibraryData'
 import {scriptCue} from './scriptDirection'
 import {crafts} from './directorCraft'
-import {presets,sampleLines} from './directorPresets'
+import {caseWords} from './directorCases'
+import {presets,productDraft,sampleLines} from './directorPresets'
+import rain from './示例/雨夜月台-导演执行单.json'
 
 export const roles = {'camera-light':'运镜光影',motion:'动效设计',styles:'视觉风格',engineering:'工程模板',director:'导演手法',identity:'形象'}
 export const libraries = ['camera-light','motion','styles','engineering'] as const
 export const pad=(n:number)=>String(n).padStart(2,'0')
 export const clock=(t:number)=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))
-export type Ref={id:string;category:string;title:string;direction:string;source:string;credit:string;rights:string;check:string;params?:WhiteModel;members?:string[]}
-export type Scene={
-  phase:number; weight:number; method:string; keywords?:string[]; line?:string; title?:string; purpose?:string; action?:string; camera?:string; sound?:string; cut?:string; check?:string
-  refs:Ref[]; passed?:boolean
+export type Ref={id:string;fx?:FxOptions;category:string;title:string;direction:string;source:string;credit:string;rights:string;check:string;params?:WhiteModel;members?:string[]
+  auto?:{reason:string;locked?:boolean}
 }
-export type Project={id:string;lead?:string;look?:Ref;genre:string;subject:string;goal:string;tone:string;seconds:number;ratio:string;fps:number;scenes:Scene[];active:number}
+import {beatLabel,checkReel,reelFor,type ReelSkill} from './reelSkills'
+export type Scene={
+  motion?:string;reelBeat?:number;reelEnd?:number
+  phase:number; weight:number; method:string; keywords?:string[]; line?:string; title?:string; purpose?:string; action?:string; camera?:string; sound?:string; cut?:string; check?:string
+  refs:Ref[]; passed?:boolean; skippedRefs?:string[]
+}
+export type ProductProfile={
+  generator?:'scene-v1'
+  product:string;silhouette:string;material:string;detail:string;action:string;camera:string;lighting:string;sound:string;evidence:string
+  mode:'box'|'jar'|'assembly'|'cutout'|'custom';aspect:number;revision?:number
+}
+export type Project={reelSkill?:ReelSkill;productProfile?:ProductProfile;id:string;lead?:string;look?:Ref;genre:string;subject:string;goal:string;tone:string;seconds:number;ratio:string;fps:number;scenes:Scene[];active:number;autoSelect?:boolean;copiedFromFilm?:string;sourceIdea?:string}
 export type Desk={projects:Project[];id:string}
-export const bookKey=(document.body.dataset.space==='personal'?'':'demo.')+'ll-director-desk-v1'
+export const bookKey='ll-director-desk-v1'
 export const presetFor=(id:string)=>presets.find(p=>p.id===id) || presets[0]
-export function createProject(genre:string,example=true):Project{
+function baseProject(genre:string,example:boolean):Project{
   const p=presetFor(genre)
   return {id:example?p.id:crypto.randomUUID(),genre:p.id,subject:example?p.subject:'',goal:example?p.goal:'',tone:p.tone,
     seconds:p.id==='product'?15:30,ratio:'16:9',fps:30,active:0,
     scenes:p.beats.map((b,phase)=>({phase,weight:b.weight,method:b.method,refs:[]}))}
 }
+export function createProject(genre:string,example=true):Project{
+  const project=baseProject(genre,example)
+  if(example&&project.genre==='product'){
+    project.seconds=23
+    project.fps=24
+  }
+  if(example&&project.genre==='story'){
+    const {lead,shots}=rain.direction
+    project.lead=lead.id
+    project.scenes[1].camera=shots[1].camera
+    project.scenes[2].action=shots[2].action
+    project.scenes.forEach((s,i)=>{s.refs=shots[i].refs.map(r=>({...r}))})
+  }
+  return project
+}
+// 导入定制片的调度快照。保留出片时的选材，不沿用原工程 ID、验收状态或定制渲染入口。
+export function copyStoryboard(raw:Project,film:string):Project{
+  const text=(v:unknown)=>typeof v==='string'
+  const validRef=(r:Ref)=>r&&[r.id,r.title,r.direction,r.category].every(text)
+  if(!raw||!presets.some(g=>g.id===raw.genre)||![raw.subject,raw.goal,raw.tone].every(text)||
+    ![24,25,30,50,60].includes(raw.fps)||!['16:9','9:16','1:1'].includes(raw.ratio)||
+    !Number.isFinite(raw.seconds)||raw.seconds<1||raw.seconds>3600||raw.look&&!validRef(raw.look)||
+    !Array.isArray(raw.scenes)||!raw.scenes.length||raw.scenes.length>80||
+    !raw.scenes.every(s=>s&&[0,1,2,3].includes(s.phase)&&Number.isFinite(s.weight)&&s.weight>0&&
+      crafts.some(m=>m.id===s.method)&&Array.isArray(s.refs)&&s.refs.every(validRef)&&
+      [s.title,s.line,s.action,s.purpose,s.sound,s.motion,s.camera,s.cut,s.check].every(x=>x==null||text(x))&&
+      [s.keywords,s.skippedRefs].every(x=>x==null||Array.isArray(x)&&x.every(text))))
+    throw Error('该版本的分镜数据不完整，当前方案未改动。')
+  checkReel(raw)
+  return {...raw,id:crypto.randomUUID(),active:0,copiedFromFilm:film,autoSelect:raw.autoSelect??true,
+    scenes:raw.scenes.map(s=>({...s,passed:false}))}
+}
 export function readDesk():Desk {
   try {
     const s:Desk=JSON.parse(localStorage.getItem(bookKey)||'null')
-    if(s?.projects?.some(p=>p.id===s.id) && s.projects.every(p=>presets.some(v=>v.id===p.genre)&&p.scenes[p.active]&&p.scenes.every(x=>x.phase>=0&&x.phase<4&&x.weight>0&&Array.isArray(x.refs)))) return s
+    if(s?.projects?.some(p=>p.id===s.id) && s.projects.every(p=>presets.some(v=>v.id===p.genre)&&p.scenes[p.active]&&p.scenes.every(x=>x.phase>=0&&x.phase<4&&x.weight>0&&Array.isArray(x.refs)))){
+      // 只更新未编辑的旧示例，保留当前选择及所有自定义内容。
+      const old=s.projects.find(p=>p.id==='story')
+      if(old&&JSON.stringify({...old,active:0})===JSON.stringify(baseProject('story',true))){
+        Object.assign(old,createProject('story'),{active:old.active})
+      }
+      const product=s.projects.find(p=>p.id==='product'&&p.genre==='product')
+      if(product){
+        const legacy={...baseProject('product',true),subject:'人声降噪开关',goal:'用同一句原声，听清风扇声和人声各有什么变化'}
+        if(JSON.stringify({...product,active:0})===JSON.stringify(legacy)){
+          Object.assign(product,createProject('product'),{active:product.active})
+        }
+      }
+      return s
+    }
   } catch { /* Local storage may be disabled. */ }
-  if(bookKey.startsWith('demo.')){
-    const actual={"goal": "记住黄铜旋钮拨亮暖橙刻度的瞬间。", "tone": "奶油白与琥珀色暖调棚景，轻快复古钢琴配机械轻响。", "seconds": 30, "fps": 24, "ratio": "16:9", "subject": "晴波·复古桌面收音机", "id": "qingbo", "genre": "product", "active": 0, "scenes": [{"phase": 0, "title": "晴波初见", "purpose": "晴波初见", "line": "暖光沿奶油白圆角展开，整台收音机显露。", "action": "暖光沿奶油白圆角展开，整台收音机显露。", "camera": "正面偏右低机位缓推，完整保留格栅与双旋钮。", "sound": "轻快钢琴以两颗跳音起拍。", "cut": "沿机身右上圆角切入近景。", "weight": 3.5, "refs": []}, {"phase": 0, "title": "柔和的转角", "purpose": "柔和的转角", "line": "柔光掠过机壳弧面，亮部渐柔地过渡到侧面。", "action": "柔光掠过机壳弧面，亮部渐柔地过渡到侧面。", "camera": "贴近右上角横移，保留顶面与侧面的交界。", "sound": "钢琴低音轻落，高音接续。", "cut": "借弧形轮廓匹配黄铜旋钮外缘。", "weight": 2.5, "refs": []}, {"phase": 1, "title": "黄铜细纹", "purpose": "黄铜细纹", "line": "窄条侧光依次照出右侧旋钮的滚花齿纹。", "action": "窄条侧光依次照出右侧旋钮的滚花齿纹。", "camera": "微距斜拍旋钮外缘，焦点从齿纹移至拉丝端面。", "sound": "钢琴短音逐渐密集。", "cut": "在钢琴弱拍切到旋钮正面。", "weight": 2.5, "refs": []}, {"phase": 1, "title": "咔哒一转", "purpose": "咔哒一转", "line": "右侧黄铜旋钮绕自身轴心顺时针转过一格。", "action": "右侧黄铜旋钮绕自身轴心顺时针转过一格。", "camera": "正对旋钮轴心固定取景，刻度窗下缘入画。", "sound": "机械咔哒声与钢琴重拍同步。", "cut": "咔哒落下即切至刻度窗。", "weight": 3.0416666666666665, "refs": []}, {"phase": 2, "title": "红针寻台", "purpose": "红针寻台", "line": "红色指针从刻度窗左段平稳滑向右段。", "action": "红色指针从刻度窗左段平稳滑向右段。", "camera": "正面微距沿玻璃窗向右横移，跟住针尖。", "sound": "细微调谐摩擦声伴随上行钢琴音阶。", "cut": "指针减速时停住镜头，接背光亮起。", "weight": 3.9583333333333335, "refs": []}, {"phase": 2, "title": "暖橙亮起", "purpose": "暖橙亮起", "line": "红针停稳，刻度盘背后的暖橙光由暗渐亮。", "action": "红针停稳，刻度盘背后的暖橙光由暗渐亮。", "camera": "固定正面近景，完整收入横长刻度窗。", "sound": "摩擦声停止，钢琴奏出明亮和弦。", "cut": "借玻璃边缘的亮线切向左侧格栅。", "weight": 3, "refs": []}, {"phase": 2, "title": "格栅的节拍", "purpose": "格栅的节拍", "line": "侧光扫过左侧扬声器格栅，孔列依次显出深浅。", "action": "侧光扫过左侧扬声器格栅，孔列依次显出深浅。", "camera": "掠过格栅的低角度近景，横移至机身左缘。", "sound": "钢琴旋律接入轻快的切分节奏。", "cut": "沿左缘向外拉开，接整机中景。", "weight": 2.5416666666666665, "refs": []}, {"phase": 3, "title": "整机回正", "purpose": "整机回正", "line": "视角从左前方转至正面，橙色刻度窗重新入画。", "action": "视角从左前方转至正面，橙色刻度窗重新入画。", "camera": "绕整机小幅弧移并后拉，机身水平居中。", "sound": "钢琴旋律回到开场的两颗跳音。", "cut": "机位回正后接同构图品牌落版。", "weight": 3.5, "refs": []}, {"phase": 3, "title": "晴波定格", "purpose": "晴波定格", "line": "完整收音机静置在暖白台面上，晴波二字淡入上方。", "action": "完整收音机静置在暖白台面上，晴波二字淡入上方。", "camera": "正面全景锁定，机身占画宽六成，上方留白。", "sound": "钢琴终止和弦自然延响。", "cut": "品牌与整机共同停留至片尾。", "weight": 5.458333333333333, "refs": []}]}
-    return {projects:[{...actual,scenes:actual.scenes.map(s=>({...s,method:presetFor('product').beats[s.phase].method}))},...presets.map(v=>createProject(v.id))],id:actual.id}
-  }
   return {projects:presets.map(v=>createProject(v.id)),id:presets[0].id}
 }
 export function newScript(genre:string,script:string) {
@@ -47,7 +102,7 @@ export function newScript(genre:string,script:string) {
 }
 export function searchCrafts(query:string,group='全部'){
   const words=query.toLowerCase().trim().split(/\s+/)
-  return crafts.filter(c=>(group==='全部'||group===c.group)&&words.every(t=>[c.name,c.summary,c.terms,c.do,c.when,c.example,c.source].join(' ').toLowerCase().includes(t)))
+  return crafts.filter(c=>(group==='全部'||group===c.group)&&words.every(t=>[c.name,c.summary,c.terms,c.do,c.when,c.example,c.source,caseWords(c.id)].join(' ').toLowerCase().includes(t)))
 }
 export const methodFor=(id:string)=>crafts.find(c=>c.id===id)||crafts[0]
 export function makeShots(p:Project){
@@ -63,11 +118,13 @@ export function makeShots(p:Project){
     acc+=s.weight
     // Reserve one frame per shot, apportion the rest by cumulative weight to avoid drift.
     start=i+1+Math.round(acc/total*(frames-p.scenes.length))
-    const field=(k:'title'|'purpose'|'action'|'camera'|'sound'|'cut'|'check')=>s[k]??fill(beat[k])
+    const draft=sample&&p.genre==='product'?productDraft[s.phase]:undefined
+    const field=(k:'title'|'purpose'|'action'|'camera'|'sound'|'cut'|'check')=>s[k]??draft?.[k]??fill(beat[k])
     const line=s.line??(sample?sampleLines[p.genre]?.[s.phase]:'')??''
     const lead=p.lead?methodFor(p.lead):undefined
     const through=lead&&{id:lead.id,name:lead.name,do:lead.do,avoid:lead.avoid,check:lead.check,source:lead.source,url:lead.url}
     return {through,look:p.look,number:i+1,phase:s.phase,startFrame:enter,endFrame:start,at:enter/p.fps,out:start/p.fps,seconds:(start-enter)/p.fps,
+      ...(s.motion?{motion:s.motion}:{}),...(s.reelBeat?{reelBeat:s.reelBeat,reelEnd:s.reelEnd}:{}),
       title:field('title'),purpose:field('purpose'),line,action:field('action'),camera:field('camera'),sound:field('sound'),cut:field('cut'),
       method,check:field('check'),passed:!!s.passed,refs:s.refs,keywords:[...new Set([...(s.keywords||[]),...beat.keywords])]}
   })
@@ -81,6 +138,13 @@ export function editedPrompt(w:WhiteModel){
   return [w.skeleton,parameters(w),w.skin].filter(Boolean).join('。').replace(/。+/g,'。')
 }
 export function toRef(m:LibraryItem):Ref {
+  const code=codeOf(m.id)
+  if(code){
+    const {row}=spec(code)
+    return {id:row.id,category:'视频特效',title:row.name,credit:'本机独立工程 '+code,source:'eng-riemann-'+code,
+      direction:'调用可编辑特效工程绘制「'+row.method+'」，按本镜长度适配，保留原声。',fx:options(code),
+      rights:'本机绘制，参考原片商用授权未核实',check:'核对场景数据、标记位置和文字，确认主体可见。'}
+  }
   return {id:m.id,category:roles[m.category],title:m.name,source:m.sourceUrl||m.specUrl||'',credit:m.source,
     rights:m.engineering?.license||m.lens?.license||m.shotcraft?.license||'仅作参考，复用前核对来源与授权',
     direction: /gaussian blur|高斯模糊/i.test(m.name)?'将高斯模糊限制在非主体区域，主体、文字和关键动作保持清晰。':(m.director?.do?.join('。')||m.whiteModel?.skeleton||m.prompt||m.summary).slice(0,650),
@@ -114,28 +178,33 @@ export const range=(s:Shot)=>s.at.toFixed(2)+'–'+s.out.toFixed(2)+' 秒'
 export const projectTitle=(p:Project)=>p.subject.trim()||'未命名'+presetFor(p.genre).name
 function globalNotes(s:Shot){
   return [s.through?'全片手法　'+s.through.name+'　'+s.through.do+'　避免　'+s.through.avoid+'　复核　'+s.through.check+'　'+s.through.source+'　'+s.through.url:'',
-    s.look?'全片风格　'+s.look.title+'　'+s.look.direction+'　'+s.look.credit+'　'+s.look.source+'　'+s.look.rights+'　#'+s.look.id:''].filter(Boolean)
+    s.look?'全片风格　'+s.look.title+'　'+s.look.direction+'　'+s.look.credit+'　'+s.look.source+'　'+'#'+s.look.id:''].filter(Boolean)
 }
 export function shotText(s:Shot,standalone=true){
   return [
     '镜 '+pad(s.number)+'　'+s.title+'　'+range(s)+'　['+s.startFrame+', '+s.endFrame+') 帧',
     ...(standalone?globalNotes(s):[]),
     '目的　'+s.purpose,s.line&&'文案 / 画面备注　'+s.line,
-    '调度　'+s.action,'摄影　'+s.camera,'声音　'+s.sound,'接续　'+s.cut,
+    '调度　'+s.action,'摄影　'+s.camera,s.motion&&'动效　'+s.motion,s.reelBeat&&'对应模板步骤　'+beatLabel(s.reelBeat,s.reelEnd),'声音　'+s.sound,'接续　'+s.cut,
     s.method.name+'　'+s.method.do,'避免　'+s.method.avoid,
-    ...s.refs.flatMap(r=>[r.category+' · '+r.title+'　'+r.direction+(r.params?'　'+parameters(r.params):''),'来源　'+r.credit+'　'+r.source+'　'+r.rights+'　#'+r.id]),
+    ...s.refs.flatMap(r=>[r.category+' · '+r.title+'　'+r.direction+(r.params?'　'+parameters(r.params):''),r.auto?'选材依据　'+r.auto.reason+(r.fx?'。用本机工程独立绘制。':'。只借鉴方法，不使用示例媒体。'):'','来源　'+r.credit+'　'+r.source+'　'+'#'+r.id]),
     (s.passed?'[已核对] ':'[待核对] ')+[s.check,s.method.check,...s.refs.map(r=>r.check)].filter(Boolean).join('　')
   ].filter(Boolean).join('\n')
 }
 export function handoff(p:Project){
-  const shots=makeShots(p),pr=presetFor(p.genre),owner=p.genre==='talk'?'liuliang-koubo-edit':'liuliang-film'
+  const shots=makeShots(p),pr=presetFor(p.genre),owner=productionRoute(p.genre).id
   const checks=shots.filter(s=>s.passed).length
+  const technique=reelFor(p.reelSkill)
   const request=[
+    ...(technique?['场景模板　'+technique.name+' · '+(technique.id.startsWith('product/')?'liuliang-product-director':'liuliang-reel')+' v1',technique.method,technique.camera,technique.motion,technique.sound,technique.adapt]:[]),
     '导演执行单　'+projectTitle(p)+' · '+pr.name,
     '观众要记住　'+(p.goal.trim()||'待填写'),'基调　'+p.tone,'全片原则　'+pr.principle,
     p.ratio+'　'+p.seconds+' 秒　'+p.fps+' fps　出帧不含在本镜内。'+(p.ratio==='9:16'?'竖幅重新构图，主体和字幕避开边缘控件。':'核对画幅内的视线、留白与字幕。'),
-    '交给 '+owner+' 制作，交给 liuliang-review 复核。先核对原片、原声与授权。'+(p.genre==='talk'?'原词与原声优先，镜头时长按实录调整。':'以真实素材和确认版时间线为准。'),
+    '交给 '+owner+' 制作，交给 liuliang-review 复核。先核对原片和原声。'+(p.genre==='talk'?'原词与原声优先，镜头时长按实录调整。':'以真实素材和确认版时间线为准。'),
     '分镜为方案，示意图和参考资料不作为片源。镜头核对 '+checks+'/'+shots.length+'，成片另审。',
+    ...(p.genre==='brand'&&p.productProfile?['产品与轮廓　'+p.productProfile.product+' · '+p.productProfile.silhouette+' · '+p.productProfile.material,
+       '依据　'+p.productProfile.evidence,'识别与动作　'+p.productProfile.detail+' · '+p.productProfile.action,
+       '摄影与声音　'+p.productProfile.camera+' · '+p.productProfile.lighting+' · '+p.productProfile.sound]:[]),
     ...globalNotes(shots[0]),
     ...shots.map(s=>shotText(s,false)),
     '整片复核　连看相邻两镜，检查视线、动作落点和声桥。复听原声与尾音，核实开头的问题在结尾得到回应。',
@@ -143,7 +212,7 @@ export function handoff(p:Project){
   ].join('\n\n')
   return {schema:'liuliang.brief.v1',role:'导演',title:projectTitle(p),request,owner,review:'liuliang-review',ratio:p.ratio,effect:p.tone,
     clock:'seconds, out exclusive',clips:[],references:[...(p.look?[{...p.look,shot:'all'}]:[]),...shots.flatMap(s=>s.refs.map(r=>({...r,shot:s.number})))],
-    direction:{lead:shots[0].through,look:p.look,genre:pr.name,subject:p.subject,goal:p.goal,principle:pr.principle,fps:p.fps,duration:p.seconds,shots:shots.map(({keywords,method,through,look,...shot})=>{
+    direction:{...(p.reelSkill?{reelSkill:p.reelSkill}:{}),productProfile:p.genre==='brand'?p.productProfile:undefined,sourceIdea:p.sourceIdea,lead:shots[0].through,look:p.look,genre:pr.name,subject:p.subject,goal:p.goal,principle:pr.principle,fps:p.fps,duration:p.seconds,shots:shots.map(({keywords,method,through,look,...shot})=>{
       const {id,name,do:instruction,avoid,check,source,url}=method
       return {...shot,method:{id,name,do:instruction,avoid,check,source,url}}
     })}}
@@ -164,7 +233,7 @@ export function mixDirections(items:LibraryItem[],shot?:Shot):LocalCandidate[] {
       ...(shot?[...globalNotes(shot),'镜 '+pad(shot.number)+' · '+shot.title+'　'+shot.purpose,shot.method.do,shot.action,shot.sound,shot.cut]:[]),
       mixNote(items,variant),
       ...directions.map(r=>r.category+' · '+r.title+'　'+r.direction+(r.params?'　'+parameters(r.params):'')),
-      '逐项核对来源，仅作创作参考。',...directions.map(r=>[r.title,r.credit,r.source,r.rights].filter(Boolean).join('　'))
+      '逐项核对来源，仅作创作参考。',...directions.map(r=>[r.title,r.credit,r.source].filter(Boolean).join('　'))
     ].join('\n')
   }))
 }

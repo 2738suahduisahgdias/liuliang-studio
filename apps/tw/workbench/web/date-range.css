@@ -1,0 +1,68 @@
+.reportRange {
+  display:inline-flex;align-items:center;justify-content:space-between;gap:9px;
+  max-width:100%;min-height:37px;padding:7px 11px;
+  border:1px solid #d9dfec;border-radius:9px;background:white;color:var(--ink);
+  font-size:13px;white-space:nowrap;font-weight:510;font-variant-numeric:tabular-nums;
+}
+.reportRange svg {color:var(--gray)}
+.reportRange:hover,.reportRange[aria-expanded=true] {border-color:#a0aef7;color:var(--blue)}
+dialog.reportRangeDialog {
+  width:min(530px,calc(100vw - 24px));max-height:calc(100dvh - 32px);
+  border:1px solid var(--line);border-radius:16px;
+}
+.reportRangeDialog form {display:grid;grid-template-columns:126px minmax(0,1fr)}
+.reportRangeDialog button:disabled {cursor:not-allowed}
+.reportRangeDialog button:focus-visible {outline-offset:0}
+.rrPresets {
+  padding:22px 12px;display:flex;gap:6px;flex-direction:column;
+  border-right:1px solid var(--line);background:#f8f9fd;
+}
+.rrPresets button {
+  border-radius:8px;text-align:left;padding:9px 13px;
+  color:#4d5977;font-size:14px;white-space:nowrap;font-weight:520;
+}
+.rrPresets button[aria-pressed=true],.rrPresets button:enabled:hover {
+  background:#e7ecff;color:var(--blue);font-weight:620;
+}
+.rrPresets button small {display:block;font-size:12px;color:inherit;line-height:1.35;white-space:nowrap}
+.rrPresets button:disabled,.rrDays button:disabled {color:#aeb7cb;opacity:.72}
+.rrCalendar {padding:20px 22px 14px}
+.rrFields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rrFields label {color:var(--gray);font-size:12px;font-weight:520}
+.rrFields input {margin-top:5px;padding:8px 9px;color:var(--ink);width:100%;min-height:37px;font-size:14px}
+.rrFields input:focus {border-color:var(--blue)}
+.rrMonth,.rrFoot {display:flex;align-items:center;gap:8px}
+.rrMonth {justify-content:space-between;margin:12px 0 6px}
+.rrMonth strong {font-weight:630;font-size:15px}
+.rrMonth button {display:grid;place-content:center;width:34px;height:34px;border-radius:8px}
+.rrMonth button:enabled:hover {background:var(--lite);color:var(--blue)}
+.rrMonth button:disabled {opacity:.22}
+.rrWeek,.rrDays {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.rrWeek {color:var(--gray);font-size:12px;padding:3px 0 8px}
+.rrDays {grid-template-rows:repeat(6,36px);row-gap:3px}
+.rrDays button {font-size:14px}
+.rrInside {background:var(--lite);color:#2846c7}
+.rrMon {border-radius:7px 0 0 7px}
+.rrSun {border-radius:0 7px 7px 0}
+.rrDays button:enabled:hover {background:#e1e7ff;border-radius:8px}
+.rrDays .rrEdge,.rrDays .rrEdge:enabled:hover {background:var(--blue);color:white;border-radius:8px;font-weight:640}
+.rrFoot {grid-column:1/-1;border-top:1px solid var(--line);padding:14px 22px}
+.rrFoot span {margin-right:auto;font-size:13px;color:var(--gray)}
+.rrFoot .rrError {color:#b33c25}
+.rrFoot .button {min-height:35px;padding:7px 17px}
+.rrFoot .primary:disabled {opacity:.45}
+@media(max-width:550px){
+  .reportRange {font-size:12px;gap:7px;padding:7px 9px}
+  .reportRangeDialog form {grid-template-columns:minmax(0,1fr)}
+  .rrPresets {
+    padding:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+    border-right:none;border-bottom:1px solid var(--line);
+  }
+  .rrPresets button {font-size:12px;text-align:center;padding:9px 0}
+  .rrCalendar {padding:14px 13px 12px}
+  .rrFields {gap:8px}
+  .rrFields input {padding:8px 5px;font-size:13px}
+  .rrFoot {padding:13px;gap:6px}
+  .rrFoot .button {padding:8px 13px}
+  .rrFoot span {font-size:12px}
+}

@@ -1,0 +1,31 @@
+.pa{border-top:var(--dc-line);padding-top:20px;margin-top:12px;min-width:0}
+.pa header,.pa-tools,.pa-tabs,.pa h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pa header,.pa h3{justify-content:space-between}
+.pa header small,.pa b,.pa summary:hover{color:var(--ll-brand)}
+.pa>p,.pa-tools{font-size:13px;color:var(--ll-muted)}
+.pa>p{margin:8px 0 14px}
+.pa .pa-tools select{width:auto;max-width:100%}
+.dd .pa button{padding:6px 11px;font-size:14px;border:var(--dc-line)}
+.dd .pa button[aria-pressed=true]{color:var(--ll-brand);background:var(--ll-soft);border-color:var(--ll-brand)}
+.pa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.pa article{border:var(--dc-line);border-radius:13px;padding:0 18px 12px;background:var(--ll-surface);min-width:0}
+.pa h3{padding:14px 0}
+.pa-field{display:grid;grid-template-columns:5em minmax(0,1fr);padding:11px 0;border-top:var(--dc-line);line-height:1.72}
+.pa-field b{font-weight:560}
+.pa summary{cursor:pointer;padding:3px 0}
+.pa summary small{float:right;font-variant-numeric:tabular-nums}
+.pa details p{padding:5px 10px;background:var(--ll-soft)}
+.pa-proof{color:var(--ll-muted);font-size:13px}
+@media(max-width:800px){.pa-grid{grid-template-columns:minmax(0,1fr)}.pa-field{grid-template-columns:1fr}.pa-tabs{gap:4px}.pa article{padding-inline:12px}}
+.dd .pa-link{justify-content:flex-start;color:var(--ll-brand);font-size:14px;width:fit-content;max-width:100%}
+.pb{border:var(--dc-line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--ll-surface)}
+.pb-input,.pb-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.pb-input label{display:grid;gap:5px;font-weight:550}
+.pb-input input{width:100%}
+.pb-presets{display:flex;flex-wrap:wrap;gap:8px}
+.pb .pb-presets button{border:var(--dc-line);padding:5px 10px}
+.pb-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin:12px 0}
+.pb-list article{border:var(--dc-line);border-radius:10px;padding:13px}
+.pb p{margin-top:6px}
+.pb b,.pb strong{color:var(--ll-brand)}
+.pb b{font-size:13px}

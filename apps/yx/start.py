@@ -72,6 +72,22 @@ def catalog():
     return ('window.__library='+json.dumps(data)+';').encode(), routing
 
 
+import sys,secrets
+class Session:
+    @staticmethod
+    def authenticate(h,write=False):
+        license_service.require_active()
+        if write and not secrets.compare_digest(h.headers.get('X-CSRF-Token',''), travel_review.TOKEN):
+            raise ValueError('请刷新页面并重新确认操作')
+        return travel_review.TOKEN
+    @staticmethod
+    def csrf(session):return session
+V2=Session()
+def film(h):
+    if h.server.server_port!=args.port:return h.send_error(403)
+    sys.path.insert(0,str(ROOT/'production')) if str(ROOT/'production') not in sys.path else None
+    import film_server
+    return film_server.handle(h,sys.modules[__name__],args.port)
 class App(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -80,6 +96,7 @@ class App(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_POST(self):
+        if self.path.startswith('/liuliang/films') and self.path!=travel_review.REVIEW:return film(self)
         if self.path != travel_review.REVIEW or self.headers.get('Host') != host:
             return self.send_error(403)
         try:
@@ -103,6 +120,7 @@ class App(BaseHTTPRequestHandler):
             self.end_headers()
             return
         if demo and path==travel_review.ROOT:return self.send_error(403)
+        if path.startswith('/liuliang/films'):return film(self)
         if path==travel_review.ROOT:
             return self.send_data(json.dumps({'csrf':travel_review.TOKEN}).encode(),'application/json')
         if path=='/session-bootstrap':
@@ -115,7 +133,7 @@ class App(BaseHTTPRequestHandler):
             return self.send_data(json.dumps({k:state[k] for k in ('mode','status','onboarding')}).encode(),'application/json')
         if path=='/activation':
             return self.send_data('请联系原授权服务完成激活。'.encode(),'text/plain; charset=utf-8')
-        if re.fullmatch('/library/(director|styles|motion|camera-light|engineering|favorites|mix)/?',path):
+        if re.fullmatch('/library/(director|all|methods|effects|sounds|shot|mine|recent|styles|motion|camera-light|engineering|favorites|mix)/?',path):
             html=(ROOT/'index.html').read_text(encoding='utf-8').replace('<body>', '<body data-online="yes">' if args.online else '<body>')
             html=html.replace('<body', '<body data-space="'+('demo' if demo else 'personal')+'"',1)
             return self.send_data(html.encode(),'text/html; charset=utf-8')
@@ -202,6 +220,8 @@ if __name__=='__main__':
         if kind:files['/fx/'+relative]=(p,kind)
     for name,mime in [('gallery.js','text/javascript'),('gallery.css','text/css'),('beat.m4a','audio/mp4')]:
         files['/liuliang/'+name]=(WEB/name,mime)
+    for p in (fx/'audio').glob('*.wav'):
+        if p.is_file() and not p.is_symlink():files['/liuliang/sfx/'+p.name]=(p,'audio/wav')
     import threading
     with ThreadingHTTPServer(('127.0.0.1',args.port),App) as httpd, ThreadingHTTPServer(('127.0.0.1',args.port+10000),App) as demo_server:
         threading.Thread(target=demo_server.serve_forever,daemon=True).start()

@@ -1,0 +1,2242 @@
+{
+  "whoosh-fast-hard": {
+    "path": "sounds/whooshes/whoosh-fast-hard.wav",
+    "sync": 0.092,
+    "seconds": 0.252,
+    "duck": -4,
+    "sha256": "c215bf14e1a09401f07869ed20f38f272681fbfbf176f1eaeba5a039d25006cd"
+  },
+  "whoosh-fast-medium": {
+    "path": "sounds/whooshes/whoosh-fast-medium.wav",
+    "sync": 0.096,
+    "seconds": 0.252,
+    "duck": -3,
+    "sha256": "b3cf3c589e738a62c1cc9bd3f620b69c831b64616427fdce57ba073d2a357a0d"
+  },
+  "whoosh-fast-soft": {
+    "path": "sounds/whooshes/whoosh-fast-soft.wav",
+    "sync": 0.099,
+    "seconds": 0.25,
+    "duck": -2,
+    "sha256": "ecc83a9cab2342eba9fa71dc321776156ffefbdcda2c672298fda385a4e0a103"
+  },
+  "whoosh-medium-hard": {
+    "path": "sounds/whooshes/whoosh-medium-hard.wav",
+    "sync": 0.201,
+    "seconds": 0.55,
+    "duck": -4,
+    "sha256": "0f59bd63013b353514af902aefc78b5c973a8e92833934e726b68cd2e84e6b34"
+  },
+  "whoosh-medium-medium": {
+    "path": "sounds/whooshes/whoosh-medium-medium.wav",
+    "sync": 0.209,
+    "seconds": 0.517,
+    "duck": -3,
+    "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534"
+  },
+  "whoosh-medium-soft": {
+    "path": "sounds/whooshes/whoosh-medium-soft.wav",
+    "sync": 0.229,
+    "seconds": 0.543,
+    "duck": -2,
+    "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
+  },
+  "whoosh-slow-hard": {
+    "path": "sounds/whooshes/whoosh-slow-hard.wav",
+    "sync": 0.403,
+    "seconds": 1.016,
+    "duck": -4,
+    "sha256": "0d3cebb7be782173af0f48f5a7222e6aadcab25cfd22133edd043febbb4bb4eb"
+  },
+  "whoosh-slow-medium": {
+    "path": "sounds/whooshes/whoosh-slow-medium.wav",
+    "sync": 0.438,
+    "seconds": 1.002,
+    "duck": -3,
+    "sha256": "abf3f8250bee145041d0d6786f34a5cbbfe14d4e9526e3395fc5a162a39808a9"
+  },
+  "whoosh-slow-soft": {
+    "path": "sounds/whooshes/whoosh-slow-soft.wav",
+    "sync": 0.452,
+    "seconds": 1.049,
+    "duck": -2,
+    "sha256": "9eadf61f7476f2ca0a6d6acd95a7be26a2ac57ed6c0ea7e76473051a926a2baa"
+  },
+  "swish-hard": {
+    "path": "sounds/swishes-and-zips/swish-hard.wav",
+    "sync": 0.054,
+    "seconds": 0.175,
+    "duck": -4,
+    "sha256": "9001fbba7c50c7a3a60841fc35936f59b53d42257cb505cf1f16d40963bb5a9f"
+  },
+  "swish-medium": {
+    "path": "sounds/swishes-and-zips/swish-medium.wav",
+    "sync": 0.076,
+    "seconds": 0.201,
+    "duck": -3,
+    "sha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c"
+  },
+  "swish-soft": {
+    "path": "sounds/swishes-and-zips/swish-soft.wav",
+    "sync": 0.085,
+    "seconds": 0.223,
+    "duck": -2,
+    "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
+  },
+  "zip-in-hard": {
+    "path": "sounds/swishes-and-zips/zip-in-hard.wav",
+    "sync": 0.188,
+    "seconds": 0.284,
+    "duck": -4,
+    "sha256": "cc7ac891e6c5859ded16b886445e2891aad0067a8fce5c53e1153c661eccd219"
+  },
+  "zip-in-medium": {
+    "path": "sounds/swishes-and-zips/zip-in-medium.wav",
+    "sync": 0.233,
+    "seconds": 0.349,
+    "duck": -3,
+    "sha256": "9df62ced1c90dc50943829c8fdd8e804a7add2d6e92b4b219a586f066dedf559"
+  },
+  "zip-in-soft": {
+    "path": "sounds/swishes-and-zips/zip-in-soft.wav",
+    "sync": 0.294,
+    "seconds": 0.414,
+    "duck": -2,
+    "sha256": "6717856c6d9b034cdb741b606060c3ba73b7d029b532fc1b5319870e73507d57"
+  },
+  "zip-out-hard": {
+    "path": "sounds/swishes-and-zips/zip-out-hard.wav",
+    "sync": 0.011,
+    "seconds": 0.199,
+    "duck": -4,
+    "sha256": "b6371cca73f522ad52eb70b50e2189b2ef972043cf1617db4355b41f9684439c"
+  },
+  "zip-out-medium": {
+    "path": "sounds/swishes-and-zips/zip-out-medium.wav",
+    "sync": 0.023,
+    "seconds": 0.256,
+    "duck": -3,
+    "sha256": "1fdcc8b61338f5523ac7142b0c967b2ec3cd31896812f5b790bd3ecb9306019e"
+  },
+  "zip-out-soft": {
+    "path": "sounds/swishes-and-zips/zip-out-soft.wav",
+    "sync": 0.032,
+    "seconds": 0.307,
+    "duck": -2,
+    "sha256": "74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e"
+  },
+  "swipe-fast-firm": {
+    "path": "sounds/swipes/swipe-fast-firm.wav",
+    "sync": 0,
+    "seconds": 0.199,
+    "duck": -1,
+    "sha256": "0a3583738e28e72309aa25902d6ad57fc891f71ec94ee3a56cc26b514a1a6554"
+  },
+  "swipe-fast-soft": {
+    "path": "sounds/swipes/swipe-fast-soft.wav",
+    "sync": 0,
+    "seconds": 0.206,
+    "duck": -1,
+    "sha256": "aeafbf705dd62cd55d55b3a99e14bf508d09cbd244b004da0c40d3f9bf8377a8"
+  },
+  "swipe-medium-firm": {
+    "path": "sounds/swipes/swipe-medium-firm.wav",
+    "sync": 0,
+    "seconds": 0.279,
+    "duck": -1,
+    "sha256": "e446cca2958bba55429d66dbfb7397bd1b448a16fa313ecc1a546f45a6385518"
+  },
+  "swipe-medium-soft": {
+    "path": "sounds/swipes/swipe-medium-soft.wav",
+    "sync": 0,
+    "seconds": 0.293,
+    "duck": -1,
+    "sha256": "283b80027d256476b872fe711d116c5c7ac0f2c1095953bc6d0458c85276e5eb"
+  },
+  "swipe-slow-firm": {
+    "path": "sounds/swipes/swipe-slow-firm.wav",
+    "sync": 0,
+    "seconds": 0.414,
+    "duck": -1,
+    "sha256": "7a19e26b05011ec34825a917bcbd213fa2f7dba117350c44587cade2b060409c"
+  },
+  "swipe-slow-soft": {
+    "path": "sounds/swipes/swipe-slow-soft.wav",
+    "sync": 0,
+    "seconds": 0.431,
+    "duck": -1,
+    "sha256": "037b1cde932e2c2d390143822b5d86cbeb0377924868ccec53a22aaad03f9894"
+  },
+  "reverse-whoosh-long-soft": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-long-soft.wav",
+    "sync": 1.192,
+    "seconds": 1.353,
+    "duck": -3,
+    "sha256": "f619338ddc12bf552a14a443e47bff0b9a374bfef35c631df405c4665b5bc088"
+  },
+  "reverse-whoosh-long-strong": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-long-strong.wav",
+    "sync": 1.165,
+    "seconds": 1.358,
+    "duck": -5,
+    "sha256": "72b515a9753c1d13e7d4ebb2f8d841c2bc4c2f5b16152f8d6e469351b5d7b332"
+  },
+  "reverse-whoosh-medium-soft": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-medium-soft.wav",
+    "sync": 0.679,
+    "seconds": 0.861,
+    "duck": -3,
+    "sha256": "200b74d413d51459fa3274b82616f70dc8ba6dc93430912a18d611e03dd5ae6d"
+  },
+  "reverse-whoosh-medium-strong": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-medium-strong.wav",
+    "sync": 0.682,
+    "seconds": 0.836,
+    "duck": -5,
+    "sha256": "334a35c64b5943029ab7bca0047e9f3a87d54a2fae961512ff24ccea86203d6e"
+  },
+  "reverse-whoosh-short-soft": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-short-soft.wav",
+    "sync": 0.336,
+    "seconds": 0.509,
+    "duck": -3,
+    "sha256": "2fc7f9064b174d7d3be16797536f4bda51e4b3f497fe4558db190da2c555cb1d"
+  },
+  "reverse-whoosh-short-strong": {
+    "path": "sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+    "sync": 0.34,
+    "seconds": 0.499,
+    "duck": -5,
+    "sha256": "975b6bd10bfa463165804760eb25e635096d7d46ef8ab1869afd33d5286974ad"
+  },
+  "faller-1s-soft": {
+    "path": "sounds/risers-and-fallers/faller-1s-soft.wav",
+    "sync": 0.01,
+    "seconds": 0.862,
+    "duck": -3,
+    "sha256": "137045628ec4b9c5f06ab48c074328555edd09a7a4711e278d83fddfad1b17b8"
+  },
+  "faller-1s-strong": {
+    "path": "sounds/risers-and-fallers/faller-1s-strong.wav",
+    "sync": 0.015,
+    "seconds": 0.88,
+    "duck": -5,
+    "sha256": "6c65505178a0c63805907004bbcea8411433a72f3e5d2a79ad2b0250a3ad9825"
+  },
+  "faller-2s-soft": {
+    "path": "sounds/risers-and-fallers/faller-2s-soft.wav",
+    "sync": 0.011,
+    "seconds": 1.831,
+    "duck": -3,
+    "sha256": "8481bca1d437647b2e48998195e23e4fdeb98e5d8de76096420d1b2a9882ecb3"
+  },
+  "faller-2s-strong": {
+    "path": "sounds/risers-and-fallers/faller-2s-strong.wav",
+    "sync": 0.034,
+    "seconds": 1.882,
+    "duck": -5,
+    "sha256": "c9287f9d15e56da733311ad6ade01905b2eb49bd4cd611ed018db11a51ba88ff"
+  },
+  "faller-4s-soft": {
+    "path": "sounds/risers-and-fallers/faller-4s-soft.wav",
+    "sync": 0.07,
+    "seconds": 3.859,
+    "duck": -3,
+    "sha256": "de25b8511170cb9b34bcbfb1a9ab6855954b2281e419c00e1f0b4c3604fc977d"
+  },
+  "faller-4s-strong": {
+    "path": "sounds/risers-and-fallers/faller-4s-strong.wav",
+    "sync": 0.01,
+    "seconds": 3.87,
+    "duck": -5,
+    "sha256": "a6692671598ffd5f4fed0f2a53e7a7407f7d10bc51f26639b91a0f31087a5556"
+  },
+  "riser-1s-soft": {
+    "path": "sounds/risers-and-fallers/riser-1s-soft.wav",
+    "sync": 0.982,
+    "seconds": 1.19,
+    "duck": -3,
+    "sha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61"
+  },
+  "riser-1s-strong": {
+    "path": "sounds/risers-and-fallers/riser-1s-strong.wav",
+    "sync": 0.984,
+    "seconds": 1.216,
+    "duck": -5,
+    "sha256": "fc8bcec731b4f0bc0bfa7f7d82c96efdaf3d1f807dbd02bb2b87ef27a8adebc3"
+  },
+  "riser-2s-soft": {
+    "path": "sounds/risers-and-fallers/riser-2s-soft.wav",
+    "sync": 1.994,
+    "seconds": 2.189,
+    "duck": -3,
+    "sha256": "ffe1d0975ce052a9eb3247e2b0bb492413d6e04cbb81f749cf3b074e2a5f4467"
+  },
+  "riser-2s-strong": {
+    "path": "sounds/risers-and-fallers/riser-2s-strong.wav",
+    "sync": 1.978,
+    "seconds": 2.195,
+    "duck": -5,
+    "sha256": "26263a64a7b141a14f8bc6ab96db9c22926265b429a799d5f77db33c1a85d43f"
+  },
+  "riser-4s-soft": {
+    "path": "sounds/risers-and-fallers/riser-4s-soft.wav",
+    "sync": 3.945,
+    "seconds": 4.184,
+    "duck": -3,
+    "sha256": "05222fe093f2c9dcaf6c58dd456d2c6d48949a2c204e69a480fc24aa1886193f"
+  },
+  "riser-4s-strong": {
+    "path": "sounds/risers-and-fallers/riser-4s-strong.wav",
+    "sync": 3.977,
+    "seconds": 4.191,
+    "duck": -5,
+    "sha256": "1b67475467df1818b0c175d1581db90e74951cf615c514269cdf29a527a5a63d"
+  },
+  "move-bounce": {
+    "path": "sounds/bounce-spin-zoom/move-bounce.wav",
+    "sync": 0.011,
+    "seconds": 0.926,
+    "duck": -3,
+    "sha256": "980a5bcacc925ccde8ca1471bdd716eb0d54549c651583963dcdfcd3b6c14a50"
+  },
+  "move-spin": {
+    "path": "sounds/bounce-spin-zoom/move-spin.wav",
+    "sync": 0.007,
+    "seconds": 1.138,
+    "duck": -3,
+    "sha256": "c90e45abcbd143b0742d03b45bce9f47f4e14a40928a108c69a3896d8ba1e2f2"
+  },
+  "move-spring": {
+    "path": "sounds/bounce-spin-zoom/move-spring.wav",
+    "sync": 0,
+    "seconds": 0.899,
+    "duck": -3,
+    "sha256": "c850f6e89bebd99ed63f632190ef3ec7d06650263d7cd6aaa61d98c4e2e12076"
+  },
+  "move-zoom-in": {
+    "path": "sounds/bounce-spin-zoom/move-zoom-in.wav",
+    "sync": 0.489,
+    "seconds": 0.566,
+    "duck": -3,
+    "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e"
+  },
+  "move-zoom-out": {
+    "path": "sounds/bounce-spin-zoom/move-zoom-out.wav",
+    "sync": 0,
+    "seconds": 0.547,
+    "duck": -3,
+    "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac"
+  },
+  "impact-deep-firm": {
+    "path": "sounds/impacts/impact-deep-firm.wav",
+    "sync": 0.01,
+    "seconds": 1.145,
+    "duck": -7,
+    "sha256": "43ebc44857bab1899524e37eb3b5ed7cf2c564a4a1343c1114ca58185a64446e"
+  },
+  "impact-deep-hard": {
+    "path": "sounds/impacts/impact-deep-hard.wav",
+    "sync": 0.01,
+    "seconds": 1.205,
+    "duck": -7,
+    "sha256": "dea74b82239476a68de92aea35c5609cbb23eaf40434fff315c294daf99036af"
+  },
+  "impact-deep-soft": {
+    "path": "sounds/impacts/impact-deep-soft.wav",
+    "sync": 0.045,
+    "seconds": 1.276,
+    "duck": -7,
+    "sha256": "5cde20390327d485f3b6c7ce42c295cffa61880d72e3f1238449fb5c32d330e7"
+  },
+  "impact-heavy-firm": {
+    "path": "sounds/impacts/impact-heavy-firm.wav",
+    "sync": 0.011,
+    "seconds": 0.3,
+    "duck": -4,
+    "sha256": "c819342771d35a29d67e525daaee4029f78c4fc39271f3fa6018db6b4547e563"
+  },
+  "impact-heavy-hard": {
+    "path": "sounds/impacts/impact-heavy-hard.wav",
+    "sync": 0.01,
+    "seconds": 0.3,
+    "duck": -4,
+    "sha256": "94fd8e05f4f2dc85ce474925800474a1882bd7eeef29ffa09805a0d13ebdc61d"
+  },
+  "impact-heavy-soft": {
+    "path": "sounds/impacts/impact-heavy-soft.wav",
+    "sync": 0.018,
+    "seconds": 0.32,
+    "duck": -4,
+    "sha256": "7e2d91a2ebccc3be2d82f5293ec442c8490548e0823c22f73eddaa43f74b8076"
+  },
+  "impact-light-firm": {
+    "path": "sounds/impacts/impact-light-firm.wav",
+    "sync": 0.011,
+    "seconds": 0.099,
+    "duck": -2,
+    "sha256": "751a1ec3b67f4f11a90e410d0ada78c0f0e64859fb06352994181abe737725c5"
+  },
+  "impact-light-hard": {
+    "path": "sounds/impacts/impact-light-hard.wav",
+    "sync": 0.01,
+    "seconds": 0.087,
+    "duck": -2,
+    "sha256": "0ba62ffedc7c411e3e1ddca74c2fb732861af545516c5c694fcaee465d1bbd34"
+  },
+  "impact-light-soft": {
+    "path": "sounds/impacts/impact-light-soft.wav",
+    "sync": 0.012,
+    "seconds": 0.166,
+    "duck": -2,
+    "sha256": "45d0e503454aec241115f05482115d412d15d6d74d6c658a0193a78611382a94"
+  },
+  "impact-medium-firm": {
+    "path": "sounds/impacts/impact-medium-firm.wav",
+    "sync": 0.012,
+    "seconds": 0.175,
+    "duck": -3,
+    "sha256": "23666447a7ece5c661abe9fa2fdcd70d08a937612d88e7916cafddc5800ebeee"
+  },
+  "impact-medium-hard": {
+    "path": "sounds/impacts/impact-medium-hard.wav",
+    "sync": 0.01,
+    "seconds": 0.162,
+    "duck": -3,
+    "sha256": "2d4d40bae6b436f563b182d55f8bf1b15729e581731d841269b9436ab013a4a4"
+  },
+  "impact-medium-soft": {
+    "path": "sounds/impacts/impact-medium-soft.wav",
+    "sync": 0.013,
+    "seconds": 0.21,
+    "duck": -3,
+    "sha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f"
+  },
+  "cinematic-drum-big": {
+    "path": "sounds/cinematic-hits/cinematic-drum-big.wav",
+    "sync": 0.011,
+    "seconds": 2.178,
+    "duck": -8,
+    "sha256": "1f6f457da20a1ec5362d8823926a4faa8f70b3e5a61d18894642022442fafbd1"
+  },
+  "cinematic-drum-massive": {
+    "path": "sounds/cinematic-hits/cinematic-drum-massive.wav",
+    "sync": 0.034,
+    "seconds": 3.335,
+    "duck": -8,
+    "sha256": "1898a2ae71e05345375fbbccea2a206369ce3d83f9921cc17f1e4e7623707ec6"
+  },
+  "cinematic-metal-big": {
+    "path": "sounds/cinematic-hits/cinematic-metal-big.wav",
+    "sync": 0.03,
+    "seconds": 2.115,
+    "duck": -8,
+    "sha256": "0a5b84ab395f7fb6b0f18e6ca4e1c097620868f8fa84f44a465388038b264a34"
+  },
+  "cinematic-metal-massive": {
+    "path": "sounds/cinematic-hits/cinematic-metal-massive.wav",
+    "sync": 0.015,
+    "seconds": 3.22,
+    "duck": -8,
+    "sha256": "4d07eb41ec98037dbfd4d05407bef7642c5cfdee6e44feeef55433809de437c1"
+  },
+  "cinematic-slam-big": {
+    "path": "sounds/cinematic-hits/cinematic-slam-big.wav",
+    "sync": 0.011,
+    "seconds": 2.225,
+    "duck": -8,
+    "sha256": "c408030e25e636a865678c25d0e6eceeee5d74e06f04e65f9353443cec46f8ca"
+  },
+  "cinematic-slam-massive": {
+    "path": "sounds/cinematic-hits/cinematic-slam-massive.wav",
+    "sync": 0.084,
+    "seconds": 3.143,
+    "duck": -8,
+    "sha256": "afd3d146a271c437e3c37f79458fc9608b5e0c6cc3e6bf66059a7482f75f6b19"
+  },
+  "cinematic-thunder-big": {
+    "path": "sounds/cinematic-hits/cinematic-thunder-big.wav",
+    "sync": 0.011,
+    "seconds": 3.813,
+    "duck": -8,
+    "sha256": "b53571436e213d2b612d2be9067f7a95920402a707c218ac29ce3b1e755ee725"
+  },
+  "cinematic-thunder-massive": {
+    "path": "sounds/cinematic-hits/cinematic-thunder-massive.wav",
+    "sync": 0.012,
+    "seconds": 4.939,
+    "duck": -8,
+    "sha256": "c6aae58d3b0701826411a4ecd8987fc02bc03de8daa689d41d95f613edb95627"
+  },
+  "bass-808-long": {
+    "path": "sounds/booms-and-bass/bass-808-long.wav",
+    "sync": 0.011,
+    "seconds": 2.554,
+    "duck": -8,
+    "sha256": "cc6dc1686b8351f97c9165365c46db89cdaeffba4f25cb9ec2f38ec0a4939921"
+  },
+  "bass-808-medium": {
+    "path": "sounds/booms-and-bass/bass-808-medium.wav",
+    "sync": 0.011,
+    "seconds": 1.469,
+    "duck": -8,
+    "sha256": "76924267e4ad6b1cbade9fb9670615bcfb361044e238f44d276f1e65d8733a95"
+  },
+  "bass-808-short": {
+    "path": "sounds/booms-and-bass/bass-808-short.wav",
+    "sync": 0.011,
+    "seconds": 0.683,
+    "duck": -8,
+    "sha256": "3acddbbf3f48fc3153d0b3787189dd47d348f048b6250caf7d512a7166cbd885"
+  },
+  "bass-rumble-long": {
+    "path": "sounds/booms-and-bass/bass-rumble-long.wav",
+    "sync": 0.052,
+    "seconds": 4.679,
+    "duck": -8,
+    "sha256": "62517ce03b158edc42054b8db8263ed5ecc5738ca84a1d9927a37d13a7076cbd"
+  },
+  "bass-rumble-medium": {
+    "path": "sounds/booms-and-bass/bass-rumble-medium.wav",
+    "sync": 0.017,
+    "seconds": 2.805,
+    "duck": -8,
+    "sha256": "38ddc6474d57dc706c1a67cd83d4d449fb91b87baf69f0fbfcd24476e509a6b0"
+  },
+  "bass-rumble-short": {
+    "path": "sounds/booms-and-bass/bass-rumble-short.wav",
+    "sync": 0.003,
+    "seconds": 1.528,
+    "duck": -8,
+    "sha256": "53920f72a9a30088543be3993fbc601f6a02c0704514590dcaa362e872c0adf2"
+  },
+  "bass-sub-drop-long": {
+    "path": "sounds/booms-and-bass/bass-sub-drop-long.wav",
+    "sync": 0.021,
+    "seconds": 3.909,
+    "duck": -8,
+    "sha256": "3b9c4c947aaa53758fc6fd14193c39c8113e4f9bc37ccd0eb833f10037686da1"
+  },
+  "bass-sub-drop-medium": {
+    "path": "sounds/booms-and-bass/bass-sub-drop-medium.wav",
+    "sync": 0.021,
+    "seconds": 2.154,
+    "duck": -8,
+    "sha256": "90585643b1cb658a1edb16f083af184ed0545f2a913ee8408d9480bc9227f6d2"
+  },
+  "bass-sub-drop-short": {
+    "path": "sounds/booms-and-bass/bass-sub-drop-short.wav",
+    "sync": 0.021,
+    "seconds": 1.175,
+    "duck": -8,
+    "sha256": "85b87d3a9f772626ff6914bfbd153b07cb3681871b97e147a1a8a15154a29f09"
+  },
+  "boom-drop-medium": {
+    "path": "sounds/booms-and-bass/boom-drop-medium.wav",
+    "sync": 0.052,
+    "seconds": 3.441,
+    "duck": -8,
+    "sha256": "8e69c322d29b5dc59416e8438878f6a1e5fba2d2657a25c1e16d1463a644c95e"
+  },
+  "boom-drop-soft": {
+    "path": "sounds/booms-and-bass/boom-drop-soft.wav",
+    "sync": 0.019,
+    "seconds": 2.905,
+    "duck": -8,
+    "sha256": "5b4d86ae8253938caa399ebcd17a14cad43d3c88a45bc3dff1da5719985dce9a"
+  },
+  "boom-drop-strong": {
+    "path": "sounds/booms-and-bass/boom-drop-strong.wav",
+    "sync": 0.095,
+    "seconds": 4.293,
+    "duck": -8,
+    "sha256": "7abccde8c5688ce083679d1fcb23a531674507ea3da806b95c07c2a718f7b010"
+  },
+  "boom-hit-medium": {
+    "path": "sounds/booms-and-bass/boom-hit-medium.wav",
+    "sync": 0.038,
+    "seconds": 1.301,
+    "duck": -8,
+    "sha256": "8b5774f14c230aad4b7e826e60bfaca0af04d2ff285f3954418661a040781a4f"
+  },
+  "boom-hit-soft": {
+    "path": "sounds/booms-and-bass/boom-hit-soft.wav",
+    "sync": 0.031,
+    "seconds": 1.02,
+    "duck": -8,
+    "sha256": "742dea42e8b84076158a626600eb87ee43a12280bf18afd9aec8d204aa1c3f11"
+  },
+  "boom-hit-strong": {
+    "path": "sounds/booms-and-bass/boom-hit-strong.wav",
+    "sync": 0.047,
+    "seconds": 1.693,
+    "duck": -8,
+    "sha256": "481f40b8a436d1098869c55e3b8c293d150ffab91c55c4df9d205d2f19b209b6"
+  },
+  "pop-large-bubble": {
+    "path": "sounds/pops/pop-large-bubble.wav",
+    "sync": 0.011,
+    "seconds": 0.208,
+    "duck": -2,
+    "sha256": "56f506f676c31359741540589958aab20151f947f5be1e76fe054e28d5bff38e"
+  },
+  "pop-large-in": {
+    "path": "sounds/pops/pop-large-in.wav",
+    "sync": 0.011,
+    "seconds": 0.112,
+    "duck": -2,
+    "sha256": "6f92a0b5d0cce03a0768e5795b06fd7018fe52dfc753e40ed2580cc1bb953c2e"
+  },
+  "pop-large-out": {
+    "path": "sounds/pops/pop-large-out.wav",
+    "sync": 0.012,
+    "seconds": 0.11,
+    "duck": -2,
+    "sha256": "55c5a4884e6831807b7f2d513c4b796ab726cdb70b6fad61efe8c249781fa0b4"
+  },
+  "pop-medium-bubble": {
+    "path": "sounds/pops/pop-medium-bubble.wav",
+    "sync": 0.011,
+    "seconds": 0.126,
+    "duck": -2,
+    "sha256": "1e9da202369ae1c9d54eb1156e0217b9c1cc4a20aceba2c698d877539b104033"
+  },
+  "pop-medium-in": {
+    "path": "sounds/pops/pop-medium-in.wav",
+    "sync": 0.011,
+    "seconds": 0.06,
+    "duck": -2,
+    "sha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
+  },
+  "pop-medium-out": {
+    "path": "sounds/pops/pop-medium-out.wav",
+    "sync": 0.012,
+    "seconds": 0.069,
+    "duck": -2,
+    "sha256": "67633f10af09e05f1be98c7f2be86bda5f8fbde93dce6b562fbc4284109e6dfe"
+  },
+  "pop-small-bubble": {
+    "path": "sounds/pops/pop-small-bubble.wav",
+    "sync": 0.01,
+    "seconds": 0.081,
+    "duck": -2,
+    "sha256": "73691f1ecec5b2f8d1dc231244281558479a42e347f738c16aa6551be21e6124"
+  },
+  "pop-small-in": {
+    "path": "sounds/pops/pop-small-in.wav",
+    "sync": 0.01,
+    "seconds": 0.04,
+    "duck": -2,
+    "sha256": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769"
+  },
+  "pop-small-out": {
+    "path": "sounds/pops/pop-small-out.wav",
+    "sync": 0.011,
+    "seconds": 0.051,
+    "duck": -2,
+    "sha256": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66"
+  },
+  "appear-burst": {
+    "path": "sounds/appear-and-vanish/appear-burst.wav",
+    "sync": 0.01,
+    "seconds": 1.005,
+    "duck": -3,
+    "sha256": "61c25305c3b7eaa4f0e437de779939f75d42f022e20883527fd2670e51469e2b"
+  },
+  "appear-dissolve": {
+    "path": "sounds/appear-and-vanish/appear-dissolve.wav",
+    "sync": 0,
+    "seconds": 1.15,
+    "duck": -3,
+    "sha256": "6c2abca2034f1b77077b3a4d36a34b22b6cdac70230fe988d0409ceefddfa0b7"
+  },
+  "appear-flip-quick": {
+    "path": "sounds/appear-and-vanish/appear-flip-quick.wav",
+    "sync": 0.155,
+    "seconds": 0.178,
+    "duck": -3,
+    "sha256": "58dff7521ffd0b11de19b4c630e85eb3a3fa929429f5bb9e4a9b2018ec8b7570"
+  },
+  "appear-flip-slow": {
+    "path": "sounds/appear-and-vanish/appear-flip-slow.wav",
+    "sync": 0.407,
+    "seconds": 0.437,
+    "duck": -3,
+    "sha256": "84d94228311b91cd26883441489466ec0ef254ac7eb59cfe0b90c422c1340a97"
+  },
+  "appear-materialise": {
+    "path": "sounds/appear-and-vanish/appear-materialise.wav",
+    "sync": 0.026,
+    "seconds": 1.209,
+    "duck": -3,
+    "sha256": "15508ba8c61f6b7fcf9a20b1b542b01cc11c62e6758fbd9c39f12d98c2f53311"
+  },
+  "appear-poof": {
+    "path": "sounds/appear-and-vanish/appear-poof.wav",
+    "sync": 0.026,
+    "seconds": 0.62,
+    "duck": -3,
+    "sha256": "88e8c95ef27249fb4808a55e74537027fb8ed2b86d3c255014d3efb26815e7fb"
+  },
+  "transform-deflate": {
+    "path": "sounds/shape-changes/transform-deflate.wav",
+    "sync": 0,
+    "seconds": 0.891,
+    "duck": -3,
+    "sha256": "a2a8937e615468464d5dbead1c20dc7bbd7f1f893376daf4dc66a452007f9265"
+  },
+  "transform-empty": {
+    "path": "sounds/shape-changes/transform-empty.wav",
+    "sync": 0.003,
+    "seconds": 0.952,
+    "duck": -3,
+    "sha256": "c9cf270ccc865968a0ec8846619342a94909a387f405f6305534b258d1ab969a"
+  },
+  "transform-fill": {
+    "path": "sounds/shape-changes/transform-fill.wav",
+    "sync": 0.003,
+    "seconds": 1.218,
+    "duck": -3,
+    "sha256": "52aa4a7ce36a67812de0b22422a8aaad97204a175f7a332fa159165f386f4d3d"
+  },
+  "transform-grow": {
+    "path": "sounds/shape-changes/transform-grow.wav",
+    "sync": 0.003,
+    "seconds": 0.693,
+    "duck": -3,
+    "sha256": "9cc358a5d7319a8d99c8a346447200f596d1c63bce99033b8ac717101f6e26ac"
+  },
+  "transform-inflate": {
+    "path": "sounds/shape-changes/transform-inflate.wav",
+    "sync": 0.001,
+    "seconds": 0.891,
+    "duck": -3,
+    "sha256": "1c8bf8ccb6b6117b57f8c3c4388fa455afd7b6a4f5d6b0c33f611d4f278244d9"
+  },
+  "transform-morph": {
+    "path": "sounds/shape-changes/transform-morph.wav",
+    "sync": 0.002,
+    "seconds": 0.803,
+    "duck": -3,
+    "sha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5"
+  },
+  "transform-shrink": {
+    "path": "sounds/shape-changes/transform-shrink.wav",
+    "sync": 0,
+    "seconds": 0.604,
+    "duck": -3,
+    "sha256": "bd86c87ce1c9f15cf42b0a979d2fddc13b4782a56f88f7e4148dedd2d87ffe97"
+  },
+  "transform-stretch": {
+    "path": "sounds/shape-changes/transform-stretch.wav",
+    "sync": 0,
+    "seconds": 0.599,
+    "duck": -3,
+    "sha256": "68d837207fdd9e569c3bd7b25080f14f05d6c810af16aa0d0e074edf30c7ef11"
+  },
+  "click-button-firm": {
+    "path": "sounds/interface/click-button-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.02,
+    "duck": -1,
+    "sha256": "8a6c8ac46b9d5434ba195d267817d67056d5309db1a3e26b50fff59bb4b02b67"
+  },
+  "click-button-medium": {
+    "path": "sounds/interface/click-button-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.017,
+    "duck": -1,
+    "sha256": "7ce9dde81146c6791f90e2dcc09c9be90be31e51fd604a2b580b967289605a7f"
+  },
+  "click-button-soft": {
+    "path": "sounds/interface/click-button-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.016,
+    "duck": -1,
+    "sha256": "67b805971d75ecc458891989debbf045b752518fa8b4b697f42691b012f5f56a"
+  },
+  "click-clap-firm": {
+    "path": "sounds/interface/click-clap-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.149,
+    "duck": -1,
+    "sha256": "18b9e196c042f9350913e96e6cea736e0b31609f5107f05474448b0a2d4d5dd7"
+  },
+  "click-clap-medium": {
+    "path": "sounds/interface/click-clap-medium.wav",
+    "sync": 0.01,
+    "seconds": 0.166,
+    "duck": -1,
+    "sha256": "4773999fd5d88adb8cb05d6485160cc6da4a1669e4f0720a947d5150d88df059"
+  },
+  "click-clap-soft": {
+    "path": "sounds/interface/click-clap-soft.wav",
+    "sync": 0.01,
+    "seconds": 0.177,
+    "duck": -1,
+    "sha256": "04cbc790c9466648f53d967becae1d1f521ca7c71083ec86af719689b4028483"
+  },
+  "click-clip-firm": {
+    "path": "sounds/interface/click-clip-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.056,
+    "duck": -1,
+    "sha256": "aad12a3a067e127da021a40436a5e7b9433b6daf3aef03441a73b79992e76f64"
+  },
+  "click-clip-medium": {
+    "path": "sounds/interface/click-clip-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.049,
+    "duck": -1,
+    "sha256": "cc02211e0736b682ab35cc65482e6bd6386117b2ed73d688fc661e27bf240204"
+  },
+  "click-clip-soft": {
+    "path": "sounds/interface/click-clip-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.046,
+    "duck": -1,
+    "sha256": "97fe2792a24d20e362bf38deec002d7f5a03a302667c55c8089c1b2cd9245f75"
+  },
+  "click-hover-firm": {
+    "path": "sounds/interface/click-hover-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.015,
+    "duck": -1,
+    "sha256": "a17be318a0213310f8f5c11121527a4c514d167cb9fba5ed817abba82a5b1ce0"
+  },
+  "click-hover-medium": {
+    "path": "sounds/interface/click-hover-medium.wav",
+    "sync": 0.008,
+    "seconds": 0.014,
+    "duck": -1,
+    "sha256": "b45ea8ca25527930f707e3e6b06efcae39535267877f32dd69379f43efacb604"
+  },
+  "click-hover-soft": {
+    "path": "sounds/interface/click-hover-soft.wav",
+    "sync": 0.007,
+    "seconds": 0.014,
+    "duck": -1,
+    "sha256": "6f58da1b9d8e958f24b5b8f653b9f159c2f0c7497c3c0cd54d317234b6108b54"
+  },
+  "click-latch-firm": {
+    "path": "sounds/interface/click-latch-firm.wav",
+    "sync": 0.021,
+    "seconds": 0.038,
+    "duck": -1,
+    "sha256": "f92f9991b776014e1ba3094becd83aa9841483480f98bfe090a16b9de2d310fd"
+  },
+  "click-latch-medium": {
+    "path": "sounds/interface/click-latch-medium.wav",
+    "sync": 0.021,
+    "seconds": 0.038,
+    "duck": -1,
+    "sha256": "3233deb714b5b7e79778745a9069db6d67a3d5c3a6fe2aa79be3974cc313863a"
+  },
+  "click-latch-soft": {
+    "path": "sounds/interface/click-latch-soft.wav",
+    "sync": 0.011,
+    "seconds": 0.038,
+    "duck": -1,
+    "sha256": "9be52bdbef1acf987d666b520820c7bb8c339b8e52eb6c00e25a0771db0d0bc3"
+  },
+  "click-mouse-firm": {
+    "path": "sounds/interface/click-mouse-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.094,
+    "duck": -1,
+    "sha256": "20402c7e77f1ecc49155b43f99ffda6a49c0ff19056773ad1ab0a63bf344b05f"
+  },
+  "click-mouse-medium": {
+    "path": "sounds/interface/click-mouse-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.092,
+    "duck": -1,
+    "sha256": "e2f90638293c1f03d1c50620c9a8e364a6148a5d03531a667d7f8bee3f5fb13b"
+  },
+  "click-mouse-soft": {
+    "path": "sounds/interface/click-mouse-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.099,
+    "duck": -1,
+    "sha256": "2f29f78bb97071417e8658735851a25a591e4bf962ee1aff9d85f08957f50d7e"
+  },
+  "click-rocker-firm": {
+    "path": "sounds/interface/click-rocker-firm.wav",
+    "sync": 0.021,
+    "seconds": 0.046,
+    "duck": -1,
+    "sha256": "c6e754cbd54753d827b2a2bf44b3b54484568cb7fdbe09a495a3420fa0c4d1ea"
+  },
+  "click-rocker-medium": {
+    "path": "sounds/interface/click-rocker-medium.wav",
+    "sync": 0.021,
+    "seconds": 0.045,
+    "duck": -1,
+    "sha256": "7298ca6486ba2c4064206f56e43375625d219b3f2fa21abc5349604be5da5a92"
+  },
+  "click-rocker-soft": {
+    "path": "sounds/interface/click-rocker-soft.wav",
+    "sync": 0.021,
+    "seconds": 0.04,
+    "duck": -1,
+    "sha256": "cfbdb033a1bb81d5075b05cbe5cfca1efd7274276bec296c68f8ff0f489172da"
+  },
+  "click-snap-firm": {
+    "path": "sounds/interface/click-snap-firm.wav",
+    "sync": 0.015,
+    "seconds": 0.125,
+    "duck": -1,
+    "sha256": "680aa19bc7c43af78720d99f13cd37015fa785958fb2286cc65ae7b4f119c0aa"
+  },
+  "click-snap-medium": {
+    "path": "sounds/interface/click-snap-medium.wav",
+    "sync": 0.015,
+    "seconds": 0.128,
+    "duck": -1,
+    "sha256": "4460951bd40cd4f46bff2f4bcadca334fa0601351ef8184015a05315f4b5c326"
+  },
+  "click-snap-soft": {
+    "path": "sounds/interface/click-snap-soft.wav",
+    "sync": 0.015,
+    "seconds": 0.148,
+    "duck": -1,
+    "sha256": "bbc916a0c0f2e37c7a1450cd67a4a17f9b0b72243ef2d07c4033738dd780a0bf"
+  },
+  "click-tap-firm": {
+    "path": "sounds/interface/click-tap-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.024,
+    "duck": -1,
+    "sha256": "d7e16dbc4b2f59ebfed95d59296382773962ccaa6390f089066d97857f6f37fc"
+  },
+  "click-tap-medium": {
+    "path": "sounds/interface/click-tap-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.022,
+    "duck": -1,
+    "sha256": "d9354a3293aa0dca0fd9824a830f593a154535e829317b16ce5cd4256a61ec0a"
+  },
+  "click-tap-soft": {
+    "path": "sounds/interface/click-tap-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.016,
+    "duck": -1,
+    "sha256": "e870f882b03aed3036011235a06350e626ae69a92dd5c138eb370d87194c6784"
+  },
+  "click-toggle-firm": {
+    "path": "sounds/interface/click-toggle-firm.wav",
+    "sync": 0.031,
+    "seconds": 0.044,
+    "duck": -1,
+    "sha256": "6851a67c77627cc506b553fc604c9bfe1a6b40a537d0a8775ee081e3ec0a28c1"
+  },
+  "click-toggle-medium": {
+    "path": "sounds/interface/click-toggle-medium.wav",
+    "sync": 0.031,
+    "seconds": 0.042,
+    "duck": -1,
+    "sha256": "2497715eef6d9e300f0149c25ff478ffd9d3cd7201fb7199312441051f2e68fb"
+  },
+  "click-toggle-off-firm": {
+    "path": "sounds/interface/click-toggle-off-firm.wav",
+    "sync": 0.035,
+    "seconds": 0.054,
+    "duck": -1,
+    "sha256": "c3be08ea9d56d18ce6578417bd5a249fa729e5ee2f85991259145067ff3e0101"
+  },
+  "click-toggle-off-medium": {
+    "path": "sounds/interface/click-toggle-off-medium.wav",
+    "sync": 0.035,
+    "seconds": 0.051,
+    "duck": -1,
+    "sha256": "39a4bea830b740a426a7930073ee001ab83a426a081585760b96493645cba8c2"
+  },
+  "click-toggle-off-soft": {
+    "path": "sounds/interface/click-toggle-off-soft.wav",
+    "sync": 0.04,
+    "seconds": 0.052,
+    "duck": -1,
+    "sha256": "c76838469c09ee6058d576058fc21a9377b6b23ff81f29f0ef50b4fe9ed66aa3"
+  },
+  "click-toggle-on-firm": {
+    "path": "sounds/interface/click-toggle-on-firm.wav",
+    "sync": 0.025,
+    "seconds": 0.038,
+    "duck": -1,
+    "sha256": "c26cfba43d50d1527f85792ac8f7ee6bc40f8ae9e707e720fd1b373d970cd6f6"
+  },
+  "click-toggle-on-medium": {
+    "path": "sounds/interface/click-toggle-on-medium.wav",
+    "sync": 0.025,
+    "seconds": 0.034,
+    "duck": -1,
+    "sha256": "18e1a177e69d9a6884a5fee9658452f50627dce62adeb86c214ddf37bb0f6f55"
+  },
+  "click-toggle-on-soft": {
+    "path": "sounds/interface/click-toggle-on-soft.wav",
+    "sync": 0.03,
+    "seconds": 0.038,
+    "duck": -1,
+    "sha256": "213f97e67b3e10115bd3a1973b10d39184ce5af5d18a0a76d530302653ac053f"
+  },
+  "click-toggle-soft": {
+    "path": "sounds/interface/click-toggle-soft.wav",
+    "sync": 0.037,
+    "seconds": 0.046,
+    "duck": -1,
+    "sha256": "4684bf7eed166e033e8e510e1c1493221137b0bcd79377de640e70ed1eacdf98"
+  },
+  "keyboard-letter-firm": {
+    "path": "sounds/keyboard/keyboard-letter-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.081,
+    "duck": -1,
+    "sha256": "29ca1099cb8b546a08a0a8b38f02e8996ce0324a1b0934f870b18b35161bdd3f"
+  },
+  "keyboard-letter-medium": {
+    "path": "sounds/keyboard/keyboard-letter-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.083,
+    "duck": -1,
+    "sha256": "69c4c9f1d7be12900bb1b2f0686d8ec2e8cba1862a7348be773030578fd03b5e"
+  },
+  "keyboard-letter-soft": {
+    "path": "sounds/keyboard/keyboard-letter-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.089,
+    "duck": -1,
+    "sha256": "9df40ea662c67e9543f740834d0bd7b5be10812c62364da60bacc6405d0d7c2a"
+  },
+  "keyboard-return-firm": {
+    "path": "sounds/keyboard/keyboard-return-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.09,
+    "duck": -1,
+    "sha256": "5ddb7ab2be9076997f370911b22395ee636f458dcb99f915e82975aa08fce4cd"
+  },
+  "keyboard-return-medium": {
+    "path": "sounds/keyboard/keyboard-return-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.1,
+    "duck": -1,
+    "sha256": "e0c4c98cd98f1b751e5f5668656b2b2a8887d904f916186c806fa04a5fafe23f"
+  },
+  "keyboard-return-soft": {
+    "path": "sounds/keyboard/keyboard-return-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.106,
+    "duck": -1,
+    "sha256": "f2e0508b12535a2b1ea7096b4bef0f080035bb43b81393daa655bd0eab41d074"
+  },
+  "keyboard-space-firm": {
+    "path": "sounds/keyboard/keyboard-space-firm.wav",
+    "sync": 0.009,
+    "seconds": 0.116,
+    "duck": -1,
+    "sha256": "25e48732395fa7e0cdaee7cba4caadd097f06a18ecf5d71865c0aebcc092d29e"
+  },
+  "keyboard-space-medium": {
+    "path": "sounds/keyboard/keyboard-space-medium.wav",
+    "sync": 0.009,
+    "seconds": 0.103,
+    "duck": -1,
+    "sha256": "4185167352042235e3bd35fa86fcf99136c6c1062ab83f887d457b2bf0ffcd39"
+  },
+  "keyboard-space-soft": {
+    "path": "sounds/keyboard/keyboard-space-soft.wav",
+    "sync": 0.009,
+    "seconds": 0.116,
+    "duck": -1,
+    "sha256": "31040db580365aa892f31ba5ccdb3970f438ca3fc8aa89f537062ecb460ca642"
+  },
+  "keyboard-typing-quick-long": {
+    "path": "sounds/keyboard/keyboard-typing-quick-long.wav",
+    "sync": 0,
+    "seconds": 3.152,
+    "duck": -1,
+    "sha256": "321d9342509694f23e9f9eda5e513910f77e68ec6cb56ced9d74b5a7b1d43d91"
+  },
+  "keyboard-typing-quick-medium": {
+    "path": "sounds/keyboard/keyboard-typing-quick-medium.wav",
+    "sync": 0,
+    "seconds": 1.656,
+    "duck": -1,
+    "sha256": "4c115e0dd6581c8e2cc94f7c448cc45f3310529b420c711fd074413c795203ec"
+  },
+  "keyboard-typing-quick-short": {
+    "path": "sounds/keyboard/keyboard-typing-quick-short.wav",
+    "sync": 0,
+    "seconds": 0.73,
+    "duck": -1,
+    "sha256": "814d1ebe089ec3757cf6d33011d64afa54582d01102220a420a34b98ae78477f"
+  },
+  "keyboard-typing-steady-long": {
+    "path": "sounds/keyboard/keyboard-typing-steady-long.wav",
+    "sync": 0,
+    "seconds": 3.076,
+    "duck": -1,
+    "sha256": "66e969af5b6e9cb9e2dffcc0e0d3d2b47aa17f57a1235713b553c7711c1f9333"
+  },
+  "keyboard-typing-steady-medium": {
+    "path": "sounds/keyboard/keyboard-typing-steady-medium.wav",
+    "sync": 0,
+    "seconds": 1.532,
+    "duck": -1,
+    "sha256": "bb6371b868eccd0510e31645eb78ed490df3418ad34fae185bbbd18bbe550c9c"
+  },
+  "keyboard-typing-steady-short": {
+    "path": "sounds/keyboard/keyboard-typing-steady-short.wav",
+    "sync": 0,
+    "seconds": 0.788,
+    "duck": -1,
+    "sha256": "25cb5926ae96c53c768ad3ce02584e8dd3ebc3cc7fe6c281b144e5bf0d8869f8"
+  },
+  "writing-chalk-draw": {
+    "path": "sounds/writing-and-drawing/writing-chalk-draw.wav",
+    "sync": 0,
+    "seconds": 1.008,
+    "duck": -1,
+    "sha256": "d63ca5af381f0ef3914d4221aa0610de566c6acc9e8ae0b4bbb2fcb4a17b2e3e"
+  },
+  "writing-chalk-tick": {
+    "path": "sounds/writing-and-drawing/writing-chalk-tick.wav",
+    "sync": 0.165,
+    "seconds": 0.238,
+    "duck": -1,
+    "sha256": "ecb377f29803b9dba428ffb8a4d05049d15adc5dd3f480b88cb8c51d5a724fd8"
+  },
+  "writing-chalk-write": {
+    "path": "sounds/writing-and-drawing/writing-chalk-write.wav",
+    "sync": 0,
+    "seconds": 1.372,
+    "duck": -1,
+    "sha256": "5448c42e882e4e9416c836ce685ad9f826cd7bc59f8b00233f1ea08e5bf04281"
+  },
+  "writing-eraser": {
+    "path": "sounds/writing-and-drawing/writing-eraser.wav",
+    "sync": 0,
+    "seconds": 0.764,
+    "duck": -1,
+    "sha256": "249926e882e4e51b7f51aa57e1526b434fe838f7b9e013bfd608f07377653628"
+  },
+  "writing-highlighter": {
+    "path": "sounds/writing-and-drawing/writing-highlighter.wav",
+    "sync": 0,
+    "seconds": 0.381,
+    "duck": -1,
+    "sha256": "28318b5850d79b0e881580aff172e4e7fc845e44af89be81c79d8f8cb5a5e5ae"
+  },
+  "writing-marker-draw": {
+    "path": "sounds/writing-and-drawing/writing-marker-draw.wav",
+    "sync": 0,
+    "seconds": 1.063,
+    "duck": -1,
+    "sha256": "928249d92b7c4ecfc8d5f3883afd22d54c3b34bad17a1e59ce76676ce41da69d"
+  },
+  "writing-marker-tick": {
+    "path": "sounds/writing-and-drawing/writing-marker-tick.wav",
+    "sync": 0.15,
+    "seconds": 0.243,
+    "duck": -1,
+    "sha256": "74866c21cfc8eb97898941bd329195c63f8bd9827a5914258e79939ef0972a2d"
+  },
+  "writing-marker-write": {
+    "path": "sounds/writing-and-drawing/writing-marker-write.wav",
+    "sync": 0,
+    "seconds": 1.341,
+    "duck": -1,
+    "sha256": "76dd18523d36c771bbde2a51dcc79a206bab0c1ee34429b38412ecdc97e07252"
+  },
+  "writing-pen-draw": {
+    "path": "sounds/writing-and-drawing/writing-pen-draw.wav",
+    "sync": 0,
+    "seconds": 1.269,
+    "duck": -1,
+    "sha256": "0b6c3ac88aa4888a076865edef35e626bd8ca30c57b83276b031b73e51c08576"
+  },
+  "writing-pen-tick": {
+    "path": "sounds/writing-and-drawing/writing-pen-tick.wav",
+    "sync": 0.155,
+    "seconds": 0.242,
+    "duck": -1,
+    "sha256": "43a0aec6df4d93fa65feaf922b127c3ddb8543ae3686827957f8dd28aa6c4321"
+  },
+  "writing-pen-write": {
+    "path": "sounds/writing-and-drawing/writing-pen-write.wav",
+    "sync": 0,
+    "seconds": 1.328,
+    "duck": -1,
+    "sha256": "a02fc4ddc24066bda0abbb89dcb9b8d7ed9b1562ba43de7cf787933ab31f2f93"
+  },
+  "writing-pencil-draw": {
+    "path": "sounds/writing-and-drawing/writing-pencil-draw.wav",
+    "sync": 0,
+    "seconds": 1.448,
+    "duck": -1,
+    "sha256": "d70df183a5267ad0434bc51e1477b089aadbf6690b383ebd8a4014843dbaaff9"
+  },
+  "writing-pencil-tick": {
+    "path": "sounds/writing-and-drawing/writing-pencil-tick.wav",
+    "sync": 0.157,
+    "seconds": 0.242,
+    "duck": -1,
+    "sha256": "5e1e206a749cbf5ab872fc8ed4fa3e00f84e855cc6970782461302d4cde595cf"
+  },
+  "writing-pencil-write": {
+    "path": "sounds/writing-and-drawing/writing-pencil-write.wav",
+    "sync": 0,
+    "seconds": 1.191,
+    "duck": -1,
+    "sha256": "dc8cea2bc8a605ceb60b043de7a524d4125acf6f66d5334789d4f2352ef1ed29"
+  },
+  "writing-scribble": {
+    "path": "sounds/writing-and-drawing/writing-scribble.wav",
+    "sync": 0,
+    "seconds": 0.997,
+    "duck": -1,
+    "sha256": "b6777d98e4f825428a4c5883b14439319d7aa8b7a620003c565620338075dbc1"
+  },
+  "writing-wipe": {
+    "path": "sounds/writing-and-drawing/writing-wipe.wav",
+    "sync": 0.001,
+    "seconds": 0.736,
+    "duck": -1,
+    "sha256": "140c4e8e3ca418df1c82dfb033e47de6ca3b53d542903e7778da14da95d128d6"
+  },
+  "phone-keypad": {
+    "path": "sounds/phone/phone-keypad.wav",
+    "sync": 0,
+    "seconds": 1.116,
+    "duck": -4,
+    "sha256": "7469c88f67cccbe5ebecabfd757eede14cc05d219b43fd4136cd8d90f082bcf3"
+  },
+  "phone-ring-classic": {
+    "path": "sounds/phone/phone-ring-classic.wav",
+    "sync": 0,
+    "seconds": 2.906,
+    "duck": -4,
+    "sha256": "c44380b58e732ead86858e99643cc3597bc47a5dec3e5eb567f003565badf1e4"
+  },
+  "phone-ring-modern": {
+    "path": "sounds/phone/phone-ring-modern.wav",
+    "sync": 0,
+    "seconds": 2.079,
+    "duck": -4,
+    "sha256": "29976901394f3eaa665e25345d9984efba27f933d2f2cc33a84a3587d6666080"
+  },
+  "phone-vibrate-hand": {
+    "path": "sounds/phone/phone-vibrate-hand.wav",
+    "sync": 0,
+    "seconds": 0.344,
+    "duck": -4,
+    "sha256": "9c528b32672201e6f306ef27a3daf0e91df8fb6c0db1b93b0597ee254471880a"
+  },
+  "phone-vibrate-table": {
+    "path": "sounds/phone/phone-vibrate-table.wav",
+    "sync": 0,
+    "seconds": 1.116,
+    "duck": -4,
+    "sha256": "60514d0497144683c6de10a48426970af3e61f3fda1aba8598b4c631ef031c5a"
+  },
+  "mechanical-latch-heavy": {
+    "path": "sounds/mechanical/mechanical-latch-heavy.wav",
+    "sync": 0.078,
+    "seconds": 0.191,
+    "duck": -3,
+    "sha256": "11e11c062b5cb8be8079000faeac50934eb56547868c5c9c89130ec63b5ecd53"
+  },
+  "mechanical-latch-light": {
+    "path": "sounds/mechanical/mechanical-latch-light.wav",
+    "sync": 0.052,
+    "seconds": 0.112,
+    "duck": -2,
+    "sha256": "6e52e1c07a6d175cc6d5beb6e522621f8296af0274db66a48f5c7f2f49f9d3b2"
+  },
+  "mechanical-lock-heavy": {
+    "path": "sounds/mechanical/mechanical-lock-heavy.wav",
+    "sync": 0.331,
+    "seconds": 0.464,
+    "duck": -3,
+    "sha256": "4293822c820c270ad4ad0d8e291c195a294881f4533e32ce10d99c742ef11ccb"
+  },
+  "mechanical-lock-light": {
+    "path": "sounds/mechanical/mechanical-lock-light.wav",
+    "sync": 0.21,
+    "seconds": 0.293,
+    "duck": -2,
+    "sha256": "6d66a3f19aa65ae1d3edff5bd936935ebb111fb2d4bfd5a119e8e9b4fbdc3fbe"
+  },
+  "mechanical-ratchet-heavy": {
+    "path": "sounds/mechanical/mechanical-ratchet-heavy.wav",
+    "sync": 0,
+    "seconds": 0.532,
+    "duck": -3,
+    "sha256": "7a1fcec1d77e924f6f817a58023118216f72bc4433f26bcf9ac58908a7b76506"
+  },
+  "mechanical-ratchet-light": {
+    "path": "sounds/mechanical/mechanical-ratchet-light.wav",
+    "sync": 0,
+    "seconds": 0.398,
+    "duck": -2,
+    "sha256": "f29795c9e691320214b33fb0be1952a840569548dab3e43b6d7ebd41d7b599b3"
+  },
+  "mechanical-shutter-heavy": {
+    "path": "sounds/mechanical/mechanical-shutter-heavy.wav",
+    "sync": 0.01,
+    "seconds": 0.184,
+    "duck": -3,
+    "sha256": "e3a881f2e86471f577b474ad37ab9601c6a47cb9c9847d52db36b1690a5f88b2"
+  },
+  "mechanical-shutter-light": {
+    "path": "sounds/mechanical/mechanical-shutter-light.wav",
+    "sync": 0.01,
+    "seconds": 0.11,
+    "duck": -2,
+    "sha256": "e2f95d0345aeb91871f74ba26d9618031d6f50e8bc7359acf9a8d28e6b3be000"
+  },
+  "mechanical-slider-heavy": {
+    "path": "sounds/mechanical/mechanical-slider-heavy.wav",
+    "sync": 0.615,
+    "seconds": 0.734,
+    "duck": -3,
+    "sha256": "1022f2a38c05ab9fdae741c3b0e5483111cbda5f40ee9f66a44e4d458b6b4dc6"
+  },
+  "mechanical-slider-light": {
+    "path": "sounds/mechanical/mechanical-slider-light.wav",
+    "sync": 0.424,
+    "seconds": 0.439,
+    "duck": -2,
+    "sha256": "6bacb52b25304c70fd5f52792fe7a2db3f6d250a807eeaa8a29da0629800f535"
+  },
+  "mechanical-switch-heavy": {
+    "path": "sounds/mechanical/mechanical-switch-heavy.wav",
+    "sync": 0.021,
+    "seconds": 0.099,
+    "duck": -3,
+    "sha256": "8efa3f5ffb984eb05f381f39c21d6588c841f13941673657f0648e6511e81e17"
+  },
+  "mechanical-switch-light": {
+    "path": "sounds/mechanical/mechanical-switch-light.wav",
+    "sync": 0.01,
+    "seconds": 0.032,
+    "duck": -2,
+    "sha256": "84efeec4a0cf157aa78169a55fc272b9a1d473932358c0db68d676ac03f6b5f9"
+  },
+  "foley-card-slide": {
+    "path": "sounds/foley/foley-card-slide.wav",
+    "sync": 0,
+    "seconds": 0.362,
+    "duck": -2,
+    "sha256": "6d73b22aea80a5372da1449a8c213f6c528b24a3f6c923dbc173251d5e28a246"
+  },
+  "foley-card-touch": {
+    "path": "sounds/foley/foley-card-touch.wav",
+    "sync": 0.01,
+    "seconds": 0.05,
+    "duck": -2,
+    "sha256": "cf5e73c852c459bec22bcf6e2ba3c950957b36d2db6663679e47cd36e43bed01"
+  },
+  "foley-fabric-slide": {
+    "path": "sounds/foley/foley-fabric-slide.wav",
+    "sync": 0.006,
+    "seconds": 0.44,
+    "duck": -2,
+    "sha256": "f84ce9c6e0855d9f8a92cbacd7e8c0a2fb1c4d57fd1a53c66866ffdef4bf4456"
+  },
+  "foley-fabric-touch": {
+    "path": "sounds/foley/foley-fabric-touch.wav",
+    "sync": 0.022,
+    "seconds": 0.265,
+    "duck": -2,
+    "sha256": "b624d47da4c0a331f3f73e04ce81f649ff3c71613f75681b7d00cc2845f3b7e4"
+  },
+  "foley-glass-slide": {
+    "path": "sounds/foley/foley-glass-slide.wav",
+    "sync": 0.002,
+    "seconds": 0.645,
+    "duck": -2,
+    "sha256": "95527e1401864053520bf41b849be089810de16bb86ed3415d553219baebddd0"
+  },
+  "foley-glass-touch": {
+    "path": "sounds/foley/foley-glass-touch.wav",
+    "sync": 0.011,
+    "seconds": 0.47,
+    "duck": -2,
+    "sha256": "cf673adf193ee40cceefed956b500212b312397b43cfb18257584d42c8694953"
+  },
+  "foley-paper-slide": {
+    "path": "sounds/foley/foley-paper-slide.wav",
+    "sync": 0.006,
+    "seconds": 0.492,
+    "duck": -2,
+    "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17"
+  },
+  "foley-paper-touch": {
+    "path": "sounds/foley/foley-paper-touch.wav",
+    "sync": 0.022,
+    "seconds": 0.31,
+    "duck": -2,
+    "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360"
+  },
+  "foley-plastic-slide": {
+    "path": "sounds/foley/foley-plastic-slide.wav",
+    "sync": 0.006,
+    "seconds": 0.407,
+    "duck": -2,
+    "sha256": "e5e4f6991ed4a266ec05f59d99c809e90e8649f6443308fffd788162a79bc686"
+  },
+  "foley-plastic-touch": {
+    "path": "sounds/foley/foley-plastic-touch.wav",
+    "sync": 0.01,
+    "seconds": 0.079,
+    "duck": -2,
+    "sha256": "c61e0be4b1f150b55f4efc7088991b137d73562b0f75302061348291091482f4"
+  },
+  "foley-wood-slide": {
+    "path": "sounds/foley/foley-wood-slide.wav",
+    "sync": 0.01,
+    "seconds": 0.585,
+    "duck": -2,
+    "sha256": "a2d329063e4c0aae68be9fb1b4a9ee4a24d0ad749ed5d9bc7de6618b0602a047"
+  },
+  "foley-wood-touch": {
+    "path": "sounds/foley/foley-wood-touch.wav",
+    "sync": 0.012,
+    "seconds": 0.128,
+    "duck": -2,
+    "sha256": "bcd88241dcd12a07ce335806e3d58f6deb85cb6971aa997dfa984edc1bc81db7"
+  },
+  "props-book-close": {
+    "path": "sounds/everyday-props/props-book-close.wav",
+    "sync": 0.052,
+    "seconds": 0.204,
+    "duck": -3,
+    "sha256": "f2b2db6b66b58983ec3b279a6d6ba930e4eedcbe3360f18df3e708cdf00923a6"
+  },
+  "props-box-open": {
+    "path": "sounds/everyday-props/props-box-open.wav",
+    "sync": 0,
+    "seconds": 0.688,
+    "duck": -3,
+    "sha256": "84fe711ac9f206f673bc41654b4e71f0f85a9bab9a2f68e8130008893beafde3"
+  },
+  "props-doorbell": {
+    "path": "sounds/everyday-props/props-doorbell.wav",
+    "sync": 0,
+    "seconds": 1.712,
+    "duck": -3,
+    "sha256": "cefafff280250b93e9b51b53235320cb08f6aa046928d5253761b35e21b0ece1"
+  },
+  "props-drip": {
+    "path": "sounds/everyday-props/props-drip.wav",
+    "sync": 0,
+    "seconds": 1.417,
+    "duck": -3,
+    "sha256": "3e90eecb64acdb60e54f3d7e003086ba337544fa9a2b41cc9cd8b85b5b1e98e2"
+  },
+  "props-page-turn": {
+    "path": "sounds/everyday-props/props-page-turn.wav",
+    "sync": 0,
+    "seconds": 0.54,
+    "duck": -3,
+    "sha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef"
+  },
+  "props-scissors": {
+    "path": "sounds/everyday-props/props-scissors.wav",
+    "sync": 0.158,
+    "seconds": 0.19,
+    "duck": -3,
+    "sha256": "748f90fdc649bce100907306363017aa8444b2779c3ad767cc74af829c9dd7d1"
+  },
+  "props-shop-bell": {
+    "path": "sounds/everyday-props/props-shop-bell.wav",
+    "sync": 0,
+    "seconds": 1.415,
+    "duck": -3,
+    "sha256": "f2ff475cf65456f1da810869729c4c31c765dd2ff65ea620580de24c918e9877"
+  },
+  "props-splash": {
+    "path": "sounds/everyday-props/props-splash.wav",
+    "sync": 0.013,
+    "seconds": 0.673,
+    "duck": -3,
+    "sha256": "88f6f171cda211e2edfee3189c6cc9a7c133029c073e4acc5246c337125a4a37"
+  },
+  "props-tape": {
+    "path": "sounds/everyday-props/props-tape.wav",
+    "sync": 0,
+    "seconds": 0.608,
+    "duck": -3,
+    "sha256": "a647eb6cfbf9debca0a5ce58d41601f73083cdc432c74e0ddd9730b2d5cf5587"
+  },
+  "props-zip": {
+    "path": "sounds/everyday-props/props-zip.wav",
+    "sync": 0,
+    "seconds": 0.611,
+    "duck": -3,
+    "sha256": "8ccc0786a0556bd80c897de10abf528d75c2d6f6851a012e7afa214863340d9f"
+  },
+  "notification-alert-clear": {
+    "path": "sounds/notifications/notification-alert-clear.wav",
+    "sync": 0,
+    "seconds": 0.657,
+    "duck": -3,
+    "sha256": "3eeef4583e8b0bc7d62e37aa8da5a73d1a49c3640f7deafb88d5ec112b8e03cf"
+  },
+  "notification-alert-soft": {
+    "path": "sounds/notifications/notification-alert-soft.wav",
+    "sync": 0,
+    "seconds": 0.458,
+    "duck": -3,
+    "sha256": "445160a38f200606a963e12a424a39b38e13e617fb18e24f6659011b56332eea"
+  },
+  "notification-attention-clear": {
+    "path": "sounds/notifications/notification-attention-clear.wav",
+    "sync": 0,
+    "seconds": 0.548,
+    "duck": -3,
+    "sha256": "cda9c0855762e8b65bf793023f9ce379f34fb2ad55580da85710a8f94a55e96f"
+  },
+  "notification-attention-soft": {
+    "path": "sounds/notifications/notification-attention-soft.wav",
+    "sync": 0,
+    "seconds": 0.328,
+    "duck": -3,
+    "sha256": "f4d75e08bdcfa6dc9f939cee8a973e2b9a7c96c6ef33d07ffebd20854dbde44a"
+  },
+  "notification-error-clear": {
+    "path": "sounds/notifications/notification-error-clear.wav",
+    "sync": 0,
+    "seconds": 0.905,
+    "duck": -3,
+    "sha256": "ac35c3c31a1346d51699d02a43f3da19dff7f0177f3c335087700f66ec2d32de"
+  },
+  "notification-error-soft": {
+    "path": "sounds/notifications/notification-error-soft.wav",
+    "sync": 0,
+    "seconds": 0.567,
+    "duck": -3,
+    "sha256": "a4fbba71503798c6c3f375b41e69d2f4dcf43866a1a29273eaa54a0280c8f339"
+  },
+  "notification-failure-deflate": {
+    "path": "sounds/notifications/notification-failure-deflate.wav",
+    "sync": 0.002,
+    "seconds": 0.541,
+    "duck": -3,
+    "sha256": "d763ef42dbd6ef5dc572583d4bc2b3ba4d589c3b09a27f4263cbbf91d675ff24"
+  },
+  "notification-failure-fall": {
+    "path": "sounds/notifications/notification-failure-fall.wav",
+    "sync": 0,
+    "seconds": 1.318,
+    "duck": -3,
+    "sha256": "f6bc30554afd1fe1a7ad065d542be36f9e9bf550738c175cc044b28c861b58f6"
+  },
+  "notification-failure-knock": {
+    "path": "sounds/notifications/notification-failure-knock.wav",
+    "sync": 0,
+    "seconds": 0.318,
+    "duck": -3,
+    "sha256": "12b1ef87204233247ae2226e21fe9c2e25efa0c7e1eba55c407bc8c61015f04b"
+  },
+  "notification-failure-low": {
+    "path": "sounds/notifications/notification-failure-low.wav",
+    "sync": 0,
+    "seconds": 0.703,
+    "duck": -3,
+    "sha256": "9c231682ef419d39079cde9d05fc3512164318098807e765d5e08e8415b05cd5"
+  },
+  "notification-failure-minor": {
+    "path": "sounds/notifications/notification-failure-minor.wav",
+    "sync": 0,
+    "seconds": 0.748,
+    "duck": -3,
+    "sha256": "e832140ea9f6aeacd9789bb0d7095aca3a48db4bfd67196de5b4c1bff2932bf6"
+  },
+  "notification-failure-pluck": {
+    "path": "sounds/notifications/notification-failure-pluck.wav",
+    "sync": 0,
+    "seconds": 0.319,
+    "duck": -3,
+    "sha256": "0623bcc2c809025a09b0a2c10df227ddc3acb2389359edaa80300445332685cb"
+  },
+  "notification-failure-thud": {
+    "path": "sounds/notifications/notification-failure-thud.wav",
+    "sync": 0,
+    "seconds": 0.982,
+    "duck": -3,
+    "sha256": "7d4ab054cd676a55f3b858811298188c02407b3546a4f207ea6b645f5e57da1b"
+  },
+  "notification-failure-wobble": {
+    "path": "sounds/notifications/notification-failure-wobble.wav",
+    "sync": 0,
+    "seconds": 0.535,
+    "duck": -3,
+    "sha256": "52666894b1e437ae7d7d4cc9c7f399c5dfe38f75afa5feee5107811ec92859b5"
+  },
+  "notification-message-in-clear": {
+    "path": "sounds/notifications/notification-message-in-clear.wav",
+    "sync": 0.041,
+    "seconds": 0.607,
+    "duck": -3,
+    "sha256": "56f3cea7149ec69f8aef73c7428533bb3b588d35b8916d4f33d9e1cc8b7c1e3c"
+  },
+  "notification-message-in-soft": {
+    "path": "sounds/notifications/notification-message-in-soft.wav",
+    "sync": 0.046,
+    "seconds": 0.423,
+    "duck": -3,
+    "sha256": "1ded331dcb7a44c658f4f56692ec33eea5820f1c4d0442574e7cd6aea50ed460"
+  },
+  "notification-message-out-clear": {
+    "path": "sounds/notifications/notification-message-out-clear.wav",
+    "sync": 0.052,
+    "seconds": 0.568,
+    "duck": -3,
+    "sha256": "ee6c201d872d9a546be17facf661cdcf71bd308c11eec3b55c400f5db5787109"
+  },
+  "notification-message-out-soft": {
+    "path": "sounds/notifications/notification-message-out-soft.wav",
+    "sync": 0.061,
+    "seconds": 0.283,
+    "duck": -3,
+    "sha256": "4de58e3c164ea68be291eebb9584427932ad589a327c6b261a2433b782edbf27"
+  },
+  "notification-success-bubble": {
+    "path": "sounds/notifications/notification-success-bubble.wav",
+    "sync": 0.045,
+    "seconds": 0.636,
+    "duck": -3,
+    "sha256": "4c65e51c1ae19fd224c88352b97ec2d72f0387a32b3146d6a30df0f6979ff21d"
+  },
+  "notification-success-chime": {
+    "path": "sounds/notifications/notification-success-chime.wav",
+    "sync": 0,
+    "seconds": 0.963,
+    "duck": -3,
+    "sha256": "6ef5c3d646a31b7382049f32011c44f2675cdd2524ab6ffa1c9b54533c49a44e"
+  },
+  "notification-success-clear": {
+    "path": "sounds/notifications/notification-success-clear.wav",
+    "sync": 0,
+    "seconds": 0.606,
+    "duck": -3,
+    "sha256": "c1d38e500643ab7303beb2cd31c608a87c1b95fadaab339b9358208a5b5f5f99"
+  },
+  "notification-success-ding-ding": {
+    "path": "sounds/notifications/notification-success-ding-ding.wav",
+    "sync": 0,
+    "seconds": 0.987,
+    "duck": -3,
+    "sha256": "0be14f244abb4394f9815424de1e5128b84407f7fe3e830bff1aee26a72a178c"
+  },
+  "notification-success-fanfare": {
+    "path": "sounds/notifications/notification-success-fanfare.wav",
+    "sync": 0,
+    "seconds": 0.524,
+    "duck": -3,
+    "sha256": "717e3dee5075a2cf06aa2dfeaa666bb7628e1336105fad38f66a18ca80cff1f5"
+  },
+  "notification-success-flourish": {
+    "path": "sounds/notifications/notification-success-flourish.wav",
+    "sync": 0,
+    "seconds": 0.535,
+    "duck": -3,
+    "sha256": "fdac4beb48e56713c6ad3e98c68da34165796b1a38cba584cb6bd23eda1695ae"
+  },
+  "notification-success-pluck": {
+    "path": "sounds/notifications/notification-success-pluck.wav",
+    "sync": 0,
+    "seconds": 1.161,
+    "duck": -3,
+    "sha256": "ba71419ec06796d22e96b4501651cebd3fd6e472524cb67cf7c6639ce6ff8c7a"
+  },
+  "notification-success-soft": {
+    "path": "sounds/notifications/notification-success-soft.wav",
+    "sync": 0,
+    "seconds": 0.53,
+    "duck": -3,
+    "sha256": "49fa865e894e26a59dea81144844270d532fa899d7eb94f2ac0687af4a66ebc1"
+  },
+  "notification-success-sparkle": {
+    "path": "sounds/notifications/notification-success-sparkle.wav",
+    "sync": 0,
+    "seconds": 0.632,
+    "duck": -3,
+    "sha256": "245345d810394ab269808dcc92eb0f0e3a9a7f03141432d90443dace73a10c67"
+  },
+  "notification-success-warm": {
+    "path": "sounds/notifications/notification-success-warm.wav",
+    "sync": 0,
+    "seconds": 0.68,
+    "duck": -3,
+    "sha256": "0700101e75de508ffc58d7f9e3ee007da63bd86535c3594e5d02ae1bc71550ca"
+  },
+  "tone-ding-high": {
+    "path": "sounds/tones/tone-ding-high.wav",
+    "sync": 0,
+    "seconds": 0.812,
+    "duck": -3,
+    "sha256": "4a77d6a7a7d10956997e9bf8353fc1aaa6bb5f191f5e1ffbb36c33471b162f92"
+  },
+  "tone-ding-low": {
+    "path": "sounds/tones/tone-ding-low.wav",
+    "sync": 0,
+    "seconds": 1.14,
+    "duck": -3,
+    "sha256": "b5de793a9e92346221982266bcf41fc5508c445efe3bc91a375609a8816f842c"
+  },
+  "tone-ding-mid": {
+    "path": "sounds/tones/tone-ding-mid.wav",
+    "sync": 0,
+    "seconds": 1.064,
+    "duck": -3,
+    "sha256": "ee072e95a2634c39a0b54efb06a41e0cc337d4a502719d9b45e85474f6b32837"
+  },
+  "tone-step-1": {
+    "path": "sounds/tones/tone-step-1.wav",
+    "sync": 0,
+    "seconds": 0.513,
+    "duck": -2,
+    "sha256": "425c4981f965f7db88f9d1971b6c9747539dc5209c52935319a7451feb5ec571"
+  },
+  "tone-step-2": {
+    "path": "sounds/tones/tone-step-2.wav",
+    "sync": 0,
+    "seconds": 0.445,
+    "duck": -2,
+    "sha256": "249b0751f67d067ec6c680cd236658d78a836562dc4fdac5f801a1235717a09f"
+  },
+  "tone-step-3": {
+    "path": "sounds/tones/tone-step-3.wav",
+    "sync": 0,
+    "seconds": 0.403,
+    "duck": -2,
+    "sha256": "f994c56e0c78fd3d87780e1f2c1819678029042a785fa7db859483a97ca2f30c"
+  },
+  "tone-step-4": {
+    "path": "sounds/tones/tone-step-4.wav",
+    "sync": 0,
+    "seconds": 0.372,
+    "duck": -2,
+    "sha256": "6a85540d361ee17199ed769f77b873c9c747cb5bf3e331299030fdc2e5467a84"
+  },
+  "tone-step-5": {
+    "path": "sounds/tones/tone-step-5.wav",
+    "sync": 0,
+    "seconds": 0.347,
+    "duck": -2,
+    "sha256": "d9ae370878290e3e8710accdaa283a3fec6d9aabd641d75807befa12dd2b0a5e"
+  },
+  "shimmer-long-bright": {
+    "path": "sounds/shimmers/shimmer-long-bright.wav",
+    "sync": 0.01,
+    "seconds": 2.072,
+    "duck": -3,
+    "sha256": "56b8d16ab1c31bc443ad29f9ddb81e4e722fc514c0ccbd580664e575e611e481"
+  },
+  "shimmer-long-soft": {
+    "path": "sounds/shimmers/shimmer-long-soft.wav",
+    "sync": 0.01,
+    "seconds": 1.923,
+    "duck": -3,
+    "sha256": "f0c56b1acc05f60d7b4e2e417e8295250b09a94e8cd3df3fff71c7c9daa372e8"
+  },
+  "shimmer-long-sparkle": {
+    "path": "sounds/shimmers/shimmer-long-sparkle.wav",
+    "sync": 0.01,
+    "seconds": 1.854,
+    "duck": -3,
+    "sha256": "30218af6dabf4f68e2f5f960cf628b7df4d15a7d65cc266835d8fdb30f0b82f6"
+  },
+  "shimmer-medium-bright": {
+    "path": "sounds/shimmers/shimmer-medium-bright.wav",
+    "sync": 0.011,
+    "seconds": 1.109,
+    "duck": -3,
+    "sha256": "1659d0489056c10dfb048c6afaf086ec2eb5642d2176dbb0c12595ef1aa759e4"
+  },
+  "shimmer-medium-soft": {
+    "path": "sounds/shimmers/shimmer-medium-soft.wav",
+    "sync": 0.011,
+    "seconds": 1.13,
+    "duck": -3,
+    "sha256": "b6ca9eff8d1804b4b61d1bac5559c986549a0917d27a70a9d0e8831f43f20a45"
+  },
+  "shimmer-medium-sparkle": {
+    "path": "sounds/shimmers/shimmer-medium-sparkle.wav",
+    "sync": 0.011,
+    "seconds": 1.105,
+    "duck": -3,
+    "sha256": "26c108bdb2e41b70a1b57f2c4700b40bce7d0e78a327e6b5e3bf0355d0510263"
+  },
+  "shimmer-short-bright": {
+    "path": "sounds/shimmers/shimmer-short-bright.wav",
+    "sync": 0.013,
+    "seconds": 0.511,
+    "duck": -3,
+    "sha256": "58e22873154c4c993387b15754ddfedb44c6c676b648633483a29a46ff9577a1"
+  },
+  "shimmer-short-soft": {
+    "path": "sounds/shimmers/shimmer-short-soft.wav",
+    "sync": 0.012,
+    "seconds": 0.478,
+    "duck": -3,
+    "sha256": "c0cdc8cc61e6b1dd0b16732161ff3967ad6242e2f673957bef88a49805c6286e"
+  },
+  "shimmer-short-sparkle": {
+    "path": "sounds/shimmers/shimmer-short-sparkle.wav",
+    "sync": 0.012,
+    "seconds": 0.53,
+    "duck": -3,
+    "sha256": "e0a5e97ece9d4787bb6bd50fd88546d673f96c4b46938de0fb82b43b24b28af5"
+  },
+  "sting-airy-long": {
+    "path": "sounds/logo-stings/sting-airy-long.wav",
+    "sync": 0.861,
+    "seconds": 4.649,
+    "duck": -6,
+    "sha256": "00fb2555b09e62579725f6789605473e3f88505e855e3364febf34268e4d4028"
+  },
+  "sting-airy-short": {
+    "path": "sounds/logo-stings/sting-airy-short.wav",
+    "sync": 0.148,
+    "seconds": 3.14,
+    "duck": -6,
+    "sha256": "5b521244b28b924120355221ccf4271472971002c248efc5434724884e9fd3dc"
+  },
+  "sting-bold-long": {
+    "path": "sounds/logo-stings/sting-bold-long.wav",
+    "sync": 1.041,
+    "seconds": 2.627,
+    "duck": -6,
+    "sha256": "d8f654bb6304218e58514152a9bef8927e165001072dd51e198e60b2bcbb6f37"
+  },
+  "sting-bold-short": {
+    "path": "sounds/logo-stings/sting-bold-short.wav",
+    "sync": 0.304,
+    "seconds": 1.708,
+    "duck": -6,
+    "sha256": "977b14a6ba80e95405d85b9824c1409d8afc078c69e0c7fd05914956f80f2f93"
+  },
+  "sting-bright-long": {
+    "path": "sounds/logo-stings/sting-bright-long.wav",
+    "sync": 0.919,
+    "seconds": 3.206,
+    "duck": -6,
+    "sha256": "2203663931928b326e261e546606181fdc1a2be94905b80383638fecbdb11e18"
+  },
+  "sting-bright-short": {
+    "path": "sounds/logo-stings/sting-bright-short.wav",
+    "sync": 0.139,
+    "seconds": 1.53,
+    "duck": -6,
+    "sha256": "2d25bf1d1c6a8e8b2952074b5e4df86a18c86bfbec3f0ca31e563559e9559fc2"
+  },
+  "sting-minimal-long": {
+    "path": "sounds/logo-stings/sting-minimal-long.wav",
+    "sync": 0.797,
+    "seconds": 2.222,
+    "duck": -6,
+    "sha256": "9f104d5f27c49805ea29c0769052a8ea59af0c02f4e710274a254d5288e78e65"
+  },
+  "sting-minimal-short": {
+    "path": "sounds/logo-stings/sting-minimal-short.wav",
+    "sync": 0.1,
+    "seconds": 1.263,
+    "duck": -6,
+    "sha256": "e688de069518fed41c4f5e386d6eca3db95f73e450b36be5d067d7f7edd298c2"
+  },
+  "sting-playful-long": {
+    "path": "sounds/logo-stings/sting-playful-long.wav",
+    "sync": 0.871,
+    "seconds": 2.028,
+    "duck": -6,
+    "sha256": "e708fe1262068dba271bcc7e6ba88be9f8e2f237cbd7fae732fc49ee81820b22"
+  },
+  "sting-playful-short": {
+    "path": "sounds/logo-stings/sting-playful-short.wav",
+    "sync": 0.131,
+    "seconds": 1.237,
+    "duck": -6,
+    "sha256": "b698931eae670f9ed5221122a3ab9cfb0b22073aeb7c2552b085ba9cd9a429a6"
+  },
+  "sting-tech-long": {
+    "path": "sounds/logo-stings/sting-tech-long.wav",
+    "sync": 0.926,
+    "seconds": 4.357,
+    "duck": -6,
+    "sha256": "83e38564b2b36c495ed85473732c7fe63c6e714b4eda35adf5906cb02809017e"
+  },
+  "sting-tech-short": {
+    "path": "sounds/logo-stings/sting-tech-short.wav",
+    "sync": 0.155,
+    "seconds": 3.143,
+    "duck": -6,
+    "sha256": "2c9d509d7f0a2d3b2625884fb5c89c382d8c88a9711eabd1fef6840895430758"
+  },
+  "sting-warm-long": {
+    "path": "sounds/logo-stings/sting-warm-long.wav",
+    "sync": 0.782,
+    "seconds": 2.476,
+    "duck": -6,
+    "sha256": "22140cc3ce2394a6d58b13b4f302dfe91789cb397c18407288ff040fa459aca4"
+  },
+  "sting-warm-short": {
+    "path": "sounds/logo-stings/sting-warm-short.wav",
+    "sync": 0.107,
+    "seconds": 1.672,
+    "duck": -6,
+    "sha256": "329c1a297186d212fd51fbe8730cd8075b9355e9f72011ea30f5b175962cb951"
+  },
+  "celebration-applause-big": {
+    "path": "sounds/celebration/celebration-applause-big.wav",
+    "sync": 0,
+    "seconds": 4.577,
+    "duck": -5,
+    "sha256": "d70a80dec14991467f56ee701d59b497dfb8a3b62dbe0e609a7b2e1ef4b8d787"
+  },
+  "celebration-applause-small": {
+    "path": "sounds/celebration/celebration-applause-small.wav",
+    "sync": 0,
+    "seconds": 2.938,
+    "duck": -5,
+    "sha256": "6c6c9da1c56a22d28fb889a2a369538a672f5513ca82b5693411aac459d78e4c"
+  },
+  "celebration-confetti": {
+    "path": "sounds/celebration/celebration-confetti.wav",
+    "sync": 0.166,
+    "seconds": 2.05,
+    "duck": -5,
+    "sha256": "7339030f9af6e7f14ca474c033dbbd3bb1d09623548694395f74b78b6eaa3b19"
+  },
+  "celebration-fireworks": {
+    "path": "sounds/celebration/celebration-fireworks.wav",
+    "sync": 0.989,
+    "seconds": 3.334,
+    "duck": -5,
+    "sha256": "c1b40f6c1cf0b9277376863c185f8db48280929afac5c89a1f3668000b75bf6a"
+  },
+  "celebration-popper": {
+    "path": "sounds/celebration/celebration-popper.wav",
+    "sync": 0.01,
+    "seconds": 0.953,
+    "duck": -5,
+    "sha256": "029c305b45aa3c74a63bacea2330053d609e8697844799c1afd45efb1b547df3"
+  },
+  "time-alarm": {
+    "path": "sounds/time/time-alarm.wav",
+    "sync": 0,
+    "seconds": 2.314,
+    "duck": -3,
+    "sha256": "aae78ca98fed919ccf4753e34b1f9422494d9618adc4f19b75806caa01870b3b"
+  },
+  "time-clock": {
+    "path": "sounds/time/time-clock.wav",
+    "sync": 0,
+    "seconds": 3.037,
+    "duck": -1,
+    "sha256": "164a3bf0324a6914ddebf1593e1d718081ab91feb7ae38a09fe91200a2e0a54e"
+  },
+  "time-clock-fast": {
+    "path": "sounds/time/time-clock-fast.wav",
+    "sync": 0,
+    "seconds": 2.534,
+    "duck": -1,
+    "sha256": "a42d4067dd991cc1e841e346657db0b2577440e690d4ae3ed7839e787dd322fa"
+  },
+  "time-countdown": {
+    "path": "sounds/time/time-countdown.wav",
+    "sync": 0,
+    "seconds": 3.604,
+    "duck": -3,
+    "sha256": "fe68c7e906a9f81b26d0b4d4cf744a149660b79f368e2165d639960a7f286cc7"
+  },
+  "time-stopwatch": {
+    "path": "sounds/time/time-stopwatch.wav",
+    "sync": 0,
+    "seconds": 1.628,
+    "duck": -3,
+    "sha256": "142995088eacac5244df7a33ceda77bbd088607a0b6013c8fbb640baeb1a6dec"
+  },
+  "time-timer": {
+    "path": "sounds/time/time-timer.wav",
+    "sync": 0.139,
+    "seconds": 1.102,
+    "duck": -3,
+    "sha256": "d7e2f137b81f3142f1c1600200c000c758cdc528c6b0eeeafbc00622651948dd"
+  },
+  "money-card-tap": {
+    "path": "sounds/money/money-card-tap.wav",
+    "sync": 0.113,
+    "seconds": 0.274,
+    "duck": -3,
+    "sha256": "2d74db4e7ee6d32ff8b7fa305e1ebf9188deaa284e525c04f9ac459412f89671"
+  },
+  "money-coin-drop": {
+    "path": "sounds/money/money-coin-drop.wav",
+    "sync": 0.01,
+    "seconds": 0.681,
+    "duck": -3,
+    "sha256": "618325d7d3a72b17a5768c43bc7dc85087abcd10e0450106e19bc34ca601e579"
+  },
+  "money-coin-spin": {
+    "path": "sounds/money/money-coin-spin.wav",
+    "sync": 1.672,
+    "seconds": 2.065,
+    "duck": -3,
+    "sha256": "8b55897e852e9ae33713e271fe3ad43b88067035aaf2b421d857c50c5e19ba74"
+  },
+  "money-coin-stack": {
+    "path": "sounds/money/money-coin-stack.wav",
+    "sync": 0,
+    "seconds": 0.865,
+    "duck": -3,
+    "sha256": "e5fe9594525206ede6196edca6388ed97320bda461b259b7bd1eaab85017434e"
+  },
+  "money-coins-pour": {
+    "path": "sounds/money/money-coins-pour.wav",
+    "sync": 0,
+    "seconds": 1.125,
+    "duck": -3,
+    "sha256": "269722e36b8f7b2ef34d1f4385b8a8ec15ee757b595586cd8492a71fd6155a99"
+  },
+  "money-notes": {
+    "path": "sounds/money/money-notes.wav",
+    "sync": 0,
+    "seconds": 0.808,
+    "duck": -3,
+    "sha256": "c89cbb7e5791699261afe20e41a3bf5e81e41a6f19e5ac5ad0427da89938b21b"
+  },
+  "money-register": {
+    "path": "sounds/money/money-register.wav",
+    "sync": 0.093,
+    "seconds": 0.912,
+    "duck": -3,
+    "sha256": "14a028b35622d610413a46da7374a170c6bb9bad62346397012cc90b23fb10b6"
+  },
+  "digital-blip-clear": {
+    "path": "sounds/digital/digital-blip-clear.wav",
+    "sync": 0.011,
+    "seconds": 0.163,
+    "duck": -2,
+    "sha256": "c2b51f4a04b085d8d84759c75d959037b3bf2fddfad31d9a9de55f9ae383198f"
+  },
+  "digital-blip-subtle": {
+    "path": "sounds/digital/digital-blip-subtle.wav",
+    "sync": 0.011,
+    "seconds": 0.137,
+    "duck": -2,
+    "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817"
+  },
+  "digital-breach": {
+    "path": "sounds/digital/digital-breach.wav",
+    "sync": 0,
+    "seconds": 0.924,
+    "duck": -4,
+    "sha256": "9405db2d15798495009607d437a3963bb63fde779a3e7142a11f23ec3afb279a"
+  },
+  "digital-corrupt": {
+    "path": "sounds/digital/digital-corrupt.wav",
+    "sync": 0,
+    "seconds": 0.649,
+    "duck": -4,
+    "sha256": "7da45d362e0e79191be792cf04b42131349aefc62027b0bfec3ae4f571087652"
+  },
+  "digital-decrypt": {
+    "path": "sounds/digital/digital-decrypt.wav",
+    "sync": 0.659,
+    "seconds": 1.262,
+    "duck": -4,
+    "sha256": "78e4a7e240e39c9b222fed0f63bfed6e5bf0385445d7a3dfee6a9d6b24a483a8"
+  },
+  "digital-denied": {
+    "path": "sounds/digital/digital-denied.wav",
+    "sync": 0,
+    "seconds": 0.35,
+    "duck": -4,
+    "sha256": "31a99eb33f58faa4da3987e88d892393fbf5e565a61d8d61ca82007b0134f0d6"
+  },
+  "digital-glitch-clear": {
+    "path": "sounds/digital/digital-glitch-clear.wav",
+    "sync": 0.018,
+    "seconds": 0.24,
+    "duck": -2,
+    "sha256": "0160031c5dd4e4c047224b2c0f79e822e7589d91e98dc321f1f79360ff8752f8"
+  },
+  "digital-glitch-subtle": {
+    "path": "sounds/digital/digital-glitch-subtle.wav",
+    "sync": 0.02,
+    "seconds": 0.164,
+    "duck": -2,
+    "sha256": "0d19e6785f156881ef01366b2677b7ad59b443893c166dc6cc08c9f3686c786c"
+  },
+  "digital-hacker": {
+    "path": "sounds/digital/digital-hacker.wav",
+    "sync": 0,
+    "seconds": 1.569,
+    "duck": -4,
+    "sha256": "7a2e988762caf91272796869d7cc10dcd56b41e4ccaecb83bd13e66bf22ba5f0"
+  },
+  "digital-interference": {
+    "path": "sounds/digital/digital-interference.wav",
+    "sync": 0,
+    "seconds": 0.866,
+    "duck": -4,
+    "sha256": "5117085018eba81ab8659ec43833c9598e513053df3a0c192d9a226588799d66"
+  },
+  "digital-power-down": {
+    "path": "sounds/digital/digital-power-down.wav",
+    "sync": 0,
+    "seconds": 0.882,
+    "duck": -4,
+    "sha256": "ff3abf0d8018f8aeb8fca6577c37da0a27a961f24857a6f43dd1ed70178a7b07"
+  },
+  "digital-power-up": {
+    "path": "sounds/digital/digital-power-up.wav",
+    "sync": 0,
+    "seconds": 1.131,
+    "duck": -4,
+    "sha256": "446226c84ec6717616e2844236053b98cf1255826a91f2c7a28f128114a378f0"
+  },
+  "digital-process-clear": {
+    "path": "sounds/digital/digital-process-clear.wav",
+    "sync": 0.071,
+    "seconds": 1.098,
+    "duck": -2,
+    "sha256": "ce4a890bcc34be9eea24468ee88eab16a82ca0485c8228ef928c692af5499f5e"
+  },
+  "digital-process-subtle": {
+    "path": "sounds/digital/digital-process-subtle.wav",
+    "sync": 0.093,
+    "seconds": 1.119,
+    "duck": -2,
+    "sha256": "27d1efc4dff9b7074c45d9b3702f6c0e8b32d692da96dce4d6ea61f5a2c4fcce"
+  },
+  "digital-radio": {
+    "path": "sounds/digital/digital-radio.wav",
+    "sync": 0,
+    "seconds": 1.625,
+    "duck": -4,
+    "sha256": "38a2d1c133c5465c7a52b767f0d92d93cc3d0366e7f99d6c39bf2ac178c96ad2"
+  },
+  "digital-scan-clear": {
+    "path": "sounds/digital/digital-scan-clear.wav",
+    "sync": 0,
+    "seconds": 0.837,
+    "duck": -2,
+    "sha256": "81f09ccd94956aa5379420067101c3554a57489f3c6ee943e060203e924679b2"
+  },
+  "digital-scan-subtle": {
+    "path": "sounds/digital/digital-scan-subtle.wav",
+    "sync": 0,
+    "seconds": 0.841,
+    "duck": -2,
+    "sha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f"
+  },
+  "digital-scramble": {
+    "path": "sounds/digital/digital-scramble.wav",
+    "sync": 0,
+    "seconds": 0.955,
+    "duck": -4,
+    "sha256": "bea1419be3a94a84a7e6c7307e94d94b8e4004337d4ffa1e9fc8b090aeb22821"
+  },
+  "digital-signal-drop": {
+    "path": "sounds/digital/digital-signal-drop.wav",
+    "sync": 0,
+    "seconds": 0.793,
+    "duck": -4,
+    "sha256": "0ecb2e2495c327db6404c4c0c1bef8d084ac5138e09c4ea98dd8a9a1a0b2bca0"
+  },
+  "digital-static": {
+    "path": "sounds/digital/digital-static.wav",
+    "sync": 0,
+    "seconds": 0.646,
+    "duck": -4,
+    "sha256": "85fb1ec4ceb4962e102a57899e0ae54b734811cb636cd105e5cd3d9130a5140a"
+  },
+  "data-bar-grow": {
+    "path": "sounds/data/data-bar-grow.wav",
+    "sync": 0.328,
+    "seconds": 0.35,
+    "duck": -2,
+    "sha256": "a5163dba7105203b02b3e4b3ce2227ff57b9b242c2621cec4757bbbf95470a9e"
+  },
+  "data-chart-reveal": {
+    "path": "sounds/data/data-chart-reveal.wav",
+    "sync": 0.007,
+    "seconds": 0.833,
+    "duck": -2,
+    "sha256": "50b79612d5003904b6e8286f2883c9eee08652faf0c6c0ca59493474ce194850"
+  },
+  "data-countup-long": {
+    "path": "sounds/data/data-countup-long.wav",
+    "sync": 0,
+    "seconds": 2.219,
+    "duck": -2,
+    "sha256": "664871a3c547331aaebbd1e853b044e00e273a9ce6884dac26330b817d7830cf"
+  },
+  "data-countup-medium": {
+    "path": "sounds/data/data-countup-medium.wav",
+    "sync": 0,
+    "seconds": 1.222,
+    "duck": -2,
+    "sha256": "32d01c7394f45ee8e8e0d54ae50dd3c6a3dfa2a57efa6eef5162cf30265dee49"
+  },
+  "data-countup-short": {
+    "path": "sounds/data/data-countup-short.wav",
+    "sync": 0,
+    "seconds": 0.621,
+    "duck": -2,
+    "sha256": "0500ae02404de9c0d863b270dbad0368ffff30e8fe17032f79c5cace714e0f5f"
+  },
+  "data-decrease-long": {
+    "path": "sounds/data/data-decrease-long.wav",
+    "sync": 0,
+    "seconds": 2.221,
+    "duck": -2,
+    "sha256": "26232a7a2ca59bc5ee97cea60555d0beb992c1e1e9bd1174fc25b93c6a249c89"
+  },
+  "data-decrease-medium": {
+    "path": "sounds/data/data-decrease-medium.wav",
+    "sync": 0,
+    "seconds": 1.221,
+    "duck": -2,
+    "sha256": "ed0f5cad3410e28db16f52af95147bff1d7f023f8ac290177372144e6d323cd9"
+  },
+  "data-decrease-short": {
+    "path": "sounds/data/data-decrease-short.wav",
+    "sync": 0,
+    "seconds": 0.62,
+    "duck": -2,
+    "sha256": "f8622d112160d0c95fdd764ad40e0f2d2b74761a0bd9c964dbc624354ee9d884"
+  },
+  "data-number-land": {
+    "path": "sounds/data/data-number-land.wav",
+    "sync": 0.011,
+    "seconds": 0.233,
+    "duck": -2,
+    "sha256": "5a8af582b3bea2dba401afa55b223cafa8d6a3d1259e72e57dc701b6fc0d82fa"
+  },
+  "data-progress-long": {
+    "path": "sounds/data/data-progress-long.wav",
+    "sync": 0.008,
+    "seconds": 1.976,
+    "duck": -2,
+    "sha256": "85a18545f0008865cc278fbe2c5667abb2d6c12324cc915eb16820236ba8679e"
+  },
+  "data-progress-short": {
+    "path": "sounds/data/data-progress-short.wav",
+    "sync": 0.007,
+    "seconds": 0.992,
+    "duck": -2,
+    "sha256": "cbc68e926c97129101aa8f5089920515a8e1a0bc59c95ba62437bf525144319c"
+  },
+  "data-tick": {
+    "path": "sounds/data/data-tick.wav",
+    "sync": 0.008,
+    "seconds": 0.018,
+    "duck": -2,
+    "sha256": "a60916f54e990d5c67be412e5791e889f6b82d96dcf9a9b8d6e91f20b01517ab"
+  }
+}

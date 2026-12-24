@@ -1,0 +1,26 @@
+.llops{--deep:#172e49;--accent:#126e60;display:grid;gap:18px;font-size:14px;line-height:1.65;color:var(--deep);overflow-wrap:anywhere}
+.llops .opbox{border:1px solid var(--line);background:white;border-radius:15px;padding:20px;min-width:0}
+.llops .opgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:15px}
+.llops .oplead{display:grid;gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);align-items:start}
+.llops .opnote{border-left:3px solid #27a08a;padding-left:15px}
+.llops h2,.llops h3{margin:0 0 8px;line-height:1.45}.llops h2{font-size:19px}.llops h3{font-size:16px}
+.llops .opsub,.llops small{color:#506481;font-size:13px}
+.llops .opbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.llops .opchip{font-weight:600;color:var(--accent);background:#ebf7f2;padding:4px 10px;border-radius:7px;font-size:13px}
+.llops .opwarn{color:#964016;background:#fff2db}
+.llops .oprow{border-top:1px solid #e3e9f1;padding:12px 0}
+.llops .oprow:last-child{padding-bottom:0}
+.llops .oprow strong{font-size:15px}
+.llops .opmetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.llops .opmetrics b{display:block;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.llops .oprail{display:block;height:5px;background:#e6edf4;border-radius:4px;overflow:hidden;margin:8px 0}
+.llops .oprail i{display:block;height:100%;background:#168477;transform-origin:left;animation:llshow .5s ease-out}
+.llops .opchoice{display:grid;grid-template-columns:62px 1fr;gap:15px;align-items:center}
+.llops .opchoice img{display:block;width:62px;border-radius:6px;max-height:90px;object-fit:contain}
+.llops details summary{cursor:pointer;color:#245ea9;font-weight:600}
+.llops .oplog{max-height:13em;overflow:auto;white-space:pre-wrap}
+.llops input[type=number]{max-width:88px}
+@keyframes llshow{from{transform:scaleX(0)}}
+@media(max-width:850px){.llops .oplead{grid-template-columns:1fr}.llops .opbox{padding:14px}.llops .opmetrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#nav{overflow-x:auto;justify-content:flex-start}#nav .railLink.mainLink{flex:1 0 52px}}
+@media(prefers-reduced-motion:reduce){.llops .oprail i{animation:none}}

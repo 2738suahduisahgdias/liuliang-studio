@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "刘量 · AI 品牌洞察采集插件",
+  "version": "0.5.4",
+  "description": "采集已登录网页的笔记评论；仅发送本地工作台逐条批准的回复。",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "https://creator.xiaohongshu.com/*",
+    "http://127.0.0.1:8793/*",
+    "http://127.0.0.1:8794/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/search_result*"
+      ],
+      "js": [
+        "search-render.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/*",
+        "https://creator.xiaohongshu.com/*"
+      ],
+      "js": [
+        "foundation-fields.js",
+        "search-data.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1:8793/*",
+        "http://127.0.0.1:8794/*"
+      ],
+      "js": [
+        "workbench.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

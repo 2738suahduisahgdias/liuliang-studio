@@ -124,26 +124,3 @@ body {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHe
   .ll-heading h1:has(.ll-local-ready){gap:7px;font-size:23px}
   .ll-local-ready {font-size:13px;gap:2px}
 }
-
-.yx-shotlab-review{display:flex;align-items:baseline;gap:9px;padding:10px 14px;font:inherit;font-size:14px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}.yx-shotlab-review input{flex:none;width:16px;height:16px;accent-color:currentColor}
-
-
-.llhistory{display:block;box-sizing:border-box;margin:16px auto;padding:16px 20px;width:min(1120px,94%);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ll-ink,#25232b);background:var(--ll-surface,#fff);border:1px solid #a19cab4a;border-radius:16px;container-type:inline-size;text-align:left;overflow-wrap:anywhere}
-.llhistory .lh-tag{color:var(--ll-mark,#a14312);font-weight:650;font-size:12px}
-.llhistory .lh-name{font-size:18px;font-weight:670;margin:4px 0 10px}
-.llhistory .lh-note{font-size:12px;margin-top:9px;opacity:.8}
-.llhistory .lh-pick{display:inline-flex;align-items:center;gap:5px;margin:0 14px 5px 0;cursor:pointer;font:inherit;color:inherit}
-.llhistory .lh-pick input{display:inline-block;appearance:auto;width:14px;height:14px;min-width:0;min-height:0;margin:0;accent-color:#c14d20;position:static;opacity:1}
-.llhistory .lh-stats{display:none;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px}
-.llhistory .lh-stat{background:#8882a210;border-radius:10px;padding:9px 12px;min-width:0;font-size:12px}
-.llhistory .lh-value{display:block;color:inherit;font-size:20px;line-height:1.35;font-weight:650;font-variant-numeric:tabular-nums}
-.llhistory .lh-stat meter{width:100%;height:6px;display:block;appearance:none;background:#b6b1c52e;border:0;margin-top:6px}
-.llhistory meter::-webkit-meter-bar{background:transparent;border:0}
-.llhistory meter::-webkit-meter-optimum-value{background:#dd6032}
-.llhistory meter::-moz-meter-bar{background:#dd6032}
-.llhistory .lh-stats:only-child{display:grid}
-@container(max-width:470px){.llhistory .lh-stat{padding:6px 9px}.llhistory .lh-value{font-size:17px}.llhistory .lh-name{font-size:16px}}
-.llhistory .lh-panels:has(.lh-pick:nth-child(1) input:checked) .lh-0{display:grid}
-.llhistory .lh-panels:has(.lh-pick:nth-child(2) input:checked) .lh-1{display:grid}
-.llhistory .lh-panels:has(.lh-pick:nth-child(3) input:checked) .lh-2{display:grid}
-.llhistory .lh-panels:has(.lh-pick:nth-child(4) input:checked) .lh-3{display:grid}

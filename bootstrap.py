@@ -71,12 +71,17 @@ def prepare(key):
  root=studio.folder(key)
  BIN.mkdir(exist_ok=True,parents=True);path(BIN)
  python=sys.executable
- if key in ('edit','yx','jx','cutskills'):
-  folder=CACHE/('python312-catalog-v2' if key=='jx' else 'python312-video-v1')
+ if key in ('pro','edit','yx','jx','cutskills','tw'):
+  folder=CACHE/('python312-'+key+'-v3')
   py=folder/('Scripts/python.exe' if WIN else 'bin/python')
   if not py.exists():run(UV,'venv','--python',sys.executable,folder)
-  run(UV,'pip','install','--python',py,'--only-binary',':all:',*(['--reinstall'] if REPAIR else []),'imageio-ffmpeg==0.6.0','Pillow>=10,<14','numpy>=1.26,<3',*(['opencv-python-headless>=4.9,<5','scipy>=1.12,<2'] if key in ('cutskills','edit') else []),*(['onnxruntime>=1.20,<2','tokenizers>=0.21,<1','watchdog>=6,<7','rapidocr-onnxruntime>=1.4,<2','Send2Trash>=1.8.3,<3','pywhispercpp==1.2.0' if TARGET=='darwin-x64' else 'pywhispercpp==1.5.1',*(['pywin32'] if WIN else [])] if key=='jx' else []))
-  run(py,'-X','utf8',__file__,'--media',*(['--repair'] if REPAIR else []))
+  extra={
+   'pro':['psutil>=6,<8','qrcode>=8,<9'],
+   'tw':['rapidocr-onnxruntime>=1.4,<2','faster-whisper>=1.1,<2'],
+   'edit':['faster-whisper>=1.1,<2','mediapipe==0.10.21','numpy<2','onnxruntime>=1.20,<2','tokenizers>=0.21,<1','scipy>=1.12,<2'],
+  }.get(key,[])
+  run(UV,'pip','install','--python',py,'--only-binary',':all:',*(['--reinstall'] if REPAIR else []),*extra,'imageio-ffmpeg==0.6.0','Pillow>=10,<14','numpy>=1.26,<3',*(['opencv-python-headless>=4.9,<5','scipy>=1.12,<2'] if key in ('cutskills','yx') else []),*(['onnxruntime>=1.20,<2','tokenizers>=0.21,<1','watchdog>=6,<7','rapidocr-onnxruntime>=1.4,<2','Send2Trash>=1.8.3,<3','pywhispercpp==1.2.0' if TARGET=='darwin-x64' else 'pywhispercpp==1.5.1',*(['pywin32'] if WIN else [])] if key=='jx' else []))
+  if key!='pro':run(py,'-X','utf8',__file__,'--media',*(['--repair'] if REPAIR else []))
   if key=='jx':
    sp.run([str(py),'-X','utf8','-B',str(root/'镜寻Demo工程/models.py')],check=True,timeout=6000)
   python=py

@@ -1,22 +1,45 @@
-import {useEffect,useMemo,useRef,useState,memo} from 'react'
+import {codeOf,type FxOptions} from './video-fx/options'
+import {FxThumb} from './video-fx/Studio'
+import {fxId} from './video-fx/match'
+import {Choices,DeskPanel} from './DeskControls'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import {Link,useNavigate} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,BookOpen,Check,ChevronLeft,ChevronRight,Clapperboard,Copy,Download,ExternalLink,FileText,Film,Focus,Image as ImageIcon,Layers,Mic,Pause,Pencil,Play,Plus,RefreshCcw,ScanEye,Scissors,Search,SlidersHorizontal,Sparkles,Volume2,X} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,BookOpen,Check,ChevronRight,Clapperboard,Copy,Download,ExternalLink,FileText,Focus,Layers,Lock,LockOpen,Pencil,Plus,RefreshCcw,ScanEye,Scissors,Sparkles,Undo2,Volume2,X} from 'lucide-react'
 import type { LibraryItem } from '@/pages/materialLibraryData'
-import {Modal} from '@/components/ui'
-import {ShotFrame} from './ShotFrame'
+import {reelFor,beatLabel} from './reelSkills'
+import {DirectorChecks} from './DirectorChecks'
+import './directorTemplates.css'
 import {crafts,type Craft} from './directorCraft'
+import {CaseStudy} from './MethodIndex'
 import {scriptCue} from './scriptDirection'
-import {presets} from './directorPresets'
-import {bookKey,clock,createProject,handoff,makeShots,methodFor,newScript,pad,presetFor,projectTitle,range,readDesk,recommendations,searchCrafts,roles,shotText,toRef,type Project,type Scene} from './directorPlan'
+import {bookKey,createProject,handoff,makeShots,methodFor,pad,presetFor,projectTitle,range,readDesk,roles,shotText,toRef,type Project,type Scene} from './directorPlan'
+import {autoCast,rankForShot,withoutAuto} from './autoCast'
 import './directorDesk.css'
+import {FilmProduction,type ProductionIntent} from './FilmProduction'
+import {DirectorPrompt} from './DirectorPrompt'
 
-export function useDesk(){
-  const [book,set]=useState(readDesk)
+export function useDesk(items:LibraryItem[]=[]){
+  const [book,set]=useState(()=>{
+    const saved=readDesk()
+    const current=saved.projects.find(q=>q.id===saved.id)
+    if(!current||current.id!==current.genre||current.sourceIdea||current.subject!==presetFor(current.genre).subject||current.goal!==presetFor(current.genre).goal)return saved
+    // Keep old demo data on disk, never open it as an active director project.
+    const draft={...createProject('product',false),id:'director-scratch',autoSelect:false}
+    draft.scenes=draft.scenes.map((shot,i)=>({...shot,title:'待编排 '+pad(i+1),line:'',action:'',purpose:'',camera:'',sound:'',cut:'',check:'',refs:current.scenes[i]?.refs.filter(r=>!r.auto&&current.genre!=='story')||[]}))
+    const old=saved.projects.find(q=>q.id===draft.id)
+    return {id:draft.id,projects:old?saved.projects:[draft,...saved.projects]}
+  })
   const [failed,fail]=useState(false)
   const [msg,say]=useState('')
-  const p=book.projects.find(pr=>pr.id===book.id)!
+  const stored=book.projects.find(pr=>pr.id===book.id)!
+  // 旧方案的候选只作为本次交接的预览，浏览和切镜不把建议写回存档。
+  const p=useMemo(()=>stored.autoSelect==null?autoCast(stored,items):stored,[stored,items])
+  const preview=p!==stored
   const shots=useMemo(()=>makeShots(p),[p])
   const s=shots[p.active]
+  const candidates=useMemo(()=>rankForShot(items,s,p),[items,s,p])
+  const [undo,remember]=useState<{before:Project;after:Project}>()
+  const canUndo=!!undo&&undo.after.id===stored.id&&undo.after.scenes===stored.scenes
   const changed=useRef(false)
   const last=useRef(book)
   useEffect(()=>{
@@ -24,13 +47,13 @@ export function useDesk(){
     changed.current=false
     try {
       const disk=readDesk()
-      const before=last.current.projects.find(q=>q.id===p.id)
-      const remote=disk.projects.find(q=>q.id===p.id)
+      const before=last.current.projects.find(q=>q.id===stored.id)
+      const remote=disk.projects.find(q=>q.id===stored.id)
       const same=(a:Project|undefined,b:Project|undefined)=>JSON.stringify(a&&{...a,active:0})===JSON.stringify(b&&{...b,active:0})
-      let target=p
-      if(remote&&before&&!same(remote,before)&&!same(remote,p)){
-        if(same(before,p))target={...remote,active:Math.min(p.active,remote.scenes.length-1)}
-        else {target={...p,id:crypto.randomUUID(),subject:p.subject+' · 副本'};say('另一窗口也有修改，已保留两份方案')}
+      let target=stored
+      if(remote&&before&&!same(remote,before)&&!same(remote,stored)){
+        if(same(before,stored))target={...remote,active:Math.min(stored.active,remote.scenes.length-1)}
+        else {target={...stored,id:crypto.randomUUID(),subject:stored.subject+' · 副本'};say('另一窗口也有修改，已保留两份方案')}
       }
       const merged={id:target.id,projects:disk.projects.some(q=>q.id===target.id)?disk.projects.map(q=>q.id===target.id?target:q):[target,...disk.projects]}
       localStorage.setItem(bookKey,JSON.stringify(merged))
@@ -47,148 +70,102 @@ export function useDesk(){
     changed.current=true
     set(prev=>({id:project.id,projects:prev.projects.some(q=>q.id===project.id)?prev.projects.map(q=>q.id===project.id?project:q):[project,...prev.projects]}))
   }
-  function select(i:number){if(shots[i] && i!==p.active)commit({...p,active:i})}
-  function update(patch:Partial<Scene>){
-    commit({...p,scenes:p.scenes.map((x,i)=>i===p.active?{...x,passed:false,...patch}:x)})
+  function select(i:number){if(shots[i] && i!==p.active)commit({...stored,active:i})}
+  function edit(project:Project,only?:number){
+    commit(project.autoSelect===false?project:autoCast(project,items,{only}))
   }
-  function add(items:LibraryItem[],mix?:string){
-    const next=s.refs.filter(r=>!items.some(m=>m.id===r.id)&&(!mix||r.id!=='mix-note'))
-    next.push(...items.map(toRef))
-    if(mix)next.push({id:'mix-note',category:'混搭',members:items.map(m=>m.id),title:mix.slice(0,2)+'版调度',direction:mix,credit:'本机方案',source:'',rights:'参考',check:''})
-    update({refs:next})
+  function materialChange(next:Project,before=p){
+    remember({before,after:next});commit(next)
+  }
+  function cast(mode:'all'|'rotate'|'off'|'save'){
+    const next=mode==='off'?withoutAuto(p):mode==='save'?p:
+      autoCast(p,items,mode==='rotate'?{only:p.active,rotate:true}:{})
+    if(mode==='rotate'&&next.scenes[p.active]===p.scenes[p.active]){
+      say('没有更合适的替换项，已保留当前参考');return
+    }
+    materialChange(next,preview&&mode==='save'?stored:p)
+    say(mode==='off'?'已关闭自动选材，保留手选和锁定项':mode==='rotate'?'已更换本镜未锁定的自动参考':
+      '已保存全片选材，手选和锁定项保持不变')
+  }
+  function undoCast(){
+    if(canUndo&&undo){commit({...undo.before,active:p.active});remember(undefined);say('已撤销上次选材')}
+  }
+  function lock(id:string){
+    const refs=s.refs.map(r=>r.id===id&&r.auto?{...r,auto:{...r.auto,locked:!r.auto.locked}}:r)
+    materialChange({...p,scenes:p.scenes.map((sc,i)=>i===p.active?{...sc,refs}:sc)})
+  }
+  function update(patch:Partial<Scene>){
+    const changed={...p,scenes:p.scenes.map((x,i)=>i===p.active?{...x,passed:false,...patch}:x)}
+    if(patch.refs)materialChange(changed)
+    else edit(changed,p.active)
+  }
+  function add(items:LibraryItem[],mix?:string,fx?:FxOptions){
+    const effects=items.filter(m=>codeOf(m.id))
+    if(effects.length>1){say('每镜只渲染一套独立工程，请将其余特效分到相邻镜头。');return}
+    const next=s.refs.filter(r=>!(effects.length&&codeOf(r.id))&&!items.some(m=>fxId(m.id)===r.id)&&(!mix||r.id!=='mix-note')&&
+      (!r.auto||r.auto.locked||(!mix&&!items.some(m=>roles[m.category]===r.category))))
+    next.push(...items.map(m=>{
+      const ref=toRef(m)
+      return ref.fx&&fx?{...ref,fx}:ref
+    }))
+    if(mix)next.push({id:'mix-note',category:'混搭',members:items.map(m=>fxId(m.id)),title:mix.slice(0,2)+'版调度',direction:mix,credit:'本机方案',source:'',rights:'参考',check:''})
+    update({refs:next,skippedRefs:p.scenes[p.active].skippedRefs?.filter(id=>!items.some(m=>fxId(m.id)===id))})
     say('已用于第 '+pad(p.active+1)+' 镜 · '+s.title)
   }
   function remove(id:string){
     const inMix=s.refs.find(r=>r.id==='mix-note')?.members?.includes(id)
-    update({refs:s.refs.filter(r=>r.id!==id&&(!inMix||r.id!=='mix-note'))})
+    update({refs:s.refs.filter(r=>r.id!==id&&(!inMix||r.id!=='mix-note')),
+      skippedRefs:[...new Set([...(p.scenes[p.active].skippedRefs||[]),id])]})
     if(inMix)say('组合已改变，已撤下原混搭调度，其余参考保留')
   }
   function direct(patch:Pick<Partial<Project>,'lead'|'look'>) {
-    commit({...p,...patch,scenes:p.scenes.map(x=>({...x,passed:false}))})
+    edit({...p,...patch,scenes:p.scenes.map(x=>({...x,passed:false}))})
     say('全片意图已更新 · '+shots.length+' 镜待复核')
   }
-  return {p,s,book,shots,commit,update,select,add,remove,direct,failed,msg,say}
+  return {p,s,book,shots,commit,edit,update,select,add,remove,direct,failed,msg,say,candidates,preview,cast,lock,canUndo,undoCast}
 }
 type D=ReturnType<typeof useDesk>
 export function DeskRail({d,pick}:{d:D;pick?:{count:number;on:boolean;toggle:()=>void}}){
-  return <div className="dd dd-rail"><Link to="/library/director"><Clapperboard size={17}/>导演台<ChevronRight size={15}/><strong>{projectTitle(d.p)}</strong></Link>
-    <select aria-label="调度到哪一镜" value={d.p.active} onChange={e=>d.select(+e.target.value)}>{d.shots.map((s,i)=><option key={i} value={i}>镜 {pad(i+1)} · {s.title}</option>)}</select>
-    <span>{d.s.method.name}　{d.s.purpose}</span>
-    {pick&&pick.count>0&&<button className="dd-btn" aria-pressed={pick.on} onClick={pick.toggle}>{pick.on?<Check size={15}/>:<Focus size={15}/>}本镜推荐 {pick.count}</button>}
-    <Link to="/library/director">回到分镜 <ArrowRight size={15}/></Link></div>
+  return <div className="dd dd-rail" role="group" aria-label="当前选材目标">
+    <div className="ds-field">用于<Choices aria-label="调度到哪一镜" title={projectTitle(d.p)} value={d.p.active} onPick={next=>d.select(+next)}>{d.shots.map((s,i)=><option key={i} value={i}>镜 {pad(i+1)} · {s.title}</option>)}</Choices></div>
+    {pick&&(pick.count>0||pick.on)&&<button className="dd-btn" aria-pressed={pick.on} onClick={pick.toggle}>{pick.on?<Check size={15}/>:<Focus size={15}/>}本镜推荐 {pick.count}</button>}
+  </div>
 }
 export function UseInShot({d,item}:{d:D;item:LibraryItem}){
   const used=d.s.refs.some(r=>r.id===item.id)
   return <><button type="button" className="button" onClick={()=>d.add([item])}><Clapperboard size={16}/>{used?'更新第':'用于第'} {pad(d.p.active+1)} 镜</button>
     {item.category==='styles'&&<button className="button" onClick={()=>d.direct({look:toRef(item)})}>{item.id===d.p.look?.id?'已设为全片风格':'设为全片风格'}</button>}</>
 }
-const genreIcons=[SlidersHorizontal,Mic,ImageIcon,Film,Sparkles]
-const Frame=memo(ShotFrame)
-function Monitor({d,locked,items}:{d:D;locked:boolean;items:LibraryItem[]}){
-  const {p,s,shots}=d
-  const [at,seek]=useState(s.at),[playing,play]=useState(false)
-  const [useRefArt,refArt]=useState(false)
-  const [missing,unavailable]=useState('')
-  const reference=useMemo(()=>{
-    const refs=s.refs.map(r=>items.find(m=>m.id===r.id))
-    const m=refs.find(m=>m?.preview?.posterUrl||m?.imageUrl)
-    return m && {title:m.name,url:m.preview?.posterUrl||m.imageUrl}
-  },[s.refs,items])
-  const showing=reference&&reference.url!==missing&&useRefArt
-  const seekRef=useRef(at)
-  const selected=useRef(p.active)
-  const rail=useRef<HTMLDivElement>(null)
-  function to(t:number){
-    seekRef.current=t
-    seek(t)
-    const i=shots.findIndex(x=>x.out>t)
-    const next=i===-1?shots.length-1:i
-    selected.current=next
-    d.select(next)
-  }
-  useEffect(()=>{
-    if(p.active!==selected.current||seekRef.current<s.at||seekRef.current>s.out){
-      play(false);selected.current=p.active;seekRef.current=s.at;seek(s.at)
-    }
-    const card=rail.current?.children[p.active] as HTMLElement|undefined
-    if(card&&rail.current)rail.current.scrollLeft=card.offsetLeft-(rail.current.clientWidth-card.clientWidth)/2
-  },[p.active,s.at,s.out])
-  useEffect(()=>{
-    if(locked){play(false);return}
-    if(!playing)return
-    const origin=performance.now()-seekRef.current*1000
-    const timer=window.setInterval(()=>{
-      const t=(performance.now()-origin)/1000
-      if(t>=p.seconds){to(p.seconds);play(false)}else to(t)
-    },1000/24)
-    return ()=>clearInterval(timer)
-  },[playing,p.active,p.seconds,shots,locked])
-  function toggle(){
-    if(!playing && at>=p.seconds-.02)to(0)
-    play(!playing)
-  }
-  const t=Math.min(s.out,Math.max(s.at,at))
-  return <div className="dd-monitor">
-    <div className={'dd-screen '+(p.ratio==='9:16'?'dd-portrait':p.ratio==='1:1'?'dd-square':'')}>
-      <div className="dd-frame">{showing?<img src={reference.url} alt={reference.title+'参考静帧'} onError={()=>unavailable(reference.url||'')}/>:<Frame genre={p.genre} phase={s.phase} method={s.method.id} progress={Math.min(1,(t-s.at)/s.seconds)} />}</div>
-      {p.ratio!=='16:9'&&<div className="dd-guide" aria-label={p.ratio+' 目标取景范围'}/>}
-      <div className="dd-mark"><i/>{showing?"参考静帧":p.id===p.genre&&p.subject===presetFor(p.genre).subject?"分镜示意":"片型示意"} · 无声</div><div className="dd-ratio">{p.ratio}{p.ratio!=='16:9'?' 构图框':''}　{p.fps} FPS</div>
-      <div className="dd-caption"><small>镜 {pad(s.number)}　/　{pad(shots.length)}</small><strong>{s.title}</strong>
-        <span>{s.line===s.title?s.purpose:s.line||s.purpose}</span></div>
-    </div>
-    <div className="dd-transport">
-      <button onClick={toggle} className="dd-play" aria-label={playing?'暂停分镜':'播放分镜'}>{playing?<Pause size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}</button>
-      <button aria-label="上一镜" disabled={!p.active} onClick={()=>{play(false);to(shots[p.active-1].at)}}><ChevronLeft size={17}/></button>
-      <button aria-label="下一镜" disabled={!shots[p.active+1]} onClick={()=>{play(false);to(shots[p.active+1].at)}}><ChevronRight size={17}/></button>
-      <time>{clock(t)}</time><input aria-label="分镜播放位置" type="range" min={0} max={p.seconds} step={.01} value={t} onChange={e=>{play(false);to(+e.target.value)}}/><time>{clock(p.seconds)}</time>
-      {reference&&reference.url!==missing&&<button className="dd-ref-art" aria-pressed={useRefArt} onClick={()=>refArt(v=>!v)}>{showing?'看分镜':'看参考'}</button>}
-    </div>
-    <div className="dd-strip" ref={rail}>{shots.map((x,i)=><button key={i} aria-label={'选择第'+(i+1)+'镜 '+x.title} aria-pressed={i===p.active} onClick={()=>{play(false);to(x.at)}}>
-      <div><Frame genre={p.genre} phase={x.phase} method={x.method.id}/><small>{pad(i+1)}</small><time>{x.seconds.toFixed(1)}s</time></div>
-      <strong>{x.passed&&<Check size={14}/>}{x.title}</strong>
-    </button>)}</div>
-  </div>
-}
 function MethodInfo({c}:{c:Craft}){
   return <div className="dd-info">
+    <CaseStudy craft={c}/>
     <p>{c.summary}</p>
     {[['何时用',c.when],['怎么拍',c.do],['怎么避坑',c.avoid],['场景示例',c.example],['如何验收',c.check]].map(([k,v])=><div key={k}><b>{k}</b><span>{v}</span></div>)}
     <a href={c.url} target="_blank" rel="noreferrer">{c.source} <ExternalLink size={14}/></a><small>资料供查阅，拍法、示例与检查项由刘量整理。</small>
   </div>
 }
-function Methods({d,open}:{d:D;open:(c:Craft)=>void}){
-  const [group,choose]=useState('全部')
-  const [query,type]=useState('')
-  const groups=['全部',...new Set(crafts.map(c=>c.group))]
-  const visible=searchCrafts(query,group)
-
-  return <>
-    <div className="dd-line dd-methodtop"><div className="dd-tabs">{groups.map(g=><button key={g} aria-pressed={group===g} onClick={()=>choose(g)}>{g}</button>)}</div>
-      <label className="dd-search"><Search size={16}/><input aria-label="搜索经典方法" value={query} onChange={e=>type(e.target.value)} placeholder="搜索轴线、声桥、蒙太奇…"/></label></div>
-    <DeskRail d={d}/>
-    <div className="dd-methods">{visible.map(c=><button key={c.id} onClick={()=>open(c)}>
-      <span>{c.group}　/　{pad(crafts.indexOf(c)+1)}{d.s.method.id===c.id&&'　·　本镜正在用'}</span>
-      <h3>{c.name}<ArrowUpRight size={18}/></h3><p>{c.summary}</p><small>{c.source}</small></button>)}</div>
-    {!visible.length&&<button className="dd-btn" onClick={()=>{type('');choose('全部')}}>没有匹配方法，查看全部</button>}
-  </>
-}
 function ShotInspector({d,show,learn}:{d:D;show:(v:string)=>void;learn:(c:Craft)=>void}){
   const {p,s}=d
+  const rule=reelFor(p.reelSkill)
   return <aside className="dd-panel">
-    <div className="dd-intent">
+    <section className="dd-intent">
       <div className="dd-line"><span className="dd-over">全片意图</span><button className="dd-text" onClick={()=>show('intent')}><Pencil size={14}/>编辑意图</button></div>
-      <h2>{projectTitle(p)}</h2><p>{p.goal||'填写你希望观众记住的那句话'}</p>
+      <p>{p.goal||'填写你希望观众记住的那句话'}</p>
       <div className="dd-tone">{p.tone}</div>
-      <div className="dd-wide">{s.through?<button onClick={()=>learn(methodFor(s.through!.id))}><BookOpen size={14}/>{s.through.name}</button>:<Link to="/library/director?view=methods"><Plus size={14}/>全片手法</Link>}
+      {rule&&<small className="dd-reel-origin">场景模板 · {rule.name}</small>}
+      <div className="dd-wide">{s.through?<button onClick={()=>learn(methodFor(s.through!.id))}><BookOpen size={14}/>{s.through.name}</button>:<Link to="/library/all?type=methods&group=classic"><Plus size={14}/>全片手法</Link>}
         {p.look?<button onClick={()=>show('intent')}><Layers size={14}/>{p.look.title}</button>:<Link to="/library/styles"><Plus size={14}/>全片风格</Link>}</div>
-    </div>
+    </section>
     <div className="dd-instruction">
       <div className="dd-line"><h3>镜 {pad(s.number)}　{s.title}</h3><button className="dd-text" onClick={()=>show('shot')}><Pencil size={14}/>改分镜</button></div>
       <button className="dd-skill" onClick={()=>learn(s.method)}><BookOpen size={16}/>{s.method.name}<ChevronRight size={15}/></button>
-      <p>{s.method.do}</p>
+      {rule&&s.reelBeat?<DeskPanel className="dd-reel-source" label="对照模板" title={<> 对照模板第 {beatLabel(s.reelBeat,s.reelEnd)} {rule.unit}的拍法</>}>
+        {rule.beats.slice(s.reelBeat-1,s.reelEnd).map((b,i)=><p key={i}><b>{b.task}</b>　{b.director} {b.camera} {b.motion} {b.sound} {b.cut}</p>)}
+      </DeskPanel>:<p>{s.method.do}</p>}
       <div className="dd-pair"><Clapperboard size={16}/><b>目的</b><span>{s.purpose}</span></div>
       <div className="dd-pair"><Focus size={16}/><b>画面</b><span>{s.action}</span></div>
       <div className="dd-pair"><ScanEye size={16}/><b>机位</b><span>{s.camera}</span></div>
+      {s.motion&&<div className="dd-pair"><Sparkles size={16}/><b>动效</b><span>{s.motion}</span></div>}
       <div className="dd-pair"><Volume2 size={16}/><b>声音</b><span>{s.sound}</span></div>
       <div className="dd-pair"><Scissors size={16}/><b>接续</b><span>{s.cut}</span></div>
       <div className="dd-test"><b>看样时问</b>{s.method.check}</div>
@@ -196,35 +173,29 @@ function ShotInspector({d,show,learn}:{d:D;show:(v:string)=>void;learn:(c:Craft)
     <button className="dd-checklink" onClick={()=>show('check')}><Check size={16}/>逐镜验收 <small>{d.shots.filter(x=>x.passed).length} / {d.shots.length}</small><ChevronRight size={16}/></button>
   </aside>
 }
-function NewProject({d,create,close}:{d:D;create:boolean;close:()=>void}){
-  const [draft,write]=useState(()=>create?createProject(d.p.genre,false):d.p)
-  const [script,type]=useState('')
-  const max=Math.min(80,draft.seconds*2)
-  const count=script.split(/\r?\n/).filter(v=>v.trim()).length
+function IntentEditor({d,close}:{d:D;close:()=>void}){
+  const [draft,write]=useState(()=>d.p)
   const pr=presetFor(draft.genre)
   const [seconds,setSeconds]=useState(String(draft.seconds))
   return <form className="dd-form" onSubmit={e=>{
     e.preventDefault()
-    if(count>max||!draft.subject.trim()||!draft.goal.trim())return
+    if(!draft.subject.trim()||!draft.goal.trim())return
     const changed=draft.subject!==d.p.subject||draft.goal!==d.p.goal
-    const scenes=create?newScript(draft.genre,script):draft.scenes.map(x=>({...x,passed:false,...(changed && x.line===undefined?{line:''}:{})}))
-    d.commit({...draft,seconds:Number(seconds),scenes});close();d.say(create?'已创建分镜方案':'全片意图已更新，分镜待复核')
+    const scenes=draft.scenes.map(x=>({...x,passed:false,...(changed && x.line===undefined?{line:''}:{})}))
+    d.edit({...draft,...(changed?{productProfile:undefined,sourceIdea:undefined}:{}),seconds:Number(seconds),scenes});close();d.say('全片意图已更新，分镜待复核')
   }}>
-    {create&&<label>片型<select value={draft.genre} onChange={e=>{const base=createProject(e.target.value,false);write({...draft,genre:base.genre,tone:base.tone})}}>{presets.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></label>}
-    <label>主体或片名<input required maxLength={64} value={draft.subject} onChange={e=>write({...draft,subject:e.target.value})} placeholder={pr.subject}/></label>
-    <label>要让观众记住什么<textarea rows={2} required maxLength={300} value={draft.goal} onChange={e=>write({...draft,goal:e.target.value})} placeholder={pr.goal}/></label>
+    <label>主体或片名<input required maxLength={64} value={draft.subject} onChange={e=>write({...draft,subject:e.target.value})} placeholder="填写本次拍摄的主体或工作片名"/></label>
+    <label>要让观众记住什么<textarea rows={2} required maxLength={300} value={draft.goal} onChange={e=>write({...draft,goal:e.target.value})} placeholder="观众看完能说出什么，或能完成哪一步？"/></label>
     <label>基调<input value={draft.tone} maxLength={100} onChange={e=>write({...draft,tone:e.target.value})}/></label>
-    <label>贯穿全片的手法<select value={draft.lead||''} onChange={e=>write({...draft,lead:e.target.value||undefined})}><option value="">沿用片型原则</option>{crafts.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+    <div className="ds-field">贯穿全片的手法<Choices aria-label="全片手法" value={draft.lead||''} onPick={next=>write({...draft,lead:next||undefined})}><option value="">沿用片型原则</option>{crafts.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</Choices></div>
     {draft.look&&<button className="dd-text" type="button" onClick={()=>write({...draft,look:undefined})}>移除全片风格「{draft.look.title}」<X size={15}/></button>}
     <div className="dd-three">
-      <label>总时长（秒）<input type="number" min={Math.max(3,create?3:Math.ceil(draft.scenes.length/2))} max={3600} required value={seconds} onChange={e=>{setSeconds(e.target.value);write({...draft,seconds:Number(e.target.value)})}}/></label>
-      <label>画幅<select value={draft.ratio} onChange={e=>write({...draft,ratio:e.target.value})}>{['16:9','9:16','1:1'].map(v=><option key={v}>{v}</option>)}</select></label>
-      <label>帧率<select value={draft.fps} onChange={e=>write({...draft,fps:+e.target.value})}>{[24,25,30,50,60].map(v=><option key={v}>{v}</option>)}</select></label>
+      <label>总时长（秒）<input type="number" min={Math.max(3,Math.ceil(draft.scenes.length/2))} max={3600} required value={seconds} onChange={e=>{setSeconds(e.target.value);write({...draft,seconds:Number(e.target.value)})}}/></label>
+      <div className="ds-field">画幅<Choices aria-label="画幅" value={draft.ratio} onPick={next=>write({...draft,ratio:next})}>{['16:9','9:16','1:1'].map(v=><option key={v}>{v}</option>)}</Choices></div>
+      <div className="ds-field">帧率<Choices aria-label="帧率" value={draft.fps} onPick={next=>write({...draft,fps:+next})}>{[24,25,30,50,60].map(v=><option key={v}>{v}</option>)}</Choices></div>
     </div>
-    {create&&<label>文案或画面备注（选填）<textarea rows={5} value={script} onChange={e=>type(e.target.value)} placeholder="每行一镜，按原文顺序编排。少于四行时补足四个叙事节拍。"/>
-      <small>{count>max?'当前时长最多安排 '+max+' 行，请增加时长或合并文案。':'按文案线索、片型和行长在本机排成 '+Math.max(count,4)+' 镜。分镜图为片型示意，文字可逐镜修改。'}</small></label>}
     <p>{pr.principle}</p>
-    <button className="dd-btn hot" disabled={count>max||!draft.subject.trim()||!draft.goal.trim()}>{create?'生成分镜方案':'应用全片意图'} <ArrowRight size={16}/></button>
+    <button className="dd-btn hot" disabled={!draft.subject.trim()||!draft.goal.trim()}>{'应用全片意图'} <ArrowRight size={16}/></button>
   </form>
 }
 function EditShot({d,close}:{d:D;close:()=>void}){
@@ -233,10 +204,10 @@ function EditShot({d,close}:{d:D;close:()=>void}){
   return <form className="dd-form" onSubmit={e=>{e.preventDefault()
     const retimed=p.scenes[p.active].weight!==draft.weight
     const scenes=p.scenes.map((x,i)=>i===p.active?{...draft,passed:false}:retimed?{...x,passed:false}:x)
-    d.commit({...p,scenes});close()
+    d.edit({...p,scenes},p.active);close()
   }}>
     <div className="dd-two">
-      <label>本镜主导方法<select value={draft.method} onChange={e=>write({...draft,method:e.target.value})}>{crafts.map(c=><option key={c.id} value={c.id}>{c.group} · {c.name}</option>)}</select></label>
+      <div className="ds-field">本镜主导方法<Choices aria-label="本镜主导方法" value={draft.method} onPick={next=>write({...draft,method:next})}>{crafts.map(c=><option key={c.id} value={c.id}>{c.group} · {c.name}</option>)}</Choices></div>
       <label>时长权重（全片总长不变）<input type="number" min={1} max={200} step={1} required value={draft.weight||''} onChange={e=>write({...draft,weight:Number(e.target.value)})}/></label>
     </div>
     <p>{methodFor(draft.method).do}</p>
@@ -245,8 +216,8 @@ function EditShot({d,close}:{d:D;close:()=>void}){
       const lines=d.shots.map((x,i)=>i===p.active?line:x.line)
       write({...draft,...scriptCue(line,p.active,lines,p.genre),line})
     }}><RefreshCcw size={14}/>按本句重排下方指令</button>}
-    {([['title','镜头名'],['line','文案或画面备注'],['purpose','叙事目的'],['action','主体与动作'],['camera','摄影与光影'],['sound','声音'],['cut','与下一镜接续'],['check','验收条件']] as const).map(([k,label])=>
-      <label key={k}>{label}<textarea rows={k==='title'?1:2} required={k!=='line'} value={draft[k]??s[k]} onChange={e=>write({...draft,[k]:e.target.value})}/></label>)}
+    {([['title','镜头名'],['line','文案或画面备注'],['purpose','叙事目的'],['action','主体与动作'],['camera','摄影与光影'],['motion','动效与落点'],['sound','声音'],['cut','与下一镜接续'],['check','验收条件']] as const).map(([k,label])=>
+      <label key={k}>{label}<textarea rows={k==='title'?1:2} required={k!=='line'&&(k!=='motion'||!!p.reelSkill)} value={draft[k]??s[k]??''} onChange={e=>write({...draft,[k]:e.target.value})}/></label>)}
     <button className="dd-btn hot">应用到第 {pad(s.number)} 镜</button>
   </form>
 }
@@ -284,86 +255,130 @@ function ExportPanel({d}:{d:D}){
       {!single&&<button className="dd-btn" onClick={()=>saveFile(file+'.json',JSON.stringify(spec,null,2),'application/json')}><Download size={15}/>交接 JSON</button>}
     </div>
     {hint&&<b role="status">{hint}</b>}
-    <small>在本机整理分镜与参考，未附实拍片源。JSON 沿用「刘量 · AI 视频剪辑工作台」的交接格式，交由{spec.owner==='liuliang-film'?'刘量电影制作':'刘量口播剪辑'}处理，成片再送审。</small>
+    <small>在本机整理分镜与参考，未附实拍片源。JSON 沿用剪辑工作室交接格式，交由{spec.owner==='liuliang-film'?'刘量电影制作':'刘量口播剪辑'}处理，成片再送审。</small>
   </div>
 }
 type OpenItem=(item:LibraryItem)=>void
 function Picks({d,items,open}:{d:D;items:LibraryItem[];open:OpenItem}){
-  const {s,p}=d
-  const groups=useMemo(()=>recommendations(items,s,p.genre),[items,s,p.genre])
+  const {s}=d
+  const groups=d.candidates.filter(g=>g.category!=='director'||g.matches.length>0)
   const [next,change]=useState(0)
   return <section className="dd-picks">
     <div className="dd-line">
       <h2>为第 {pad(s.number)} 镜选材</h2>
       <div className="dd-actions">
-        <span className="dd-muted">{s.method.name} · 按镜头用途推荐</span>
-        {groups.some(g=>g.matches.length>1)&&<button className="dd-text" onClick={()=>change(n=>n+1)}><RefreshCcw size={14}/>换一批</button>}
+        {d.canUndo&&<button className="dd-text" onClick={d.undoCast}><Undo2 size={14}/>撤销选材</button>}
+        {s.refs.some(r=>r.auto&&!r.auto.locked)&&<button className="dd-btn" onClick={()=>d.cast('rotate')}><RefreshCcw size={14}/>换选本镜</button>}
+        {groups.some(g=>g.matches.length>1)&&<button className="dd-text" onClick={()=>change(n=>n+1)}>换一批候选</button>}
+        <Link className="dd-text" to="/library/all?recommended=1">全库推荐 <ArrowUpRight size={14}/></Link>
       </div>
     </div>
-    {s.refs.length>0&&<div className="dd-bound"><strong>本镜已用</strong>{s.refs.map(r=><span key={r.id}>
+    {s.refs.length>0&&<div className="dd-bound"><strong>本镜参考</strong>{s.refs.map(r=><span key={r.id}>
       {items.some(x=>x.id===r.id)?<button onClick={()=>open(items.find(x=>x.id===r.id)!)}>{r.title}</button>:r.title}
+      {r.fx&&<small>{r.fx.transparent?'透明叠加':'独立绘制'} · 可编辑</small>}{r.auto?<><small>自动 · {r.auto.reason}</small>
+        <button type="button" aria-label={(r.auto.locked?'解锁 ':'锁定 ')+r.title} title={r.auto.locked?'解锁后允许自动替换':'锁定后不自动替换'}
+          onClick={()=>d.lock(r.id)}>{r.auto.locked?<Lock size={14}/>:<LockOpen size={14}/>}</button></>:<small>手选</small>}
       <button aria-label={'移除本镜参考 '+r.title} onClick={()=>d.remove(r.id)}><X size={14}/></button>
     </span>)}</div>}
-    <div className="dd-sources">{groups.map(({category,matches})=>{
+    <div className={'dd-sources'+(groups.length===5?' dd-sources-five':'')}>{groups.map(({category,matches})=>{
       const {m,why}=matches[next%matches.length]||{}
       const used=m&&s.refs.some(r=>r.id===m.id)
       const src=m?.preview?.posterUrl||m?.imageUrl
+      const effects=category==='styles'&&m?.sourceCategory==='视频特效'
+      const path=category==='director'?'/library/all?type=methods&group=practice':effects?'/library/styles?collection=video-effects':'/library/'+category
       return <article key={category}>
-        <Link to={'/library/'+category}>{roles[category]}<ArrowUpRight size={15}/></Link>
+        <Link to={path}>{effects?'视频特效':roles[category]}<ArrowUpRight size={15}/></Link>
         {m?<div><button className="dd-source" onClick={()=>open(m)} aria-label={'查看推荐 '+m.name}>
-          {src?<img alt="" loading="lazy" src={src}/>:<span className="dd-swatch"><Layers size={23}/></span>}
-          <span><strong>{m.name}</strong><small>{m.engineering?.license||'匹配「'+why+'」'}</small></span>
-        </button><button className="dd-add" aria-pressed={used} aria-label={(used?'移出本镜 ':'用于本镜 ')+m.name} onClick={()=>used?d.remove(m.id):d.add([m])}>{used?<Check size={17}/>:<Plus size={17}/>}</button></div>:<Link to={'/library/'+category}>去库中挑选 <ArrowRight size={16}/></Link>}
+          {codeOf(m.id)?<FxThumb id={m.id} reduced/>:src?<img alt="" loading="lazy" src={src}/>:<span className="dd-swatch"><Layers size={23}/></span>}
+          <span><strong>{m.name}</strong><small>{why}</small></span>
+        </button><button className="dd-add" title={used?'移出本镜':'用于本镜'} aria-pressed={used} aria-label={(used?'移出本镜 ':'用于本镜 ')+m.name} onClick={()=>used?d.remove(m.id):d.add([m])}>{used?<Check size={17}/>:<Plus size={17}/>}</button></div>:<Link to={path}>去库中挑选 <ArrowRight size={16}/></Link>}
       </article>
     })}</div>
   </section>
 }
-const modals:Record<string,string>={intent:'全片意图',new:'新建导演方案',shot:'调整本镜',export:'导演执行单',check:'分镜验收'}
-export function DirectorDesk({d,view,items,open,busy}:{busy:boolean;d:D;view:string;items:LibraryItem[];open:OpenItem}){
+const modals:Record<string,string>={projects:'我的方案',intent:'全片意图',shot:'调整本镜',export:'导演执行单',check:'分镜验收'}
+export function DirectorDesk({d,items,open,view='desk'}:{view?:'desk'|'templates';busy:boolean;d:D;items:LibraryItem[];open:OpenItem}){
   const go=useNavigate()
+  const {p,book,commit}=d
+  const list=book.projects.filter(q=>q.id==='director-scratch'?q.scenes.some(s=>s.refs.length||s.line)||!!q.subject:
+    q.id!==q.genre||q.sourceIdea||q.copiedFromFilm||q.subject!==presetFor(q.genre).subject||q.goal!==presetFor(q.genre).goal)
+  const workspace=view==='desk'&&list.some(q=>q.id===p.id)
+  function copyPlan(copy:Project){
+    commit(copy)
+    d.say('已复制 '+copy.scenes.length+' 镜到新方案，原方案已保留')
+    go('/library/director?view=desk')
+  }
+  const [planning,setPlanning]=useState(false)
+  const [producing,setProducing]=useState(false)
+  const [autoStart,setAutoStart]=useState<ProductionIntent&{projectId:string}>()
+  const [photo,setPhoto]=useState<{id:string;subject:string;file:File}>()
+  useEffect(()=>{if(photo&&(p.id!==photo.id||p.subject!==photo.subject))setPhoto(undefined)},[p.id,p.subject,photo])
   const [dialog,show]=useState('')
   const [method,learn]=useState<Craft|null>(null)
-  const {p,book,commit}=d
+  useEffect(()=>{if(dialog||method)document.querySelector<HTMLElement>('.ds-editor')?.scrollIntoView?.({block:'start'})},[dialog,method])
   function close(){show('');learn(null)}
   const chooseProject=(v:string)=>{const value=book.projects.find(q=>q.id===v);if(value)commit(value)}
-  return <div className="dd">
+  return <div className="dd dt-workspace">
     <div className="dd-line dd-header">
-      <nav className="dd-tabs" aria-label="导演台功能">
-        {([['desk','分镜台'],['methods','经典方法 '+crafts.length],['library','实战手法 '+items.filter(m=>m.category==='director').length]]).map(([id,name])=>
-          <Link key={id} aria-current={view===id?'page':undefined} to={'/library/director'+(id==='desk'?'':'?view='+id)}>{name}</Link>)}
+      <nav className="dt-nav" aria-label="导演台视图">
+        <Link aria-current={!workspace?'page':undefined} to="/library/director" onClick={close}>导演台首页</Link>
+        <button type="button" className="dd-text" onClick={()=>{close();show('projects')}}>我的方案 · {list.length}</button>
       </nav>
-      <div className="dd-actions">
-        <span className={d.failed?'dd-warn':'dd-muted'}>{d.failed?'存储空间不足，请导出备份':'本机自动保存'}</span>
-        <select aria-label="切换导演方案" value={p.id} onChange={e=>chooseProject(e.target.value)}>
-          {book.projects.map(q=><option key={q.id} value={q.id}>{projectTitle(q)} · {presetFor(q.genre).name}</option>)}</select>
-        <button className="dd-btn" onClick={()=>show('new')}><Plus size={15}/>新建方案</button>
-        <button className="dd-btn hot" onClick={()=>show('export')}><FileText size={16}/>执行单</button>
+      <div className="desk-section-title">
+        <Link to="/library/all?type=methods"><BookOpen size={15}/>导演方法<ArrowUpRight size={14}/></Link>
+        <Link to="/library/director?view=workflow"><ScanEye size={15}/>广告技能流程</Link>
       </div>
     </div>
-    {view==='desk'&&<>
-      <div className="dd-line dd-formats"><div className="dd-tabs" aria-label="切换片型示例">{presets.map((q,i)=>{
-        const Icon=genreIcons[i]
-        return <button key={q.id} aria-pressed={p.genre===q.id} onClick={()=>chooseProject(q.id)}><Icon size={16}/>{q.name}</button>
-      })}</div>
-      <span>{d.shots.length} 镜　/　{p.seconds} 秒　/　{p.fps} fps</span></div>
+    <div hidden={!!(dialog||method)} className="ds-work">
+      <DirectorPrompt project={workspace?p:undefined} activeId={p.id} onPlanning={setPlanning}
+        producing={producing||!!autoStart} onReady={(project,cutout,intent)=>{
+        setPhoto(cutout?{id:project.id,subject:project.subject,file:cutout}:undefined)
+        d.edit(project)
+        setAutoStart(intent?{...intent,projectId:project.id}:undefined)
+        go('/library/director?view=desk',{replace:true})
+      }}/>
+      {workspace&&<>
+      <section className="ds-project">
+      <div className="dd-line dd-formats dt-edit">
+        <div className="ds-title"><h2>{projectTitle(p)}</h2><small>{presetFor(p.genre).name}　·　{d.shots.length} 镜　·　{p.seconds} 秒　·　{p.ratio}　·　{p.fps} fps</small></div>
+      <div className="dd-actions">
+        <span className={d.failed?'dd-warn':'dd-muted'}>{d.failed?'存储空间不足，请导出备份':'本机自动保存'}</span>
+        <button className="dd-btn" onClick={()=>show('export')}><FileText size={16}/>执行单</button>
+      </div>
+      </div>
+      <FilmProduction p={p} incoming={photo?.id===p.id&&p.subject===photo.subject?photo.file:undefined} onRemove={()=>setPhoto(undefined)} planning={planning} onCopy={copyPlan}
+        autoStart={autoStart} onLaunched={()=>setAutoStart(undefined)} onBusy={setProducing}/>
+
+      </section>
       <div className="dd-main">
-        <Monitor d={d} items={items} key={p.id} locked={!!(dialog||method||busy)}/>
+        <div className="ds-list"><div className="dd-line"><h3>分镜列表</h3><small>{pad(p.active+1)} / {pad(d.shots.length)}</small></div>
+        <div className="dt-board">{d.shots.map((shot,i)=><button type="button" key={i} aria-pressed={p.active===i} onClick={()=>d.select(i)}>
+          <span className="ds-index">{pad(i+1)}</span>
+          <strong>{shot.title}</strong><small>{(shot.out-shot.at).toFixed(1)} 秒</small>
+          <span className="ds-action">{shot.action}</span>
+          <span className="ds-time">{shot.at.toFixed(1)} – {shot.out.toFixed(1)} s</span>
+        </button>)}</div></div>
         <ShotInspector d={d} show={show} learn={learn}/>
       </div>
-      <Picks d={d} items={items} open={open} key={p.id+p.active+d.s.method.id}/>
-    </>}
-    {view==='methods'&&<Methods d={d} open={learn}/>}
-    {view==='library'&&<DeskRail d={d}/>}
-    <Modal open={!!(dialog||method)} onOpenChange={x=>{if(!x)close()}} title={method?.name||modals[dialog]||'导演台'} description={method?method.group+' · 经典导演方法':dialog==='new'?'保留当前方案，新方案在此浏览器保存。':projectTitle(p)+' · '+presetFor(p.genre).name}>
-      <div className="dd">
+      <DirectorChecks project={p} onSelect={i=>d.select(i)}/>
+      <DeskPanel label="本镜选材与参考" title={<> 本镜选材与参考</>}><Picks d={d} items={items} open={open} key={p.id+p.active+d.s.method.id}/></DeskPanel>
+      </>}
+    </div>
+    {(dialog||method)&&<section className="ds-editor">
+      <div className="dd-line"><h2>{method?.name||modals[dialog]}</h2><button className="dd-btn" onClick={close}>返回导演台</button></div>
+      {dialog==='projects'&&<>{list.length?(
+        <Choices panel aria-label={workspace?"切换导演方案":"打开导演方案"} disabled={!list.length} value={workspace?p.id:''} onPick={next=>{if(next){chooseProject(next);close();go('/library/director?view=desk')}}}>
+          <option value="" disabled>我的方案 · {list.length}</option>
+          {list.map(q=><option key={q.id} value={q.id}>{projectTitle(q)}</option>)}
+        </Choices>
+      ):<p>还没有保存的方案。输入品牌型号或一句话生成第一份方案。</p>}</>}
         {method&&<><MethodInfo c={method}/><div className="dd-actions">
-          <button className="dd-btn" onClick={()=>{d.direct({lead:p.lead===method.id?undefined:method.id});close();go('/library/director')}}>{p.lead===method.id?'取消全片手法':'贯穿全片'}</button>
-          <button className="dd-btn hot" onClick={()=>{d.update({method:method.id});close();go('/library/director');d.say('第 '+pad(d.s.number)+' 镜已应用「'+method.name+'」')}}>用于第 {pad(d.s.number)} 镜 <ArrowRight size={15}/></button></div></>}
-        {(dialog==='intent'||dialog==='new')&&<NewProject d={d} create={dialog==='new'} close={()=>{close();go('/library/director')}}/>}
+          <button className="dd-btn" onClick={()=>{d.direct({lead:p.lead===method.id?undefined:method.id});close();go('/library/director?view=desk')}}>{p.lead===method.id?'取消全片手法':'贯穿全片'}</button>
+          <button className="dd-btn hot" onClick={()=>{d.update({method:method.id});close();go('/library/director?view=desk');d.say('第 '+pad(d.s.number)+' 镜已应用「'+method.name+'」')}}>用于第 {pad(d.s.number)} 镜 <ArrowRight size={15}/></button></div></>}
+        {dialog==='intent'&&<IntentEditor d={d} close={()=>{close();go('/library/director?view=desk')}}/>}
         {dialog==='shot'&&<EditShot d={d} close={close}/>}
         {dialog==='export'&&<ExportPanel d={d}/>}
         {dialog==='check'&&<Checks d={d}/>}
-      </div>
-    </Modal>
+    </section>}
   </div>
 }

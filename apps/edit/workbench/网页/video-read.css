@@ -1,0 +1,47 @@
+.llvr {
+  --vr-line:var(--llline,var(--ll-border,#e7e3dd));
+  --vr-soft:var(--lldim,var(--ll-raised,#f8f6f2));
+  --vr-paper:var(--llplate,var(--ll-surface,#fff));
+  --vr-ink:var(--llink,var(--ll-ink,#262322));
+  --vr-muted:var(--llsub,var(--ll-muted,#66615d));
+  --vr-accent:var(--llorange,var(--ll-brand,#983f0b));
+  --vr-wash:var(--llwash,var(--ll-soft,#fff0df));
+  --vr-alert:var(--ll-danger,#a3272e);
+  box-sizing:border-box;
+  width:100%; min-width:0; max-width:100%; margin-block:4px;
+  padding:12px 14px; border:1px solid var(--vr-line); border-radius:12px;
+  display:grid; gap:5px; background:var(--vr-paper); color:var(--vr-ink);
+  overflow-wrap:anywhere; text-align:start; font-size:13px; line-height:1.55;
+  font-weight:400; scroll-margin:64px;
+}
+.llvr .llvr-head, .llvr .llvr-options {
+  display:flex; flex-wrap:wrap; gap:6px; min-width:0; max-width:100%; align-items:center;
+}
+.llvr .llvr-head {justify-content:space-between; gap:8px}
+.llvr .llvr-head b {font-size:14px; font-weight:650; color:var(--vr-ink)}
+.llvr .llvr-head span, .llvr .llvr-note {font-size:12px; line-height:1.55; color:var(--vr-muted)}
+.llvr .llvr-options button {
+  flex:1 0 auto; cursor:pointer; white-space:normal; font:inherit; font-weight:550;
+  min-height:38px; max-width:100%; margin:0; padding:7px 11px;
+  border:1px solid var(--vr-line); border-radius:9px;
+  color:var(--vr-ink); background:var(--vr-soft); text-align:center;
+}
+.llvr .llvr-options button:enabled:hover, .llvr .llvr-options button[aria-pressed=true] {
+  border-color:var(--vr-accent); background:var(--vr-wash); color:var(--vr-accent);
+}
+.llvr .llvr-options button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--vr-accent)}
+.llvr .llvr-options button:focus-visible {outline:2px solid var(--vr-accent); outline-offset:2px}
+.llvr .llvr-options button:disabled {opacity:.6; cursor:default}
+.llvr .llvr-prompt:empty {display:none}
+.llvr[data-required],.llvr[data-status=rejected],.llvr[data-status=error] {border-color:var(--vr-alert)}
+.llvr .llvr-prompt,.llvr:is([data-status=rejected],[data-status=error]) .llvr-head b {color:var(--vr-alert)}
+.llvr .llvr-issue {padding-top:6px; border-top:1px solid var(--vr-line); font-variant-numeric:tabular-nums}
+.llvr .llvr-issue b {color:var(--vr-accent); font-size:12px}
+.llvr .llvr-summary {white-space:pre-line}
+.llvr-slot:empty {display:none}
+@media (max-width:560px) {
+  .llvr {padding:10px}
+  .llvr .llvr-options {width:100%}
+  .llvr .llvr-options button {min-height:44px}
+}
+.llvr.llvr-technical {margin:0; padding:0; width:auto; background:transparent; border:none}

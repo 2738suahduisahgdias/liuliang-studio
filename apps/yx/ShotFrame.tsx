@@ -10,7 +10,7 @@ const draw=(n:number,f:(i:number)=>ReactNode)=>Array.from({length:n},(_,i)=><g k
 const marks=(n:number,f:(i:number)=>string)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const N='#071720', ivory='#fff2ce', coral='#f4612e', ember='#ffb553', aqua='#79e9dd'
 const stops=(colors:string[])=>colors.map((c,i)=><stop key={i} stopColor={c} offset={i/(colors.length-1)}/>)
-const labels:Record<string,string>={product:'录音室与人声波形',travel:'海岸行旅与灯塔',talk:'演播室讲解',story:'阅览室人物调度',brand:'旁轴相机'}
+const labels:Record<string,string>={product:'录音室与人声波形',travel:'海岸行旅与灯塔',talk:'演播室讲解',story:'雨夜车站重逢',brand:'旁轴相机'}
 const texture=marks(175,i=>'M'+Math.round(noise(i)*57)+' '+Math.round(noise(i+33)*57)+'h'+(i%3?1:2))
 
 export function ShotFrame({genre,phase,progress=.55,method}: Frame){
@@ -218,21 +218,87 @@ export function ShotFrame({genre,phase,progress=.55,method}: Frame){
     </g>
   }
 
-  function readingRoom(){
-    const shift=choose(0,0,u,1)
-    return <g transform={camera([[320,180,1],[320,166,1.6],[340,180,1.15],[340,185,1]],28)}>
-      <rect width="640" height="360" fill="#271d1d"/>
-      {Array.from({length:19},(_,i)=><rect key={i} x={i*35} y={12+i%4*8} width="27" height="112" fill={['#795141','#563527','#654236'][i%3]}/>)}
-      <path d="M0 128H640V141H0Z" fill={brass}/>
-      {glow(315,110,280,.62)}
-      <rect x={284+shift*58} y="195" width="74" height="114" rx="18" fill="#cc8a57"/>
-      {[0,1].map(i=><g key={i} transform={'translate('+(i?452:186)+' '+(i&&p===3?u*35:0)+')'}>
-        <ellipse cy="140" rx="31" ry="39" fill="#191619"/>
-        <rect x="-50" y="179" width="100" height="146" rx="35" fill={i?'#946048':'#4b464d'}/>
-        <path d={'M0 210L'+(i?-90:102+shift*26)+' 215'} stroke="#e1a175" strokeWidth="22" strokeLinecap="round"/>
+  function station(){
+    const reunion=choose(.14*u,.14+.44*u,.58+.42*u,1)
+    const x=174+reunion*126, y=454-reunion*114
+    const train=choose(-80+u*45,-35+25*u,-10+10*u,u*22)
+    const rain=marks(130,i=>'M'+Math.round(noise(i)*690)+' '+Math.round((noise(i+246)*420+t*830)%420-50)+'l-6 23')
+    return <g transform={camera([[320,180,1.04],[316,185,1.53+.24*u],[323,152,2.06+.37*u],[320,180,1.04]],0)}>
+      <defs>
+        {radial('rain',['#e8c28b','#6495a7','#246180','#11334b','#0c1f37'],.54,.69)}
+        {grad('floor',['#1a3d54','#6e939f','#32647b','#091e3a'])}
+        {grad('train',['#092337','#254857','#113349','#071723'])}
+        {grad('window',['#b77445','#fbd89d','#ffa45c','#9d4930'])}
+        {grad('umbrella',['#ff9a45','#fa4a23','#8e1826','#550f2c'],.76,.67)}
+        {grad('coat',['#25182a','#702639','#cb4430','#ff9048'],1,.14)}
+      </defs>
+      <rect width="640" height="360" fill={url('rain')}/>
+      <path d="M0 222H640V360H0Z" fill={url('floor')}/>
+      <g transform={'translate('+train+' 0)'}>
+        <rect x="-130" y="110" width="960" height="124" rx="15" fill={url('train')}/>
+        <path d="M-130 119H770M-130 195H770" stroke="#f3b072" strokeWidth="2"/>
+        {draw(12,i=><g transform={'translate('+(i*76-128)+' 131)'}>
+          <rect width="64" height="53" rx="6" fill="#031421"/>
+          <rect x="4" y="4" width="56" height="45" rx="5" fill={url('window')}/>
+          <path d="M4 16H60M31 4V49" stroke="#5c4336" strokeWidth="2"/>
+          <path d="M5 49L6 39Q13 30 18 41L23 49M39 49L43 38L48 35L48 30Q41 27 48 21Q57 21 54 29V35L60 39V49" fill="#302d36" opacity=".68"/>
+          <path d="M4 105L52 104L115 226L40 214Z" fill="#f9a662" opacity=".27" transform={'skewX('+(i-6)*4+')'}/>
+        </g>)}
+        <path d="M-120 201H760" stroke="#ae5433" strokeWidth="4"/>
+      </g>
+      <path d="M0 0H640V36L361 91L-10 61Z" fill="#061a29"/>
+      {draw(6,i=><path d={'M'+(i*133-12)+' -5L353 89'} stroke="#15415a" strokeWidth="5"/>)}
+      <path d="M0 62L309 88L640 56M0 92L330 102L640 81" stroke="#152736" strokeWidth="6" fill="none"/>
+      <path d="M0 70L225 88M640 61L473 75" stroke="#eead73" strokeWidth="3" fill="none"/>
+      {draw(5,i=><g transform={'translate('+(40+i*146)+' 0)'}>
+        <path d="M0 77V231M-42 74L0 130L31 86" stroke="#092537" strokeWidth="10" fill="none"/>
+        <path d="M3 77V208" stroke="#e29661" strokeWidth="1"/>
       </g>)}
-      <rect y="275" width="640" height="85" fill="#17191c"/>
-      <rect y="271" width="640" height="8" fill={brass}/>
+      {draw(4,i=><g transform={'translate('+(79+155*i)+' '+(i%3?87:61)+')'}>
+        <path d="M0-83V0" stroke={N} strokeWidth="3"/>
+        <path d="M-19 0H19L4-12H-4Z" fill={N}/>
+        {glow(0,4,63,.78*keyLight)}
+        <ellipse cy="3" rx="13" ry="4" fill={ivory}/>
+      </g>)}
+      <path d="M-10 234H649M0 241H640" stroke="#de944b" strokeWidth="3"/>
+      <path d={marks(12,i=>'M'+i*56+' 244L'+Math.round((i-6)*157+333)+' 364')} stroke="#091e33" strokeWidth="1" opacity=".64"/>
+      <path d={marks(84,i=>'M'+Math.round(noise(i)*641)+' '+Math.round(245+noise(i+90)*120)+'h'+Math.round(6+noise(i+65)*65))} stroke="#ffe6aa" strokeWidth="1.3" opacity=".42"/>
+      <path d={rain} stroke="#baf3ff" strokeWidth="1.2" opacity=".37"/>
+      {glow(321,168,129,.8*keyLight)}
+      {draw(2,i=><g transform={'translate('+(i?y:x)+' 280)'} fill="#081423">
+        <path d="M-10-1L11 0L40 80H-8Z" opacity=".72"/>
+        <ellipse cy="2" rx="40" ry="4" opacity=".56"/>
+        <path d="M-17-69H16L10-10L16-3L17 1H0L-2-12L-3-52L-15-4L-29-1L-29-7L-23-10Z" transform={i?'scale(-1 1)':''}/>
+        <g transform={i?'scale(-1 1) translate(0 10)':''}>
+          <path d="M-7-123L-12-135Q-14-155 3-154Q15-154 13-141L16-136L13-135L12-128L6-128L8-116L-8-113Z"/>
+          <path d="M6-152Q15-150 13-141L16-136L13-135L12-128L6-128" stroke="#fbd58b" strokeWidth="1.6" fill="none"/>
+          {i===1&&<path d="M4-154Q-15-159-18-139Q-16-122-25-114L-12-118L5-126Q-4-141 7-150Z"/>}
+          <path d="M-9-123L3-123L14-115L17-90L14-73L23-49Q13-45-33-49L-21-81L-22-109Z" fill={i?url('coat'):'#091727'}/>
+          <path d="M-6-120L-12-108L-14-74L-20-51L-5-51L-2-109Z" fill={i?'#952737':'#13405a'}/>
+          <path d="M5-122L14-114L17-91L14-73L23-49" stroke="#ffad63" strokeWidth="1.8" fill="none"/>
+          {i===0?<g transform={'rotate('+(-10+reunion*15)+' -15 -96)'}>
+            <path d="M6-99L14-79L24-88" fill="none" stroke={N} strokeWidth="9"/>
+            <path d="M23-88L33-91L31-100L21-97Z" fill={ivory}/>
+            <rect x="-42" y="-56" width="39" height="30" rx="5" fill="#252434" stroke="#9f6540" strokeWidth="1.6"/>
+            <path d="M-31-56V-63H-17V-56M-34-56V-26M-11-56V-26" stroke="#c07942" fill="none" strokeWidth="2"/>
+            <path d="M-13-111L-19-61" stroke="#091827" strokeWidth="13"/>
+          </g>:<path d="M-12-109L-5-91L-18-97" stroke="#802139" strokeWidth="14" fill="none"/>}
+        </g>
+      </g>)}
+      <g transform={'translate('+(y+19-28*reunion-9*(p===3?u:0))+' '+(82+Math.sin(t*4)*2)+') rotate('+(12-14*reunion)+')'}>
+        <path d="M0-7V102Q-5 106-7 102" fill="none" stroke={N} strokeWidth="2"/>
+        <path d="M-81 37Q-14-6 83 37Q5-36-81 37" fill={N}/>
+        <path d="M-83 39Q-76 7 0 0Q68 6 85 39Q69 30 46 37Q12 31-4 35Q-32 32-43 36Q-65 32-83 39" fill={url('umbrella')}/>
+        <path d="M-82 37Q-75 8 0 0Q72 6 84 38M-43 36Q-39 13 0 0Q33 8 46 37M0 0Q-4 24-4 35" stroke="#ff9360" strokeWidth="1.6" opacity=".88" fill="none"/>
+      </g>
+      <path d={rain} transform="translate(-39 71)" stroke="#dcf8f6" opacity=".3" strokeWidth="1.2"/>
+      <path d="M6 0V284L63 324V123L145 62H122L57 89L43 0Z" fill="#051825" transform={'scale('+bring+' 1)'}/>
+      <g transform="translate(515 61)">
+        <path d="M0-63V0" stroke={N} strokeWidth="9"/>
+        <circle r="31" fill={ivory} stroke={N} strokeWidth="6"/>
+        <circle r="24" fill="none" stroke="#5d4539" strokeDasharray="1.5 4.8" strokeWidth="4"/>
+        <path d="M-11-11L0 0L15-9" stroke={N} strokeWidth="3" fill="none"/>
+      </g>
     </g>
   }
 
@@ -387,7 +453,7 @@ export function ShotFrame({genre,phase,progress=.55,method}: Frame){
 
   return <svg width="100%" height="100%" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label={(labels[genre]||labels.product)+'分镜示意'}>
     {common}
-    {genre==='travel'?coast():genre==='story'?readingRoom():genre==='talk'?lecture():genre==='brand'?rangefinder():studio()}
+    {genre==='travel'?coast():genre==='story'?station():genre==='talk'?lecture():genre==='brand'?rangefinder():studio()}
     <rect width="640" height="360" fill={url('shade')} opacity=".65"/>
     <rect width="640" height="360" fill={url('tooth')} opacity=".17"/>
   </svg>

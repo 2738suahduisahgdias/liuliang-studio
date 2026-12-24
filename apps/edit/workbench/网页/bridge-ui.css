@@ -1,0 +1,73 @@
+/* 试剪和主片共享本机工作台的配色。进度变化只更新卡片中的对应字段。 */
+#ll-stage #bridge-tasks{
+  background:var(--llpaper);padding:13px;border:1px solid var(--llline);
+  border-radius:12px;font-size:13px;gap:8px
+}
+#ll-stage #bridge-tasks .link,#ll-stage #bridge-compose .link{font-size:12px}
+#ll-stage #bridge-tasks [data-bridge="locate"]{font-variant-numeric:tabular-nums}
+#ll-stage #bridge-tasks [data-bridge="stop"]{color:var(--llorange);font-weight:600}
+#ll-stage .bridge-meter{font-size:11px}
+#ll-stage .bridge-note{font-size:13px;font-weight:580;white-space:pre-wrap;max-height:5em;overflow:auto}
+#ll-stage .bridge-message{font-size:13px}
+#ll-stage .bridge-plan{line-height:1.6;color:var(--llsub);font-size:12px}
+#ll-stage #bridge-tasks progress{display:block;appearance:none;border:0;width:100%;border-radius:4px;height:5px;overflow:hidden;background:var(--llline)}
+#ll-stage #bridge-tasks progress::-webkit-progress-bar{background:var(--llline)}
+#ll-stage #bridge-tasks progress::-webkit-progress-value{background:var(--llhot);border-radius:4px}
+#ll-stage #bridge-tasks progress::-moz-progress-bar{background:var(--llhot);border-radius:4px}
+#ll-stage #bridge-tasks :is(.bridge-choices,.bridge-question,.bridge-assets,.bridge-plan,.bridge-check,.bridge-stale,.bridge-message,.bridge-actions):empty{display:none}
+#ll-stage .bridge-answer textarea,#ll-stage #bridge-tasks .seg:not(.on){background:var(--llplate)}
+#ll-stage .bridge-answer textarea{min-height:54px;padding:7px 9px}
+#ll-stage .bridge-answer .bridge-cost{font-size:11px;flex-basis:145px}
+#ll-stage .bridge-answer .bridge-question{color:var(--llorange)}
+#ll-stage .bridge-records,#ll-stage .bridge-history,#ll-stage details.bridge-manual{
+  border-top:1px solid var(--llline);padding-top:8px
+}
+#ll-stage :is(.bridge-records,.bridge-history,.bridge-manual,.bridge-guide)>summary{
+  font-weight:520;color:var(--llsub);font-size:12px;line-height:1.6
+}
+#ll-stage :is(.bridge-records,.bridge-history,.bridge-manual,.bridge-guide)[open]>summary{margin-bottom:8px}
+#ll-stage .bridge-records ol,#ll-stage .bridge-history>div{
+  max-height:250px;overflow:auto;overscroll-behavior:contain;margin:0;padding:0;font-size:12px
+}
+#ll-stage .bridge-records ol{list-style:none;padding:0 4px 0 9px}
+#ll-stage .bridge-records li{
+  margin-left:2px;position:relative;border-left:1px solid var(--llline);padding:0 0 9px 13px
+}
+#ll-stage .bridge-records li:before{
+  content:'';position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--llsub);left:-4px;top:6px
+}
+#ll-stage .bridge-records li:last-child:before{background:var(--llhot)}
+#ll-stage .bridge-history .jobline{padding:8px;text-align:left}
+#ll-stage .bridge-assets .row{padding-top:8px}
+#ll-stage .bridge-assets img{height:38px;border-radius:6px;object-fit:cover}
+#ll-stage #bridge-compose .bridge-connection{font-size:11px}
+#ll-stage #bridge-compose [data-bridge="start"]{min-height:42px;margin:2px 0}
+#ll-stage :is(.bridge-guide,.bridge-manual)>summary:hover{color:var(--llorange)}
+#ll-stage dialog.bridge-player{
+  margin:auto;background:var(--llplate);border:1px solid var(--llline);color:var(--llink);
+  padding:clamp(12px,2.3cqw,22px);width:min(1160px,96vw);max-width:96vw;max-height:95dvh;
+  box-shadow:0 14px 62px #15130f30;border-radius:var(--llrad)
+}
+#ll-stage dialog.bridge-player[open]{display:flex;flex-direction:column;gap:10px}
+#ll-stage .bridge-player::backdrop{background:#15130fc4}
+#ll-stage .bridge-player .bridge-pair{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#ll-stage .bridge-player section{position:relative}
+#ll-stage .bridge-player section b{position:absolute;z-index:1;left:9px;top:9px;font-size:12px;font-weight:500;border-radius:6px;padding:4px 8px;color:#fff;background:#111c}
+#ll-stage .bridge-player video{display:block;background:#151412;width:100%;max-height:68vh;object-fit:contain;border-radius:9px}
+#ll-stage .bridge-player .bridge-pair video{height:min(56vh,34vw)}
+#ll-stage .bridge-player input[type="range"]{accent-color:var(--llhot);padding:0}
+#ll-stage .bridge-player .bridge-clock{font-variant-numeric:tabular-nums}
+#ll-stage .bridge-player .bridge-player-error{color:var(--llorange)}
+#ll-stage .bridge-player .bridge-player-error:empty{display:none}
+@media(max-width:660px){
+ #ll-stage .bridge-player .bridge-pair{grid-template-columns:1fr}
+ #ll-stage .bridge-player .bridge-pair video{height:29dvh}
+ #ll-stage .bridge-player .line{gap:4px}
+ #ll-stage .bridge-player .seg,#ll-stage .bridge-player .btt{padding:7px}
+}
+#ll-stage .bridge-phases{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0;font-size:11px}
+#ll-stage .bridge-phases:empty{display:none}
+#ll-stage .bridge-phases span{flex:1 0 auto;text-align:center;border-bottom:2px solid var(--llline);padding:3px 2px;color:var(--llsub)}
+#ll-stage .bridge-phases .past{border-color:var(--llhot);color:var(--llink)}
+#ll-stage .bridge-phases .now{color:var(--llorange);font-weight:700;border-color:var(--llorange)}

@@ -1,0 +1,10 @@
+{
+  "SKILL.md": "48c3273f35fc38f21f8f52956ba9cced767ccec9aa54b03e9fbfb006906ee9d5",
+  "references/editor.md": "fdec6566bda837b01dc025f68cd68cbb73eaa8210df8404c8736249eedad24b1",
+  "references/learning.md": "5fa50cce045f2218b3cd4b28b9a10ca7f7e69cca9e819596c4df0477e128fa6e",
+  "scripts/operate.py": "8bb7e474d6bfd67063d7bdc529e6838f2ad2c53752955a7a014a41453e9be03a",
+  "agents/openai.yaml": "4c2418dfdcc48d501f0ced22798584c405199a6f77de79882d9946ac035cae87",
+  "references/reading.md": "97940dee1dafb1eac0633e7610ced1f9d48ca53e41e7bfe3749c93ace2169c72",
+  "references/workshop.md": "227f9f121ee9db4f2a1673169cdfcd27c4ce7a4524e4cf48676bcfcdc0d6d056",
+  "scripts/workshop.py": "4994c51a9d146aa92eea929253f5ea92cce2aa42425cfe1384688f63fac9edd3"
+}

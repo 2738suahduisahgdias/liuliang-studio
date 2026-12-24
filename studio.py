@@ -30,7 +30,7 @@ APPS = {
     'edit': ('刘量 · AI 视频剪辑工作台', 8867, '/', '/', ('刘量 · AI 视频剪辑工作台','刘量剪辑工作室', '刘量 · AI 视频剪辑工作台'), ('start.py',)),
     'tw': ('刘量 · AI 图文运营工作台', 17638, '/', '/health', ('service', 'tuwen-local-01'), ('server.py',)),
     'brand': ('刘量 · AI 品牌洞察工作台', 8794, '/research', '/research', ('刘量 · AI 品牌洞察工作台','品牌雷达', '刘量 · AI 品牌洞察工作台'), ('app.py','--port','8794')),
-    'pro': ('刘量 · AI 获客雷达工作台（专业版）', 18793, '/', '/health', ('app','proPortable'), ('start.py',)),
+    'pro': ('刘量 · AI 获客雷达工作台（专业版）', 8793, '/', '/', ('刘量 · AI 获客雷达工作台（专业版）',), ('start.py',)),
     'red': ('刘量 · AI 市场调研工作台（免费版）', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ('xhs.py','serve')),
     'cutskills': ('刘量 · AI 视频创作技能库', 17867, '/', '/health', ('app','liuliang-cut-skills'), ('start.py',)),
 }
@@ -133,7 +133,7 @@ def page(key):
         elif status=='busy':
             body = '<p>没有确认该端口上的应用身份。请检查是否有其他服务占用端口。</p>'
         else:
-            note = '（正式版默认 8793；开源脱敏演示请进入 apps/pro 运行 python3 start.py，端口 18793）' if key == 'pro' else ''
+            note = '（个人数据端口 8793，脱敏演示端口 18793）' if key == 'pro' else ''
             body = f'<p>暂未连接。若已安装，请先启动工作台。尚未安装可查看对应产品的安装方式。{note}</p>'
         body += f'<a href="/app/{key}">重新检查</a><a href="{info}#install">安装说明</a><a href="/">其他产品</a>'
     return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,0 +1,460 @@
+.diagnosis-native{--diag-red:#b51638;--diag-line:#e4e4e7;--diag-muted:#52525b;display:grid;gap:24px;max-width:1360px;margin:0 auto;padding:4px 0 40px;color:#18181b;font-size:14px;line-height:1.5}
+body:has(.diagnosis-native) #refresh{display:none!important}
+.diagnosis-native *{box-sizing:border-box}
+.diagnosis-native h2,.diagnosis-native h3,.diagnosis-native h4,.diagnosis-native p{margin:0}
+.diagnosis-native h2{font-size:22px;line-height:1.25}.diagnosis-native h3{font-size:18px;line-height:1.3}.diagnosis-native h4{font-size:15px;line-height:1.35}
+.diagnosis-native button{min-height:40px;padding:8px 12px;border:1px solid #d4d4d8;border-radius:7px;background:#fff;color:#27272a;cursor:pointer;font:inherit;font-weight:600}
+.diagnosis-native button:hover{border-color:#a1a1aa;background:#f7f8fa}.diagnosis-native button:focus-visible,.diagnosis-native input:focus-visible,.diagnosis-native textarea:focus-visible{outline:3px solid #e86b80;outline-offset:2px}
+.diagnosis-native button:disabled{opacity:.55;cursor:wait}.diagnosis-native button.primary{background:var(--diag-red);border-color:var(--diag-red);color:#fff}
+.diag-head{display:flex;justify-content:space-between;align-items:start;gap:16px}.diag-overline{color:var(--diag-red);font-weight:700;font-size:13px;margin-bottom:4px!important}.diag-head #diag-meta{color:var(--diag-muted);margin-top:6px}.diag-head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.diag-scope{border-left:3px solid var(--diag-red);padding:10px 14px;background:#fff7f8;color:#4a2630}.diag-scope strong{color:#8e1230}
+.diag-latest,.diag-card,.diag-conclusion,.diag-callout{background:#fff;border:1px solid var(--diag-line);border-radius:8px}.diag-latest{padding:20px}.diag-section-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}.diag-section-head p,.diag-section-head span,.diag-footnote,.diag-note{color:var(--diag-muted);font-size:13px}.diag-section-head p{margin-top:4px}.diag-section-head strong{font-size:15px}.diag-latest #diag-latest-meta{color:var(--diag-muted);font-size:13px;margin-top:4px}.diag-latest #diag-latest-status{color:#5b2331;min-height:20px;margin:10px 0}.diag-latest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:0}.diag-latest-grid>div{padding:10px 12px;background:#f7f8fa;border:1px solid #ececef;border-radius:6px}.diag-latest-grid dt{color:var(--diag-muted);font-size:12px}.diag-latest-grid dd{margin:2px 0 0;font-size:18px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}.diag-footnote{margin-top:12px!important}
+.diag-local-nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:64px;z-index:4;padding:6px;background:#fff;border:1px solid var(--diag-line);border-radius:8px}.diag-local-nav button{flex:1 1 auto;border-color:transparent;min-height:42px}.diag-local-nav button[aria-current=page]{background:#fff0f2;color:#a91535;border-color:#e8bac5}.diag-section-content{display:grid;gap:24px;min-width:0}.diag-block{min-width:0}.diag-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.diag-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.diag-card{padding:16px;min-width:0}.diag-card-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.diag-card-top>span,.diag-tag{padding:2px 7px;border-radius:5px;background:#f7f8fa;color:#52525b;font-size:11px;font-weight:600;white-space:nowrap}.diag-card[data-tone=danger]{border-color:#e7adbb}.diag-card[data-tone=danger] .diag-card-top>span{background:#fff0f2;color:#a91535}.diag-card[data-tone=warning]{border-color:#ead9ac}.diag-number{display:block;color:#9b1531;font-size:25px;line-height:1.2;margin-top:12px;font-variant-numeric:tabular-nums}.diag-card small{display:block;color:var(--diag-muted);font-size:12px;margin-top:4px}.diag-card ul{margin:12px 0 0;padding:12px 0 0 17px;border-top:1px solid var(--diag-line);color:#3f3f46;font-size:13px}.diag-card li+li{margin-top:4px}.diag-card p{color:#3f3f46;margin-top:10px;white-space:pre-line}.diag-conclusion{padding:20px;border-left:4px solid var(--diag-red)}.diag-conclusion p{max-width:100ch;margin:8px 0 16px;line-height:1.65}.diag-conclusion button{color:var(--diag-red);border-color:#e8bac5}
+.diag-toggle,.diag-filter{display:flex;flex-wrap:wrap;gap:6px}.diag-toggle button,.diag-filter button{min-height:36px;font-size:13px}.diag-toggle button[aria-pressed=true],.diag-filter button[aria-pressed=true]{background:#fff0f2;border-color:#e8bac5;color:#a91535}.diag-chart{display:grid;gap:10px}.diag-legend{font-size:12px;color:var(--diag-muted)}.diag-bar-row{display:grid;grid-template-columns:minmax(90px,180px) minmax(50px,1fr) minmax(80px,175px);align-items:center;gap:10px;font-size:13px}.diag-bar-row>span{overflow-wrap:anywhere}.diag-bar-row strong{font-size:13px;font-variant-numeric:tabular-nums}.diag-bar-row strong small{display:inline;color:#71717a;font-weight:400}.diag-bar-track{position:relative;height:18px;background:#f4f4f5;border-radius:4px;overflow:hidden}.diag-bar-fill,.diag-bar-compare{position:absolute;left:0;height:7px;border-radius:3px}.diag-bar-fill{top:2px;background:#b51638;z-index:1}.diag-bar-compare{bottom:2px;background:#b8b8c0}
+.diag-filter{margin:0 0 12px}.diag-table-wrap{overflow:auto;border:1px solid var(--diag-line);border-radius:8px;background:#fff}.diag-table-wrap table{width:100%;min-width:900px;border-collapse:collapse;text-align:left}.diag-table-wrap th,.diag-table-wrap td{padding:10px 12px;border-bottom:1px solid #ededf0;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}.diag-table-wrap tbody tr:last-child>*{border-bottom:0}.diag-table-wrap thead{background:#f7f8fa}.diag-table-wrap thead button{border:0;background:transparent;padding:0;min-height:25px;text-align:left;font-size:12px}.diag-table-wrap th strong{display:block;max-width:260px;white-space:normal}.diag-table-wrap small{display:block;color:#71717a;font-weight:400}.diag-note{margin-top:10px!important}
+.diag-callout{padding:16px;border-left:3px solid var(--diag-red);margin-bottom:12px}.diag-callout p{color:#3f3f46;margin-top:6px!important}.diag-audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.diag-audience-grid .diag-card{display:grid;gap:10px}.diag-audience-grid .diag-card h4:not(:first-child){margin-top:12px}.diag-tags{display:flex;flex-wrap:wrap;gap:6px}.diag-tags span{padding:5px 8px;background:#f7f8fa;border:1px solid #e4e4e7;border-radius:5px;font-size:12px}.diag-empty{padding:20px;color:var(--diag-muted)}
+.diag-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.diagnosis-native progress{width:100%;height:9px;margin:0 0 14px;accent-color:var(--diag-red)}.diag-check{display:flex;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #eee;color:#3f3f46;cursor:pointer}.diag-check:last-child{border-bottom:0}.diag-check input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--diag-red);flex:none}.diag-schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.diag-schedule .diag-card{display:grid;gap:8px}.diag-schedule .diag-card p{white-space:pre-line}.diag-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.diag-template-grid>section{display:grid;align-content:start;gap:10px}.diag-template-grid .diag-card p{white-space:pre-line;overflow-wrap:anywhere}.diag-template-grid .diag-card button{min-height:34px;padding:5px 8px;font-size:12px}
+.diag-dialog{width:min(780px,calc(100vw - 32px));max-height:90vh;padding:20px;border:1px solid #c9c9cf;border-radius:9px;box-shadow:0 22px 70px #18181b3d;color:#18181b}.diag-dialog::backdrop{background:#18181b88}.diag-dialog-head,.diag-dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.diag-dialog p{color:var(--diag-muted);margin:10px 0}.diag-dialog label{display:block;margin:16px 0 6px;font-weight:650}.diag-dialog textarea{width:100%;height:min(45vh,400px);padding:12px;border:1px solid #b8b8c0;border-radius:6px;background:#f7f8fa;color:#18181b;font:12px/1.5 ui-monospace,monospace;resize:vertical}.diag-dialog-actions{justify-content:flex-end;margin-top:12px}.diag-error{color:#a91535!important;min-height:18px}.diag-toast{position:fixed;right:20px;bottom:20px;z-index:20;background:#18181b;color:#fff;padding:10px 14px;border-radius:7px;box-shadow:0 8px 24px #18181b33}
+@media(max-width:1050px){.diag-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diag-path-grid,.diag-check-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.diagnosis-native{gap:18px}.diag-head{display:grid}.diag-head-actions{justify-content:flex-start}.diag-local-nav{top:0}.diag-audience-grid,.diag-schedule,.diag-template-grid{grid-template-columns:1fr}.diag-bar-row{grid-template-columns:minmax(70px,100px) minmax(40px,1fr) minmax(65px,105px)}.diag-bar-row strong small{display:block}.diag-latest{padding:16px}}
+@media(max-width:420px){.diag-kpi-grid{grid-template-columns:1fr}.diag-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diag-local-nav button{flex:1 1 calc(50% - 6px)}.diag-dialog{padding:16px}.diag-dialog-actions{display:grid}.diag-dialog-actions button{width:100%}}
+@media print{#workspace-aside,.topbar,.diagnosis-native .diag-local-nav,.diag-head-actions,.diag-latest button,.diag-filter,.diag-toggle,.diag-dialog,.diag-toast{display:none!important}.diagnosis-native{display:block}.diag-section-content{display:block}.diag-block,.diag-card{break-inside:avoid;margin-bottom:12px}}
+
+/* LIULIANG_UI_THEME_START */
+/* 刘量内容营销中心 · Web UI 1.0 ｜ 在产品样式之前加载变量，按需为容器添加 data-ll-ui。 */
+:root {
+  --ll-font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --ll-canvas:#f7f8fc; --ll-surface:#ffffff; --ll-ink:#1d1c2a; --ll-muted:#606176;
+  --ll-border:#e5e6ee; --ll-brand:#6441df; --ll-hover:#5232c8; --ll-soft:#f1edff;
+  --ll-success:#087655; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
+  --ll-radius-sm:10px; --ll-radius:16px; --ll-radius-lg:20px;
+  --ll-control:42px; --ll-nav:76px; --ll-gap:20px;
+  --ll-shadow:0 8px 25px rgb(30 28 60 / 7%); --ll-ease:160ms ease;
+}
+[data-ll-ui] {font:1rem/1.6 var(--ll-font); color:var(--ll-ink); background:var(--ll-canvas)}
+[data-ll-ui] :focus-visible {outline:3px solid var(--ll-focus);outline-offset:3px}
+[data-ll-ui] .ll-panel {padding:var(--ll-gap);border-radius:var(--ll-radius);border:1px solid var(--ll-border);background:var(--ll-surface)}
+[data-ll-ui] .ll-action {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:var(--ll-control);border-radius:var(--ll-radius-sm);font:600 .9375rem/1.4 var(--ll-font);cursor:pointer;background:var(--ll-brand);color:white;border:1px solid transparent;transition:background-color var(--ll-ease)}
+[data-ll-ui] .ll-action:hover {background:var(--ll-hover)}
+[data-ll-ui] .ll-action[data-level="secondary"] {color:var(--ll-brand);background:var(--ll-soft)}
+[data-ll-ui] .ll-action[data-level="danger"] {background:var(--ll-danger)}
+[data-ll-ui] .ll-action:disabled {color:var(--ll-muted);background:var(--ll-border);cursor:not-allowed}
+@media(max-width:720px){:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){:root{--ll-ease:0s}}
+
+:root{--ll-radius:8px;--ll-radius-sm:8px}
+/* 刘量 AI 获客雷达。沿用桌面和移动端既有的布局与显隐规则。 */
+:root {
+  --workspace-canvas:var(--ll-surface);
+  --workspace-secondary:var(--ll-canvas);
+  --workspace-ink:var(--ll-ink);
+  --workspace-muted:var(--ll-muted);
+  --workspace-line:var(--ll-border);
+  --workspace-focus:var(--ll-focus);
+  --workspace-brand:var(--ll-brand);
+  --workspace-brand-hover:var(--ll-hover);
+  --workspace-brand-soft:var(--ll-soft);
+  --retro-border:var(--ll-border);
+  --retro-shadow:var(--ll-hover);
+  font-family:var(--ll-font);
+  color:var(--ll-ink);
+  background-color:var(--ll-canvas);
+}
+.home-workspace {--home-red:var(--ll-brand);--home-red-soft:var(--ll-soft)}
+.diagnosis-native {--diag-line:var(--ll-border);--diag-muted:var(--ll-muted);color:var(--ll-ink)}
+body,body > main {background-color:var(--ll-canvas);color:var(--ll-ink)}
+body > .topbar,#workspace-aside {
+  color:var(--ll-ink);
+  background-color:var(--ll-surface);
+  border-color:var(--ll-border);
+}
+.topbar .brand-mark,.topbar .brand-mark > span::after {background-color:var(--ll-brand)}
+.home-start,.home-action-area,.home-insights,.home-workflow,.panel,.work-queue-card,
+.note-card,.market-candidate,.market-note,.customer-card {
+  background-color:var(--ll-surface);
+  border-color:var(--ll-border);
+  border-radius:var(--ll-radius);
+}
+.home-start,body > .topbar {border-top-color:var(--ll-brand)}
+.home-scope,.home-executor,.taskbar,.lead-detail,.search-progress {
+  background-color:var(--ll-canvas);
+  border-color:var(--ll-border);
+}
+.home-find,.home-metrics,.home-metrics > div,.draft-center-row,.clone-list-card {border-color:var(--ll-border)}
+.home-start-head > div > p:last-child,.home-section-note,.home-metrics span,.home-metrics small,
+.home-scope > span,.home-empty,.muted,.aside-foot,.tiny,.eyebrow {color:var(--ll-muted)}
+main a:not(.button),.home-kicker {color:var(--ll-brand)}
+#workspace-aside nav button:not(.new-task),.mobile-primary-nav button {color:var(--ll-muted)}
+#workspace-aside nav button:not(.new-task):hover,
+#workspace-aside nav button:is(.active,[aria-current="page"]),
+.mobile-primary-nav button.active,.tabs button.active,
+main :is(.home-scope,.home-inbox-list,.market-city,.market-state-buttons,.lead-region-picks) button[aria-pressed="true"],
+.draft-center-row.selected,.topbar-tools .pro-inquiry {
+  background-color:var(--ll-soft);
+  border-color:var(--ll-brand);
+  color:var(--ll-hover);
+}
+.topbar-tools :is(button,.button),.home-dashboard button,.tabs button,
+main input:not([type="checkbox"],[type="radio"]),main select,main textarea,
+dialog input:not([type="checkbox"],[type="radio"]),dialog select,dialog textarea {
+  border-radius:var(--ll-radius-sm);
+}
+/* 不覆盖视频封面工具、商机地图、执行器状态和需求分级。 */
+:is(main,dialog) .primary:not(:disabled),#workspace-aside .new-task:not(:disabled) {
+  color:var(--ll-surface);
+  background-color:var(--ll-brand);
+  border-color:var(--ll-brand);
+  border-radius:var(--ll-radius-sm);
+  box-shadow:none;
+}
+:is(main,dialog) .primary:not(:disabled):hover,#workspace-aside .new-task:not(:disabled):hover {
+  background-color:var(--ll-hover);
+  border-color:var(--ll-hover);
+}
+.topbar-tools :is(button,.button):not(:disabled):hover,
+main .home-scope button:not(:disabled):hover,main .tabs button:not(:disabled):hover {
+  color:var(--ll-hover);
+  background-color:var(--ll-soft);
+  border-color:var(--ll-brand);
+}
+:is(.topbar,main,aside,dialog) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline:3px solid var(--ll-focus);
+  outline-offset:2px;
+}
+
+/* LIULIANG_UI_THEME_END */
+
+/* LL_STUDIO_V2_START */
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f; --ll-action:#ffb46a; --ll-action-ink:#2a190c; --ll-action-hover:#ffa04b; --ll-mark:#f58b26;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark; --ll-mark:#ffb45f; --ll-action-hover:#ffc887;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#faf9f7;--ll-surface:#fff;--ll-raised:#f4f1ed;
+  --ll-ink:#232126;--ll-muted:#615e64;--ll-faint:#706c70;--ll-border:#e8e5e1;--ll-edge:#928c87;
+  --ll-brand:#984400;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0df;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #31200f13; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:var(--ll-font)}
+html[data-ll-theme] :where(input,select,textarea){caret-color:var(--ll-brand)}
+html[data-ll-theme] :where(button:not(:disabled),a[href]):active {transition-duration:60ms}
+html[data-ll-theme] :where(input[type=checkbox],input[type=radio]){accent-color:var(--ll-brand)}
+html[data-ll-theme] :where(th,td,time,.metric,.value){font-variant-numeric:tabular-nums}
+html[data-ll-theme] :where(h1,h2,h3){letter-spacing:-.02em;text-wrap:balance}
+html[data-ll-theme] :where(button:not(:disabled),a[href]){ -webkit-tap-highlight-color:transparent }
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 var(--ll-bar-h);height:var(--ll-bar-h);width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 共用雷达组件。采用页面原有布局及显隐逻辑，图标、封面与图表保留各自的表达。 */
+@media screen {
+:root[data-ll-theme]{
+ --workspace-canvas:var(--ll-surface);--workspace-secondary:var(--ll-canvas);
+ --workspace-line:var(--ll-border);--workspace-muted:var(--ll-muted);--workspace-ink:var(--ll-ink);
+ --workspace-brand:var(--ll-brand);--workspace-brand-soft:var(--ll-soft);--workspace-brand-hover:var(--ll-hover);
+ --workspace-focus:var(--ll-focus);--retro-border:var(--ll-border);--retro-shadow:transparent;
+ --radar-control:color-mix(in srgb,var(--ll-ink) 56%,var(--ll-surface));
+ --radar-success:color-mix(in srgb,var(--ll-success) 9%,var(--ll-surface));
+ --radar-warning:color-mix(in srgb,var(--ll-warning) 9%,var(--ll-surface));
+ --radar-error:color-mix(in srgb,var(--ll-danger) 9%,var(--ll-surface));
+ --radar-tint:color-mix(in srgb,var(--ll-brand) 5%,var(--ll-surface));
+ font-family:var(--ll-font);color:var(--ll-ink);background:var(--ll-canvas);
+ scroll-padding-top:calc(var(--ll-bar-h) + 12px);
+}
+body:has(>ll-studio-bar)>ll-studio-bar{grid-column:1/-1;align-self:start}
+:root body,:root body>main,body:has(.home-workbench){color:var(--ll-ink);background:var(--ll-canvas)}
+body>main{min-width:0;overflow-wrap:anywhere}
+body>main h1{font-size:clamp(24px,2.15vw,31px);font-weight:680;line-height:1.3;letter-spacing:-.025em}
+body>main :is(h2,h3){line-height:1.4;letter-spacing:-.01em}
+body>aside,body>.topbar{background:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink)}
+body>aside nav button{transition:background-color .15s,color .15s,border-color .15s;border-radius:8px}
+body>aside nav button:not(.new-task){color:var(--ll-muted);border:1px solid transparent;background:none}
+body>aside nav button:not(.new-task):hover{color:var(--ll-ink);background:var(--radar-tint)}
+body>aside nav button:is(.active,[aria-current=page]):not(.new-task),body>aside nav button[data-tab=overview].active{
+ color:var(--ll-brand);background:var(--ll-soft);border-color:transparent;box-shadow:inset 3px 0 var(--ll-mark);font-weight:650
+}
+body :is(.home-workspace,.home-dashboard){--home-red:var(--ll-brand);--home-red-soft:var(--ll-soft)}
+body :is(.panel,.work-queue-card,.note-card,.inline-reply,.video-stats>div,.taskbar,.region-grid button,.center-savebar,.home-workflow,.home-start,.home-insights,.home-action-area,.draft-center-row,.clone-list-card){
+ background:var(--ll-surface);border-color:var(--ll-border);border-radius:8px
+}
+body :is(.lead-detail,.search-progress,.flow span,.copy-text,.note-cover,.note-cover:nth-child(2n),.draft-source,.center-image-preview,.work-queue-placeholder,.home-scope,.home-executor,.search-recommendation-terms button){
+ background:var(--ll-canvas);color:var(--ll-ink);border-color:var(--ll-border)
+}
+body .video-stats{background:var(--ll-border)}
+body :is(.tiny,.muted,.empty,.aside-foot,.eyebrow,.subtitle,.draft-body-preview,.control-id,.card-id,.note-author,.collect-limit,.unavailable,.work-queue-info small,.video-stats span,.video-note-metrics dt,.video-note-author,.video-note-local,.video-note-published,.works-search-status,.draft-center-row small,.local-path,.note-cover small,.draft-subnav button,details summary,footer){color:var(--ll-muted)}
+body .aside-foot strong{color:var(--ll-ink)}
+body :is(.pill,.author-initial,.video-note-avatar,.notice){color:var(--ll-brand);border-color:var(--ll-border);background:var(--ll-soft)}
+body :is(.wechat,.region-grid b,.home-kicker,.home-opportunity-top span,.home-inbox-list button[aria-pressed=true]),body main a:not(.button){color:var(--ll-brand)}
+body .video-cover-actions span{background:var(--ll-surface);color:var(--ll-muted);border-color:var(--ll-border)}
+body .video-note .video-cover-actions button:not(.primary){background:var(--ll-surface);color:var(--ll-ink)}
+body :is(.badge,.reply-status){border-color:var(--ll-border);background:var(--ll-canvas);color:var(--ll-muted)}
+body :is(.good,.badge.signal,.reply-status[data-tone=active]){color:var(--ll-success);background:var(--radar-success)}
+body :is(.warn,.reply-status[data-tone=attention]){color:var(--ll-warning);background:var(--radar-warning)}
+body :is(.notice.error,[role=alert],.clone-row-error,#draft-guard .guard-error){color:var(--ll-danger)}
+body :is(.notice.error,.error-box){background:var(--radar-error)}
+body :is(th,td,thead,tbody,tfoot,table,blockquote,.table-wrap,.taskbar,.list-row,.flow,.tabs,.author-row,.queue-row,.section-head,.work-queue-info,.note-meta,.job,footer){border-color:var(--ll-border)}
+body th{background:var(--ll-canvas);color:var(--ll-muted);font-weight:600}
+body tbody tr:hover{background:var(--radar-tint)}
+body :is(progress,input[type=checkbox],input[type=radio]){accent-color:var(--ll-brand)}
+body :is(input,select,textarea,button,.button){font-family:var(--ll-font)}
+html[data-ll-theme] body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),textarea,select){
+ background-color:var(--ll-field);border-color:var(--radar-control);border-radius:7px;color:var(--ll-ink);max-width:100%;min-width:0
+}
+body input::placeholder,body textarea::placeholder{opacity:1;color:var(--ll-muted)}
+body option{background-color:var(--ll-surface);color:var(--ll-ink)}
+body :is(dialog,.video-editor,.customer-batch-picker){background:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink);border-radius:8px;box-shadow:var(--ll-shadow)}
+body dialog::backdrop,body .editor-backdrop{background:rgb(8 7 6 / .52)}
+body :is(button,a.button){transition:background-color .15s,color .15s,border-color .15s}
+body button,body a.button{background-color:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink);border-radius:7px}
+body :is(main,dialog) :is(button,.button):not(.primary,.new-task,.cover-select):not(:disabled):hover{
+ color:var(--ll-brand);border-color:var(--ll-brand);background-color:var(--radar-tint)
+}
+body :is(main,dialog) button[aria-pressed=true]:not(.primary),
+body :is(main,dialog) :is(.tabs button.active,.workspace-switch button[aria-pressed=true],.draft-center-row.selected,.collection-card[aria-pressed=true],.search-recommendation-terms button[aria-pressed=true]),
+body main :is(.collection-card,.draft-center-row):is([aria-pressed=true],.selected){
+ background-color:var(--ll-soft);color:var(--ll-brand);border-color:var(--ll-brand);font-weight:600
+}
+body :is(main,aside,dialog,.phone-find) :is(.primary,button.new-task):not(:disabled),
+body .video-note .video-cover-actions .primary:not(:disabled),body #workspace-draft-dialog .primary{
+ background:var(--ll-action);color:var(--ll-action-ink);border:1px solid var(--ll-action);box-shadow:none;border-radius:7px;font-weight:650
+}
+body :is(main,aside,dialog,.phone-find) :is(.primary,button.new-task):not(:disabled):hover,
+body .video-note .video-cover-actions .primary:not(:disabled):hover{
+ background:var(--ll-action-hover);color:var(--ll-action-ink);border-color:var(--ll-action-hover);box-shadow:none
+}
+body :is(main,dialog,aside,.topbar) :is(button,input,textarea,select):disabled{
+ color:var(--ll-muted);background:var(--ll-canvas);border-color:var(--ll-border);cursor:not-allowed;opacity:.72;box-shadow:none
+}
+body :is(main,aside,dialog,.topbar) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+ outline:3px solid var(--ll-focus);outline-offset:2px
+}
+body :is(.search-progress,.work-queue-info) progress{accent-color:var(--ll-brand)}
+body :is(.video-editor .asset-card>.row button,.cover-select){background-color:rgb(18 19 20 / .83);color:#fff}
+@media(max-width:760px){
+ body>main{padding-inline:16px}
+ body :is(.tools,.filters,.actions,.search-bar,.actions-form,.pr-filters,.header-actions){flex-wrap:wrap;min-width:0}
+ body :is(.tools,.filters,.actions,.search-bar,.actions-form,.pr-filters) :is(label,button,input,select){min-width:0;max-width:100%}
+ body :is(input,textarea,select):not([type=checkbox],[type=radio]){font-size:16px}
+ body :is(.tabs,.tools,.form-foot,.header-actions) :is(button,.button){min-height:44px}
+ body :is(.panel,.taskbar,.lead-detail,.table-wrap,.rx-table-wrap,.diag-table-wrap,.note-card){min-width:0;max-width:100%}
+ body :is(.table-wrap,.rx-table-wrap,.diag-table-wrap){overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ body :is(main,aside,dialog,.topbar) :is(a,button,input,select,textarea,summary){transition:none}
+}
+}
+@media print{body>ll-studio-bar{display:none!important}}
+/* 刘量 AI 获客雷达。标题栏独立于 Studio 切换条，导航在首屏以下继续可用。 */
+@media screen {
+html[data-ll-theme]{--radar-head:60px;scroll-padding-top:calc(var(--ll-bar-h) + var(--radar-head) + 12px)}
+body:has(>#workspace-aside){grid-template-columns:174px minmax(0,1fr);grid-template-rows:auto var(--radar-head) 1fr}
+body>.topbar:has(.topbar-tools){top:var(--ll-bar-h);height:var(--radar-head);padding:8px 20px;gap:10px;border-top:0;border-bottom:1px solid var(--ll-border)}
+body .topbar .brand-mark{background:var(--ll-action);border-radius:8px;flex-basis:32px;height:32px;width:32px}
+body .topbar .brand-mark>span{border-color:var(--ll-action-ink);background:radial-gradient(circle,var(--ll-action-ink) 1.25px,transparent 1.55px) 2px center/6px 8px repeat-x}
+body .topbar .brand-mark>span::after{background:var(--ll-action);border-color:var(--ll-action-ink)}
+body .topbar .brand-text strong{font-weight:680;letter-spacing:-.02em}
+body :is(.topbar-tools,.phone-bar) .pro-inquiry{border-color:var(--ll-border);background:var(--ll-surface);color:var(--ll-brand)}
+body .topbar-tools :is(.button,button){border-color:var(--ll-border);background:var(--ll-surface);color:var(--ll-ink)}
+body .topbar-tools :is(.button,button):hover,body #phone-view[aria-expanded=true],body #mobile-menu-toggle[aria-expanded=true]{color:var(--ll-brand);background:var(--ll-soft);border-color:var(--ll-brand)}
+body #workspace-aside{border-color:var(--ll-border);background:var(--ll-surface)}
+body #workspace-aside nav{gap:4px;min-width:0}
+body #workspace-aside nav .draft-subnav{border-color:var(--ll-border);margin-block:0 4px}
+body #workspace-aside .draft-subnav button{font-size:13px;font-weight:500}
+body #workspace-aside nav button:not(.new-task){color:var(--ll-muted);min-height:40px;border-color:transparent}
+body #workspace-aside nav button:not(.new-task):is(.active,[aria-current=page]){color:var(--ll-brand);background:var(--ll-soft);border-color:transparent;box-shadow:inset 3px 0 var(--ll-mark);font-weight:650}
+body #workspace-aside nav button:not(.new-task):hover{background:var(--radar-tint);color:var(--ll-brand)}
+body #workspace-aside .new-task:not(:disabled){background:var(--ll-action);color:var(--ll-action-ink);border-color:var(--ll-action);box-shadow:none;min-height:42px;margin-top:8px}
+body #workspace-aside .new-task:not(:disabled):hover{background:var(--ll-hover);border-color:var(--ll-hover)}
+body>main{padding:24px clamp(18px,2.25vw,36px) 40px}
+body .task-return-bar{top:calc(var(--ll-bar-h) + var(--radar-head) + 8px)}
+body .diag-local-nav{top:calc(var(--ll-bar-h) + var(--radar-head) + 4px)}
+body .dossier-comment-detail{top:calc(var(--ll-bar-h) + var(--radar-head) + 16px)}
+body :is(.editor-backdrop,.dossier-comment-detail.is-open){z-index:120}
+body :is(#phone-dialog,#pro-contact,#work-queue,#dc-reply-dialog,#market-add-dialog,.customer-batch-picker,.diag-dialog,.purpose-dialog){
+ background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border);box-shadow:var(--ll-shadow)
+}
+body #phone-dialog{max-height:calc(100dvh - var(--ll-bar-h) - 88px)}
+body #phone-dialog img{padding:6px;border-radius:7px;background:#fff}
+body #phone-dialog [data-address],body #pro-contact .pro-feedback{color:var(--ll-muted)}
+body :is(.home-start-head>div>p:last-child,.home-section-note,.home-opportunity small,.home-person small,.home-source small,.home-empty,.home-scope>span,.home-metrics span,.home-metrics small,.home-workflow-grid span,.home-recent-jobs small,.home-return,.home-scope-note,.job-summary small,.market-read-row small,.task-return-bar span,.contact-filter p,.contact-section small,.contact-list-summary,.library-table small,.author-table small,.library-drill,.user-customer-table small,.draft-batch-result,.draft-ai-status [data-tone=pending],.works-queue-entry p,.works-queue-entry h3 span,.video-note-metrics dd[title^=搜索页未展示],.video-note-metrics dd[title^=尚未核验]){color:var(--ll-muted)}
+body :is(.home-find,.home-action-list,.home-opportunity,.home-person,.home-scope,.home-metrics,.home-metrics>div,.home-source,.home-workflow-grid,.home-workflow-grid>div,.home-recent-jobs>div,.job-summary,.draft-center-row,.works-queue-entry,.task-return-bar,.draft-batch-progress,.draft-candidate,.contact-section,.library-detail,.queue-footer,.works-native-filters,.reply-lane-jumps,.mobile-primary-nav){border-color:var(--ll-border)}
+body .home-start{border-top:2px solid var(--ll-action)}
+body .home-executor{color:var(--ll-muted)}
+body .home-kicker{font-weight:650;letter-spacing:.03em}
+body .home-connection-help,body .home-executor:not(.is-connected){color:var(--ll-danger)}
+body .home-executor::before{background:var(--ll-danger)}
+body .home-executor.is-connected::before{background:var(--ll-success)}
+body .home-opportunity-top span{color:var(--ll-brand);background:var(--ll-soft)}
+body .home-insight-track{background:var(--ll-raised)}
+body .home-insight-track i{background:var(--ll-brand)}
+body .home-metrics>div,body .home-workflow-grid>div{border-color:var(--ll-border)}
+body .home-start-head h2{line-height:1.28;font-size:clamp(22px,2vw,28px);font-weight:670;letter-spacing:-.02em}
+body .home-scope button[aria-pressed=true],body .queue-scopes button[aria-pressed=true],body .tabs button.active,body .draft-center-row.selected,body .draft-subnav button[aria-current=page]{color:var(--ll-brand);background:var(--ll-soft);border-color:var(--ll-brand)}
+body :is(.task-return-bar,.clone-actions,.reply-tile,.reply-dialog-head,.reply-lane-jumps,.customer-card,.market-review-card,.market-candidate,.market-merchant-row,.market-map-fallback,.market-results-grid>*,.market-city,.market-workspace .market-city,.market-map-cycle,.dossier-note,.dossier-comment-card,.dossier-comment-detail,.dossier-fact,.market-city button,.market-state-buttons button,.market-map-cycle button,.lead-region-picks button,.lead-match-bar button){
+ background-color:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink)
+}
+body :is(.contact-filter,.library-detail,.clone-original,.reply-preview,.reply-empty,.reply-view-tools,.reply-group,.reply-group>header,.reply-lanes .reply-group>header,#customer-scope-summary,.clone-pane .center-image-preview,.pro-contact-copy input,.market-map-empty,.market-data-coverage,.market-note-no-cover,.market-comment-sample p,.market-note-head img,.dossier-note-cover,.dossier-note-history,.dossier-goal-form,.dossier-verdict,.dossier-override,#lead-collections,.customer-actions){
+ background-color:var(--ll-canvas);border-color:var(--ll-border);color:var(--ll-ink)
+}
+body :is(.draft-batch-progress,.draft-candidate,.send-review,.reply-tile:has(.reply-pick input:checked),.reply-initial,.market-map-event,.dossier-comment-card:hover,.dossier-evidence blockquote,.customer-saved){
+ background-color:var(--radar-tint);color:var(--ll-ink);border-color:var(--ll-border)
+}
+body .clone-studio{--clone-line:var(--ll-border);--clone-muted:var(--ll-muted)}
+body :is(.reply-pages>span,#dc-selected-count,.reply-source,.reply-empty,#dc-detail-status,.reply-attachment,.reply-group>header small,#customer-scope-summary span,.customer-batches small,.customer-works small,.customer-scope,.customer-card-body small,.customer-origin,.customer-intent,.customer-detail,.reply-view-tools button,.reply-status){color:var(--ll-muted)}
+body :is(.reply-tile-open,.customer-card .customer-quote,.reply-preview,.customer-work-grid button,.customer-actions button,.reply-foot){color:var(--ll-ink)}
+body :is(.reply-initial,.customer-actions button:first-child,.customer-origin a,.customer-intent[data-intent="明确需求"],.customer-work-grid button[aria-pressed=true]>span,.market-merchant-index,.market-map-event span){color:var(--ll-brand)}
+body :is(.customer-work-grid button,.customer-actions button,#lead-collections .collection-card,.customer-batch-picker .collection-card){background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border)}
+body :is(.customer-work-grid button,.customer-view-tabs button,.reply-view-tools button,.market-city button,.market-state-buttons button,.market-merchant-row,.dossier-run-history button,.dossier-filters button,.dossier-comment-card,.lead-region-picks button,#lead-collections .collection-card,.customer-batch-picker .collection-card)[aria-pressed=true]{
+ background-color:var(--ll-soft);color:var(--ll-brand);border-color:var(--ll-brand)
+}
+body .market-merchant-row[aria-pressed=true]{border-color:var(--ll-brand)!important}
+body main .customer-work-grid button[aria-pressed=true]{box-shadow:inset 3px 0 var(--ll-mark)}
+body .market-results-grid button[aria-pressed=true]{box-shadow:inset 0 3px var(--ll-brand)}
+body :is(.market-workspace .market-city>span,.market-map-empty,.market-map-fallback,.market-review-card small,.market-merchant-row span,.market-merchant-row small,.market-observation small,.market-data-coverage,.market-note-no-cover,.market-comment-sample small,.market-empty,.market-candidate small,.market-history-row small,.market-results-grid small,.result-evidence small,.market-activity-list article small,.market-map-event small,.dossier-identity p,.dossier-section-head>span,.dossier-kicker,.dossier-meta,.dossier-goal-help,.dossier-note-cover,.dossier-note p,.dossier-note small,.dossier-comment-meta,.dossier-verdict,.dossier-evidence dt,.dossier-fact small,.dossier-source small){color:var(--ll-muted)}
+body :is(.market-map-empty strong,.market-data-coverage strong){color:var(--ll-ink)}
+body :is(.market-map-legend span,.market-map-attribution,.market-map-event,.market-map-event[data-map-event=comment]){
+ background:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink)
+}
+body .market-map-event[data-map-event=comment] span{color:var(--ll-success)}
+body .market-map-points button:not(.market-map-bubble){color:var(--ll-brand);background:var(--ll-surface);border-color:var(--ll-brand)}
+body .market-map-points .market-map-bubble{color:var(--ll-on-brand);background:var(--ll-brand)}
+body .market-map-points .market-map-bubble:hover{background:var(--ll-hover);color:var(--ll-on-brand)}
+body :is(.market-map-cycle,.dossier-progress progress){accent-color:var(--ll-brand)}
+body :is(.customer-batch-picker,.customer-origin,.customer-results-layout,.customer-card-body,.customer-scope,.customer-work-grid,.customer-detail,.customer-card,.customer-actions,.customer-batches,.customer-works,.market-note,.market-candidate,.market-history-row,.market-data-warning,.market-activity-list article,.market-results-grid,.reply-group,.reply-status,.reply-lanes,.reply-foot,.reply-dialog-head,.reply-attachment,.dossier-section,.dossier-source,.dossier-comment-card,.dossier-evidence blockquote,.dossier-identity,.dossier-fact,.dossier-note,.dossier-goal-form){border-color:var(--ll-border)}
+body .customer-intent[data-intent="明确需求"]::before{background:var(--ll-brand)}
+body .customer-intent[data-intent="待核实需求"]::before{background:var(--ll-warning)}
+body :is(.dossier-warning,.market-data-warning,.dossier-verdict[data-verdict="先核对"]){color:var(--ll-warning);background:var(--radar-warning);border-color:var(--ll-warning)}
+body :is(.dossier-linked,.draft-ai-status [data-tone=success],.dossier-verdict[data-verdict="可联系"]){color:var(--ll-success)}
+body .dossier-verdict[data-verdict="可联系"]{background:var(--radar-success);border-color:var(--ll-success)}
+body .dossier-verdict:is([data-verdict="仅作情报"],[data-verdict="不适合"]){background:var(--ll-raised);color:var(--ll-muted);border-color:var(--ll-border)}
+body :is(.dossier-error,.draft-ai-status [data-tone=error],#editor-leave-guard [role=alert]){color:var(--ll-danger)}
+/* 原生账号诊断使用自有图表，柱形仍分为主值和参照值。 */
+body .diagnosis-native{--diag-red:var(--ll-brand);--diag-line:var(--ll-border);--diag-muted:var(--ll-muted);color:var(--ll-ink)}
+body .diagnosis-native button,body :is(.diag-latest,.diag-card,.diag-conclusion,.diag-callout,.diag-local-nav,.diag-table-wrap){background:var(--ll-surface);border-color:var(--ll-border);color:var(--ll-ink)}
+body :is(.diag-latest-grid>div,.diag-card-top>span,.diag-tag,.diag-table-wrap thead,.diag-tags span,.diag-dialog textarea,.diag-bar-track){background:var(--ll-raised);color:var(--ll-muted);border-color:var(--ll-border)}
+body :is(.diag-scope,.diag-local-nav button[aria-current=page],.diag-toggle button[aria-pressed=true],.diag-filter button[aria-pressed=true]){background:var(--ll-soft);color:var(--ll-brand);border-color:var(--ll-border)}
+body :is(.diag-scope strong,.diag-latest #diag-latest-status,.diag-number){color:var(--ll-brand)}
+body :is(.diag-card ul,.diag-card p,.diag-callout p,.diag-check,.diag-dialog textarea){color:var(--ll-ink)}
+body :is(.diag-bar-row strong small,.diag-table-wrap small){color:var(--ll-muted)}
+body .diag-card[data-tone=danger] .diag-card-top>span{color:var(--ll-danger);background:var(--radar-error)}
+body .diag-error{color:var(--ll-danger)!important}
+body .diag-bar-fill{background:var(--ll-brand)}
+body .diag-bar-compare{background:var(--ll-edge)}
+body .diag-toast{background:var(--ll-ink);color:var(--ll-canvas)}
+@media(min-width:761px){
+ body #workspace-aside{height:calc(100dvh - var(--ll-bar-h) - var(--radar-head));align-self:start;position:sticky;top:calc(var(--ll-bar-h) + var(--radar-head));padding:14px 12px;overflow:auto;overscroll-behavior:contain}
+ body #workspace-aside nav{display:grid}
+ body #workspace-aside .aside-foot{padding-top:18px}
+}
+@media(max-width:900px){
+ body .dossier-comment-detail{top:0;z-index:120}
+}
+@media(max-width:760px){
+ html[data-ll-theme]{--radar-head:0px}
+ body:has(>#workspace-aside){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+ body.mobile-menu-open:has(>#workspace-aside){grid-template-rows:auto auto auto 1fr}
+ body>.topbar:has(.topbar-tools){position:static;flex-wrap:wrap;height:auto;padding:10px 16px 6px;gap:6px}
+ body .topbar .brand-text strong{font-size:16px}
+ body>.topbar .topbar-tools{width:100%;gap:6px;justify-content:space-between;min-width:0}
+ body>.topbar .topbar-tools :is(button,.button){min-height:44px;font-size:13px;padding-inline:7px;white-space:normal}
+ body>.topbar .topbar-tools .help-extra{display:none}
+ body .mobile-primary-nav button{color:var(--ll-muted)}
+ body .mobile-primary-nav button.active{color:var(--ll-brand);background:var(--ll-soft)}
+ body #workspace-aside nav button:not(.new-task){min-height:44px}
+ body #workspace-aside{box-shadow:none}
+ body>main{padding:18px 16px 32px}
+ body :is(.task-return-bar,.home-start-head,.home-section-head,.works-native-search-row,.works-native-filters,.home-section-head>div,.home-scope,.home-opportunity,.home-person,.contact-section,.draft-batch-progress,.market-city,.reply-view-tools,.reply-dialog-head){min-width:0;flex-wrap:wrap}
+ body .diag-local-nav{position:static}
+ body #phone-dialog{max-height:calc(100dvh - var(--ll-bar-h) - 136px)}
+ body .home-workflow-grid button{font-size:13px;min-height:44px}
+}
+/* 搜索栏保留排序、类型、发布时间和地区，输入区域可按剩余宽度缩小。 */
+body .works-native-filters label{max-width:100%}
+body .works-native-filters input,body .works-native-filters select{flex-shrink:1}
+html[data-ll-theme] body .works-native-filters input#search-author-region{width:136px;max-width:calc(100% - 76px);flex:1 1 110px}
+body .works-native-filters #search-limit{width:70px}
+body .market-map-event span{color:var(--ll-danger)}
+body .market-map-event[data-map-event=comment] span{color:var(--ll-success)}
+body .home-insight-row,.clone-source-links button{background:none}
+@media(max-width:760px){
+ body:not(.phone-app)>main>header{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+ body:not(.phone-app)>main>header>div:first-child{flex:1 1 148px}
+ body .works-native-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body .works-native-filters label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;white-space:normal}
+ body .works-native-filters label:has(#search-author-region){grid-column:1/-1}
+ html[data-ll-theme] body .works-native-filters :is(input,select,#search-limit,input#search-author-region){margin:0;width:100%;min-width:0;max-width:100%;min-height:44px}
+ body .works-native-search-row>label{min-width:min(100%,154px)}
+ body .works-native-search-row>button{min-height:46px}
+}
+@media(max-width:365px){
+ body>.topbar .brand-mark{display:none}
+ body .topbar .brand-text strong{font-size:14px}
+ body>.topbar .topbar-tools :is(button,.button){font-size:12px;padding-inline:5px}
+ body .home-scope button{white-space:normal}
+}
+/* 单独配对手机的底栏与桌面窄屏菜单分别处理。 */
+html[data-ll-theme] body.phone-app,body.phone-app main{background:var(--ll-canvas)}
+body.phone-app .phone-bar{top:var(--ll-bar-h);background:var(--ll-surface);border-color:var(--ll-border)}
+body.phone-app :is(.phone-dock,.phone-find,.phone-recent,.phone-shortcuts button,.phone-job,#more-sheet){background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border)}
+body.phone-app .phone-dock button{background:var(--ll-surface);color:var(--ll-muted)}
+body.phone-app :is(.phone-shortcuts span,.phone-job small,.phone-job b){color:var(--ll-muted)}
+body.phone-app .phone-dock button:is([aria-current=page],[aria-expanded=true]){background:var(--ll-soft);color:var(--ll-brand)}
+body.phone-app :is(.phone-task-link,.phone-recent .split button){color:var(--ll-brand)}
+body.phone-app .phone-find button{background:var(--ll-action);color:var(--ll-action-ink);border-color:var(--ll-action)}
+}
+/* 客户与评论详情按内容从上对齐，避免单条结果被右侧长表单拉伸。 */
+@media screen {
+ body .home-start{border:1px solid var(--ll-border);border-top:3px solid var(--ll-action)}
+ body .home-action-area h2,body .home-insights h2{font-size:22px}
+ body .home-opportunity p{font-size:16px;line-height:1.6}
+ body .home-opportunity-top span{border-radius:5px;padding:3px 8px}
+ body .home-action-grid button[data-action="home-open-lead"]{background:var(--ll-soft);color:var(--ll-brand);border-color:transparent}
+ body .home-action-grid button[data-action="home-open-lead"]:hover{border-color:var(--ll-brand)}
+ body main .lead-workspace.has-detail{align-items:start}
+ body main .lead-workspace.has-detail>.lead-list{align-content:start;gap:12px}
+ body main .lead-workspace>.lead-detail{background:var(--ll-surface);padding:18px}
+ body main .lead-workspace>.lead-detail>.lead-full-text{
+   margin:8px 0;padding:12px 16px;border-inline-start:3px solid var(--ll-mark);
+   background:var(--ll-soft);font-size:17px;color:var(--ll-ink);line-height:1.6
+ }
+ body main .lead-detail .contact-section>h3{font-size:19px}
+ body main .lead-detail #contact-followup-form{gap:12px}
+ body main .lead-detail #contact-followup-form input{font-size:15px}
+}
+@media screen and (min-width:1100px){
+ body main .lead-workspace.has-detail{grid-template-columns:minmax(340px,1fr) minmax(0,1.3fr)}
+ body main .lead-workspace.has-detail>.lead-list:has(lead-waterfall>:only-child){
+   position:sticky;top:calc(var(--ll-bar-h) + var(--radar-head) + 16px);
+   max-height:calc(100dvh - var(--ll-bar-h) - var(--radar-head) - 28px);overflow:auto
+ }
+ body main .lead-workspace.has-detail lead-waterfall:has(>:only-child){grid-template-columns:1fr}
+}
+
+/* LL_STUDIO_V2_END */

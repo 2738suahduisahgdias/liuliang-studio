@@ -1,0 +1,434 @@
+#wxVerify[hidden]{display:none}
+#wxVerify{display:grid;gap:12px;padding-bottom:0}
+.wxPanel{display:flex;align-items:center;gap:24px;padding:20px 24px;border:1px solid #beded6;border-radius:16px;background:linear-gradient(102deg,#effaf6,#fff 75%);color:#172e49;overflow-wrap:anywhere}
+.wxBody{min-width:0}
+.wxPanel h2{font-size:20px;margin:9px 0;line-height:1.45}
+.wxLine,.wxStats{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:#526683}
+.wxLine strong{color:#07664c;display:flex;align-items:center;gap:7px;font-size:14px}
+.wxLine strong:before{content:'';width:8px;height:8px;background:#108768;border-radius:100%}
+.wxPanel p{font-size:14px;line-height:1.65;margin:6px 0 12px;color:#3e556b}
+.wxLine .button:first-child{background:#08715c;color:white;border-color:#08715c}
+.wxImage{flex:none;width:222px;padding:12px;text-align:center;font-size:12px;color:#3c685d;background:#fff;border:1px solid #bddbd4;border-radius:12px}
+.wxImage img{display:block;object-fit:contain;image-rendering:pixelated;width:100%;height:auto;margin:0 0 6px}
+.wxStats{margin-bottom:12px}.wxStats b{font-size:17px;color:#172e49}
+@media(max-width:700px){.wxPanel{padding:16px;flex-direction:column;gap:12px;align-items:flex-start}.wxImage{align-self:center;max-width:100%}}
+
+/* LIULIANG_UI_THEME_START */
+/* 刘量内容营销中心 · Web UI 1.0 ｜ 在产品样式之前加载变量，按需为容器添加 data-ll-ui。 */
+:root {
+  --ll-font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --ll-canvas:#f7f8fc; --ll-surface:#ffffff; --ll-ink:#1d1c2a; --ll-muted:#606176;
+  --ll-border:#e5e6ee; --ll-brand:#6441df; --ll-hover:#5232c8; --ll-soft:#f1edff;
+  --ll-success:#087655; --ll-warning:#975600; --ll-danger:#b32740; --ll-focus:#7153ed;
+  --ll-radius-sm:10px; --ll-radius:16px; --ll-radius-lg:20px;
+  --ll-control:42px; --ll-nav:76px; --ll-gap:20px;
+  --ll-shadow:0 8px 25px rgb(30 28 60 / 7%); --ll-ease:160ms ease;
+}
+[data-ll-ui] {font:1rem/1.6 var(--ll-font); color:var(--ll-ink); background:var(--ll-canvas)}
+[data-ll-ui] :focus-visible {outline:3px solid var(--ll-focus);outline-offset:3px}
+[data-ll-ui] .ll-panel {padding:var(--ll-gap);border-radius:var(--ll-radius);border:1px solid var(--ll-border);background:var(--ll-surface)}
+[data-ll-ui] .ll-action {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:var(--ll-control);border-radius:var(--ll-radius-sm);font:600 .9375rem/1.4 var(--ll-font);cursor:pointer;background:var(--ll-brand);color:white;border:1px solid transparent;transition:background-color var(--ll-ease)}
+[data-ll-ui] .ll-action:hover {background:var(--ll-hover)}
+[data-ll-ui] .ll-action[data-level="secondary"] {color:var(--ll-brand);background:var(--ll-soft)}
+[data-ll-ui] .ll-action[data-level="danger"] {background:var(--ll-danger)}
+[data-ll-ui] .ll-action:disabled {color:var(--ll-muted);background:var(--ll-border);cursor:not-allowed}
+@media(max-width:720px){:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){:root{--ll-ease:0s}}
+
+/* 先加载运营台原样式和 tokens.css。图表、平台标识和稿件预览保留自身配色。 */
+:root {
+  --bg: var(--ll-canvas);
+  --ink: var(--ll-ink);
+  --gray: var(--ll-muted);
+  --line: var(--ll-border);
+  --lite: var(--ll-soft);
+}
+body {
+  font-family: var(--ll-font);
+  color: var(--ll-ink);
+  background-color: var(--ll-canvas);
+}
+.rail, #nav, .topbar, .homeStrip, .box, .opbox, #dialog {
+  background-color: var(--ll-surface);
+  border-color: var(--ll-border);
+}
+.box, .opbox, .homeStrip { border-radius: var(--ll-radius); }
+#dialog { color: var(--ll-ink); border-radius: var(--ll-radius-lg); box-shadow: var(--ll-shadow); }
+.navLabel, #nav .railLink, #nav .railLink svg, #topSettings, .pagetitle .muted {
+  color: var(--ll-muted);
+}
+#nav .railLink, #topSettings, .button, .seg {
+  border-radius: var(--ll-radius-sm);
+  transition: background-color var(--ll-ease), color var(--ll-ease), border-color var(--ll-ease);
+}
+#nav .railLink:hover, #topSettings:hover { background-color: var(--ll-canvas); color: var(--ll-ink); }
+#nav .railLink:is(.parentTab, [aria-current]), #dialog .destinations .shortcut:hover {
+  background-color: var(--ll-soft);
+  color: var(--ll-brand);
+}
+#nav .railLink:is(.parentTab, [aria-current], :hover) svg { color: inherit; }
+.button:not(.primary, .danger), #navTools {
+  color: var(--ll-ink);
+  border-color: var(--ll-border);
+  background-color: var(--ll-surface);
+}
+.button:not(.primary, .danger, :disabled):is(:hover, .selected), #navTools:hover {
+  color: var(--ll-brand);
+  background-color: var(--ll-soft);
+  border-color: var(--ll-brand);
+}
+.button.primary { color: white; background-color: var(--ll-brand); border-color: var(--ll-brand); }
+.button.primary:not(:disabled):hover { background-color: var(--ll-hover); border-color: var(--ll-hover); }
+.button:disabled { color: var(--ll-muted); background-color: var(--ll-border); border-color: var(--ll-border); }
+.pagetitle .plain, .homeStrip .plain, .todayContent button:hover strong, .em:hover { color: var(--ll-brand); }
+.seg { background-color: var(--ll-canvas); }
+.seg button { color: var(--ll-muted); }
+.seg button:is(.active, :hover) { color: var(--ll-brand); }
+.seg button.active { background-color: var(--ll-surface); }
+.tools :is(input,select), #datePick, #dialog .searchRail, .reportRange {
+  color: var(--ll-ink);
+  border-color: var(--ll-border);
+  background-color: var(--ll-surface);
+}
+body :is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,
+#dialog .searchRail:focus-within {
+  outline: 3px solid var(--ll-focus);
+  outline-offset: 2px;
+}
+#dialog .searchRail input:focus-visible { outline: none; }
+
+/* LIULIANG_UI_THEME_END */
+
+/* LL_STUDIO_V2_START */
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f; --ll-action:#ffb46a; --ll-action-ink:#2a190c; --ll-action-hover:#ffa04b; --ll-mark:#f58b26;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark; --ll-mark:#ffb45f; --ll-action-hover:#ffc887;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#faf9f7;--ll-surface:#fff;--ll-raised:#f4f1ed;
+  --ll-ink:#232126;--ll-muted:#615e64;--ll-faint:#706c70;--ll-border:#e8e5e1;--ll-edge:#928c87;
+  --ll-brand:#984400;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0df;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #31200f13; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:var(--ll-font)}
+html[data-ll-theme] :where(input,select,textarea){caret-color:var(--ll-brand)}
+html[data-ll-theme] :where(button:not(:disabled),a[href]):active {transition-duration:60ms}
+html[data-ll-theme] :where(input[type=checkbox],input[type=radio]){accent-color:var(--ll-brand)}
+html[data-ll-theme] :where(th,td,time,.metric,.value){font-variant-numeric:tabular-nums}
+html[data-ll-theme] :where(h1,h2,h3){letter-spacing:-.02em;text-wrap:balance}
+html[data-ll-theme] :where(button:not(:disabled),a[href]){ -webkit-tap-highlight-color:transparent }
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 var(--ll-bar-h);height:var(--ll-bar-h);width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 刘量 Studio · 图文运营台。置于 wx-verify.css 及旧主题之后。
+   只调整操作界面，封面、卡片图片及验证二维码保留原色。 */
+html[data-ll-theme] {
+  --ink: var(--ll-ink);
+  --gray: var(--ll-muted);
+  --line: var(--ll-border);
+  --blue: var(--ll-brand);
+  --lite: var(--ll-soft);
+  --bg: var(--ll-canvas);
+  --tw-keyline: color-mix(in srgb, var(--ll-brand) 40%, var(--line));
+  --tw-track: color-mix(in srgb, var(--ll-muted) 16%, var(--ll-surface));
+  --tw-ok: color-mix(in srgb, var(--ll-success) 9%, var(--ll-surface));
+  --tw-warn: color-mix(in srgb, var(--ll-warning) 9%, var(--ll-surface));
+  --tw-risk: color-mix(in srgb, var(--ll-danger) 9%, var(--ll-surface));
+  --tw-top: 64px;
+  scroll-padding-top: calc(var(--ll-bar-h) + var(--tw-top) + 16px);
+}
+body { color: var(--ink); background: var(--bg); font-family: var(--ll-font); }
+body :is(button, input, select, textarea) { font-family: inherit; }
+body .workspace { min-width: 0; }
+.rail, .topbar { top: var(--ll-bar-h); }
+.skip:focus { top: calc(var(--ll-bar-h) + 8px); }
+.safetyLabel { top: calc(var(--ll-bar-h) + var(--tw-top) + 8px); }
+.rail, #nav, .topbar, .skip, .homeStrip, .box, .reportResult, .llops .opbox,
+.dualHome :is(.summaryTop, .summaryPlot, .summaryList) {
+  background: var(--ll-surface);
+  border-color: var(--line);
+}
+.box, .llops .opbox, .homeStrip, .reportResult, .wxPanel { border-radius: var(--ll-radius); }
+#nav .railLink, .button, .seg, #navTools, #topSettings, .reportRange, .shortcut,
+body :is(input, textarea, select):not([type=checkbox], [type=radio], [type=range]) {
+  border-radius: var(--ll-radius-sm);
+}
+#nav .railLink, #nav .railLink svg, #topSettings, .navLabel, .shortcut svg { color: var(--gray); }
+#nav .railLink:hover, #topSettings:hover { background: var(--ll-raised); color: var(--ink); }
+#nav .railLink:is(.parentTab, [aria-current]) {
+  background: var(--lite);
+  color: var(--blue);
+  font-weight: 650;
+}
+#nav .railLink:is(.parentTab, [aria-current], :hover) svg { color: inherit; }
+#navTools kbd { background: var(--bg); color: var(--gray); border-color: var(--line); }
+
+/* 操作层。保留日历、图片切换、分段控件和数据点原有的命中范围。 */
+body :is(input, textarea, select):not([type=checkbox], [type=radio], [type=range]),
+.compare select, #dialog .searchRail, #navTools, .reportRange, #datePick,
+.tools :is(input, select), .button:not(.primary, .deleteConfirm, .danger), .pic-navigation button {
+  background-color: var(--ll-surface);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: none;
+}
+body input:is([type=checkbox], [type=radio], [type=range]) { accent-color: var(--blue); }
+body :is(input, textarea)::placeholder { color: var(--gray); opacity: 1; }
+html[data-ll-theme] body :is(input, select, textarea)[aria-invalid=true] { border-color: var(--ll-danger); }
+#dialog .searchRail input { background: transparent; color: var(--ink); border-radius: 0; }
+#dialog .searchRail:focus-within, body :is(input, select, textarea):focus-visible {
+  border-color: var(--ll-focus);
+}
+body :is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,
+#dialog .searchRail:focus-within {
+  outline: 2px solid var(--ll-focus);
+  outline-offset: 2px;
+}
+html[data-ll-theme] #dialog .searchRail input:focus-visible { outline: none !important; }
+body .button:not(.primary, .danger, .deleteConfirm, :disabled):is(:hover, .selected),
+#navTools:hover, .reportRange:is(:hover, [aria-expanded=true]),
+.trendPanel .targets button:is([aria-current], :hover), .trendTools button:enabled:hover,
+.rrPresets button:is([aria-pressed=true], :enabled:hover), .rrDays button:enabled:hover,
+.destinations .shortcut:hover, #matches .hit:hover, .trendTools .peakDay,
+.hotPitch:first-child, .flowEntry, .safetyLabel, .homeStrip span, .pitchLead,
+.rrInside, .clawWait, .clawPinned, .clawType .clawDownload, .clawView .clawDownload {
+  background: var(--lite);
+  color: var(--blue);
+  border-color: var(--tw-keyline);
+}
+body .button.primary, .wxLine .button:first-child, .cAction .clawDownload.primary,
+.rrDays .rrEdge, .rrDays .rrEdge:enabled:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--ll-on-brand);
+  box-shadow: none;
+}
+body .button.primary:not(:disabled):hover, .cAction .clawDownload.primary:hover,
+.wxLine .button:first-child:not(:disabled):hover {
+  background: var(--ll-hover);
+  color: var(--ll-on-brand);
+  border-color: transparent;
+}
+.plain:hover, .pagetitle .quiet, .pitchProof b, .clawTransfer, .cFileLine .processing,
+#clawRows .clawEnd .flowEntry, .llops details summary, .directionGrid article .directionWhy {
+  color: var(--blue);
+}
+.seg, .plotMode, .rrPresets, .preview, .badge, .todayState,
+.trendPanel .targets button:not(:hover, [aria-current]) { background: var(--bg); }
+.seg button, .rrPresets button, .trendTools button, .todayState, .badge { color: var(--gray); }
+.seg button.active, .plotMode button[aria-pressed=true] {
+  background: var(--ll-surface);
+  color: var(--blue);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.rrPresets button:disabled, .rrDays button:disabled { color: var(--gray); opacity: .53; }
+.dayStepper button:disabled, .reviewFooter button:disabled, .reviewReference button:disabled,
+#packEditor:disabled :is(input, textarea), body .button:disabled:not(.active) {
+  background: var(--bg);
+  color: var(--gray);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* 对话框使用浏览器的顶层，内部吸顶元素不加工作台栏的偏移。 */
+body dialog, #dialog {
+  background: var(--ll-surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--ll-radius);
+  box-shadow: var(--ll-shadow);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(7 10 14 / 54%); }
+.dialoghead, .reviewFooter, #packEditor .packSaveBar { background: var(--ll-surface); border-color: var(--line); }
+#toast, .chart output { background: var(--ink); color: var(--bg); box-shadow: var(--ll-shadow); }
+.compare section, .pitchProof, .directionEvidence, .clawView .clawAssets, .dashWorks .insight,
+.historyScroll th, th, .workQuality th:first-child, .workDigest .lineHeader {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--gray);
+}
+th, td, .librow, .kimiImages img, .kimiPanel, .clawAssets ul, .llops .oprow { border-color: var(--line); }
+.workQuality :is(th, td):first-child { background: var(--ll-surface); }
+.workQuality :is(td, th).qKey, .workQuality tbody tr:hover td, .workDigest article:hover,
+.profileGrid .segBar:is(:hover, :focus-within), tr:hover { background: var(--lite); }
+.workQuality :is(td, th).qKey { color: var(--blue); }
+p, .dashMeta, .index, .dayStepper output, .profileBox small, .profileBox footer, .mapAxis, .mapBase,
+.accountStats .qStat>span>svg, .mapKey, .cohortPair>div+div b, .reportLines, .pitchDetail summary,
+.pastDirections>summary, .clawView .cRaw, .clawView .cTools :is(a, button), #clawRows .clawText>small,
+#clawRows .clawText .em::after, #clawRows .clawEnd .deleteTopic, .clawAssets li span, .cFileLine,
+.cFooter>.plain, .cCreate span, .homeStrip small, .kimiBox small, .llops .opsub, .llops small,
+.wxLine, .wxStats, .wxPanel p, .qStat span { color: var(--gray); }
+.prose, .mapRead span, .cohort .mapKey b, .statLine b, .dashNumbers b, .wxStats b { color: var(--ink); }
+
+/* 趋势图使用 SVG。按原序列选中轴线、点和面，和上方指标卡保持一致。 */
+html[data-ll-theme=dark] .chart svg text:is([fill="#53617b"], [fill="rgb(83,97,123)"]) { fill: var(--gray); }
+.chart svg :is([stroke="#e0e6f1"], [stroke="#e3e9f3"]) { stroke: var(--line); }
+.chart svg :is([stroke="#3856e9"], [stroke="#008660"]) { stroke: var(--accent, var(--blue)); }
+.chart svg :is([fill="#3856e9"], [fill="#008660"]) { fill: var(--accent, var(--blue)); }
+.chart svg stop:is([stop-color="#3856e9"], [stop-color="#008660"], [stop-color="rgb(64,101,247)"], [stop-color="rgb(0,160,124)"]) {
+  stop-color: var(--accent, var(--blue));
+}
+.chart svg stop:is([stop-color="#a1b6ff"], [stop-color="#68cbb0"]) { stop-color: var(--tw-keyline); }
+.chart .focus { fill: var(--blue); stroke: var(--tw-keyline); }
+/* 源脚本按颜色区分数据序列。圆环、条形、散点和图例保持一一对应。 */
+.logo.wx { background: #415576; }
+.logo.wx [stroke="#04ae69"] { stroke: #415576; }
+.logo.wx [fill="#04ae69"] { fill: #415576; }
+.profileBox.wx { --plot: var(--ll-success); }
+.profileBox.xhs { --plot: var(--ll-brand); }
+.profileBox .segBar:is([style*="#048766"], [style*="#00a094"])>i>i { background: var(--ll-brand); }
+.ringView .ringArc:is([stroke="#048766"], [stroke="#00a094"]) { stroke: var(--ll-brand); }
+.workMap.xhs { --alt: var(--ll-success); }
+.workMap.wx { --alt: var(--ll-brand); }
+.workMap .workDot::before { background: var(--accent); }
+.workMap .workDot:is([style*="#00a094"], [style*="#5275e1"])::before { background: var(--alt); }
+.dualHome [data-side=xhs], .workMap, .cohort {
+  --accent: var(--blue);
+  --wash: var(--lite);
+}
+.dualHome [data-side=wx], .workMap.wx, .cohort.wx, .workQuality [data-channel=wx] {
+  --accent: var(--ll-success);
+  --wash: var(--tw-ok);
+}
+.dualHome .metrics button { color: var(--ink); background: transparent; }
+.metrics button { background: var(--bg); }
+.metrics button:is(.active,:hover), .factorStats .qStat:is(.on,:hover), .qStat:hover {
+  background: var(--lite);
+  border-color: var(--tw-keyline);
+}
+.dualHome .metrics button:is(.active, :hover), .dualHome .trendTools .peakDay {
+  background: var(--wash);
+  color: var(--accent);
+}
+.metrics .spark, .qStat .spark { color: var(--accent, var(--blue)); }
+.cellScale, .segBar>i, .meter, .llops .oprail, .cRail { background: var(--tw-track); }
+.cellScale>i { background: var(--accent, var(--blue)); }
+.ranking i { background: linear-gradient(90deg, var(--ll-success) var(--fill), var(--tw-track) var(--fill)); }
+.dotArea {
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 25%),
+              repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 20%);
+  border-color: var(--line);
+}
+.workDot::before { border-color: var(--ll-surface); }
+.hoursPlot { color: var(--gray); }
+.hourCols { border-color: var(--line); background: linear-gradient(transparent 49%,var(--line) 49% 50%, transparent 50%); }
+.hourCols i { background: linear-gradient(var(--tw-keyline), var(--tw-track)); }
+.hourCols .hPeak i { background: var(--blue); }
+.hourCols button:is(:focus-visible, :hover) i, .llops .oprail i { background: var(--ll-success); }
+
+/* 运营状态。正负变动和风险提示不与选中态共用颜色。 */
+.llops { --deep: var(--ink); --accent: var(--ll-success); }
+.cMeter { --accent: var(--gray); }
+.cMeter.c-ok { --accent: var(--ll-success); }
+.cMeter.c-warn { --accent: var(--ll-warning); }
+.cMeter.c-busy { --accent: var(--blue); }
+.wxPanel { background: var(--tw-ok); color: var(--ink); border-color: var(--line); }
+.wxImage { color-scheme: light; color: #415576; border-color: var(--line); }
+.wxLine strong::before { background: var(--ll-success); }
+.llops .opnote { border-color: var(--ll-success); }
+.wxLine strong, .wx-format button.active, .wx-format button:disabled.active,
+.qDelta.pos, .clawAssets .stored b, .cFileLine .stored, .newsMeta span { color: var(--ll-success); }
+.rank-type, .llops .opchip, .clawOk, #clawRows .c-ok~.clawDownload, .clawAssets .c-ok+.cAction .button,
+#clawRows .c-ok~.clawDownload:hover, .clawAssets .c-ok+.cAction .button:hover {
+  background: var(--tw-ok);
+  color: var(--ll-success);
+  border-color: var(--line);
+}
+.clawStatus:not(.clawPinned, .clawWait, .clawOk), .clawWarn, .llops .opwarn {
+  background: var(--tw-warn);
+  color: var(--ll-warning);
+}
+#compareHint:not(:empty), .assetIssue, .wxOffline, .todayNotice { color: var(--ll-warning); }
+.qDelta.neg, .deleteTopic, .astraDanger, .rrFoot .rrError, .reviewFooter [data-a=unpair],
+.pic-card [data-a=picRemove], button.kpAction, .button.danger { color: var(--ll-danger); }
+.error, .deleteTopic:hover, #clawRows .clawEnd .deleteTopic:hover, button.kpAction:hover {
+  color: var(--ll-danger); background: var(--tw-risk);
+}
+body .button.deleteConfirm, body .button.deleteConfirm:hover { color: white; background: #ab2434; border-color: #ab2434; }
+
+@media (max-width:1000px) {
+  html[data-ll-theme] { --tw-top: 60px; }
+  .rail .brand { top: var(--ll-bar-h); }
+  #nav { overscroll-behavior-x: contain; scrollbar-width: thin; }
+  #nav .railLink.mainLink { min-width: 52px; }
+}
+@media (max-width:560px) {
+  .rail .brand { max-width: calc(96vw - 147px); overflow: hidden; }
+  #nav { overflow-x: auto; }
+  #nav .railLink.mainLink { flex: 1 0 44px; min-width: 44px; font-size: clamp(10px, 2.8vw, 12px); }
+  #nav .mainLink span { line-height: 1.55; }
+  #navTools { white-space: nowrap; }
+  .rrFields input { min-width: 0; max-width: 100%; }
+  #dialog .searchRail input, .tools input { min-width: 0; }
+}
+@media (max-width:365px) {
+  .rail .brand { font-size: 16px; gap: 5px; }
+  .rail .brand img { width: 25px; height: 25px; }
+  #navTools { font-size: 13px; padding-inline: 5px; }
+}
+
+/* Studio 浅色版。只调整网页操作控件，排版素材保持原色。 */
+html[data-ll-theme] body .button.primary,
+html[data-ll-theme] .wxLine .button:first-child,
+html[data-ll-theme] .cAction .clawDownload.primary,
+html[data-ll-theme] .rrDays .rrEdge {
+  background:var(--ll-action); color:var(--ll-action-ink); border-color:var(--ll-action); font-weight:650;
+}
+html[data-ll-theme] body .button.primary:not(:disabled):hover,
+html[data-ll-theme] .wxLine .button:first-child:not(:disabled):hover,
+html[data-ll-theme] .rrDays .rrEdge:enabled:hover {
+  background:var(--ll-action-hover); border-color:var(--ll-action-hover); color:var(--ll-action-ink);
+}
+html[data-ll-theme] .rail .brand img {filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-22deg)}
+html[data-ll-theme] .rail .brand {color:var(--ll-ink); letter-spacing:-.4px}
+html[data-ll-theme] .topbar {border-bottom:1px solid var(--ll-border)}
+html[data-ll-theme] :is(.box,.reportResult,.llops .opbox,.homeStrip,.reportResult,.wxPanel) {border:1px solid var(--ll-border);box-shadow:0 3px 12px #241a1104}
+html[data-ll-theme] .clawitem {border-color:var(--ll-border)}
+html[data-ll-theme] .work .preview {background:var(--ll-canvas)}
+html[data-ll-theme] .work .hero {border-radius:var(--ll-radius-sm);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] .work .prose {line-height:1.8}
+html[data-ll-theme] .seg .active {color:var(--ll-brand);background:var(--ll-soft)}
+html[data-ll-theme] .hotPitch {background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius)}
+html[data-ll-theme] .hotPitch:first-child {background:color-mix(in srgb,var(--ll-soft) 40%,var(--ll-surface));border-color:var(--tw-keyline)}
+html[data-ll-theme] .hotPitch .pitchLead {color:var(--ll-brand);background:var(--ll-soft)}
+html[data-ll-theme] .hotPitch:first-child .pitchLead {background:var(--ll-surface)}
+
+
+html[data-ll-theme] .pitchGrid {gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(308px,100%),1fr))}
+html[data-ll-theme] .hotPitch {padding:18px; color:var(--ll-ink)}
+html[data-ll-theme] .hotPitch .pitchTop {flex-wrap:wrap;gap:6px}
+html[data-ll-theme] .pitchTop strong {color:var(--ll-brand)}
+html[data-ll-theme] .work .thumbs button.active {border-color:var(--ll-mark)}
+html[data-ll-theme] .work .preview .thumbs {padding:4px}
+
+
+/* LL_STUDIO_V2_END */

@@ -1,0 +1,105 @@
+/* 录制窗复用工作台的颜色、字体、按钮尺寸与圆角。 */
+dialog.ll-rec {
+  width: min(956px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - var(--ll-bar-h, 0px) - 24px);
+  color: var(--ll-ink);
+  background: var(--ll-surface);
+  font: 15px/1.5 var(--ll-font);
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  isolation: isolate;
+  text-align: left;
+}
+.ll-rec [hidden],
+.ll-rec[data-kind="audio"] .lr-camera,
+.ll-rec[data-kind="camera"] .lr-audio {display:none!important}
+.ll-rec :is(.lr-head,.lr-row,.lr-readout,.lr-actions) {display:flex;align-items:center;gap:12px}
+.ll-rec :is(.lr-head,.lr-row) {justify-content:space-between}
+.ll-rec .lr-head {padding:14px 20px 12px 24px;border-bottom:1px solid var(--ll-border)}
+.ll-rec h2 {font:inherit;font-size:19px;font-weight:650;letter-spacing:0;margin:0}
+.ll-rec .lr-close,
+.ll-rec .lr-reset {color:var(--ll-muted);background:none;border:none;border-radius:var(--ll-radius-sm);padding:0}
+.ll-rec .lr-close {width:36px;height:36px;font:400 26px/1 var(--ll-font)}
+.ll-rec :is(.lr-close,.lr-reset):hover {background:var(--ll-raised);color:var(--ll-brand)}
+.ll-rec .lr-body {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);gap:20px;padding:20px 24px 0}
+.ll-rec .lr-monitor {display:flex;flex-direction:column;min-width:0;gap:10px}
+.ll-rec .lr-display {
+  position:relative;display:grid;place-items:center;flex:1;
+  min-height:clamp(250px,34dvh,410px);border-radius:var(--ll-radius);
+  overflow:hidden;background:#090b0d;color:#f2f4f5;
+}
+.ll-rec .lr-standby {display:grid;place-items:center;gap:14px;padding:20px;color:#c8cdd1;text-align:center;font-size:14px}
+.ll-rec .lr-standby svg {color:var(--ll-lime)}
+.ll-rec .lr-display video {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#07090a}
+.ll-rec[data-state="ready"] .lr-display video,
+.ll-rec[data-state="recording"] .lr-display video,
+.ll-rec[data-state="paused"] .lr-display video {transform:scaleX(-1)}
+.ll-rec .lr-display audio {display:block;width:calc(100% - 26px);max-width:420px}
+.ll-rec .lr-readout {font-size:14px;min-height:34px;font-variant-numeric:tabular-nums}
+.ll-rec time {margin-inline-start:auto;font-weight:600;letter-spacing:.04em}
+.ll-rec .lr-state {display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ll-rec .lr-state::before {content:'';height:8px;width:8px;background:var(--ll-faint);border-radius:100%}
+.ll-rec[data-state="recording"] .lr-state::before {background:#f44946;box-shadow:0 0 0 4px #f4494624}
+.ll-rec[data-state="paused"] .lr-state::before {background:var(--ll-warning)}
+.ll-rec[data-state="ready"] .lr-state::before,
+.ll-rec[data-state="review"] .lr-state::before {background:#44b987}
+.ll-rec meter {flex:1;max-width:132px;min-width:45px;height:16px;accent-color:var(--ll-brand)}
+.ll-rec .lr-prompt {display:flex;flex-direction:column;gap:10px;min-width:0}
+.ll-rec .lr-prompt label {font-weight:550}
+.ll-rec .lr-reset {min-height:30px;padding:2px 8px;font-size:13px}
+.ll-rec textarea {
+  flex:1;box-sizing:border-box;display:block;width:100%;min-height:158px;resize:none;
+  background:var(--ll-field);color:var(--ll-ink);border:1px solid var(--ll-border);
+  border-radius:var(--ll-radius);padding:14px 16px;font:500 clamp(19px,1.9vw,23px)/1.72 var(--ll-font);
+  scrollbar-color:var(--ll-edge) transparent;scroll-behavior:auto;overscroll-behavior:contain;
+}
+.ll-rec textarea::placeholder {color:var(--ll-faint);font-size:16px;font-weight:400;line-height:1.75}
+.ll-rec .lr-speed {font-size:14px;min-height:34px}
+.ll-rec .lr-speed input {flex:1;min-width:40px;height:30px;accent-color:var(--ll-brand);margin:0;padding:0;cursor:pointer}
+.ll-rec output {min-width:3.2em;text-align:right;color:var(--ll-brand);font-variant-numeric:tabular-nums}
+.ll-rec .lr-message {padding:0;margin:12px 24px 18px;font-size:13px;color:var(--ll-muted);overflow-wrap:anywhere}
+.ll-rec .lr-message.lr-error {color:var(--ll-danger)}
+.ll-rec .lr-actions {
+  justify-content:flex-end;flex-wrap:wrap;gap:9px;position:sticky;bottom:0;
+  border-top:1px solid var(--ll-border);background:var(--ll-surface);padding:15px 24px;
+}
+.ll-rec .lr-actions :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);
+  border-radius:var(--ll-radius-sm);min-height:var(--ll-control,42px);padding:9px 16px;
+  font-weight:550;font-size:14px;text-decoration:none;line-height:1.3;
+}
+.ll-rec .lr-actions :is(button,a):hover {background:var(--ll-raised);border-color:var(--ll-edge)}
+.ll-rec .lr-actions .lr-pick {margin-right:auto;color:var(--ll-muted)}
+.ll-rec .lr-actions .lr-main {background:var(--ll-brand);border-color:transparent;color:var(--ll-on-brand)}
+.ll-rec .lr-actions .lr-main:hover {background:var(--ll-hover);border-color:transparent}
+.ll-rec .lr-actions .lr-stop {color:var(--ll-danger)}
+.ll-rec .lr-actions .lr-stop::before {content:'';width:10px;height:10px;border-radius:2px;background:currentColor;margin-right:8px}
+@media(max-width:720px) {
+  dialog.ll-rec {width:calc(100vw - 16px);inset:0;max-height:calc(100dvh - 16px)}
+  .ll-rec .lr-head {padding:9px 12px 9px 16px}
+  .ll-rec .lr-body {grid-template-columns:1fr;gap:8px;padding:12px 14px 0}
+  .ll-rec .lr-monitor,.ll-rec .lr-prompt {gap:5px}
+  .ll-rec .lr-display {min-height:clamp(124px,26dvh,240px)}
+  .ll-rec[data-kind="audio"] .lr-display {min-height:100px}
+  .ll-rec .lr-standby {padding:10px;gap:8px}
+  .ll-rec .lr-readout {min-height:28px}
+  .ll-rec textarea {flex:none;min-height:116px;height:clamp(116px,21dvh,222px);padding:10px 13px}
+  .ll-rec .lr-message {margin:6px 14px 12px}
+  .ll-rec .lr-actions {gap:6px;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+  .ll-rec .lr-actions :is(button,a) {padding:9px 11px;font-size:13px;flex:auto}
+  .ll-rec .lr-actions .lr-pick {margin-right:0}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  dialog.ll-rec {inset:0;max-height:calc(100dvh - 12px)}
+  .ll-rec .lr-head {padding:4px 12px}
+  .ll-rec .lr-body {grid-template-columns:minmax(0,1.1fr) minmax(200px,1fr);padding:8px 12px 0;gap:12px}
+  .ll-rec .lr-display {min-height:140px}
+  .ll-rec .lr-prompt,.ll-rec .lr-monitor {gap:4px}
+  .ll-rec textarea {height:112px;min-height:84px;flex:auto;font-size:18px;padding:8px 12px}
+  .ll-rec .lr-message {margin:4px 12px 8px}
+  .ll-rec .lr-actions {padding:6px 12px}
+}
+

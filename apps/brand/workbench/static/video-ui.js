@@ -1,0 +1,125 @@
+'use strict';
+const videoLeads=leads,videoContentEditor=contentEditor,videoImageSettings=imageSettings;
+cards = function () {
+  return visibleCards().map(n => {
+    const cover=n.cover_url||asset(n.asset_ids?.[0])?.url;
+    const collected=n.collected_count||0, author=n.author||'作者未记录';
+    const metrics=[['点赞',n.likes==='赞'?null:n.likes],['评论',n.platform_comment_count??n.displayed_count],['收藏',n.saves??n.favorites],['分享',n.shares]];
+    const pending=workQueueJobs().find(j=>['waiting','queued','running','paused','verification'].includes(j.status)&&j.value?.match(/\/([a-f0-9]{24})(?:[/?#]|$)/)?.[1]===n.id);
+    return `<article class="note-card video-note">
+      <div class="note-cover">
+        ${cover?`<img class="cover-image" loading="lazy" referrerpolicy="no-referrer" src="${esc(cover)}" alt="封面">`:'<small>暂无封面</small>'}
+        <label class="cover-select"><input type="checkbox" aria-label="选择 ${esc(n.title)}" data-note-check="${esc(n.id)}" ${ui.selected.has(n.id)?'checked':''}></label>
+        ${n.note_type&&n.note_type!=='全部'?`<span class="media-kind">${esc(n.note_type)}</span>`:''}
+        <div class="video-cover-actions">${button('一键克隆','clone',n.id,'primary')}
+          ${pending?`<span>${esc(pending.status==='waiting'?'待采集':status[pending.status]||pending.status)}</span>`:button('一键采集客户','collect-card',n.id)}</div>
+      </div>
+      <div class="note-info">
+        <h3><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" title="${esc(n.title)}">${esc(n.title)}</a></h3>
+        <div class="video-note-author">${n.author_avatar_url?`<img class="video-note-avatar" src="${esc(n.author_avatar_url)}" referrerpolicy="no-referrer" alt="" loading="lazy">`:`<span class="video-note-avatar" aria-hidden="true">${esc(author.slice(0,1))}</span>`}
+          <span title="${esc(author)}">${esc(author)}</span><small>${esc(n.author_region||'未核验属地')}</small></div>
+        <p class="video-note-published tiny">发布：${esc(n.published_time_raw||n.published_at||'搜索页未展示')}</p>
+        <dl class="video-note-metrics" aria-label="平台互动数据">${metrics.map(([label,value])=>`<div><dt>${label}</dt><dd title="${value==null||value===''?'搜索页未展示；已有详情数据时显示已读取记录':'已读取的平台记录，非实时刷新'}">${esc(value==null||value===''?'未展示':typeof value==='number'?value.toLocaleString('zh-CN'):value)}</dd></div>`).join('')}</dl>
+        <div class="video-note-local"><small>已采 ${collected} 条</small>${collected?button('看评论','note-leads',n.id):''}</div>
+      </div></article>`;
+  }).join('') || '<p>暂无作品</p>';
+};
+
+function statsBlock(items){return '<div class="video-stats">'+items.map(([value,label])=>'<div><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>').join('')+'</div>';}
+leads=function(){const rows=state.comments.filter(commentInCollection),regions=Object.create(null);for(const c of rows)(regions[regionOf(c)]??=new Set()).add(c.user_id||c.id);const summary='<section class="panel customer-summary">'+statsBlock([[rows.length,'范围内评论'],[rows.filter(c=>c.kind==='主评论').length,'一级评论'],[rows.filter(c=>c.kind==='回复').length,'回复评论'],[new Set(rows.map(c=>c.user_id||c.id)).size,'用户数']])+ '<details class="region-summary"><summary>地区人数</summary><p class="tiny">按当前批次或作品范围内的评论 IP 属地统计，按用户去重。</p><div class="region-grid">'+Object.entries(regions).map(([name,users])=>[name,users.size]).sort((a,b)=>b[1]-a[1]).map(([name,count])=>'<button data-action="region-chip" data-id="'+esc(name)+'">'+esc(name)+' <b>'+count+' 人</b></button>').join('')+'</div></details></section>';return videoLeads().replace('<div id="lead-table"',summary+'<div id="lead-table"');};
+contentEditor=function(d){if(!d)return '<section class="panel empty">从作品一键克隆，或新建图文草稿。</section>';if(ui.editorClosed)return '<section class="panel"><h3>'+esc(d.title||'未命名草稿')+'</h3><p>'+d.asset_ids.length+'张图片 · '+esc(d.status==='draft'?'草稿':status[d.status]||d.status)+' · v'+d.revision+'</p>'+button('打开编辑面板','content-open',d.id,'primary')+'</section>';if(d.source_note&&d.status==='draft')return cloneEditor(d);let html=videoContentEditor(d).replace('<section class="panel stack">','<section class="panel stack video-editor" role="dialog" aria-modal="true" aria-label="图文编辑面板">');html=html.replace('<fieldset ','<div class="editor-close">'+button('关闭编辑','close-content')+'</div><fieldset ');return '<div class="editor-backdrop">'+html+'</div>';};
+imageSettings=function(){const c=state.image_config||{};return `<section class="panel stack"><h3>图像引擎 · Codex CLI</h3><input id="image-mode" type="hidden" value="cli"><label>Codex CLI路径<input id="image-cli" value="${esc(c.cli_path||'codex')}"></label><div hidden><input id="image-url" value=""><input id="image-model" value=""><input id="image-key" value=""></div><p>图像生成与编辑统一使用Codex CLI，实际生成结果需逐张核验。</p>${button('保存图像服务','image-config','','primary')}</section>`;};
+
+window.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!['close-content','region-chip'].includes(b.dataset.action))return;e.preventDefault();e.stopImmediatePropagation();if(b.dataset.action==='region-chip'){filter.region=b.dataset.id;render();return;}if(featureBusy){notice('当前操作尚未完成，请稍后关闭。');return;}try{const d=content(ui.contentId)||state.contents?.at(-1);if(d?.status==='draft')await saveContent();ui.editorClosed=true;render();notice('已保存并关闭编辑面板。');}catch(err){notice(err.message);}},true);
+
+function cloneVersions(d){
+  const tasks=(state.clone_image_tasks||[]).filter(t=>t.content_id===d.id);
+  return tasks.map(t=>{
+    const original=note(d.source_note)?.asset_ids?.indexOf(t.asset_id)??-1;
+    const index=original>=0?original:d.asset_ids.indexOf(t.asset_id);
+    const result=asset(t.result_asset_id);
+    const label={queued:'等待生成',running:'正在生成和保存',done:'已保存',failed:'生成失败'}[t.status];
+    return `<article class="clone-version"><div><strong>${index<0?'原图 '+esc(t.asset_id):'原图 '+(index+1)} · 版本 V${t.version}</strong>
+      <p>${esc(label)}</p>${t.error?`<p>${esc(t.error)}</p>`:''}${t.status==='failed'?button('重试','clone-image-retry',t.id):''}</div>
+      ${result?`<a href="${esc(result.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(result.url)}" alt="已保存生成图"></a>`:''}</article>`;
+  }).join('')||'<p class="tiny">还没有生成版本。</p>';
+}
+function cloneEditor(d){
+  const n=note(d.source_note), selected=imageSelection(d), count=d.asset_ids.filter(id=>selected.has(id)).length;
+  return `<div class="editor-backdrop"><section class="panel stack video-editor clone-editor" role="dialog" aria-modal="true" aria-labelledby="clone-editor-title">
+    <div class="split"><h3 id="clone-editor-title">编辑图文草稿</h3>${button('关闭编辑','close-content')}</div>
+    <div class="clone-read"><strong>${ui.editorEntry==='clone'?'原帖图文已读入':'已打开本地草稿'}</strong><p>${esc(d.title||'未命名草稿')} · ${d.asset_ids.length} 张图片 · v${d.revision}</p></div>
+    <p class="tiny">来源作品 · ${esc(n?.title||d.title)}</p>
+    <div class="clone-layout">
+      <section class="stack"><h4>图片素材 <small>（${d.asset_ids.length}/18）</small></h4>
+      <div class="clone-materials">${d.asset_ids.map((id,i)=>`<article class="clone-tile">
+        <img src="${esc(asset(id)?.url)}" alt="素材 ${i+1}"><span>${i+1}</span>
+        <div>${button('↑','asset-up',id)}${button('↓','asset-down',id)}${button('×','asset-remove',id)}</div></article>`).join('')}</div></section>
+      <section class="stack">
+        <label>标题<input id="content-title" maxlength="20" value="${esc(d.title)}"></label>
+        <label>正文<textarea id="content-body" maxlength="1000" rows="9">${esc(d.body)}</textarea></label>
+        <label>话题标签<input id="content-tags" placeholder="多个话题用逗号分隔" value="${esc(d.tags.join(','))}"></label>
+        <label>可见范围<select id="content-visibility">${opts(['公开可见','仅自己可见'],d.visibility)}</select></label>
+        <label>发布账号<input disabled value="${esc(state.account.name)}"></label>
+      </section>
+    </div>
+    <section class="panel stack">
+      <h4>AI 图生图</h4>
+      <div class="image-picks clone-picks">${d.asset_ids.map((id,i)=>`<label><img src="${esc(asset(id)?.url)}" alt=""><span><input type="checkbox" data-image-pick="${esc(id)}" data-content="${esc(d.id)}" ${selected.has(id)?'checked':''}> 原图 ${i+1}</span></label>`).join('')}</div>
+      <div class="row">${button('全选原图','clone-pick-all',d.id)}${button('清空选图','clone-pick-none',d.id)}<span id="clone-count" role="status">已选 ${count} 张</span></div>
+      <label>图生图提示词 · 长边目标 768，保留原图比例<textarea id="batch-image-prompt" maxlength="3960" rows="4">${esc(ui.imagePrompt??'保留原图主体、构图和宽高比例，调整背景细节。')}</textarea></label>
+      <p class="tiny">AI 接入 · 使用账号页配置的 Codex CLI 或图像 API，逐张生成并保存到本地。</p>
+      <div>${button('生成选中图片（'+count+' 张）','clone-image-create',d.id,'primary')}</div>
+      <div class="stack" id="clone-versions" data-content="${esc(d.id)}">${cloneVersions(d)}</div>
+    </section>
+    <div class="row">${button('保存草稿','content-save',d.id,'primary')}<a class="button" href="/clone.zip?id=${encodeURIComponent(d.source_note)}" download>下载原始图文</a></div>
+  </section></div>`;
+}
+
+function updateCloneSelection(d){
+  const count=d.asset_ids.filter(id=>imageSelection(d).has(id)).length;
+  const message=$('#clone-count'), generate=$('[data-action="clone-image-create"]');
+  if(!message||!generate)return;
+  message.textContent='已选 '+count+' 张';
+  generate.textContent='生成选中图片（'+count+' 张）';
+  generate.disabled=!count;
+}
+document.addEventListener('change',e=>{
+  if(e.target.dataset.imagePick&&$('#clone-versions'))updateCloneSelection(content(e.target.dataset.content));
+});
+window.addEventListener('click',async e=>{
+  const b=e.target.closest('button'),a=b?.dataset.action;
+  if(!['clone-pick-all','clone-pick-none','clone-image-create','clone-image-retry'].includes(a))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(featureBusy)return;
+  const d=content(ui.contentId);
+  if(a==='clone-pick-all'||a==='clone-pick-none'){
+    ui.imageSelections[d.id]=new Set(a==='clone-pick-all'?d.asset_ids:[]);
+    document.querySelectorAll('.clone-picks [data-image-pick]').forEach(input=>{input.checked=a==='clone-pick-all';});
+    updateCloneSelection(d);return;
+  }
+  featureBusy=true;b.disabled=true;
+  try{
+    if(a==='clone-image-create'){
+      const prompt=$('#batch-image-prompt').value.trim();
+      if(!prompt)throw Error('请输入图生图提示词。');
+      await saveContent();
+      await api(a,{id:d.id,asset_ids:d.asset_ids.filter(id=>imageSelection(d).has(id)),prompt});
+      notice('图片任务已排队。');
+    }else await api(a,{id:b.dataset.id});
+    await refreshCloneVersions();
+  }catch(err){notice(err.message);}finally{featureBusy=false;b.disabled=false;updateCloneSelection(d);}
+},true);
+async function refreshCloneVersions(){
+  const panel=$('#clone-versions');
+  if(!panel)return;
+  const response=await fetch('/api/state');
+  if(!response.ok||!panel.isConnected)return;
+  const fresh=await response.json();
+  if(!panel.isConnected)return;
+  state.clone_image_tasks=fresh.clone_image_tasks;
+  state.assets=fresh.assets;
+  const html=cloneVersions(content(panel.dataset.content));
+  if(panel.dataset.last!==html){panel.dataset.last=html;panel.innerHTML=html;}
+}
+setInterval(()=>{if(!document.hidden&&!featureBusy)refreshCloneVersions().catch(()=>{});},1500);

@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘量 · AI 获客雷达工作台（专业版）</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAF70lEQVR4AbRWCVBWVRT+3s/ivqAgaCjgviGZRhEiJJmCoo645QjuYU4FWAqOjmLTomWBZphpWi4oELmNC7hGTgJlgowLlAooIAKCYiggvO658e7/3r8Qo3XnnXe/e+5553zv3nMXHVQl2jmsY4xzxJpo58jkaJeIkhiXSPm/EPJFPv/xHdYRqiIIRDtF+ElocRmStEqS8LoEqYvK7pkg+SKf3DeLQbEUhzoCjNkYSScdZQbdqP2/iiR1o1gKCV1sj0gbGdKO5gRlH6K7Z2+4BXtg5IpxmLh9Dvw2vgGPJaMxcMow2PS0a44bbsNGZNsXjuGddDW6htms0ZVrm3j1HT8EQSeWYPKu+fCJmoCh80fA2acfSO/+9iiM/nQKgpLD0NN3ANSlRbuW8IwYC89lY2HZykrfRSNhaRWsk6B7GU0UB7fuCEoJ539q42LbhCUgWehgN0g/iy3at0Lg3oUYHuKN4Yu84RbkAXWRWGydLMEsgYFsWKcmhKBTb20+1lXXojAjDxe3n8OVxN9Qcuk2Gp40oLrsIXKPXAIVHjxuAewG6glJkkRdQig2GwE4CY0KvLDAiw+rzspCaCtuluF42D7EukbhhxlbkPrhEZyISMK+SV/hy74rsNX9I1RcL4Wp4KVXipC167zwRYDRceKrgBpqcRjaA17L/aCU+tp6nF6xHzt9P0fOoSxAlpUuo9pc8KSZ20AjZ/iBSQKvfTwZbEmCypNHdYifHIvsvRnUbFKaCl7z4JHJb40IUBZ37mcvjM+sOggaPqEwAyg45Yt6zstzS0B/bi44uTIi4P7OKNJzKcy4iStJFzhu6kXBA1nCde6rJ06kE6dtAQVvbduW59OQION81xBo160D7Ic4ilgZm84IbAgcPXph6LwRXKYnLdJkOwVX//mU+BDQivJZPQFt7NtrXGkI2A3QLxlKmIJzf2iMeYMtpYCtwQjcswAjV47jYtNLv0wNg9M3tBlRTTupvetzBIVoCNgOcBAdZVeLBVYDNzaMlCdqnYIr88pMznllXrligs799DFIqSFg2dKadFyqiip5bfiyd9VPkWHf5cQLfM4N9eU5d4SqVcfWAhPQECCFENqiRKN5oP5xnUnD+tonQl9fVy8wAS0B1QbT1r4D9RsJzbGRslFRfLGgEWmrtg56X2oyZKUhQFstKUm60KHCEo6wWi7tSUdVofH03Dh5FXcyb6lNBbZnB5rSuPfnXQXyWkMg/2d91tPR6ejuwo3UL/qDPf4bkL7xFCho7uEsnI06hCOLd6vNBHZ8qSdoeSuK/FR9DNJpCFSXViE/NZf0XDwjx/La8FVT9RhpMSdx+M2dOBa6D1k7z/PT0NCO2t6rA6jiUvx7gVGSagiQVdqGU1RxobvA4BnuHD/Na/hbPrDtr192F75JNXJjROAOS6TbaTeEoU9UgGZ3FB3/AgZPfxGeS8cIq5unruF6ymXRVoARAeo4vfIA6v6qJQgLa0tMTVgEutUoJyTvMPOiW5H3qgD4fsJO1Eabh8X3kbIssbGlrUwSqLhRiqPvxolz38LaAp7sXjeN3Y7ad++k9aBqufj2x6xjoXh+zitCW1tVgx+Dv8XjimqhUwMiUKJWKDjvTA4Oh+xC7cMaRYWuw5ww9+z7mPvTUkz6fh5GLPeD/6aZmHU8DIuz12DC1tma69uD2xVImLaZ35KEEy0o0bHbTaZWp2/RMosbvxGUF0LL9gYaBSevPhi2cCT6+LuCjmGrNtbChMC1A5nY7ReD8hyT/0cmNMKZbAQkswTI6n7BPcQHbkbyewl4cOseqcwK9f8aexbbvdYheUm8yCOzH0DK1MnA12wUjLc2aMu1/Rexw/sz7J24Cb+sT0Y6W66KUNJ+9+p63k99pnZKrTfWkuVKiq0Lz1ubJ8nSPKZq1nM3uxD0l2kbTkKR7Lh03M/XH7nNcSQBcyg2mwIgNH/tfrlB9mcjUdScj5/JRpaLKFZo3rqD5IcTIBCev+6YjJpBjMQH7FBMkSFrTw0yegqhT8gX+eS+WQyKRXqSvwEAAP//0SGkpQAAAAZJREFUAwAOmE29VboLbAAAAABJRU5ErkJggg==">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    if(window.tailwind) tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xhs: {
+              DEFAULT: '#FF2442',
+              light: '#FFF0F2',
+              dark: '#E01E38'
+            },
+            slate: {
+              850: '#1E293B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .latest-overview { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:16px; }
+    .latest-overview h2 { font-size:18px; font-weight:700; }
+    .latest-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:12px; }
+    .latest-stats div { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; }
+    .latest-stats dt { color:#475569; font-size:13px; }
+    .latest-stats dd { color:#0f172a; font-size:19px; font-weight:700; margin:4px 0 0; }
+    .latest-overview button { background:#18181b; color:#fff; border-radius:6px; padding:9px 14px; font-size:14px; }
+    .latest-overview button:disabled { opacity:.55; cursor:wait; }
+    .latest-overview button:focus-visible { outline:3px solid #a91736; outline-offset:3px; }
+    /* Print / PDF Export Styles */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tab-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 24px;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+      .shadow-sm, .shadow {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+      }
+    }
+  </style>
+
+<!-- LL_STUDIO_V2_START -->
+<style>
+/* 刘量 Studio · 工作台设计系统 */
+html:root {
+  --ll-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ll-bar-h:52px; --ll-gap:20px; --ll-control:42px; --ll-nav:64px;
+  --ll-radius-sm:9px; --ll-radius:14px; --ll-radius-lg:19px;
+  --ll-ease:160ms cubic-bezier(.2,.6,.25,1); --ll-lime:#ffb45f; --ll-action:#ffb46a; --ll-action-ink:#2a190c; --ll-action-hover:#ffa04b; --ll-mark:#f58b26;
+}
+html:root[data-ll-theme="dark"]{
+  color-scheme:dark; --ll-mark:#ffb45f; --ll-action-hover:#ffc887;
+  --ll-canvas:#0c0e10; --ll-surface:#16191c; --ll-raised:#202428;
+  --ll-ink:#f7f8f5; --ll-muted:#b0b6bb; --ll-faint:#939ba2; --ll-border:#33393e; --ll-edge:#636b72;
+  --ll-brand:#ffb45f; --ll-hover:#ffc887; --ll-on-brand:#191109; --ll-soft:#3a2b1d;
+  --ll-success:#9fc8ff; --ll-warning:#ffcc84; --ll-danger:#ff9c9c; --ll-focus:#ffc77a;
+  --ll-shadow:0 16px 42px #0006; --ll-field:#101315;
+}
+html:root[data-ll-theme="light"]{
+  color-scheme:light;
+  --ll-canvas:#faf9f7;--ll-surface:#fff;--ll-raised:#f4f1ed;
+  --ll-ink:#232126;--ll-muted:#615e64;--ll-faint:#706c70;--ll-border:#e8e5e1;--ll-edge:#928c87;
+  --ll-brand:#984400;--ll-hover:#733409;--ll-on-brand:#fff;--ll-soft:#fff0df;
+  --ll-success:#225292;--ll-warning:#874200;--ll-danger:#b42c35;--ll-focus:#9c4f0a;
+  --ll-shadow:0 14px 42px #31200f13; --ll-field:#fff;
+}
+html:root[data-ll-frame]{--ll-bar-h:0px}
+html[data-ll-theme]{scroll-padding-top:var(--ll-bar-h);scrollbar-color:var(--ll-edge) var(--ll-canvas);accent-color:var(--ll-brand);background-color:var(--ll-canvas)}
+html[data-ll-theme] body{font-family:var(--ll-font);color:var(--ll-ink);background-color:var(--ll-canvas);-webkit-font-smoothing:antialiased}
+html[data-ll-theme] ::selection{color:var(--ll-on-brand);background:var(--ll-brand)}
+html[data-ll-theme] :is(button,a,input,select,textarea,[role="button"],summary,[tabindex]):focus-visible{outline:2px solid var(--ll-focus)!important;outline-offset:3px}
+html[data-ll-theme] :where(button, a, select, input, textarea) {font-family:var(--ll-font)}
+html[data-ll-theme] :where(input,select,textarea){caret-color:var(--ll-brand)}
+html[data-ll-theme] :where(button:not(:disabled),a[href]):active {transition-duration:60ms}
+html[data-ll-theme] :where(input[type=checkbox],input[type=radio]){accent-color:var(--ll-brand)}
+html[data-ll-theme] :where(th,td,time,.metric,.value){font-variant-numeric:tabular-nums}
+html[data-ll-theme] :where(h1,h2,h3){letter-spacing:-.02em;text-wrap:balance}
+html[data-ll-theme] :where(button:not(:disabled),a[href]){ -webkit-tap-highlight-color:transparent }
+html[data-ll-theme] :where(button, a, select, [role="button"]){touch-action:manipulation}
+html[data-ll-theme] :is(button,select,input,textarea):disabled {cursor:not-allowed}
+html[data-ll-theme] :where(input,textarea)::placeholder{color:var(--ll-faint)}
+html[data-ll-theme] :where(button:not(:disabled),select:not(:disabled),summary){cursor:pointer}
+html[data-ll-theme] :where(button,a,summary){transition:background-color var(--ll-ease),border-color var(--ll-ease),color var(--ll-ease)}
+html[data-ll-theme] :where(dialog){color:var(--ll-ink);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:var(--ll-radius-lg);box-shadow:var(--ll-shadow)}
+html[data-ll-theme] :where(dialog)::backdrop{background:#020507a8}
+html[data-ll-theme] ll-studio-bar{position:sticky;top:0;left:0;z-index:75;display:block;flex:0 0 var(--ll-bar-h);height:var(--ll-bar-h);width:100%;max-width:100%;box-sizing:border-box;isolation:isolate;grid-column:1/-1;background:var(--ll-surface)}
+html[data-ll-theme] ll-studio-bar:focus-within,html[data-ll-theme] ll-studio-bar[open]{z-index:2001}
+@media(max-width:720px){html:root{--ll-control:44px;--ll-gap:16px}}
+@media(prefers-reduced-motion:reduce){html[data-ll-theme]:root{--ll-ease:0s}html[data-ll-theme] :is(button,input,a,summary,textarea,select){transition-duration:0s!important;scroll-behavior:auto!important}}
+@media print{ll-studio-bar{display:none!important}html:root[data-ll-theme]{--ll-bar-h:0px}}
+
+/* 历史报告依赖远端排版样式，离线时保留基本阅读和隐藏状态。
+   原页面的 Tailwind 规则无分层，加载后自动优先于这组回退。 */
+@layer ll-report-fallback {
+ @media screen {
+  body{margin:0;font-size:14px;line-height:1.55}
+  body :is(main,footer,header,.no-print,[role=status]),body :where(main,footer,header,.no-print,[role=status]) *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+  body :where(h1,h2,h3,h4,p){margin:0}
+  body :where(h1,h2){font-size:18px}
+  body .hidden{display:none!important}
+  body .flex{display:flex}
+  body .inline-flex{display:inline-flex}
+  body .flex-col{flex-direction:column}
+  body .flex-wrap{flex-wrap:wrap}
+  body .shrink-0{flex-shrink:0}
+  body .flex-1{flex:1 1 auto}
+  body .items-center{align-items:center}
+  body .justify-between{justify-content:space-between}
+  body .justify-center{justify-content:center}
+  body .self-start{align-self:flex-start}
+  body .grid{display:grid}
+  body .grid-cols-1{grid-template-columns:minmax(0,1fr)}
+  body [class*="gap-"]{gap:10px}
+  body :is(.w-4,.w-5){width:18px;height:18px}
+  body .w-9{width:36px;height:36px}
+  body .w-2{width:8px;height:8px}
+  body .w-full{width:100%}
+  body .rounded-full{border-radius:99px}
+  body .max-w-7xl{max-width:1240px;margin-inline:auto}
+  body .overflow-x-auto{overflow-x:auto}
+  body .overflow-hidden{overflow:hidden}
+  body .sticky{position:sticky;z-index:30}
+  body .fixed{position:fixed}
+  body .inset-0{inset:0}
+  body :where(.px-4,.px-5){padding-inline:16px}
+  body :where(.py-3,[class~="py-3.5"]){padding-block:12px}
+  body :where(.p-4,.p-5){padding:16px}
+  body :where(main>*,.grid,section+section){margin-block:14px}
+  body .border{border:1px solid}
+  body button{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:40px;background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:7px;color:var(--ll-ink);padding:7px 12px;font:inherit}
+  body button.hidden{display:none}
+  body main canvas{max-width:100%}
+  body table{width:100%;border-collapse:collapse}
+  body :is(td,th){padding:10px;text-align:left}
+  body [role=status]{padding:10px 16px}
+  body :where(header) button{font-size:13px}
+  body :where(header) .flex:not(.flex-col){flex-wrap:wrap}
+  body header .text-xs{font-size:12px}
+  @media(min-width:800px){
+   body [class~="md:flex-row"]{flex-direction:row;justify-content:space-between;align-items:center}
+   body [class~="md:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media(min-width:1050px){
+   body [class~="lg:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+   body [class~="lg:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+   body [class~="lg:grid-cols-4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+ }
+}
+/* 独立历史诊断报告。保留导出与打印版、图表数据和主题判断。 */
+@media screen {
+html[data-ll-theme] body{font-family:var(--ll-font);scroll-padding-top:calc(var(--ll-bar-h) + 76px)}
+html[data-ll-theme] body>header.sticky{top:var(--ll-bar-h);background:var(--ll-surface);backdrop-filter:none}
+body #json-modal,body #toast{z-index:125}
+body #json-modal{background:rgb(8 7 6 / .55)}
+body :is(.bg-white,.latest-overview,.bg-slate-50,.hover\:bg-slate-50:hover){background-color:var(--ll-surface)}
+body :is(.bg-slate-100,.latest-stats div,.hover\:bg-slate-100:hover,.hover\:bg-slate-50\/70:hover,.hover\:bg-slate-50\/80:hover){background-color:var(--ll-raised)}
+body :is(.bg-slate-200,.hover\:bg-slate-200:hover){background-color:var(--ll-border)}
+body :is(.border-slate-100,.border-slate-200,.border-slate-300,.latest-overview,.latest-stats div),
+body :is(.divide-slate-100,.divide-slate-200)>:not([hidden])~:not([hidden]){border-color:var(--ll-border)}
+body :is(.text-slate-700,.text-slate-800,.text-slate-900,.latest-stats dd){color:var(--ll-ink)}
+body :is(.text-slate-300,.text-slate-400,.text-slate-500,.text-slate-600,.latest-stats dt){color:var(--ll-muted)}
+body :is(.hover\:text-slate-600,.hover\:text-slate-700,.hover\:text-slate-800,.hover\:text-slate-900):hover{color:var(--ll-brand)}
+body .text-xhs{color:var(--ll-brand)}
+body .border-xhs{border-color:var(--ll-brand)}
+body .bg-xhs-light{background-color:var(--ll-soft)}
+body :is(.bg-xhs,.bg-slate-900,.latest-overview button){background-color:var(--ll-brand);color:var(--ll-on-brand);border-color:var(--ll-brand)}
+body :is(.bg-xhs,.bg-slate-900,.latest-overview button):is(button,a):not(:disabled):hover{color:var(--ll-on-brand);background-color:var(--ll-hover)}
+body .bg-slate-800{background-color:var(--ll-muted)}
+body .bg-white\/20{color:inherit;background-color:rgb(255 255 255 / .12)}
+body :is(.bg-rose-50,.bg-rose-50\/70,.bg-rose-100){background:color-mix(in srgb,var(--ll-danger) 9%,var(--ll-surface))}
+body :is(.text-rose-700,.text-rose-900){color:var(--ll-danger)}
+body :is(.bg-amber-50,.bg-amber-50\/70){background:color-mix(in srgb,var(--ll-warning) 10%,var(--ll-surface))}
+body :is(.text-amber-600,.text-amber-700,.text-amber-900,.text-amber-950){color:var(--ll-warning)}
+body :is(.bg-emerald-50,.bg-emerald-50\/70,.bg-emerald-50\/30){background:color-mix(in srgb,var(--ll-success) 8%,var(--ll-surface))}
+body :is(.text-emerald-600,.text-emerald-700,.text-emerald-900){color:var(--ll-success)}
+body :is(.bg-emerald-400,.bg-emerald-500){background:var(--ll-success)}
+body .ring-emerald-100{--tw-ring-color:color-mix(in srgb,var(--ll-success) 18%,var(--ll-surface))}
+body .bg-blue-50{background:var(--ll-raised)}
+body .text-blue-700{color:var(--ll-ink)}
+body :is(.border-amber-200,.border-emerald-100,.border-emerald-200,.border-rose-100,.border-rose-200,.border-blue-100,.border-blue-200){border-color:var(--ll-border)}
+body :is(.shadow-sm,.shadow){box-shadow:none}
+body .rounded-xl{border-radius:8px}
+body :is(input,textarea,select){background:var(--ll-field);color:var(--ll-ink);border-color:var(--ll-edge)}
+body :is(input,textarea,select):focus{border-color:var(--ll-focus);--tw-ring-color:transparent}
+body button:disabled{opacity:.65;cursor:not-allowed}
+body main,body .latest-overview{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body .latest-overview button{min-height:42px}
+body :is(table,thead,td,th){border-color:var(--ll-border)}
+/* Chart.js 把坐标和图例绘制在画布上，沿用原报告的底色保证深色坐标可读。 */
+html[data-ll-theme=dark] body canvas{background-color:#fff;border-radius:8px}
+html[data-ll-theme] ::-webkit-scrollbar-track{background:var(--ll-canvas)}
+html[data-ll-theme] ::-webkit-scrollbar-thumb{background:var(--ll-edge)}
+@media(max-width:700px){
+ html[data-ll-theme] body>header.sticky{position:static}
+ body .latest-overview button{min-height:44px}
+ body :is(input,textarea,select){font-size:16px;max-width:100%}
+}
+}
+body .ll-chart-message{color:var(--ll-muted);padding:18px;text-align:center}
+body #json-modal:not(.hidden){display:flex;position:fixed;inset:0;align-items:center;justify-content:center;overflow:auto}
+body #json-modal>div{background:var(--ll-surface);width:min(660px,94vw);max-height:90dvh;overflow:auto;padding:18px;border-radius:var(--ll-radius)}
+body #json-editor{width:100%;min-height:200px;background:var(--ll-field);color:var(--ll-ink)}
+</style>
+<script>
+;(function createBar(){
+  'use strict'
+  const config = {"id": "pro", "name": "雷达", "home": "https://llmseeding.cn/", "localLinks": [["hub", "内容营销中心", "http://127.0.0.1:17865/"], ["edit", "剪辑室", "http://127.0.0.1:8867/"], ["yx", "映序", "http://127.0.0.1:8765/library/director"], ["jx", "镜寻", "http://127.0.0.1:17864/"], ["tw", "图文", "http://127.0.0.1:17638/"], ["brand", "品牌洞察", "http://127.0.0.1:8794/"], ["pro", "雷达", "http://127.0.0.1:8793/"], ["red", "雷达 · 免费版", "http://127.0.0.1:8795/"], ["cutskills", "Skills", "http://127.0.0.1:17867/"]], "localHome": "http://127.0.0.1:17865/"}
+  const doc=document,root=doc.documentElement
+  const app=config?.id||root.dataset.llApp||({'8765':'yx','17865':'hub','17638':'tw','17864':'jx','8794':'brand','8793':'pro','8795':'red'})[location.port]||'hub'
+  if(root.hasAttribute('data-ll-installed'))return
+  root.setAttribute('data-ll-installed','3')
+  root.dataset.llApp=app
+  const local=location.hostname==='127.0.0.1'||location.hostname==='localhost'
+  const shared=local&&location.protocol==='http:'
+  const frame=window.top!==self && (app==='pro'||(app==='brand' && new URLSearchParams(location.search).get('embedded')==='1'))
+  if(frame)root.setAttribute('data-ll-frame','')
+  const settingsKey='llStudioAppearance', modes=['light','dark','auto']
+  const media=matchMedia('(prefers-color-scheme: light)')
+  function preference(){
+    try {
+      if(shared){
+        const value=doc.cookie.split('; ').find(p=>p.startsWith(settingsKey+'='))?.split('=')[1]
+        if(modes.includes(value))return value
+      }
+      const stored=localStorage.getItem(settingsKey)
+      if(modes.includes(stored))return stored
+    }catch{}
+    return 'light'
+  }
+  let mode,controls=[]
+  function paint(value){
+    mode=modes.includes(value)?value:'light'
+    const theme=mode==='auto'?media.matches?'light':'dark':mode
+    if(root.dataset.llTheme!==theme)root.dataset.llTheme=theme
+    root.dataset.llAppearance=mode
+    const meta=doc.querySelector('meta[name="theme-color"]')
+    if(meta)meta.content=theme==='dark'?'#0c0e10':'#faf9f7'
+    for(const button of controls){
+      const on=button.dataset.mode===mode
+      button.setAttribute('aria-pressed',String(on))
+      button.tabIndex=on?0:-1
+    }
+  }
+  function setMode(value){
+    try{localStorage.setItem(settingsKey,value)}catch{}
+    if(shared)try{doc.cookie=settingsKey+'='+value+'; Path=/; Max-Age=31536000; SameSite=Strict'}catch{}
+    paint(value)
+    notify()
+  }
+  function notify(){
+    const ev=new CustomEvent('llstudio:theme',{detail:{mode,theme:root.dataset.llTheme}})
+    doc.dispatchEvent(ev)
+  }
+  paint(preference())
+  function sync(){const value=preference();if(value!==mode){paint(value);notify()}}
+  window.addEventListener('storage',e=>{if(e.key===settingsKey||!e.key)sync()})
+  window.addEventListener('pageshow',sync)
+  window.addEventListener('focus',sync)
+  doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='visible')sync()})
+  media.addEventListener('change',()=>{if(mode==='auto'){paint(mode);notify()}})
+  if(frame)return
+  const mark='<svg class="mark" aria-hidden="true" viewBox="0 0 48 40"><path fill="currentColor" d="M11 4H22L11 36H0ZM26 4H37L26 36H15ZM38 12L48 21L30 34Z"/></svg>'
+  const icon=d=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`
+  function mount(){
+    if(doc.querySelector('ll-studio-bar'))return
+    const links=(local&&config?.localLinks)||config?.links||[]
+    const tag=doc.createElement('ll-studio-bar')
+    const ui=tag.attachShadow({mode:'open'})
+    const style=`
+      :host{font-family:var(--ll-font);font-size:14px;color:var(--ll-ink);text-align:left;letter-spacing:normal;line-height:1.25;font-weight:400}
+      *{box-sizing:border-box}
+      a,button{appearance:none;font:inherit;background:none;color:inherit;border:none;cursor:pointer;text-decoration:none;text-align:left;padding:0;margin:0;transition:color var(--ll-ease),background-color var(--ll-ease)}
+      :is(a,button):focus-visible{outline:2px solid var(--ll-focus);outline-offset:2px}
+      .row,.identity,.product,.switch,.brand,.theme,.jump{display:flex;align-items:center}
+      .row{justify-content:space-between;border-bottom:1px solid var(--ll-border);background:var(--ll-surface);height:100%;padding:0 clamp(16px,1.75vw,32px);gap:10px;min-width:0}
+      .identity{gap:16px;min-width:0}
+      .brand{gap:7px;white-space:nowrap;font-weight:680;font-size:18px;letter-spacing:-.55px;flex:none;min-height:36px}
+      .mark{width:31px;height:26px;display:block;flex:none;color:var(--ll-mark)}
+      .brand:hover,.product:hover{color:var(--ll-brand)}
+      .product{gap:7px;min-width:0;font-weight:610;font-size:14px;border-radius:9px;min-height:34px;padding:0 10px;margin-left:-7px}
+      .identity:has(.product):before{content:"";width:1px;height:18px;flex:none;background:var(--ll-border);order:1}
+      .product{order:2}.product:hover,.product[aria-expanded=true]{background:var(--ll-soft);color:var(--ll-brand)}.product[aria-expanded=true] .icon{transform:rotate(180deg)}
+      .product span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .product .icon{width:16px;color:var(--ll-muted)}
+      .icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+      .switch{border:1px solid var(--ll-border);border-radius:999px;background:var(--ll-canvas);padding:3px;gap:2px;flex:none}
+      .theme{gap:5px;min-height:28px;min-width:32px;justify-content:center;padding:0 12px;font-size:13px;font-weight:530;border-radius:999px;color:var(--ll-muted)}
+      .theme:hover{background:var(--ll-raised);color:var(--ll-ink)}
+      .theme[aria-pressed=true]{color:var(--ll-action-ink);background:var(--ll-action);font-weight:650}
+      .picker{position:absolute;left:clamp(12px,1.75vw,32px);top:calc(100% + 6px);background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:15px;box-shadow:var(--ll-shadow);padding:8px;min-width:266px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 72px);overflow:auto}
+      .jump{min-height:41px;padding:10px 12px;border-radius:8px;gap:16px;justify-content:space-between;font-weight:520}
+      .jump:hover,.jump:focus-visible{background:var(--ll-raised)}
+      .jump[aria-current=page]{background:var(--ll-soft);color:var(--ll-brand)}
+      .jump .icon{color:var(--ll-muted);width:15px}
+      .picker small{display:block;color:var(--ll-muted);font-size:12px;padding:7px 12px}
+      @media(max-width:740px){.row{padding:0 12px}.theme{padding:0 8px;min-width:35px;height:32px}.theme span{display:none}.brand{font-size:16px}.identity{gap:10px}.product{gap:3px;font-size:13px}.mark{width:26px;height:24px}}
+      @media(max-width:495px){.identity .brand span{display:none}.product .icon{width:14px}.identity{gap:9px}.theme{padding:0 7px;min-width:32px}.switch{gap:1px}.picker{left:10px}}
+      @media(pointer:coarse){.theme{min-height:35px}.product,.jump,.brand{min-height:42px}}
+    `
+    try{
+      const sheet=new CSSStyleSheet()
+      sheet.replaceSync(style)
+      ui.adoptedStyleSheets=[sheet]
+    }catch{
+      const s=doc.createElement('style');s.textContent=style;ui.append(s)
+    }
+    const settings=[
+      ['浅色','M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16.5 12A4.5 4.5 0 1 1 7.5 12a4.5 4.5 0 0 1 9 0'],
+      ['深色','M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z'],
+      ['跟随系统','M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4M12 17v4m-5 0h10']]
+    const hasMenu=true
+    const home=(local&&config?.localHome)||config?.home
+    const logo=`${mark}<span>刘量 Studio</span>`
+    const brand=home?`<a href="${home}" class="brand" ${app==="capture"?'target="_blank" rel="noopener noreferrer"':""} aria-label="刘量 Studio 首页" referrerpolicy="no-referrer">${logo}</a>`:`<span class="brand" aria-label="刘量 Studio">${logo}</span>`
+    const name=config?.name||app
+    const el=doc.createElement('div')
+    el.className='row'
+    el.innerHTML=`<div class="identity">${brand}${hasMenu?`<button type="button" class="product" aria-controls="ll-picker" aria-expanded="false" aria-label="${name}，切换工作台"><span>${name}</span>${icon('M6 9l6 6 6-6')}</button>`:`<div class="product"><span>${name}</span></div>`}</div>
+    <div class="switch" role="group" aria-label="界面主题">${settings.map(([caption,d],i)=>`<button type="button" class="theme" data-mode="${modes[i]}" title="${caption}" aria-label="${caption}">${icon(d)}<span>${caption}</span></button>`).join('')}</div>`
+    ui.append(el)
+    controls=Array.from(ui.querySelectorAll('.theme'))
+    controls.forEach((b,i)=>{
+      b.onclick=()=>setMode(b.dataset.mode)
+      b.onkeydown=e=>{
+        const next=({ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2})[e.key]
+        if(next==null)return
+        e.preventDefault();controls[next].focus();setMode(modes[next])
+      }
+    })
+    const picker=doc.createElement('div')
+    picker.className='picker';picker.id='ll-picker';picker.hidden=true
+    const opener=ui.querySelector('button.product')
+    if(opener){
+      picker.innerHTML=(links.length?'<small>切换工作台</small>':'')+links.map(([id,title,href])=>`<a href="${href}" referrerpolicy="no-referrer" class="jump" ${id===app?'aria-current="page"':''}>${title}${icon(id===app?'M5 13l4 4L19 7':'M5 12h14m-5-5 5 5-5 5')}</a>`).join('')
+      picker.innerHTML+='<small>刘量 Studio</small>'+[['tools','产品与演示'],['skills','AI 技能库'],['open','开源社区'],['custom','定制服务']].map(([id,title])=>`<a class="jump" href="https://llmseeding.cn/studio/${id}/" target="_blank" rel="noopener noreferrer">${title}${icon('M5 19 19 5M6 5h13v13')}</a>`).join('')
+      ui.append(picker)
+      const items=Array.from(picker.querySelectorAll('a'))
+      function expand(open,focus=false){
+        opener.setAttribute('aria-expanded',String(open));tag.toggleAttribute('open',open)
+        picker.hidden=!open
+        if(focus)(open?items[0]:opener).focus()
+      }
+      opener.onclick=()=>expand(picker.hidden,true)
+      opener.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();expand(true,true)}}
+      picker.onkeydown=e=>{
+        const i=items.indexOf(ui.activeElement)
+        const ix=({ArrowUp:(i+items.length-1)%items.length,ArrowDown:(i+1)%items.length,Home:0,End:items.length-1})[e.key]
+        if(ix!=null){e.preventDefault();items[ix].focus()}
+      }
+      picker.onclick=()=>expand(false)
+      doc.addEventListener('pointerdown',e=>{if(!picker.hidden&&!e.composedPath().includes(tag))expand(false)},true)
+      // Close only after the destination has focus. A blur precedes the next link's click.
+      doc.addEventListener('focusin',e=>{if(!picker.hidden&&!e.composedPath().includes(tag))expand(false)},true)
+      ui.addEventListener('focusin',e=>{if(!picker.hidden&&e.target!==opener&&!picker.contains(e.target))expand(false)})
+    }
+    ui.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'&&!picker.hidden){e.preventDefault();picker.hidden=true;tag.removeAttribute('open');opener.setAttribute('aria-expanded','false');opener.focus()}})
+    ui.addEventListener('click',e=>e.stopPropagation())
+    paint(mode)
+    doc.body.prepend(tag)
+  }
+  if(doc.readyState==='loading'){
+    if(doc.body&&doc.currentScript?.defer)mount()
+    else doc.addEventListener('DOMContentLoaded',mount,{once:true})
+  }else mount()
+})();
+
+// 旧报告禁止 HTML 内联事件。静态控件在渲染业务数据之前逐一绑定。
+;(()=>{
+  document.addEventListener('DOMContentLoaded',()=>{
+    const modal=document.getElementById('json-modal')
+    let backTo
+    const updateTabs=tab=>document.querySelectorAll('.tab-btn').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.tab===tab))
+    })
+    updateTabs('overview')
+    const actions={
+      switchTab:tab=>{switchTab(tab);updateTabs(tab)},
+      openJsonModal:()=>{backTo=document.activeElement;openJsonModal();document.getElementById('json-editor').focus()},
+      closeJsonModal:()=>{closeJsonModal();backTo?.focus()},
+      applyJsonData:()=>applyJsonData(),
+      resetDefaultData:()=>resetDefaultData(),
+      'window.print':()=>window.print(),
+      refreshAccountOverview:()=>refreshAccountOverview(),
+      toggleFunnelMetric:key=>toggleFunnelMetric(key),
+      sortTable:key=>sortTable(key)
+    }
+    document.querySelectorAll('[data-report-action]').forEach(el=>{
+      const name=el.dataset.reportAction
+      if(!Object.hasOwn(actions,name))return
+      el.addEventListener('click',()=>actions[name](el.dataset.reportArg))
+      if(el.tagName==='TH'){
+        el.tabIndex=0
+        el.addEventListener('keydown',e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}
+        })
+      }
+    })
+    if(modal){
+      modal.setAttribute('role','dialog')
+      modal.setAttribute('aria-label','编辑报告数据')
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&!modal.classList.contains('hidden'))actions.closeJsonModal()
+      })
+    }
+    document.addEventListener('click',e=>{
+      const node=e.target.closest('button[data-report-action]')
+      if(!node)return
+      const value=node.dataset.reportArg
+      switch(node.dataset.reportAction){
+        case 'selectAudienceNote':selectAudienceNote(value);break
+        case 'setFilterTag':setFilterTag(value);break
+        case 'copyText':if(/^(bio|hook)-\d+$/.test(value))copyText(value);break
+      }
+    })
+    document.addEventListener('change',e=>{
+      if(e.target.matches('#checklist-grid input[data-report-action="toggleCheck"]'))toggleCheck(e.target.dataset.reportArg)
+    })
+    if(!window.Chart){
+      for(const el of document.querySelectorAll('canvas[id^=chart-]')){
+        const message=document.createElement('p')
+        message.className='ll-chart-message'
+        message.textContent='图表组件未加载，请联网刷新。'
+        el.replaceWith(message)
+      }
+    }
+  },{once:true})
+})();
+</script>
+<!-- LL_STUDIO_V2_END -->
+</head>
+<body class="min-h-screen flex flex-col">
+  <div role="status" class="px-4 py-3 bg-amber-50 text-amber-950 border-b border-amber-200 text-sm">下方完整诊断是 2026-11-30 的历史快照。最新账号概览可用 Kimi CLI 重新读取，两个统计周期不会混合。</div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0 no-print">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+      <span id="toast-icon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">操作成功</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- Brand & Meta -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-xhs flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
+            红
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 id="header-title" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                小红书账号诊断看板 · 实体店获客实战
+              </h1>
+              <span id="header-stage" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-xhs-light text-xhs border border-rose-200">
+                冷启动期 · 实体店陪跑/代运营
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
+              <span>数据快照日期：<strong id="header-date" class="font-mono text-slate-700">2026-11-30</strong></span>
+              <span class="text-slate-300">|</span>
+              <span>诊断框架：商业目标 → 流量漏斗 → 人群渠道 → 整改落地</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 no-print self-start md:self-auto">
+          <button data-report-action="openJsonModal" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition cursor-pointer">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            <span>导入/编辑JSON</span>
+          </button>
+          <button data-report-action="window.print" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-white bg-slate-900 rounded-xl hover:bg-slate-800 transition shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span>打印/导出PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 overflow-x-auto pb-0 no-print -mb-px" aria-label="Tabs">
+        <button data-report-action="switchTab" data-report-arg="overview" data-tab="overview" class="tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-xhs text-xhs">
+          概览诊断
+        </button>
+        <button data-report-action="switchTab" data-report-arg="funnel" data-tab="funnel" class="tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300">
+          单篇漏斗
+        </button>
+        <button data-report-action="switchTab" data-report-arg="audience" data-tab="audience" class="tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300">
+          人群与渠道
+        </button>
+        <button data-report-action="switchTab" data-report-arg="action" data-tab="action" class="tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300">
+          整改与排期
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <section class="latest-overview no-print" aria-labelledby="latest-heading">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 id="latest-heading">最新账号概览</h2><p id="latest-meta" class="text-sm text-slate-600 mt-1">正在读取本地记录…</p></div>
+        <button id="latest-refresh" type="button" data-report-action="refreshAccountOverview">用 Kimi 读取最新数据</button>
+      </div>
+      <p id="latest-status" role="status" aria-live="polite" class="text-sm text-slate-600 mt-3"></p>
+      <dl id="latest-stats" class="latest-stats"></dl>
+      <p class="text-xs text-slate-600 mt-3">只读创作者后台的账号概览与笔记数量；单篇图表、归因和整改建议仍按下方历史快照展示。</p>
+    </section>
+
+    <!-- ==================== TAB 1: 概览诊断 ==================== -->
+    <section id="tab-overview" class="tab-section space-y-6">
+      <!-- Module 1: 4-Column KPI Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">核心健康度 KPI 诊断</h2>
+          <span class="text-xs text-slate-400">标红项为当前最紧迫断层</span>
+        </div>
+        <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Module 2: Three Core Pathology Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">三大核心病灶深度归因</h2>
+          <span class="text-xs text-slate-400">基于全量 20 篇笔记及人群画像交叉验证</span>
+        </div>
+        <div id="pathology-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Executive Summary Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-xhs uppercase tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-xhs animate-pulse"></span>
+            一句话诊断结论
+          </div>
+          <p id="exec-summary" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+            你的内容“内功”已跑通（图文互动率 13.3% 超 82% 同行，视频均播 40.2s），当前卡在 100 观看的根因不是干货不够，而是<strong class="text-xhs">赛道混发导致标签撕裂</strong> + <strong class="text-xhs">封面与前 2 秒前端失血</strong>。未来 4 周只需彻底收敛至“实体店获客”，主攻大字报图文并埋入搜索词即可破局。
+          </p>
+        </div>
+        <button data-report-action="switchTab" data-report-arg="action" class="shrink-0 px-4 py-2.5 bg-xhs text-white text-sm font-medium rounded-xl hover:bg-xhs-dark transition shadow-sm no-print cursor-pointer">
+          查看 4 周破局排期 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 单篇漏斗 ==================== -->
+    <section id="tab-funnel" class="tab-section hidden space-y-6">
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Chart 1: CTR & Engagement vs Median -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">封面点击率 / 互动率 vs 同类中位数</h3>
+              <p class="text-xs text-slate-500 mt-0.5">6 篇完整诊断笔记横向对比（%）</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 no-print">
+              <button id="btn-metric-ctr" data-report-action="toggleFunnelMetric" data-report-arg="ctr" class="px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm cursor-pointer">封面 CTR</button>
+              <button id="btn-metric-eng" data-report-action="toggleFunnelMetric" data-report-arg="eng" class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">互动率</button>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-ctr-eng"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Video 2s Exit & 5s Leave Rate -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">视频开头留存流失对比（越低越好）</h3>
+              <p class="text-xs text-slate-500 mt-0.5">5 篇视频笔记 2 秒退出率与 5 秒离开率，《蜜雪冰城》为唯一标杆</p>
+            </div>
+            <span class="px-2 py-1 text-xs font-mono font-medium bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200">标杆: 27%</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-video-exit"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Notes Data Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">单篇笔记深度漏斗明细</h3>
+            <p class="text-xs text-slate-500 mt-0.5">支持按赛道/诊断标签筛选，点击表头可按指标排序</p>
+          </div>
+          <!-- Filter Pills -->
+          <div id="table-filters" class="flex flex-wrap gap-1.5 no-print">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left">
+            <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3">笔记标题 / 类型</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-slate-800 select-none" data-report-action="sortTable" data-report-arg="exposure">曝光 <span id="sort-exposure" class="text-slate-400">↕</span></th>
+                <th class="px-3 py-3 cursor-pointer hover:text-slate-800 select-none" data-report-action="sortTable" data-report-arg="views">观看 <span id="sort-views" class="text-slate-400">↕</span></th>
+                <th class="px-3 py-3 cursor-pointer hover:text-slate-800 select-none" data-report-action="sortTable" data-report-arg="ctr">封面CTR (中位) <span id="sort-ctr" class="text-slate-400">↕</span></th>
+                <th class="px-3 py-3 cursor-pointer hover:text-slate-800 select-none" data-report-action="sortTable" data-report-arg="engagement">互动率 (中位) <span id="sort-engagement" class="text-slate-400">↕</span></th>
+                <th class="px-3 py-3">停留 / 2s退出</th>
+                <th class="px-3 py-3">赞 / 评 / 藏 / 享</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-slate-800 select-none" data-report-action="sortTable" data-report-arg="followers">涨粉 <span id="sort-followers" class="text-slate-400">↕</span></th>
+                <th class="px-3 py-3">搜索占比</th>
+                <th class="px-4 py-3">诊断标签</th>
+              </tr>
+            </thead>
+            <tbody id="notes-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Historical Rejected Notes Alert Bar -->
+        <div id="rejected-bar" class="bg-rose-50/70 border-t border-rose-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-rose-900">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 人群与渠道 ==================== -->
+    <section id="tab-audience" class="tab-section hidden space-y-6">
+      <!-- Note Selector Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">单篇观众画像与流量来源拆解</h3>
+            <p class="text-xs text-slate-500 mt-0.5">切换不同笔记，直观对比“实体店精准老板人群”与“跑偏泛流量人群”的撕裂差异</p>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">目标画像：25-44岁 · 职场/健康/实体老板</span>
+        </div>
+        <div id="audience-selector" class="flex flex-wrap gap-2 no-print">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Audience Insight Callout -->
+      <div id="audience-callout" class="rounded-2xl border p-4 flex items-start gap-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Charts & Demographics Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Traffic Source Doughnut (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <h4 class="text-sm font-bold text-slate-900 mb-1">流量来源结构</h4>
+          <p class="text-xs text-slate-500 mb-4">重点关注「搜索」占比（目标 20%+）</p>
+          <div class="relative h-56 w-full flex-1 flex items-center justify-center">
+            <canvas id="chart-traffic-source"></canvas>
+          </div>
+        </div>
+
+        <!-- Age Distribution Bar (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <h4 class="text-sm font-bold text-slate-900 mb-1">观众年龄分布（%）</h4>
+          <p class="text-xs text-slate-500 mb-4">25-44 岁及以上为实体店核心决策层</p>
+          <div class="relative h-56 w-full flex-1">
+            <canvas id="chart-age-dist"></canvas>
+          </div>
+        </div>
+
+        <!-- Gender, Cities, Interests (3 cols) -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+          <!-- Gender -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>性别比例</span>
+              <span id="gender-text" class="font-mono text-slate-500">男 33% / 女 67%</span>
+            </div>
+            <div class="w-full h-3 bg-rose-100 rounded-full overflow-hidden flex">
+              <div id="gender-male-bar" class="bg-slate-800 h-full transition-all duration-500" style="width: 33%"></div>
+              <div id="gender-female-bar" class="bg-xhs h-full transition-all duration-500" style="width: 67%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>男性</span>
+              <span>女性</span>
+            </div>
+          </div>
+
+          <!-- Top Cities -->
+          <div>
+            <h5 class="text-xs font-semibold text-slate-700 mb-2">Top 地域分布</h5>
+            <div id="city-tags" class="flex flex-wrap gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Top Interests -->
+          <div>
+            <h5 class="text-xs font-semibold text-slate-700 mb-2">观众兴趣标签</h5>
+            <div id="interest-tags" class="flex flex-wrap gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 整改与排期 ==================== -->
+    <section id="tab-action" class="tab-section hidden space-y-6">
+      <!-- Module 5A: 3-Step Checklist -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">三步落地整改清单（勾选自动保存）</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-600">
+            <span>完成进度：</span>
+            <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="checklist-progress-bar" class="h-full bg-xhs transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="checklist-progress-text" class="font-mono font-semibold text-slate-800">0/9</span>
+          </div>
+        </div>
+        <div id="checklist-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Module 5B: 4-Week Schedule -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">未来 4 周冷启动破局排期表</h3>
+            <p class="text-xs text-slate-500 mt-0.5">每周 3 篇（2 图文 + 1 视频）· 栏目配比：大牌拆解 50% / 获客 SOP 30% / 陪跑案例 20%</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">
+            发布时段：周二/四/六 12:00-13:00 或 18:30-20:30
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left">
+            <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+              <tr>
+                <th class="px-5 py-3 w-36">周期</th>
+                <th class="px-4 py-3 w-52">核心任务</th>
+                <th class="px-4 py-3">具体排期（2 图文 + 1 视频）</th>
+                <th class="px-5 py-3 w-64">关键验收指标</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Module 5C: Conversion Hooks Quick Reference -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Bio Templates -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">实体店陪跑 · 主页简介模板</h3>
+            <span class="text-xs text-slate-400">点击可一键复制</span>
+          </div>
+          <div id="bio-templates" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Comment Filter Hooks -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">评论区筛选型钩子（筛出真老板）</h3>
+            <span class="text-xs text-xhs font-medium">严禁“扣1领资料”</span>
+          </div>
+          <div id="hook-templates" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10 py-4 text-center text-xs text-slate-400">
+    小红书账号诊断固定看板 · 支持 JSON 数据热更新与本地进度持久化 · 专为实体店获客陪跑定位定制
+  </footer>
+
+  <!-- JSON Import / Edit Modal -->
+  <div id="json-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-3xl w-full flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">导入 / 编辑看板 JSON 数据</h3>
+          <p class="text-xs text-slate-500 mt-0.5">每次抓取新数据后，修改下方 JSON 并点击“应用并刷新”即可更新整个看板</p>
+        </div>
+        <button data-report-action="closeJsonModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 flex-1 overflow-hidden flex flex-col">
+        <textarea id="json-editor" class="w-full h-80 font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-xhs/30 focus:border-xhs resize-none" spellcheck="false"></textarea>
+        <p id="json-error" class="text-xs text-xhs mt-2 hidden"></p>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-between gap-2">
+        <button data-report-action="resetDefaultData" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 transition cursor-pointer">
+          恢复 11 月 30 日历史快照
+        </button>
+        <div class="flex items-center gap-2">
+          <button data-report-action="closeJsonModal" class="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">取消</button>
+          <button data-report-action="applyJsonData" class="px-4 py-2 text-xs font-medium text-white bg-xhs rounded-xl hover:bg-xhs-dark transition shadow-sm cursor-pointer">
+            应用并刷新看板
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Data -->
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA SNAPSHOT (2026-11-30)
+    // =========================================================================
+    const DEFAULT_DATA = {
+      meta: {
+        title: "小红书账号诊断看板 · 实体店获客实战",
+        snapshotDate: "2026-11-30",
+        stage: "冷启动期 · 实体店陪跑/代运营",
+        execSummary: "你的内容“内功”已跑通（图文互动率 13.3% 超 82% 同行，视频均播 40.2s），当前卡在 100 观看的根因不是干货不够，而是赛道混发导致标签撕裂 + 封面与前 2 秒前端失血。未来 4 周只需彻底收敛至“实体店获客”，主攻大字报图文并埋入搜索词即可破局。"
+      },
+      kpis: [
+        {
+          label: "账号规模与基数",
+          value: "10 粉",
+          subValue: "全量 20 篇笔记",
+          status: "neutral",
+          badge: "冷启动期",
+          details: [
+            "近 7 日新增 +2 / 近 30 日 +3 / 流失 0",
+            "正常发布 18 篇 / 审核未通过 2 篇"
+          ]
+        },
+        {
+          label: "核心卡点 1 · 封面 CTR",
+          value: "8.0% / 3.2%",
+          subValue: "图文最佳 / 视频均值",
+          status: "danger",
+          badge: "前端漏斗严重失血",
+          details: [
+            "图文最佳 8.0%（同类中位 20.0%）",
+            "视频均值 3.2%（同类中位 6.7%）"
+          ]
+        },
+        {
+          label: "核心卡点 2 · 视频留存",
+          value: "40.1%～61.3%",
+          subValue: "近30天 2秒退出率",
+          status: "danger",
+          badge: "开头铺垫过慢",
+          details: [
+            "5秒内离开率高达 69%～89%",
+            "唯一标杆：《蜜雪冰城》27% / 51%"
+          ]
+        },
+        {
+          label: "核心卡点 3 · 搜索流量",
+          value: "0%～5.7%",
+          subValue: "精准搜索占比",
+          status: "warning",
+          badge: "目标 20%+",
+          details: [
+            "视频泛推荐占比高达 89.2%～98.3%",
+            "SEO 关键词几乎空白，缺长尾客流"
+          ]
+        }
+      ],
+      pathologies: [
+        {
+          id: "p1",
+          title: "病灶 1：账号标签严重撕裂",
+          level: "red",
+          levelText: "高危 · 立即止血",
+          summary: "4 条完全不同的赛道混发，导致系统每次都要重新探索人群，历史精准模型直接作废。",
+          bullets: [
+            "《瑞幸+养生馆》《中医IP》：25-44岁+决策层占 86%～95%，兴趣命中职场/健康。",
+            "《Claude利润》：人群跑偏至男性 65%、海外 IP 31%。",
+            "《认真练习》：人群跑偏至女性 87%、24岁以下占 47%（泛娱乐/二次元）。"
+          ]
+        },
+        {
+          id: "p2",
+          title: "病灶 2：内功强、外包装极弱",
+          level: "yellow",
+          levelText: "核心机会 · 快速放大",
+          summary: "只要用户留下来看，你的内容转化质量远超同行，但 90% 的人在封面和前 2 秒就划走了。",
+          bullets: [
+            "《瑞幸+养生馆》图文互动率 13.3%（超 82% 同行），内容丰富度超 99%。",
+            "《中医IP》互动率 6.5%（超 73% 同行），人均观看 40.2 秒。",
+            "但封面 CTR 全线低于中位数，视频前 2 秒无强钩子导致严重流失。"
+          ]
+        },
+        {
+          id: "p3",
+          title: "病灶 3：渠道错配与风控隐患",
+          level: "red",
+          levelText: "结构失衡 · 需调整",
+          summary: "商业获客内容在视频单列流里和泛娱乐硬碰硬，同时缺乏搜索埋词与合规兜底。",
+          bullets: [
+            "视频 90%+ 依赖泛推荐，观众兴趣 Top 3 全是娱乐/影视/生活记录。",
+            "搜索流量最高仅 5.7%，错失小红书最值钱的主动搜索老板群体。",
+            "历史 2 篇审核未通过（含 3066 观看的争议贴），存在隐形权重扣分。"
+          ]
+        }
+      ],
+      notes: [
+        {
+          id: "ruixing",
+          title: "瑞幸的引流思路，养生馆怎么用？",
+          shortTitle: "瑞幸+养生馆",
+          type: "图文",
+          date: "2026-11-24",
+          exposure: 1321,
+          views: 105,
+          ctr: 8.0,
+          ctrMedian: 20.0,
+          engagement: 13.3,
+          engMedian: 5.4,
+          avgDuration: "13s",
+          exit2s: null,
+          leave5s: null,
+          likes: 3, comments: 0, collects: 7, shares: 3,
+          followers: 1,
+          searchPct: 5.7,
+          tag: "优质种子",
+          tagStyle: "emerald",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "首页推荐": 75.2, "其他来源": 15.3, "搜索": 5.7, "个人主页": 3.8, "视频推荐": 0 },
+            age: { "<18": 2, "18-24": 3, "25-34": 39, "35-44": 38, ">44": 18 },
+            gender: { male: 33, female: 67 },
+            cities: ["深圳 8%", "海外 6%", "济南 4%", "青岛 4%", "成都 3%", "杭州 3%"],
+            interests: ["职场 9%", "美食 8%", "健康 7%", "生活记录 7%", "美妆 6%"],
+            fitStatus: "good",
+            callout: "高度精准！25 岁以上决策人群高达 95%，兴趣首位命中「职场」与「健康」，且通过首页推荐拿到了 7 收藏 3 分享，是账号最值得 100% 复刻的图文模型。"
+          }
+        },
+        {
+          id: "zhongyi",
+          title: "帮中医门店做IP获客，为什么先聊老板娘？",
+          shortTitle: "中医门店IP",
+          type: "视频",
+          date: "2026-11-15",
+          exposure: 470,
+          views: 139,
+          ctr: 5.6,
+          ctrMedian: 5.7,
+          engagement: 6.5,
+          engMedian: 3.9,
+          avgDuration: "40.2s",
+          exit2s: 40.1,
+          leave5s: 69.0,
+          likes: 3, comments: 2, collects: 1, shares: 1,
+          followers: 1,
+          searchPct: 3.6,
+          tag: "深度达标",
+          tagStyle: "blue",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "视频推荐": 89.2, "搜索": 3.6, "首页推荐": 2.9, "个人主页": 2.2, "其他来源": 2.1 },
+            age: { "<18": 3, "18-24": 11, "25-34": 34, "35-44": 38, ">44": 14 },
+            gender: { male: 38, female: 62 },
+            cities: ["杭州 14%", "北京 8%", "上海 7%", "海外 5%", "广州 4%", "苏州 3%"],
+            interests: ["娱乐 12%", "影视 12%", "生活记录 10%", "美食 9%", "职场 7%"],
+            fitStatus: "good",
+            callout: "人群精准（25岁+占 86%，杭州/北上广占比高），且人均停留 40.2s 证明干货够深。唯一短板是前 5 秒流失 69%，把开头铺垫剪掉即可放大。"
+          }
+        },
+        {
+          id: "mixue",
+          title: "蜜雪冰城只用了一招，就让濒死的商圈起死回生",
+          shortTitle: "蜜雪冰城",
+          type: "视频",
+          date: "2026-08-18",
+          exposure: 2299,
+          views: 607,
+          ctr: 4.8,
+          ctrMedian: 7.4,
+          engagement: 3.4,
+          engMedian: 6.2,
+          avgDuration: "87.7s(14天)",
+          exit2s: 27.0,
+          leave5s: 51.0,
+          likes: 16, comments: 1, collects: 4, shares: 2,
+          followers: 4,
+          searchPct: 1.9,
+          tag: "留存标杆",
+          tagStyle: "amber",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "视频推荐": 92.1, "首页推荐": 3.6, "其他来源": 2.4, "搜索": 1.9, "个人主页": 0 },
+            age: { "<18": 5, "18-24": 21, "25-34": 46, "35-44": 22, ">44": 7 },
+            gender: { male: 27, female: 73 },
+            cities: ["广州 4%", "深圳 4%", "成都 3%", "上海 2%", "北京 2%", "杭州 2%"],
+            interests: ["生活记录 14%", "影视 12%", "娱乐 10%", "美食 10%", "职场 5%"],
+            fitStatus: "warn",
+            callout: "账号历史最高涨粉篇（+4粉），2 秒退出率 27% 为全号最佳，适合复盘其开头剪辑节奏；但 92.1% 靠视频泛推荐，人群偏泛娱乐。"
+          }
+        },
+        {
+          id: "claude",
+          title: "Claude好用，谁留下利润？",
+          shortTitle: "Claude利润",
+          type: "视频",
+          date: "2026-11-22",
+          exposure: 357,
+          views: 130,
+          ctr: 1.7,
+          ctrMedian: 6.4,
+          engagement: 0.8,
+          engMedian: 3.7,
+          avgDuration: "4.2s",
+          exit2s: 61.3,
+          leave5s: 80.0,
+          likes: 1, comments: 0, collects: 0, shares: 0,
+          followers: 0,
+          searchPct: 0.0,
+          tag: "赛道跑偏",
+          tagStyle: "rose",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "视频推荐": 96.2, "其他来源": 3.0, "首页推荐": 0.8, "搜索": 0, "个人主页": 0 },
+            age: { "<18": 0, "18-24": 19, "25-34": 44, "35-44": 23, ">44": 15 },
+            gender: { male: 65, female: 35 },
+            cities: ["海外 31%", "北京 16%", "上海 9%", "杭州 5%", "合肥 4%", "深圳 4%"],
+            interests: ["生活记录 13%", "影视 12%", "娱乐 12%", "科技数码 6%", "社科 6%"],
+            fitStatus: "bad",
+            callout: "严重偏离实体店赛道！男性占比飙升至 65%，海外 IP 高达 31%，且 CTR 仅 1.7%、2 秒退出 61.3%。此类宏大 AI 叙事必须立即停发。"
+          }
+        },
+        {
+          id: "practice",
+          title: "认真练习后变慢了，是退步吗？",
+          shortTitle: "认真练习",
+          type: "视频",
+          date: "2026-11-04",
+          exposure: 275,
+          views: 117,
+          ctr: 0.6,
+          ctrMedian: 7.4,
+          engagement: 3.4,
+          engMedian: 6.2,
+          avgDuration: "6.5s",
+          exit2s: 50.5,
+          leave5s: 79.0,
+          likes: 4, comments: 0, collects: 0, shares: 0,
+          followers: 0,
+          searchPct: 0.0,
+          tag: "赛道跑偏",
+          tagStyle: "rose",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "视频推荐": 98.3, "首页推荐": 0.9, "其他来源": 0.8, "搜索": 0, "个人主页": 0 },
+            age: { "<18": 10, "18-24": 37, "25-34": 46, "35-44": 2, ">44": 5 },
+            gender: { male: 13, female: 87 },
+            cities: ["北京 9%", "上海 5%", "海外 5%", "成都 3%", "天津 3%", "西安 3%"],
+            interests: ["生活记录 15%", "娱乐 14%", "影视 12%", "教育 7%", "二次元 5%"],
+            fitStatus: "bad",
+            callout: "人群彻底错位！女性占 87%，24 岁以下学生/年轻群体占 47%，兴趣集中于娱乐与二次元，严重污染商业获客账号标签。"
+          }
+        },
+        {
+          id: "aiteam",
+          title: "我给自己搭了一支AI内容团队",
+          shortTitle: "AI内容团队",
+          type: "视频(私密)",
+          date: "2026-10-31",
+          exposure: 775,
+          views: 140,
+          ctr: 3.5,
+          ctrMedian: 6.5,
+          engagement: 0.0,
+          engMedian: 3.7,
+          avgDuration: "3.1s(14天)",
+          exit2s: 61.2,
+          leave5s: 89.0,
+          likes: 0, comments: 0, collects: 0, shares: 0,
+          followers: 0,
+          searchPct: 3.0,
+          tag: "开头崩盘",
+          tagStyle: "rose",
+          hasDiagnostic: true,
+          audience: {
+            traffic: { "视频推荐": 89.5, "首页推荐": 5.3, "搜索": 3.0, "其他来源": 2.2, "个人主页": 0 },
+            age: { "<18": 2, "18-24": 14, "25-34": 48, "35-44": 28, ">44": 8 },
+            gender: { male: 35, female: 65 },
+            cities: ["北京 11%", "上海 10%", "杭州 10%", "深圳 8%", "广州 7%"],
+            interests: ["娱乐 14%", "影视 13%", "生活记录 11%", "美食 7%", "职场 5%"],
+            fitStatus: "bad",
+            callout: "5 秒内离开率高达 89%，互动归零。后续若做 AI 选题，必须强绑定实体店场景（如“用 AI 帮实体店写 30 天脚本”），绝不泛泛谈 AI。"
+          }
+        },
+        {
+          id: "xhs_vs_dy",
+          title: "门店获客,小红书重要还是抖音重要?",
+          shortTitle: "小红书vs抖音",
+          type: "视频",
+          date: "2026-11-30",
+          exposure: null,
+          views: 34,
+          ctr: null,
+          ctrMedian: null,
+          engagement: null,
+          engMedian: null,
+          avgDuration: "-",
+          exit2s: null,
+          leave5s: null,
+          likes: 1, comments: 0, collects: 1, shares: 0,
+          followers: null,
+          searchPct: null,
+          tag: "新发待观察",
+          tagStyle: "slate",
+          hasDiagnostic: false
+        },
+        {
+          id: "four_methods",
+          title: "实体店不请代运营，4套获客打法直接抄",
+          shortTitle: "4套获客打法",
+          type: "图文",
+          date: "2026-11-30",
+          exposure: null,
+          views: 4,
+          ctr: null,
+          ctrMedian: null,
+          engagement: null,
+          engMedian: null,
+          avgDuration: "-",
+          exit2s: null,
+          leave5s: null,
+          likes: 0, comments: 0, collects: 0, shares: 0,
+          followers: null,
+          searchPct: null,
+          tag: "新发待观察",
+          tagStyle: "slate",
+          hasDiagnostic: false
+        }
+      ],
+      rejectedNotes: [
+        { title: "对付这种流氓，你的回复，就是他让自己更为曝光的工具", date: "2026-09-25", stats: "观看 3066 / 评论 117 / 赞 29（审核未通过）" },
+        { title: "AI试点不扩量？用价值表决定停改扩", date: "2026-10-28", stats: "观看 2（审核未通过）" }
+      ],
+      checklist: [
+        {
+          category: "止血项 · 立刻停发",
+          color: "rose",
+          items: [
+            { id: "c1", text: "彻底停发个人感悟、宏大 AI 叙事及社会情绪争议类内容" },
+            { id: "c2", text: "停止在 23:54 / 00:38 / 06:30 等冷门时段发布，固定午间或晚间黄金档" },
+            { id: "c3", text: "统一主页包装，删除或隐藏严重偏离实体店赛道的低效旧笔记" }
+          ]
+        },
+        {
+          category: "放大项 · 复刻模型",
+          color: "emerald",
+          items: [
+            { id: "c4", text: "短期主攻 6～8 页干货图文（大字报封面 + 拆解步骤 + 尾页速查表）" },
+            { id: "c5", text: "复刻《瑞幸+养生馆》大牌降维拆解模型，保持 5:3:2 栏目配比" },
+            { id: "c6", text: "复盘《蜜雪冰城》前 5 秒剪辑节奏，所有视频前 2 秒去铺垫直接抛结论" }
+          ]
+        },
+        {
+          category: "测试项 · 漏斗破局",
+          color: "blue",
+          items: [
+            { id: "c7", text: "使用小红书「封面测试」跑 2 套大字报版式，目标图文 CTR 冲到 15%+" },
+            { id: "c8", text: "每篇标题和正文前 100 字强埋行业词+痛点词，拉升搜索占比至 20%+" },
+            { id: "c9", text: "尾页与评论区启用【品类+城市】筛选型钩子，验证精准老板开口率" }
+          ]
+        }
+      ],
+      schedule: [
+        {
+          week: "第 1 周：止血与定型",
+          task: "统一主页包装；死磕图文大字报封面与前 2 秒钩子",
+          plan: "①【图文】大牌拆解（瑞幸/山姆 → 养生/美业）\n②【图文】实体店获客避坑/违禁词清单 SOP\n③【视频】真实案例复盘（前 2 秒直接抛结果）",
+          kpi: "图文 CTR 突破 12%；视频 2 秒退出率压至 35% 以下"
+        },
+        {
+          week: "第 2 周：封面与 SEO 测爆",
+          task: "封面 AB 测试；每篇标题强制嵌入 2 个精准搜索词",
+          plan: "①【图文】大牌拆解（胖东来/霸王茶姬 → 实体店）\n②【图文】同城搜索词布局实操指南\n③【视频】反常识观点（劝小店别盲目投抖+）",
+          kpi: "单篇搜索流量占比突破 15%；跑出 1 篇 500+ 观看、20+ 收藏图文"
+        },
+        {
+          week: "第 3 周：放大胜出模型",
+          task: "复盘前两周数据，针对最高 CTR/收藏切口连发续集",
+          plan: "①【图文】爆款选题进阶版/实操模板\n②【图文】实体店私域承接/复购话术表\n③【视频】客户诊断案例（拆解真实门店主页）",
+          kpi: "稳定出现自然精准涨粉（单周 +15～30）；评论区出现业务提问"
+        },
+        {
+          week: "第 4 周：打通线索钩子",
+          task: "全面上线评论区筛选钩子，跑通私信承接闭环",
+          plan: "①【图文】大牌拆解 + 报品类抄作业钩子\n②【图文】用 AI 帮实体店写 30 天脚本（融入 AI 优势）\n③【视频】月度复盘 / 为什么劝 80% 实体店别随便找代运营",
+          kpi: "验证私信/评论开口率，跑通「内容 → 筛选钩子 → 语音诊断」闭环"
+        }
+      ],
+      bios: [
+        {
+          name: "模板 A · 实战陪跑定位（通用实体店）",
+          content: "实体店同城获客实战｜专注门店 IP 与内容落地\n不画大饼，只拆中小门店能直接抄的获客打法\n已陪跑中医馆/养生馆/美业等多家单店跑通同城线索\n门店诊断/陪跑咨询，点右上角或看置顶第一篇"
+        },
+        {
+          name: "模板 B · 垂直深耕定位（中医/养生/健康）",
+          content: "帮中医馆/养生馆做同城获客与老板 IP\n拆解大牌引流逻辑，落地成小店低成本 SOP\n实体店不请传统代运营，自己也能跑通线上客流\n合作与门店账号诊断，见置顶笔记"
+        }
+      ],
+      hooks: [
+        {
+          name: "大牌拆解类笔记 · 评论区钩子",
+          content: "大牌的底层逻辑相通，但不同品类落地动作不一样。开店的老板在评论区留一下【品类+城市】（比如：杭州养生馆），我挑 3 家直接回复一套低成本抄作业方案。"
+        },
+        {
+          name: "获客 SOP / 避坑类笔记 · 评论区钩子",
+          content: "这篇里提到的《实体店同城搜索词排查表》整理成了文档，开店的老板评论区留个【行业】，我把对应行业的词表发你。"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY_DATA = "llradar_demo_account_diagnosis_data_v1";
+    const STORAGE_KEY_CHECKS = "llradar_demo_account_diagnosis_checks_v1";
+
+    let appData = loadData();
+    let checkedItems = loadChecks();
+    let currentTab = "overview";
+    let currentFunnelMetric = "ctr"; // 'ctr' | 'eng'
+    let currentFilterTag = "全部";
+    let currentSort = { key: "exposure", dir: "desc" };
+    let selectedAudienceNoteId = "ruixing";
+
+    // Chart instances
+    let chartCtrEng = null;
+    let chartVideoExit = null;
+    let chartTrafficSource = null;
+    let chartAgeDist = null;
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_DATA);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn("Failed to parse saved dashboard data", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadChecks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CHECKS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {};
+    }
+
+    function saveChecks() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedItems));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      // Meta
+      document.getElementById("header-title").textContent = appData.meta.title;
+      document.getElementById("header-stage").textContent = appData.meta.stage;
+      document.getElementById("header-date").textContent = appData.meta.snapshotDate;
+      document.getElementById("exec-summary").innerHTML = appData.meta.execSummary;
+
+      renderKPIs();
+      renderPathologies();
+      renderTableFilters();
+      renderNotesTable();
+      renderRejectedBar();
+      renderAudienceSelector();
+      renderChecklist();
+      renderSchedule();
+      renderConversionTemplates();
+
+      // Render charts for active tab
+      if (currentTab === "funnel") {
+        renderFunnelCharts();
+      } else if (currentTab === "audience") {
+        renderAudienceDetail(selectedAudienceNoteId);
+      }
+    }
+
+    function renderKPIs() {
+      const container = document.getElementById("kpi-grid");
+      const statusMap = {
+        danger: { border: "border-rose-200", badge: "bg-rose-50 text-xhs border-rose-200", val: "text-xhs" },
+        warning: { border: "border-amber-200", badge: "bg-amber-50 text-amber-700 border-amber-200", val: "text-amber-600" },
+        neutral: { border: "border-slate-200", badge: "bg-slate-100 text-slate-600 border-slate-200", val: "text-slate-900" }
+      };
+
+      container.innerHTML = appData.kpis.map(k => {
+        const st = statusMap[k.status] || statusMap.neutral;
+        return `
+          <div class="bg-white rounded-2xl border ${st.border} p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-slate-500">${k.label}</span>
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded-full border ${st.badge}">${k.badge}</span>
+              </div>
+              <div class="text-2xl font-bold font-mono tabular-nums tracking-tight ${st.val}">${k.value}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${k.subValue}</div>
+            </div>
+            <ul class="mt-4 pt-3 border-t border-slate-100 space-y-1">
+              ${k.details.map(d => `<li class="text-xs text-slate-600 flex items-start gap-1.5"><span class="text-slate-300 mt-0.5">•</span><span>${d}</span></li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPathologies() {
+      const container = document.getElementById("pathology-grid");
+      const lightMap = {
+        red: { dot: "bg-xhs ring-4 ring-rose-100", badge: "text-xhs bg-rose-50" },
+        yellow: { dot: "bg-amber-400 ring-4 ring-amber-100", badge: "text-amber-700 bg-amber-50" },
+        green: { dot: "bg-emerald-500 ring-4 ring-emerald-100", badge: "text-emerald-700 bg-emerald-50" }
+      };
+
+      container.innerHTML = appData.pathologies.map(p => {
+        const lm = lightMap[p.level] || lightMap.red;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${lm.dot}"></span>
+                <h3 class="text-sm font-bold text-slate-900">${p.title}</h3>
+              </div>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md shrink-0 ${lm.badge}">${p.levelText}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3.5">${p.summary}</p>
+            <div class="mt-auto bg-slate-50 rounded-xl p-3 space-y-1.5">
+              ${p.bullets.map(b => `<div class="text-xs text-slate-700 flex items-start gap-2"><span class="text-slate-400 font-bold">›</span><span>${b}</span></div>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------- Tab 2: Funnel Charts & Table ----------
+    function toggleFunnelMetric(metric) {
+      currentFunnelMetric = metric;
+      const btnCtr = document.getElementById("btn-metric-ctr");
+      const btnEng = document.getElementById("btn-metric-eng");
+      if (metric === "ctr") {
+        btnCtr.className = "px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm cursor-pointer";
+        btnEng.className = "px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 cursor-pointer";
+      } else {
+        btnEng.className = "px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm cursor-pointer";
+        btnCtr.className = "px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 cursor-pointer";
+      }
+      renderFunnelCharts();
+    }
+
+    function renderFunnelCharts() {
+      const diagNotes = appData.notes.filter(n => n.hasDiagnostic);
+
+      // Chart 1: CTR or Engagement vs Median
+      if (!window.Chart) return;
+      const ctx1 = document.getElementById("chart-ctr-eng").getContext("2d");
+      if (chartCtrEng) chartCtrEng.destroy();
+
+      const isCtr = currentFunnelMetric === "ctr";
+      chartCtrEng = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: diagNotes.map(n => n.shortTitle),
+          datasets: [
+            {
+              label: isCtr ? "本笔记 CTR (%)" : "本笔记互动率 (%)",
+              data: diagNotes.map(n => isCtr ? n.ctr : n.engagement),
+              backgroundColor: isCtr ? "#FF2442" : "#1E293B",
+              borderRadius: 6,
+              barPercentage: 0.7
+            },
+            {
+              label: isCtr ? "同类中位数 (%)" : "同类中位数 (%)",
+              data: diagNotes.map(n => isCtr ? n.ctrMedian : n.engMedian),
+              backgroundColor: "#CBD5E1",
+              borderRadius: 6,
+              barPercentage: 0.7
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%", font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Chart 2: Video 2s Exit & 5s Leave Rate
+      const videoNotes = diagNotes.filter(n => n.exit2s !== null);
+      const ctx2 = document.getElementById("chart-video-exit").getContext("2d");
+      if (chartVideoExit) chartVideoExit.destroy();
+
+      chartVideoExit = new Chart(ctx2, {
+        type: "bar",
+        data: {
+          labels: videoNotes.map(n => n.shortTitle),
+          datasets: [
+            {
+              label: "2秒退出率 (%)",
+              data: videoNotes.map(n => n.exit2s),
+              backgroundColor: videoNotes.map(n => n.id === "mixue" ? "#4177bc" : "#FF2442"),
+              borderRadius: 5
+            },
+            {
+              label: "5秒内离开率 (%)",
+              data: videoNotes.map(n => n.leave5s),
+              backgroundColor: videoNotes.map(n => n.id === "mixue" ? "#aac6ea" : "#FDA4AF"),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.x}%` } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 100, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%", font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderTableFilters() {
+      const tags = ["全部", ...new Set(appData.notes.map(n => n.tag))];
+      const container = document.getElementById("table-filters");
+      container.innerHTML = tags.map(t => {
+        const active = currentFilterTag === t;
+        return `
+          <button data-report-action="setFilterTag" data-report-arg="${t}" class="px-2.5 py-1 text-xs font-medium rounded-lg transition cursor-pointer ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${t}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setFilterTag(tag) {
+      currentFilterTag = tag;
+      renderTableFilters();
+      renderNotesTable();
+    }
+
+    function sortTable(key) {
+      if (currentSort.key === key) {
+        currentSort.dir = currentSort.dir === "desc" ? "asc" : "desc";
+      } else {
+        currentSort = { key, dir: "desc" };
+      }
+      renderNotesTable();
+    }
+
+    function renderNotesTable() {
+      let list = [...appData.notes];
+      if (currentFilterTag !== "全部") {
+        list = list.filter(n => n.tag === currentFilterTag);
+      }
+
+      list.sort((a, b) => {
+        const va = a[currentSort.key] ?? -1;
+        const vb = b[currentSort.key] ?? -1;
+        return currentSort.dir === "desc" ? vb - va : va - vb;
+      });
+
+      const tagColorMap = {
+        emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        blue: "bg-blue-50 text-blue-700 border-blue-200",
+        amber: "bg-amber-50 text-amber-700 border-amber-200",
+        rose: "bg-rose-50 text-xhs border-rose-200",
+        slate: "bg-slate-100 text-slate-600 border-slate-200"
+      };
+
+      const tbody = document.getElementById("notes-tbody");
+      tbody.innerHTML = list.map(n => {
+        const ctrHtml = n.ctr !== null
+          ? `<span class="font-mono font-semibold ${n.ctr < n.ctrMedian ? 'text-xhs' : 'text-emerald-600'}">${n.ctr.toFixed(1)}%</span> <span class="text-xs text-slate-400">(${n.ctrMedian}%)</span>`
+          : `<span class="text-slate-400">-</span>`;
+        const engHtml = n.engagement !== null
+          ? `<span class="font-mono font-semibold ${n.engagement >= n.engMedian ? 'text-emerald-600' : 'text-slate-700'}">${n.engagement.toFixed(1)}%</span> <span class="text-xs text-slate-400">(${n.engMedian}%)</span>`
+          : `<span class="text-slate-400">-</span>`;
+        const exitHtml = n.exit2s !== null
+          ? `<div class="text-xs"><span class="font-mono text-slate-700">${n.avgDuration}</span> / <span class="font-mono ${n.exit2s > 35 ? 'text-xhs font-semibold' : 'text-emerald-600 font-semibold'}">${n.exit2s}%</span></div>`
+          : `<span class="font-mono text-xs text-slate-600">${n.avgDuration}</span>`;
+        const searchHtml = n.searchPct !== null
+          ? `<span class="font-mono text-xs ${n.searchPct >= 5 ? 'text-slate-800 font-semibold' : 'text-slate-400'}">${n.searchPct.toFixed(1)}%</span>`
+          : `<span class="text-slate-400">-</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3.5 max-w-xs">
+              <div class="font-medium text-slate-900 truncate" title="${n.title}">${n.title}</div>
+              <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${n.type}</span>
+                <span class="font-mono">${n.date}</span>
+              </div>
+            </td>
+            <td class="px-3 py-3.5 font-mono tabular-nums text-slate-700">${n.exposure !== null ? n.exposure : '-'}</td>
+            <td class="px-3 py-3.5 font-mono tabular-nums font-semibold text-slate-900">${n.views}</td>
+            <td class="px-3 py-3.5 whitespace-nowrap">${ctrHtml}</td>
+            <td class="px-3 py-3.5 whitespace-nowrap">${engHtml}</td>
+            <td class="px-3 py-3.5 whitespace-nowrap">${exitHtml}</td>
+            <td class="px-3 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">${n.likes} / ${n.comments} / ${n.collects} / ${n.shares}</td>
+            <td class="px-3 py-3.5 font-mono font-semibold ${n.followers > 0 ? 'text-emerald-600' : 'text-slate-400'}">${n.followers !== null ? (n.followers > 0 ? '+' + n.followers : '0') : '-'}</td>
+            <td class="px-3 py-3.5">${searchHtml}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 text-xs font-medium rounded-full border ${tagColorMap[n.tagStyle] || tagColorMap.slate}">${n.tag}</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderRejectedBar() {
+      const bar = document.getElementById("rejected-bar");
+      const itemsHtml = appData.rejectedNotes.map(r => `<span class="font-medium">《${r.title}》</span><span class="text-rose-700">(${r.stats})</span>`).join(" ｜ ");
+      bar.innerHTML = `
+        <div class="flex items-start sm:items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-xhs text-white font-semibold shrink-0">历史未通过提醒</span>
+          <div class="leading-relaxed">${itemsHtml}</div>
+        </div>
+      `;
+    }
+
+    // ---------- Tab 3: Audience & Traffic ----------
+    function renderAudienceSelector() {
+      const diagNotes = appData.notes.filter(n => n.hasDiagnostic && n.audience);
+      const container = document.getElementById("audience-selector");
+      container.innerHTML = diagNotes.map(n => {
+        const active = n.id === selectedAudienceNoteId;
+        return `
+          <button data-report-action="selectAudienceNote" data-report-arg="${n.id}" class="px-3 py-2 text-xs font-medium rounded-xl border transition cursor-pointer flex items-center gap-1.5 ${active ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+            <span>${n.shortTitle}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${n.type}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectAudienceNote(id) {
+      selectedAudienceNoteId = id;
+      renderAudienceSelector();
+      renderAudienceDetail(id);
+    }
+
+    function renderAudienceDetail(id) {
+      const note = appData.notes.find(n => n.id === id);
+      if (!note || !note.audience) return;
+      const aud = note.audience;
+
+      // Callout
+      const calloutEl = document.getElementById("audience-callout");
+      const styles = {
+        good: "bg-emerald-50/70 border-emerald-200 text-emerald-900",
+        warn: "bg-amber-50/70 border-amber-200 text-amber-900",
+        bad: "bg-rose-50/70 border-rose-200 text-rose-900"
+      };
+      const icons = {
+        good: "✅",
+        warn: "⚠️",
+        bad: "🚨"
+      };
+      calloutEl.className = `rounded-2xl border p-4 flex items-start gap-3 text-sm ${styles[aud.fitStatus] || styles.warn}`;
+      calloutEl.innerHTML = `
+        <span class="text-base shrink-0">${icons[aud.fitStatus] || "ℹ️"}</span>
+        <div>
+          <div class="font-bold mb-0.5">${note.title}</div>
+          <div class="text-xs leading-relaxed opacity-90">${aud.callout}</div>
+        </div>
+      `;
+
+      // Gender
+      document.getElementById("gender-text").textContent = `男 ${aud.gender.male}% / 女 ${aud.gender.female}%`;
+      document.getElementById("gender-male-bar").style.width = aud.gender.male + "%";
+      document.getElementById("gender-female-bar").style.width = aud.gender.female + "%";
+
+      // Cities & Interests
+      document.getElementById("city-tags").innerHTML = aud.cities.map(c =>
+        `<span class="px-2 py-1 text-xs font-mono bg-slate-100 text-slate-700 rounded-lg">${c}</span>`
+      ).join("");
+      document.getElementById("interest-tags").innerHTML = aud.interests.map(i => {
+        const isTarget = i.includes("职场") || i.includes("健康");
+        return `<span class="px-2 py-1 text-xs rounded-lg ${isTarget ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium' : 'bg-slate-100 text-slate-600'}">${i}</span>`;
+      }).join("");
+
+      // Traffic Doughnut Chart
+      if (!window.Chart) return;
+      const ctxT = document.getElementById("chart-traffic-source").getContext("2d");
+      if (chartTrafficSource) chartTrafficSource.destroy();
+      const tLabels = Object.keys(aud.traffic).filter(k => aud.traffic[k] > 0);
+      const tValues = tLabels.map(k => aud.traffic[k]);
+      const tColors = tLabels.map(k => {
+        if (k === "搜索") return "#4177bc";
+        if (k === "首页推荐") return "#1E293B";
+        if (k === "视频推荐") return "#FF2442";
+        if (k === "个人主页") return "#3B82F6";
+        return "#CBD5E1";
+      });
+
+      chartTrafficSource = new Chart(ctxT, {
+        type: "doughnut",
+        data: {
+          labels: tLabels,
+          datasets: [{ data: tValues, backgroundColor: tColors, borderWidth: 2, borderColor: "#FFFFFF" }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed}%` } }
+          }
+        }
+      });
+
+      // Age Bar Chart
+      const ctxA = document.getElementById("chart-age-dist").getContext("2d");
+      if (chartAgeDist) chartAgeDist.destroy();
+      const aLabels = Object.keys(aud.age);
+      const aValues = Object.values(aud.age);
+
+      chartAgeDist = new Chart(ctxA, {
+        type: "bar",
+        data: {
+          labels: aLabels,
+          datasets: [{
+            label: "占比 (%)",
+            data: aValues,
+            backgroundColor: aLabels.map(l => (l === "25-34" || l === "35-44" || l === ">44") ? "#1E293B" : "#CBD5E1"),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `占比: ${ctx.parsed.y}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 60, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%", font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ---------- Tab 4: Checklist, Schedule, Hooks ----------
+    function renderChecklist() {
+      const container = document.getElementById("checklist-grid");
+      const headerColors = {
+        rose: "text-xhs bg-rose-50 border-rose-100",
+        emerald: "text-emerald-700 bg-emerald-50 border-emerald-100",
+        blue: "text-blue-700 bg-blue-50 border-blue-100"
+      };
+
+      let total = 0;
+      let done = 0;
+
+      container.innerHTML = appData.checklist.map(group => {
+        const itemsHtml = group.items.map(item => {
+          total++;
+          const isChecked = !!checkedItems[item.id];
+          if (isChecked) done++;
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer select-none">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} data-report-action="toggleCheck" data-report-arg="${item.id}" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-xhs focus:ring-xhs cursor-pointer">
+              <span class="text-xs leading-relaxed ${isChecked ? 'line-through text-slate-400' : 'text-slate-700'}">${item.text}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b text-xs font-bold ${headerColors[group.color] || headerColors.blue}">
+              ${group.category}
+            </div>
+            <div class="p-3 space-y-1 flex-1">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("checklist-progress-bar").style.width = pct + "%";
+      document.getElementById("checklist-progress-text").textContent = `${done}/${total}`;
+    }
+
+    function toggleCheck(id) {
+      checkedItems[id] = !checkedItems[id];
+      saveChecks();
+      renderChecklist();
+    }
+
+    function renderSchedule() {
+      const tbody = document.getElementById("schedule-tbody");
+      tbody.innerHTML = appData.schedule.map(row => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="px-5 py-4 font-bold text-slate-900 align-top">${row.week}</td>
+          <td class="px-4 py-4 text-xs text-slate-600 align-top leading-relaxed">${row.task}</td>
+          <td class="px-4 py-4 text-xs text-slate-800 align-top whitespace-pre-line leading-relaxed font-medium">${row.plan}</td>
+          <td class="px-5 py-4 text-xs text-emerald-700 align-top leading-relaxed bg-emerald-50/30">${row.kpi}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderConversionTemplates() {
+      document.getElementById("bio-templates").innerHTML = appData.bios.map((b, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition group relative">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-800">${b.name}</span>
+            <button data-report-action="copyText" data-report-arg="bio-${idx}" class="text-[11px] font-medium text-xhs hover:underline no-print cursor-pointer">复制文案</button>
+          </div>
+          <pre id="bio-${idx}" class="text-xs text-slate-600 whitespace-pre-wrap font-sans leading-relaxed">${b.content}</pre>
+        </div>
+      `).join("");
+
+      document.getElementById("hook-templates").innerHTML = appData.hooks.map((h, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-800">${h.name}</span>
+            <button data-report-action="copyText" data-report-arg="hook-${idx}" class="text-[11px] font-medium text-xhs hover:underline no-print cursor-pointer">复制话术</button>
+          </div>
+          <p id="hook-${idx}" class="text-xs text-slate-600 leading-relaxed">${h.content}</p>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 4. INTERACTIONS: TABS, JSON MODAL, COPY & TOAST
+    // =========================================================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-xhs text-xhs";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap py-2.5 px-4 border-b-2 font-medium text-sm transition cursor-pointer border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300";
+        }
+      });
+
+      // Defer chart rendering slightly so canvas dimensions are calculated properly
+      setTimeout(() => {
+        if (tabName === "funnel") renderFunnelCharts();
+        if (tabName === "audience") renderAudienceDetail(selectedAudienceNoteId);
+      }, 20);
+    }
+
+    function openJsonModal() {
+      const modal = document.getElementById("json-modal");
+      document.getElementById("json-editor").value = JSON.stringify(appData, null, 2);
+      document.getElementById("json-error").classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeJsonModal() {
+      const modal = document.getElementById("json-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function applyJsonData() {
+      const raw = document.getElementById("json-editor").value;
+      const errEl = document.getElementById("json-error");
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.meta || !parsed.notes) {
+          throw new Error("JSON 缺少必要的 meta 或 notes 字段");
+        }
+        appData = parsed;
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData));
+        closeJsonModal();
+        renderAll();
+        showToast("数据已更新，看板已刷新");
+      } catch (e) {
+        errEl.textContent = "JSON 格式错误：" + e.message;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function resetDefaultData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.removeItem(STORAGE_KEY_DATA);
+      document.getElementById("json-editor").value = JSON.stringify(appData, null, 2);
+      renderAll();
+      showToast("已恢复 11 月 30 日历史快照");
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("文案已复制到剪贴板");
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      }, 10);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2500);
+    }
+
+    let diagnosisPoll = null;
+    function renderLatestStatus(data) {
+      const latest = data.latest;
+      const refresh = document.getElementById('latest-refresh');
+      refresh.disabled = data.state === 'running';
+      document.getElementById('latest-status').textContent = data.message || (latest ? '本地已保存最新一次读取结果。' : '尚未读取账号概览。');
+      document.getElementById('latest-meta').textContent = latest
+        ? `${latest.account} · ${latest.period} · 读取于 ${latest.observed_at ? latest.observed_at.replace('T', ' ') : '时间未记录'}`
+        : '暂无本地账号数据';
+      const list = document.getElementById('latest-stats');
+      list.replaceChildren();
+      if (latest) {
+        for (const [label, value] of [...Object.entries(latest.metrics || {}), ...Object.entries(latest.note_status || {}).map(([key, value]) => ['笔记·' + key, value])]) {
+          const box = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = label;
+          dd.textContent = value === null || value === undefined || value === '' ? '未读到' : String(value);
+          box.append(dt, dd);
+          list.append(box);
+        }
+      }
+      if (data.state === 'running' && !diagnosisPoll) diagnosisPoll = setInterval(readAccountOverview, 2500);
+      if (data.state !== 'running' && diagnosisPoll) { clearInterval(diagnosisPoll); diagnosisPoll = null; }
+    }
+    async function readAccountOverview() {
+      try {
+        const response = await fetch('/api/diagnosis', {cache:'no-store'});
+        if (!response.ok) throw new Error('本地诊断服务不可用');
+        renderLatestStatus(await response.json());
+      } catch (error) {
+        document.getElementById('latest-status').textContent = error.message + '，请检查工作台是否在运行。';
+        document.getElementById('latest-refresh').disabled = false;
+        if (diagnosisPoll) { clearInterval(diagnosisPoll); diagnosisPoll = null; }
+      }
+    }
+    async function refreshAccountOverview() {
+      const button = document.getElementById('latest-refresh');
+      button.disabled = true;
+      document.getElementById('latest-status').textContent = 'Kimi 正在后台读取创作者数据…';
+      try {
+        const response = await fetch('/api/diagnosis-refresh', {
+          method:'POST', headers:{'Content-Type':'application/json','X-Workbench':'1'}, body:'{}'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || '未能启动 Kimi');
+        await readAccountOverview();
+      } catch (error) {
+        button.disabled = false;
+        document.getElementById('latest-status').textContent = error.message;
+      }
+    }
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      readAccountOverview();
+    });
+  </script>
+</body>
+</html>

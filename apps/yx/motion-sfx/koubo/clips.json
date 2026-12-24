@@ -1,0 +1,287 @@
+[
+  {
+    "id": "intro",
+    "name": "三行标题接力",
+    "label": "*听着舒服|*小众|*适合大部分口播的提示音效",
+    "start": 0,
+    "end": 61,
+    "lead": 3,
+    "frames": 68,
+    "poster": 61,
+    "cues": [
+      [
+        "koubo-9f5ad-tap",
+        4.38
+      ],
+      [
+        "koubo-9f5ad-tap",
+        18.38001
+      ],
+      [
+        "koubo-9f5ad-tap",
+        27.38001
+      ],
+      [
+        "koubo-9f5ad-tap",
+        39.38001
+      ]
+    ],
+    "action": "三行标题从横向拖影中依次放大，末行用橙色点题。",
+    "direction": "逐行入场",
+    "easing": "错开缩放",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "up",
+    "name": "随机上升",
+    "label": "随机上升",
+    "start": 61,
+    "end": 79,
+    "lead": 3,
+    "frames": 36,
+    "poster": 18,
+    "cues": [
+      [
+        "koubo-9f5ad-correct",
+        4.00985
+      ]
+    ],
+    "action": "每个字从不同高度上升，依次在同一条基线上停稳。",
+    "direction": "自下而上",
+    "easing": "逐字减速",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "down",
+    "name": "随机落下",
+    "label": "随机落下",
+    "start": 79,
+    "end": 104,
+    "lead": 3,
+    "frames": 36,
+    "poster": 25,
+    "cues": [
+      [
+        "koubo-9f5ad-pop",
+        3.17015
+      ]
+    ],
+    "action": "从末字开始交错落下，先后显形，在同一高度对齐。",
+    "direction": "自上而下",
+    "easing": "错峰减速",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "grow",
+    "name": "轻微放大",
+    "label": "轻微放大",
+    "start": 104,
+    "end": 138,
+    "lead": 3,
+    "frames": 41,
+    "poster": 34,
+    "cues": [
+      [
+        "koubo-9f5ad-reel",
+        3.66967
+      ]
+    ],
+    "action": "整行从九成大小微微上移放大，棘轮声贯穿后半拍。",
+    "direction": "中心向外",
+    "easing": "平缓放大",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "shrink",
+    "name": "轻微缩小",
+    "label": "轻微缩小",
+    "start": 138,
+    "end": 168,
+    "lead": 3,
+    "frames": 37,
+    "poster": 30,
+    "cues": [
+      [
+        "koubo-9f5ad-screw",
+        3.98973
+      ]
+    ],
+    "action": "先出现一行很淡的大字，逐渐收回正常大小。",
+    "direction": "四周向心",
+    "easing": "减速收紧",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "orbit",
+    "name": "环绕划入",
+    "label": "环绕划入",
+    "start": 168,
+    "end": 196,
+    "lead": 3,
+    "frames": 36,
+    "poster": 28,
+    "cues": [
+      [
+        "koubo-9f5ad-swipe",
+        3.60033
+      ]
+    ],
+    "action": "文字沿左侧弧线滑入，横向拖影消退，字身逐步展开。",
+    "direction": "从左上划入",
+    "easing": "弧线减速",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "spray",
+    "name": "喷绘",
+    "label": "喷绘",
+    "start": 196,
+    "end": 227,
+    "lead": 3,
+    "frames": 38,
+    "poster": 31,
+    "cues": [
+      [
+        "koubo-9f5ad-page",
+        9.13985
+      ]
+    ],
+    "action": "字形带着细碎的喷点从左向右显现，最后几粒落回笔画。",
+    "direction": "向右喷绘",
+    "easing": "短促收束",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "inhale",
+    "name": "吸入",
+    "label": "吸入",
+    "start": 227,
+    "end": 260,
+    "lead": 3,
+    "frames": 40,
+    "poster": 33,
+    "cues": [
+      [
+        "koubo-9f5ad-rise",
+        7.06021
+      ]
+    ],
+    "action": "扁小的字从中心舒展开来，模糊的笔画迅速变清。",
+    "direction": "中心展开",
+    "easing": "先压后放",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "bounce",
+    "name": "弹出跳动",
+    "label": "弹出跳动",
+    "start": 260,
+    "end": 290,
+    "lead": 3,
+    "frames": 37,
+    "poster": 30,
+    "cues": [
+      [
+        "koubo-9f5ad-pop",
+        3.16945
+      ]
+    ],
+    "action": "一字接一字弹出，经过几次幅度渐小的回弹后停稳。",
+    "direction": "逐字弹出",
+    "easing": "阻尼回弹",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "roll",
+    "name": "滚入",
+    "label": "滚入",
+    "start": 290,
+    "end": 321,
+    "lead": 3,
+    "frames": 38,
+    "poster": 31,
+    "cues": [
+      [
+        "koubo-9f5ad-flip",
+        4.50967
+      ]
+    ],
+    "action": "字行沿竖直方向翻滚，连续掠过几道残影后回正。",
+    "direction": "纵向滚入",
+    "easing": "翻滚回位",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "gather",
+    "name": "汇聚",
+    "label": "汇聚",
+    "start": 321,
+    "end": 353,
+    "lead": 3,
+    "frames": 39,
+    "poster": 32,
+    "cues": [
+      [
+        "koubo-9f5ad-sparkle",
+        5.01021
+      ]
+    ],
+    "action": "两侧短线从上方落下，汉字拖着金光从下方转入，合拢后变橙。",
+    "direction": "上下向心",
+    "easing": "旋转聚拢",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "snow",
+    "name": "雪光模糊",
+    "label": "雪光模糊",
+    "start": 353,
+    "end": 397,
+    "lead": 3,
+    "frames": 51,
+    "poster": 44,
+    "cues": [
+      [
+        "koubo-9f5ad-xp",
+        4.23967
+      ]
+    ],
+    "action": "虚焦的冷光沿字面交替闪过，轮廓逐渐变清。",
+    "direction": "逐字聚焦",
+    "easing": "交错闪光",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  },
+  {
+    "id": "gold",
+    "name": "金光聚焦收尾",
+    "label": "需要可收藏",
+    "start": 397,
+    "end": 438,
+    "lead": 3,
+    "frames": 48,
+    "poster": 41,
+    "cues": [
+      [
+        "koubo-9f5ad-coin",
+        5.00021
+      ]
+    ],
+    "action": "淡金色大字由虚到实，逐渐缩小，变成清晰的橙色收尾。",
+    "direction": "中心收拢",
+    "easing": "缓慢聚焦",
+    "sourceTitle": "听着舒服的口播提示音效分享",
+    "license": "授权待核实"
+  }
+]

@@ -1,0 +1,101 @@
+/* Role-specific editing controls use the existing Studio palette. */
+#workspace .roleTools {
+  display: grid;
+  gap: .7rem;
+  background: var(--ll-raised,#222528);
+  color: var(--ll-ink,#f8f8f8);
+  border-radius: var(--ll-radius-sm,9px);
+  padding: .85rem;
+  margin-bottom: .9rem;
+  grid-template-columns: minmax(0,1fr);
+}
+#workspace .roleTools label { color:inherit }
+#workspace .roleTools small,
+#workspace #bridgeInfo {
+  font-size:.875rem;
+  line-height:1.55;
+  color:var(--ll-muted,#b0b6bb)
+}
+#workspace #bridgeInfo:not(:empty) {margin:.6rem 0}
+#workspace .roleActions {
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:.4rem .75rem;
+}
+#workspace .roleActions label {flex:1;min-width:100px}
+#workspace .roleActions .link {
+  min-height:34px;
+  font-size:.9rem;
+  color:var(--ll-brand,#ffb45f);
+}
+#workspace .roleActions .link[aria-pressed=true] {
+  background:var(--ll-soft,#3a2b1d);
+  padding:0 .6rem;
+  border-radius:7px
+}
+#workspace .roleActions small {align-self:center}
+#workspace .roleActions .compact {
+  font-size:.925rem;
+  min-height:38px;
+  padding-inline:14px;
+  color:var(--ll-on-brand,#191109);
+  background:var(--ll-brand,#ffb45f)
+}
+#workspace .roleActions .compact:enabled:hover {
+  color:var(--ll-on-brand,#191109);
+  background:var(--ll-hover,#ffc887)
+}
+#workspace .settings select {
+  appearance:none;
+  padding-right:2rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 5L8 10L13 5' stroke='%2389919a' fill='none' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size:16px;
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+}
+#workspace .settings .titleline {grid-template-columns:minmax(0,1fr) 68px}
+#workspace .clip.withNote .pick span::before {
+  content:'有批注';
+  margin-right:.5rem;
+  font-size:.815rem;
+  color:var(--ll-brand,#ffb45f)
+}
+#workspace #cueList {max-height:120px;overflow:auto}
+#workspace #cueList:empty {display:none}
+#workspace #cueList>div {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:.65rem;
+  border-top:1px solid var(--line,#343a3f)
+}
+#workspace #cueList button {
+  color:var(--ll-ink,#f8f8f8);
+  font-size:.875rem;
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+  line-height:1.4;
+  padding:.5rem 0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#workspace #cueList button:last-child {color:var(--ll-muted,#b0b6bb)}
+#workspace #cueList button:enabled:hover,
+#workspace #cueList button:focus-visible {color:var(--ll-brand,#ffb45f)}
+#workspace .edbar .link {margin-left:0;font-size:.875rem;min-height:34px}
+#workspace .edbar #clear {margin-left:auto}
+#workspace .settings>.edbar {margin-bottom:.6rem}
+#workspace #clips .pick {min-width:0}
+#workspace .settings :is(input,select,textarea){font-size:1rem}
+#workspace #hint {overflow-wrap:anywhere}
+#workspace .cutgrid>.view {align-self:start}
+@media (min-width:856px) and (min-height:780px) {
+  #workspace .cutgrid>.view {position:sticky;top:62px}
+}
+@media(max-width:520px) {
+  #workspace .roleTools {padding:.7rem}
+  #workspace .roleActions .compact {font-size:.875rem;padding:0 .7rem}
+  #workspace .roleActions label {min-width:90px}
+  #workspace .settings>.edbar .compact {flex:1 1 120px}
+}

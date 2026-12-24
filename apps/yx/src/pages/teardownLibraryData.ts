@@ -1,0 +1,241 @@
+import type { LibraryItem } from "./materialLibraryData";
+
+// Teardown（github.com/elvarofficial/teardown · MIT）整理入库：1 个 Agent Skill、3 个随包示例机器、1 张视觉风格卡。
+// 预览取自本机实际构建与渲染：sims/build.mjs 生成页面，sims/capture.mjs 抽帧、录制 6 秒片段。
+const teardownSource = "Teardown · MIT · github.com/elvarofficial/teardown · commit a91262a · 核实于 2026-12-24";
+const teardownUrl = "https://github.com/elvarofficial/teardown";
+const teardownHash = "a91262ac1109051e014662d42ecb0b7bc1f113b1";
+const teardownRuntime = "Node.js 20+；npm install 后 npx playwright install chromium；视频需 FFmpeg；配乐需 Python 3（标准库）";
+const teardownPackageNote = "随包 MIT 许可（含 whaleyxbt/claude-motion 版权行）；录制样本为 CC0（Freesound），作者见 sfx/samples/SOURCES.md；docs/ 三张 GIF（机器蜂 / 机器蝎 / 机器章鱼）为作者演示。";
+const teardownBoundary = "官方内容：Teardown skill、sims/ 三个示例机器、逐帧录制与程序化配乐工具。卡片分类、预览截取与文字说明为本机整理。";
+
+const stylePrompt = `浅色工程摄影棚中的真实机械三维拆解图解：暖灰到纸白的浅色无缝背景，机械主体居中，材质为哑光深墨铸件、玻璃缸套、银灰金属齿形轮与弹簧；单一信号红只标注正在运动或正在被剖开的零件、箭头与状态条。左侧或两侧固定窄栏信息面板：超大深色读数、细线曲线图（配气正时、示功图）、转速/压力/行程状态条，面板为纸白半透明卡片，等宽小字标签与单位。顶部少量英文栏目与色块图例，右上角时间码/状态胶囊，四角有细十字刻度。柔和漫射棚光与干净接触阴影，克制高对比，平面信息层干净利落。
+
+English: A clean light-studio technical cutaway of a real machine in 3D: warm-grey to paper-white seamless studio background, the mechanism centered with matte near-black castings, glass cylinder liners, silver gears and springs. One signal-red accent marks only the moving part, arrows and active state bars. Narrow fixed readout panels on the left and right: oversized dark numerals, thin-line charts (valve timing, indicator diagram), small monospaced labels and status rows on paper-white translucent cards. A small top legend with color swatches and a status/timecode pill in the upper right, fine registration crosses in the corners. Soft diffused studio lighting with clean contact shadows; restrained high contrast, no grain, no gradient glow, no rainbow palette.
+
+负面约束：不要深色赛博背景、霓虹发光、彩色渐变、塑料玩具质感、爆炸火焰与烟雾特效、随意虚构机械结构、只有装饰作用的假读数、照片级噪点、镜头光晕、杂乱背景与水印。`;
+
+export const teardownStyleItems: LibraryItem[] = [
+  {
+    id: "derived-style-teardown-cutaway",
+    sourceType: "teardown",
+    category: "styles",
+    name: "Teardown 3D 拆解图解",
+    summary: "Teardown · Light Studio Cutaway · 三维图解 / 机械拆解。浅色摄影棚里把真实机械做成可拆开的 3D 模型：玻璃缸套与剖面剖视、单一信号红强调活动件、四周 1600×900 固定读数面板与曲线。",
+    fields: {
+      styleCategory: "三维图解 → 机械拆解仿真",
+      visualFeatures: "浅色摄影棚里的真实机械三维模型；玻璃 / 剖面 / 实体三种拆解与透明剖视，可孤立单个零件；单一信号红只标注活动件、箭头与状态条；左右固定读数面板（实时数字、配气曲线、示功图、状态条）；超大半粗数字读数；自动巡游演示指针",
+      palette: "暖灰棚底 #E8E8E9 · 纸白 #F7F7F8 · 墨黑 #282125 · 信号红 #E23824 · 沙色场景 #E8D9BE · 浅沙场景 #E4DDCF",
+      typography: "超粗无衬线英文大标题与超大读数（700 / 2400 REV / MIN）；等宽小字标签、单位与时间码；顶部色块图例（AIR & FUEL / COMPRESSED / COMBUSTION / EXHAUST）；细横线分隔与四角刻度",
+      texture: "哑光浅色棚拍地面与干净接触阴影；玻璃缸套折射、金属齿形轮与气门弹簧；无胶片颗粒与做旧",
+      lighting: "浅色大面积柔光棚，主光柔和、接触阴影干净；发光层低于 1.0 防 bloom 糊掉细节；大面金属粗糙度 ≥ 0.45，避免镜面拉丝",
+      composition: "机械主体居中留白，左右固定读数面板列，底部播放与时间轴；一张图一个视觉焦点，标注引线只指向被说明的零件，画幅边缘 60px 内不放重要内容",
+      usage: "机械原理讲解 / 设备结构拆解 / 知识科普封面与章节 / 技术发布会 / 交互式教程",
+    },
+    prompt: stylePrompt,
+    source: "Teardown · MIT · github.com/elvarofficial/teardown · 整理自 v8 / cessna / strandbeest 实际渲染帧",
+    sourceUrl: teardownUrl,
+    sourceCategory: "三维图解",
+    sourceSubcategory: "机械拆解仿真",
+    usageGroup: "原理讲解",
+    imageUrl: "/library/derived/styles/teardown-cutaway/poster.webp",
+    mediaKind: "image",
+    pattern: "hud",
+    version: 1,
+    status: "confirmed",
+  },
+];
+
+const skillItem: LibraryItem = {
+  id: "eng-teardown",
+  category: "engineering",
+  name: "Teardown · 机械 3D 拆解仿真",
+  summary: "Agent Skill 生成器：把任意真实机械（发动机、起落架、连杆、泵、齿轮箱）建成一个离线 3D 交互仿真页——零件可拆开、可切剖视与透视，四周读数面板与运动件同源；静置时自动巡游，同一套代码逐帧录成 60fps 影片并配程序化音效。",
+  fields: {
+    styleCategory: "工程模板 → Teardown 拆解仿真 / Agent Skill 生成器",
+    visualFeatures: "浅色摄影棚 + 单一信号红强调色；真实机械三维模型居中；玻璃 / 剖面 / 实体剖切与孤立零件；固定读数面板与曲线；自动巡游演示指针",
+    palette: "暖灰棚底 #E8E8E9 · 纸白 #F7F7F8 · 墨黑 #282125 · 信号红 #E23824",
+    typography: "超粗无衬线大标题与超大读数；等宽小字标签、单位与时间码；顶部色块图例",
+    texture: "哑光浅色棚拍地面与柔和接触阴影；玻璃缸套与受控金属高光",
+    lighting: "浅色大面积柔光棚，柔和主光与接触阴影；发光层 < 1.0、大面金属粗糙度 ≥ 0.45",
+    composition: "机械居中，左右固定 1600×900 信息面板；一张图一个焦点，重要元素离画幅边缘 ≥ 60px",
+    usage: "机械原理讲解 / 设备结构拆解 / 知识科普片 / 技术发布会 / 交互式教学",
+  },
+  prompt: "使用 Teardown 把真实机械做成可拆开的 3D 离线仿真页并录成影片：1. 先找实物照片、手册剖视图或视频作为参照，绝不凭空想象结构；2. 先写真实尺寸与参数（缸径、行程、齿数、连杆长度等），全部读数与姿态由同一个函数给出；3. 用单一输入驱动一切（曲轴角、行程或风速），不手工 K 帧；4. 让正在工作的零件能被孤立、剖切、透视观察；5. 浅色摄影棚 + 单一强调色标出正在变化的零件，近白零件加墨色描边或深色底；6. 按机构选机位（平面连杆正对会塌成网格，3/4 视角保持可读）；7. 用 --stills beats 抽帧逐张审片，修到整轮无问题再出片，最后用 sheet.mjs 核对编码后的成片。",
+  source: teardownSource,
+  sourceUrl: teardownUrl,
+  sourceCategory: "Teardown 拆解仿真",
+  sourceSubcategory: "Agent Skill 生成器",
+  sourcePack: "Teardown · 机械 3D 拆解仿真",
+  usageGroup: "知识讲解",
+  preview: {
+    posterUrl: "/library/engineering/teardown/skill/poster.webp",
+    previewUrl: "/library/engineering/teardown/skill/preview.mp4",
+  },
+  mediaKind: "video",
+  pattern: "hud",
+  engineering: {
+    templateType: "Agent Skill（生成器）",
+    purpose: "真实机械 / 机构的 3D 拆解交互仿真页与 60fps 影片生成",
+    notFor: "平面动效、虚构结构或缺少参考资料时的凭空建模",
+    inputs: ["实物参考照片、手册剖视图或实物视频", "真实尺寸参数（缸径、行程、齿数、连杆长度等）", "可选配乐节拍（score.py 程序化配乐）"],
+    params: ["机器结构与零件装配", "单一驱动输入（曲轴角、行程或风速）", "拆解模式（玻璃 / 剖面 / 实体）与隔离零件", "相机机位与自动巡游脚本", "画幅（默认 1600×900）与 60fps 输出"],
+    outputs: ["离线 HTML 交互仿真页（< 1 MB）", "MP4（60fps 逐帧录制）", "WAV 程序化配乐", "审片抽帧（beats / 区间 / 单帧）与成片 sheet"],
+    runtime: teardownRuntime,
+    version: "commit a91262a（2026-10-31）",
+    sourceHash: teardownHash,
+    license: "MIT",
+    licenseNote: "MIT 可商用、修改与再分发，保留版权与许可声明（含 whaleyxbt/claude-motion）；录制样本为 CC0（Freesound），来源见 sfx/samples/SOURCES.md。",
+    commercial: "commercial-ok",
+    packageNote: teardownPackageNote,
+    boundary: teardownBoundary,
+    zone: "主目录",
+  },
+  status: "confirmed",
+};
+
+const v8Item: LibraryItem = {
+  id: "eng-teardown-v8",
+  category: "engineering",
+  name: "V8 四冲程发动机 · 剖视仿真",
+  summary: "Teardown 示例机器：90° 十字曲轴四冲程 V8（点火顺序 1-8-4-3-6-5-7-2，5.8 L）。曲轴角单一驱动 8 个活塞按精确曲柄连杆公式运动，气门随凸轮升降；玻璃缸套、剖面、实体三种剖切，转速、缸压、配气正时与示功图实时同步。",
+  fields: {
+    styleCategory: "工程模板 → Teardown 拆解仿真 / 发动机",
+    visualFeatures: "玻璃缸套 / 剖面 / 实体三种剖切；点火顺序 1-8-4-3-6-5-7-2 缸选择器与红色活动箭头；左侧曲柄连杆与十字曲轴正视；右侧气缸 1 状态、配气正时曲线、示功图；底部播放与速度控制",
+    palette: "暖灰棚底 #E8E8E9 · 墨黑铸件 #282125 · 纸白 #F7F7F8 · 信号红 #D8102C",
+    typography: "超大转速读数 700 REV / MIN；粗黑体 V8 · Four-Stroke 标题；等宽小字 VALVE TIMING / INDICATOR DIAGRAM",
+    texture: "哑光铸造缸体、齿形正时轮、玻璃缸套折射与阀门弹簧高光",
+    lighting: "浅色摄影棚柔光，地面干净接触阴影；红色高亮只落在活动件与箭头",
+    composition: "V8 主体 3/4 视角居中；左侧机构图与曲轴正视；右侧缸压面板与两张曲线；底部点火顺序与速度条",
+    usage: "发动机原理讲解 / 汽车技术科普 / 机械课程 / 技术发布演示",
+  },
+  prompt: "使用 Teardown 的 v8 机器流程做一台四冲程 V8 剖视讲解：按真实尺寸（缸径、行程 89 mm、连杆 145 mm）建曲柄连杆，用曲轴角单一驱动 8 个活塞与气门，点火顺序 1-8-4-3-6-5-7-2、十字曲轴 90°；给出玻璃缸套剖视、配气正时曲线与示功图；逐帧抽检运动件不穿模、读数与姿态一致。",
+  source: "Teardown 示例机器 sims/v8-* · MIT · github.com/elvarofficial/teardown · 预览截取 4.0–10.0 s",
+  sourceUrl: teardownUrl,
+  sourceCategory: "Teardown 拆解仿真",
+  sourceSubcategory: "发动机",
+  sourcePack: "Teardown · 机械 3D 拆解仿真",
+  usageGroup: "原理讲解",
+  preview: {
+    posterUrl: "/library/engineering/teardown/v8/poster.webp",
+    previewUrl: "/library/engineering/teardown/v8/preview.mp4",
+  },
+  mediaKind: "video",
+  pattern: "hud",
+  engineering: {
+    templateType: "3D 拆解仿真模板",
+    purpose: "四冲程 V8 发动机工作原理剖视演示",
+    notFor: "具体车型维修手册、故障诊断或真实台架数据",
+    inputs: ["缸径 / 行程 / 连杆长度等真实尺寸", "点火顺序与配气相位"],
+    params: ["曲轴转速（REV/MIN）", "剖切模式：玻璃 / 剖面 / 实体", "追踪气缸 1–8", "显示层：标注 / 燃烧 / 箭头 / 隔离 / 图表"],
+    outputs: ["离线 HTML 交互仿真页", "MP4 60fps（26 秒导览）", "审片抽帧"],
+    runtime: teardownRuntime,
+    version: "commit a91262a（2026-10-31）",
+    sourceHash: teardownHash,
+    license: "MIT",
+    licenseNote: "MIT 可商用、修改与再分发，保留版权与许可声明。",
+    commercial: "commercial-ok",
+    packageNote: teardownPackageNote,
+    boundary: "官方内容：sims/v8-* 示例机器代码与页面。预览为本机渲染截取 4.0–10.0 秒。",
+    zone: "示例机器",
+  },
+  status: "confirmed",
+};
+
+const cessnaItem: LibraryItem = {
+  id: "eng-teardown-cessna",
+  category: "engineering",
+  name: "塞斯纳 337 主起落架 · 收放机构",
+  summary: "Teardown 示例机器：Cessna 337 Skymaster 主起落架收放。一个自由度驱动整机构：单液压作动筒、齿条齿轮（32 齿 × 4 mm 模数）由 201 mm 行程转出精确 180°；起飞收起、着陆放下，跑道在机身下方滚动。",
+  fields: {
+    styleCategory: "工程模板 → Teardown 拆解仿真 / 起落架",
+    visualFeatures: "沙色机场地面与跑道滚动；主起落架 3D 结构居中；机构状态示意（作动筒 / 齿条齿轮 / 支柱）；飞行状态曲线；X-光底板、剖面、爆炸图与舱体视图切换；主轮红色涂装",
+    palette: "沙色场景 #E8D9BE · 纸白面板 #FBF8F3 · 炭黑轮胎 #282125 · 橙红涂装 #E05028 · 金属灰 #9F9599",
+    typography: "左上角斜体编号标 + 粗黑体 Cessna 337 Skymaster；等宽小字 MECHANISM STATE / SYSTEM OVERVIEW；读数 0.77 m · 105° · 118 mm",
+    texture: "哑光沙色地面、轮胎橡胶、橙红支柱漆面、金属齿条与作动筒",
+    lighting: "浅色柔和棚光，长接触阴影；红色/橙红只落在涂装与当前动作条",
+    composition: "起落架居中偏右，左侧机构状态与飞行曲线，右侧系统概览、顺序、视图与显示按钮，底部时间轴",
+    usage: "起落架机构原理 / 航空机械科普 / 机械传动课程 / 技术演示",
+  },
+  prompt: "使用 Teardown 的 cessna 机器流程讲解主起落架收放：单自由度行程 0..1 驱动 201 mm 齿条与 32 齿 4 mm 模数齿轮转 180°，起飞收起、着陆放下；提供 X-光、剖面、爆炸图与舱体视图；读数（高度、起落架角度、行程）与姿态同源；逐帧检查零件不穿模。",
+  source: "Teardown 示例机器 sims/cessna-* · MIT · github.com/elvarofficial/teardown · 预览截取 12.0–18.0 s",
+  sourceUrl: teardownUrl,
+  sourceCategory: "Teardown 拆解仿真",
+  sourceSubcategory: "起落架",
+  sourcePack: "Teardown · 机械 3D 拆解仿真",
+  usageGroup: "原理讲解",
+  preview: {
+    posterUrl: "/library/engineering/teardown/cessna/poster.webp",
+    previewUrl: "/library/engineering/teardown/cessna/preview.mp4",
+  },
+  mediaKind: "video",
+  pattern: "dolly",
+  engineering: {
+    templateType: "3D 拆解仿真模板",
+    purpose: "Cessna 337 主起落架收放机构演示",
+    notFor: "真实机型维修依据、载荷计算或适航资料",
+    inputs: ["齿条行程 201 mm、齿轮 32 齿 × 4 mm 模数", "起飞 / 着陆阶段时间函数"],
+    params: ["行程 0..1", "飞行阶段：起飞 / 着陆", "视图：主视 / 正视 / 平面 / 齿轮箱 / 侧管", "显示：X-光底板 / 剖面 / 爆炸图 / 标注"],
+    outputs: ["离线 HTML 交互仿真页", "MP4 60fps（26.2 秒导览）", "审片抽帧"],
+    runtime: teardownRuntime,
+    version: "commit a91262a（2026-10-31）",
+    sourceHash: teardownHash,
+    license: "MIT",
+    licenseNote: "MIT 可商用、修改与再分发，保留版权与许可声明。",
+    commercial: "commercial-ok",
+    packageNote: teardownPackageNote,
+    boundary: "官方内容：sims/cessna-* 示例机器代码与页面。预览为本机渲染截取 12.0–18.0 秒。",
+    zone: "示例机器",
+  },
+  status: "confirmed",
+};
+
+const strandbeestItem: LibraryItem = {
+  id: "eng-teardown-strandbeest",
+  category: "engineering",
+  name: "Strandbeest 仿生兽 · 风力连杆步行",
+  summary: "Teardown 示例机器：Theo Jansen 的 Strandbeest（SB-10）。20 条腿共用一个曲轴，风力积分出曲轴转速，每条腿按 Jansen 11 个连杆长度以圆的交点求解；帆、足端轨迹与 20 只脚的着地接触图实时同步。",
+  fields: {
+    styleCategory: "工程模板 → Teardown 拆解仿真 / 连杆机构",
+    visualFeatures: "浅沙海滩上白色帆面与 PVC 管连杆的 20 腿步行机构；单腿连杆放大与运动骨架（红色节点）；11 个 Jansen 连杆长度条形图；20 脚着地接触甘特图；曲轴 10 曲柄相位盘；足端高度曲线",
+    palette: "浅沙地面 #E4DDCF · 帆面纸白 #F0EBDE · 管件米白 #C8B18F · 柔珊瑚节点 #D87848 · 墨色文字 #282125",
+    typography: "STRANDBEEST SB-10 宽字距标题；等宽小字 CLASS / LEGS / LINKAGE / WIND；读数 5.8 m/s · 24.7 rpm · 0.67 m/s",
+    texture: "沙面压痕、帆布、半透明米白 PVC 管件与珊瑚色节点",
+    lighting: "柔和海边漫射光，沙面长投影交错；珊瑚色只用于被选中的单腿与活动节点",
+    composition: "仿生兽侧面居中占满主视区；左侧参数与 11 杆图；右侧单腿连杆、风驱动与足端曲线；底部接触图、曲轴盘与足高曲线",
+    usage: "连杆机构原理 / 仿生机械科普 / 动力学课程 / 展馆交互演示",
+  },
+  prompt: "使用 Teardown 的 strandbeest 机器流程讲解风驱动连杆步行：20 条腿共用曲轴，11 个 Jansen 连杆长度按圆交点精确求解；风速积分得到曲轴转速；给出单腿放大、足端轨迹、20 脚着地接触图与足高曲线；逐帧检查关节不穿模、脚与沙面接触正确。",
+  source: "Teardown 示例机器 sims/strandbeest-* · MIT · github.com/elvarofficial/teardown · 预览截取 8.0–14.0 s",
+  sourceUrl: teardownUrl,
+  sourceCategory: "Teardown 拆解仿真",
+  sourceSubcategory: "连杆机构",
+  sourcePack: "Teardown · 机械 3D 拆解仿真",
+  usageGroup: "原理讲解",
+  preview: {
+    posterUrl: "/library/engineering/teardown/strandbeest/poster.webp",
+    previewUrl: "/library/engineering/teardown/strandbeest/preview.mp4",
+  },
+  mediaKind: "video",
+  pattern: "editorial",
+  engineering: {
+    templateType: "3D 拆解仿真模板",
+    purpose: "Strandbeest 风力连杆步行机构演示",
+    notFor: "真实比例结构制造图纸或风力发电计算",
+    inputs: ["Jansen 11 个连杆长度（单位 cm）", "风速与 10 帆 → 1 曲轴传动关系"],
+    params: ["风速（m/s）", "视图：电影 / 单腿 / 正视 / 侧视 / 俯视", "隔离单腿 / 足端轨迹 / 暂停", "节拍拖拽与 1–5 倍速"],
+    outputs: ["离线 HTML 交互仿真页", "MP4 60fps（30.7 秒导览）", "审片抽帧"],
+    runtime: teardownRuntime,
+    version: "commit a91262a（2026-10-31）",
+    sourceHash: teardownHash,
+    license: "MIT",
+    licenseNote: "MIT 可商用、修改与再分发，保留版权与许可声明。",
+    commercial: "commercial-ok",
+    packageNote: teardownPackageNote,
+    boundary: "官方内容：sims/strandbeest-* 示例机器代码与页面。预览为本机渲染截取 8.0–14.0 秒。",
+    zone: "示例机器",
+  },
+  status: "confirmed",
+};
+
+export const teardownEngineeringItems: LibraryItem[] = [skillItem, v8Item, cessnaItem, strandbeestItem];

@@ -17,5 +17,6 @@ if __name__ == '__main__':
         import PIL, numpy
     except ImportError:
         sys.exit('请先在当前虚拟环境执行 python3 -m pip install -r requirements.txt')
-    import server
-    server.serve()
+    import server,subprocess
+    server.launch_example(8867,server.WEB,'index.html',[p.relative_to(server.WEB).as_posix() for p in server.WEB.rglob('*') if p.is_file() and p.suffix in {'.html','.js','.css','.svg','.mp4','.jpg'}])
+    sys.exit(subprocess.call([sys.executable,'-X','utf8','-B','server.py'],cwd=ROOT/'workbench'))

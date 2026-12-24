@@ -1,12 +1,12 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-catalog-20261224) · [快速开始与适用范围](快速开始.md)
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-workbenches-20261224) · [快速开始与适用范围](快速开始.md)
 
-解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版仅提供公开工作区，插件由本人加载。以下为源码与手动启动说明。
+解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版与品牌洞察自有源码已开放，扩展由本人加载。以下为源码与手动启动说明。
 
 # 刘量 Studio · 安装与使用
 
-主仓库包含免费市场调研工具、发布技能与镜头设计技能的公开源码快照。商业版仅含公开工作区和适配器，执行器随商业授权提供。
+主仓库包含免费市场调研工具、发布技能与镜头设计技能的公开源码快照。完整工作台与配套扩展已纳入分发，账号和在线服务由使用者配置。
 
 [主仓库技能目录](skills/)列出各项技能。[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish)独立维护。
 
@@ -33,7 +33,7 @@ python3 -B studio.py
 | [刘量 · AI 品牌洞察工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/brand) | 导入品牌与竞品的评论，比较讨论量、顾客顾虑和产品反馈，追溯原话找选题。 | Python 标准库。默认 8794 |
 | [刘量 · AI 市场调研工作台（免费版）](https://github.com/2738suahduisahgdias/LLredenot-rader-free) | 按商圈或关键词检索小红书公开笔记，整理评论与回复，去重并导出带来源的调研记录。 | 独立 Apache-2.0 仓库。默认 8795 |
 
-**刘量 · AI 获客雷达工作台（专业版）**　在商机地图查看商圈与竞店，筛选需求、拟写回复，经顾客同意后记录客户档案和跟进进度。专业版独立提供，未随本仓库分发。
+**刘量 · AI 获客雷达工作台（专业版）**　在商机地图查看商圈与竞店，筛选需求、拟写回复，经顾客同意后记录客户档案和跟进进度。源码与浏览器扩展位于 apps/pro/workbench。
 
 安装或运行前先看各目录的 README。官网视频展示实际使用流程，其中部分界面来自作者的完整工作环境。此处不提供商业授权模块、企业客户库、自动发布账号、第三方素材包、第三方模型权重或任何人的工作数据。
 

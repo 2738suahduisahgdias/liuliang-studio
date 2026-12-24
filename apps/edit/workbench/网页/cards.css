@@ -1,0 +1,156 @@
+/* Image-led controls share motion, but always leave recorded picture and sound untouched. */
+.workshop{--glide:cubic-bezier(.19,.78,.22,1);--gold:#ffb869;--cards-gap:clamp(12px,1.35vw,22px)}
+.startCut{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.startCut .btn{min-height:46px;height:auto;padding:12px 20px;border-radius:11px}
+#top .startCut #importCut{background:var(--gold);color:#24180d;border-radius:11px}
+#top .startCut #openCut{background:#0d1015a8;border-color:#ffffff66;color:white;backdrop-filter:blur(10px)}
+#top .startCut #recentDraft{min-height:44px;font-weight:550;color:#fff;padding:0 9px;background:#070a0e70;border-radius:.55rem}
+html[data-ll-theme=light] #top .startCut :is(#recentDraft,#openCut){background:var(--ll-surface);color:var(--ll-ink);border-color:var(--ll-border)}
+.workshop #roles .portal{position:relative;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--ll-border);transition:box-shadow .28s,transform .32s var(--glide)}
+#roles .enter{position:relative;aspect-ratio:1.92;min-height:138px;padding:16px 18px;gap:14px}
+#roles .enter video{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;opacity:0;pointer-events:none;transition:opacity .26s ease}
+#roles .enter.on video{opacity:1}
+#roles .enter::before{position:absolute;content:"";bottom:0;left:0;right:0;height:2px;opacity:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:opacity .18s}
+#roles .enter.on::before{opacity:1;transform:scaleX(var(--played,0));transition:transform .22s linear,opacity .18s}
+#roles .enter::after{background:linear-gradient(0deg,#030509e3,transparent 68%),linear-gradient(115deg,#070a0e66,transparent 70%)}
+#roles .underRole{flex:1;display:flex;flex-direction:column;padding:16px 18px 13px}
+#roles .underRole p{font-size:1rem;line-height:1.58;margin:0 0 10px;color:var(--ll-muted)}
+#roles .roleActionsHome{margin-top:auto}
+#roles .roleActionsHome button{min-height:44px;font-size:.9rem}
+#roles .roleActionsHome .demo{background:transparent;color:var(--ll-ink);border:none;padding-inline:4px}
+#roles .roleActionsHome .pickSource{color:var(--ll-brand);font-weight:620}
+#roles .roleActionsHome button::after{content:'';position:absolute;inset:auto 0 6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .23s var(--glide)}
+#roles .roleActionsHome button{position:relative;text-decoration:none}
+#roles .persona{color:white;border:1px solid #fff2;background:#0e1118bd;letter-spacing:.01em;font-size:.875rem}
+#roles .enter strong{color:#fff;text-shadow:0 2px 12px #0006;transition:transform .35s var(--glide)}
+#roles .enter img{transition:transform .68s var(--glide)}
+#roles .enter.on strong{transform:translateY(-3px)}
+#recent .jobline .fileLogo{transition:transform .28s var(--glide),color .24s,background .24s}
+#recent .jobline:is(:hover,:focus-visible) .fileLogo{transform:translateX(3px);background:var(--ll-brand);color:var(--ll-on-brand)}
+#switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cards-gap);margin:0 0 18px}
+#switch button{--tint:#161e2b;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;isolation:isolate;overflow:hidden;min-height:clamp(84px,6.85vw,108px);padding:14px clamp(12px,1.25vw,21px);border-radius:13px;color:#fff;background:var(--tint);text-align:left;transition:transform .26s var(--glide),box-shadow .25s}
+#switch button:nth-child(2){--tint:#192836}
+#switch button:nth-child(3){--tint:#38231b}
+#switch button:nth-child(4){--tint:#3d1012}
+#switch button img{position:absolute;right:0;top:0;height:100%;width:66%;object-fit:cover;opacity:.83;z-index:-2;object-position:55% 36%;transition:transform .5s var(--glide),opacity .28s;mask-image:linear-gradient(90deg,transparent 0%,#0008 25%,#000 63%)}
+#switch button:nth-child(1) img{object-position:56% 35%}
+#switch button::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff2;background:linear-gradient(90deg,transparent 18%,#02040642 42%,transparent 76%);transition:box-shadow .22s;pointer-events:none}
+#switch button span{font-size:.875rem;color:#f3f3f5;line-height:1.35;position:relative}
+#switch button b{font-size:clamp(1.02rem,1.37vw,1.4rem);font-weight:625;line-height:1.35;margin-top:4px;position:relative;text-shadow:0 1px 5px #0009}
+#switch button i{position:absolute;display:grid;place-items:center;right:11px;bottom:11px;width:29px;height:29px;border-radius:50%;background:#0a0a0bb0;color:white;border:1px solid #fff3;backdrop-filter:blur(8px);transform:translateY(4px);opacity:0;transition:transform .24s var(--glide),opacity .18s,background .22s}
+#switch i .icon{width:13px}
+#switch button.active::before{box-shadow:inset 0 0 0 2px var(--gold)}
+#switch button.active img{opacity:1}
+#switch button.active i,#switch button:focus-visible i{opacity:1;transform:none}
+#switch button.active i{background:var(--gold);color:#291805;border-color:transparent}
+#switch button.active span{color:#ffd09a}
+#switch button.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffe3b8;transform-origin:left;transform:scaleX(var(--progress,0));transition:transform .24s linear}
+#switch.running button.active i svg{display:none}
+#switch.running button.active i::after{content:'';width:14px;height:14px;background:currentColor;clip-path:polygon(0 34%,15% 34%,15% 74%,0 74%,0 34%,28% 34%,28% 7%,43% 7%,43% 100%,28% 100%,28% 34%,58% 34%,58% 20%,73% 20%,73% 85%,58% 85%,58% 34%,85% 34%,85% 42%,100% 42%,100% 70%,85% 70%,85% 34%)}
+#stories .story{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(370px,1fr);border-radius:17px;align-items:stretch;box-shadow:0 9px 32px #0000000d}
+#stories #storyPlay{min-height:0;min-width:0;height:auto;background:#050609;overflow:hidden}
+#stories #storyVideo{width:100%;aspect-ratio:16/9;max-height:none;object-fit:contain;display:block;background:#050609}
+#stories #storyWords{padding:clamp(18px,1.7vw,30px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+#storyWords h3{font-size:clamp(1.3rem,1.73vw,1.7rem);font-weight:665}
+#storyWords p{margin:9px 0 15px;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.cueGroup{display:grid;gap:5px}
+#storyWords .chapter{position:relative;overflow:hidden;border:none;display:grid;grid-template-columns:66px 1fr auto;align-items:center;gap:12px;border-radius:9px;padding:7px 11px 7px 7px;line-height:1.35;min-height:48px;font-size:.94rem;color:var(--ll-ink);transition:background .19s,color .19s,transform .18s}
+.cueImg{display:grid;position:relative;place-items:center;isolation:isolate;overflow:hidden;border-radius:5px;background:#101214;aspect-ratio:16/9}
+.cueImg img{height:100%;width:100%;object-fit:cover;transition:transform .4s var(--glide)}
+.cueImg svg.icon{position:absolute;width:15px;height:15px;opacity:0;transform:scale(.7);transition:opacity .18s,transform .26s var(--glide);color:#fff}
+.cueImg::after{content:'';position:absolute;inset:0;background:#0006;opacity:0;z-index:0;transition:opacity .2s}
+.cueImg svg{z-index:1}
+#storyWords .chapter code{font:500 .85rem/1.3 ui-monospace,Menlo,monospace;color:var(--ll-muted);font-variant-numeric:tabular-nums}
+#storyWords .chapter[aria-current]{background:color-mix(in srgb,var(--ll-brand) 11%,var(--ll-surface));color:var(--ll-brand);font-weight:600}
+#storyWords .chapter[aria-current] code{color:inherit}
+#storyWords .chapter::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ll-brand);transform:scaleX(0);transform-origin:left}
+#storyWords .chapter[aria-current]::after{transform:scaleX(var(--chapter-played,0));transition:transform .22s linear}
+.chapter:is([aria-current],:focus-visible) .cueImg :is(svg.icon),.chapter:is([aria-current],:focus-visible) .cueImg::after{opacity:1;transform:none}
+#storyWords .caseActions{display:flex;align-items:center;gap:12px;margin-top:16px}
+#storyWords .caseActions small{flex:1 1 150px;font-size:.8125rem;line-height:1.5;color:var(--ll-muted)}
+#stories .caseActions .btn{min-height:44px;border-radius:10px;font-size:.9375rem;transition:transform .18s var(--glide),background .2s}
+#stories .strip{padding-top:26px}
+#stories .filmmeta{font-size:1rem}
+#stories .filmmeta small{color:var(--ll-muted)}
+#stories .filmmeta em{color:var(--ll-faint)}
+#stories #stills{border-radius:10px;min-height:50px;height:clamp(56px,5.25vw,85px);gap:3px}
+#stories #stills button{cursor:crosshair}
+#stories #stills img{transition:transform .36s var(--glide),opacity .22s}
+#stories #marker{transition:none;background:var(--gold)}
+#stories #marker::before{background:var(--gold)}
+.skim{pointer-events:none;position:absolute;left:0;width:200px;bottom:calc(100% + 11px);padding:4px;z-index:4;background:var(--ll-surface);opacity:0;visibility:hidden;transition:opacity .14s,visibility .14s;box-shadow:0 9px 24px #0006;border-radius:11px;border:1px solid var(--ll-border)}
+.skim.visible{visibility:visible;opacity:1}
+.skim div{aspect-ratio:16/9;border-radius:7px;background-size:1200% 1000%;background-repeat:no-repeat}
+.skim.visible div{background-image:url(media/skim.jpg)}
+.skim span{display:block;font-size:.875rem;text-align:center;padding:4px 0 1px}
+#top :is(.portal button,#switch button,.chapter,.caseActions button,.startCut button):active{transform:scale(.985);transition-duration:90ms}
+#top .portal button:focus-visible,#top .chapter:focus-visible,#top #stills button:focus-visible{outline-offset:-3px}
+@media(hover:hover) and (pointer:fine){
+ #top .startCut #importCut:hover{background:#ffcb90}
+ #roles .portal:is(:hover,:focus-within){box-shadow:inset 0 0 0 1px var(--edit-edge),var(--ll-shadow);transform:translateY(-3px)}
+ #roles .portal:hover .enter img{transform:scale(1.045)}
+ #roles .roleActionsHome button:hover::after{transform:scaleX(1)}
+ #roles .roleActionsHome button:hover{color:var(--ll-brand)}
+ #switch button:hover{transform:translateY(-2px);box-shadow:var(--ll-shadow)}
+ #switch button:hover img{transform:scale(1.07);opacity:1}
+ #switch button:hover i{opacity:1;transform:none}
+ #storyWords .chapter:hover:not([aria-current]){background:var(--ll-raised)}
+ #storyWords .chapter:hover .cueImg img{transform:scale(1.09)}
+ #storyWords .chapter:hover .cueImg::after,#storyWords .chapter:hover .cueImg svg{opacity:1;transform:none}
+}
+@media(max-width:1160px){
+ #roles .roleActionsHome button{font-size:.875rem}
+ #roles .enter,#roles .underRole{padding:13px}
+ #roles .underRole p{font-size:.9375rem}
+ #stories .story{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}
+ #storyWords .chapter{grid-template-columns:54px 1fr auto;gap:9px}
+ #storyWords .caseActions{gap:9px}
+ #storyWords .caseActions .btn{padding-inline:12px}
+}
+@media(max-width:960px){
+ #stories .story{display:block}
+ #storyWords .cueGroup{grid-template-columns:1fr 1fr}
+ #switch button{min-height:80px;padding:12px}
+ #switch button b{font-size:1rem}
+ #switch button i{display:none}
+ #switch button img{width:62%;opacity:.69}
+ #switch button::before{background:linear-gradient(90deg,#0000,#0005 60%,#0000)}
+ .startCut{max-width:65%}
+}
+@media(max-width:750px){
+ #switch{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+ #switch button{min-height:73px}
+ #switch button b{font-size:1rem}
+ #switch button span{font-size:.8125rem}
+ #storyWords .cueGroup{grid-template-columns:1fr}
+ .startCut{max-width:100%;gap:8px}
+ .startCut .btn{padding:12px 15px}
+ #top .startCut #recentDraft{padding-inline:4px;max-width:100%;font-size:.875rem;text-align:left;overflow-wrap:anywhere}
+ #roles .underRole{padding:12px}
+ #roles .portal .enter{min-height:120px;padding:12px}
+ #roles .persona{font-size:.8125rem}
+ #stories .filmmeta{gap:5px;flex-wrap:wrap;font-size:.88rem}
+ #stories .filmmeta small{font-size:.75rem}
+}
+@media(max-width:570px){
+ #storyWords .chapter{grid-template-columns:48px minmax(0,1fr) auto;gap:8px;padding:7px 6px;font-size:.875rem}
+ #storyWords .chapter code{font-size:.79rem}
+ #storyWords .caseActions .btn{width:100%}
+ #stories #storyWords{padding:16px}
+ #roles .underRole p{font-size:.9rem}
+ #switch button{padding:10px}
+ #switch button img{opacity:.56;width:58%}
+ #roles .portal .enter{padding:10px}
+ #roles .underRole{padding:10px}
+ #roles .roleActionsHome{gap:2px}
+ #roles .roleActionsHome button{font-size:.875rem}
+ #roles .roleActionsHome .demo{background:var(--ll-raised)}
+ #stories #stills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;gap:4px}
+ #stories #stills button{height:46px;border-radius:5px;cursor:pointer}
+ #stories .track :is(.ruler,#marker,.skim){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-ll-theme]{scroll-behavior:auto}
+ .workshop #top :is(#roles,#stories,#recent,.startCut) *, .workshop #top :is(#roles,#stories) *::after,.workshop #top :is(#roles,#stories) *::before{animation:none!important;transition:none!important;transform:none!important}
+ #stories #marker,#stories .chapter::after,#stories #switch button.active::after{display:none}
+}

@@ -1,0 +1,76 @@
+.dd .dd-prompt{
+  display:grid;gap:10px;border:var(--dc-line);border-radius:16px;
+  background:var(--ll-surface);padding:15px 17px;margin-top:16px;min-width:0;
+  border-color:color-mix(in srgb,var(--ll-brand) 27%,var(--ll-border));
+  background-image:linear-gradient(112deg,color-mix(in srgb,var(--ll-soft) 58%,transparent),transparent 52%)
+}
+.dd-prompt-heading label,.dd-prompt-result,.dd-prompt-options,.dd-prompt-controls{display:flex;align-items:center;gap:8px}
+.dd-prompt-heading label{font-size:16px;font-weight:640;cursor:text}
+.dd-prompt-heading svg,.dd-prompt-result{color:var(--ll-brand)}
+.dd .dd-prompt textarea{display:block;width:100%;font-size:15px;line-height:1.55;min-height:60px;max-height:36vh}
+.dd .dd-prompt textarea::placeholder{color:var(--ll-faint)}
+.dd-prompt :is(textarea,input,select,button):focus-visible{outline:2px solid var(--ll-focus);outline-offset:2px}
+.dd-prompt-controls,.dd-prompt-options{min-width:0;flex-wrap:wrap}
+.dd-prompt-controls{justify-content:space-between}
+.dd-prompt-controls .dd-actions{margin-left:auto}
+.dd .dd-prompt-options select,.dd .dd-prompt-options input[type=number]{min-height:36px;font-size:13px;padding:6px 9px;max-width:100%}
+.dd .dd-prompt-options input[type=number]{width:70px;font-variant-numeric:tabular-nums}
+.dd .dd-prompt-options label{font-size:13px;color:var(--ll-muted);white-space:nowrap}
+.dd .dd-prompt-options select{width:auto;min-width:0;flex:0 1 auto;cursor:pointer}
+.dd .dd-prompt-options select:first-child{font-weight:560}
+.dd-prompt :is(button,select):disabled{cursor:default}
+.dd-prompt-result{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.dd-prompt-result svg{flex:none;animation:dd-prompt-wait 1.2s linear infinite}
+.dd .dd-prompt [role=alert]{color:var(--ll-danger)}
+.dd-profile{display:grid;gap:6px;padding-top:9px;border-top:var(--dc-line);font-size:13px;overflow-wrap:anywhere;min-width:0}
+.dd-profile-title{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.dd-profile-title strong{font-size:14px}
+.dd-profile-title span{flex:1;min-width:140px;color:var(--ll-muted)}
+.dd .dd-profile-title button{color:var(--ll-brand);margin-left:auto;min-height:26px}
+.dd-profile-title [aria-expanded=true] svg{transform:rotate(180deg)}
+.dd-profile-grid:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;margin:0}
+.dd-profile-grid div{display:flex;align-items:baseline;gap:10px}
+.dd-profile-grid div:last-child:nth-child(odd){grid-column:1/-1}
+.dd-profile-grid dt{min-width:3em;flex:none;color:var(--ll-muted)}
+.dd-profile-grid dd{margin:0;min-width:0}
+.dd .dd-formats .dd-tabs>small{font-size:13px;min-height:auto;padding:0 4px 0 0}
+@keyframes dd-prompt-wait{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dd-prompt-result svg{animation:none}}
+@media(min-width:1100px) and (max-height:900px){
+ .dd .dd-prompt{padding:10px 14px;margin-top:10px;gap:7px}
+}
+@media(max-width:640px){
+ .dd .dd-prompt{padding:12px;margin-top:12px}
+ .dd .dd-prompt-heading{gap:4px}
+ .dd-prompt-heading small{font-size:12px}
+ .dd .dd-prompt textarea{font-size:16px}
+ .dd-prompt-options{width:100%;display:grid;grid-template-columns:max-content repeat(2,minmax(0,1fr));gap:7px}
+ .dd .dd-prompt-options select{width:100%;padding-inline:6px}
+ .dd .dd-prompt-options select:first-child{grid-column:1/-1}
+ .dd .dd-prompt-controls .dd-actions{width:100%;gap:7px}
+ .dd .dd-prompt-controls .dd-actions button{font-size:13px;padding-inline:7px;flex:1}
+ .dd-prompt-controls .dd-actions small{width:100%}
+ .dd .dd-prompt-options input[type=number]{width:62px}
+ .dd-profile-title span{order:1;flex-basis:100%}
+ .dd-profile-grid:not([hidden]){grid-template-columns:minmax(0,1fr)}
+}
+
+.dd .dd-prompt-file .dd-btn{padding:6px 9px;font-size:13px;min-height:36px}
+.dd-prompt-file input[hidden]{display:none}
+.dd-prompt-attachment{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0}
+.dd .dd-prompt-attachment button{font-size:13px;color:var(--ll-brand);max-width:100%}
+.dd-prompt-attachment button span{max-width:220px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.dd-prompt-attachment svg{flex:none}
+@media(max-width:640px){.dd-prompt-file{grid-column:1/-1}.dd .dd-prompt-file .dd-btn{width:100%}}
+
+.dd-selected-reel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 12px;border-left:3px solid var(--ll-brand);padding:9px 12px;background:var(--ll-soft);border-radius:3px 9px 9px 3px}
+.dd-selected-reel strong,.dd .dd-reel-origin{color:var(--ll-brand);font-weight:620}
+.dd-selected-reel span{display:inline-block;margin-left:10px;font-size:13px;color:var(--ll-muted)}
+.dd-selected-reel details{grid-column:1/-1}
+.dd-selected-reel summary,.dd-reel-source summary{cursor:pointer;font-size:13px;line-height:1.6}
+.dd-reel-source{margin:10px 0;color:var(--ll-brand)}
+.dd-selected-reel dl{display:grid;font-size:13px;line-height:1.65;gap:6px;margin:10px 0 2px}
+.dd-selected-reel dl>div{display:grid;grid-template-columns:3.4em 1fr}
+.dd-selected-reel dt{font-weight:600}
+.dd-selected-reel dd{margin:0}
+@media(max-width:660px){.dd-selected-reel span{display:block;margin-left:0}}

@@ -1,0 +1,31 @@
+#llVoiceClean{width:min(640px,94vw);font-variant-numeric:tabular-nums;overflow:auto}
+#llVoiceClean :is(.vc-head,.vc-bar,.vc-list>div){display:flex;align-items:center;gap:12px}
+#llVoiceClean .vc-head{padding:21px 24px;justify-content:space-between;border-bottom:1px solid var(--ll-border)}
+#llVoiceClean .vc-head>div{min-width:0}
+#llVoiceClean small{display:block;color:var(--ll-muted);font-size:.85rem}
+#llVoiceClean .vc-head small{margin-top:5px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#llVoiceClean .close{font-size:1.35rem}
+#llVoiceClean .vc-content{padding:20px 24px}
+#llVoiceClean progress{width:100%;height:10px;display:block;margin:16px 0 12px}
+#llVoiceClean canvas{width:100%;background:var(--ll-raised);border-radius:7px;padding:6px 10px;margin:12px 0}
+#llVoiceClean p{color:var(--ll-muted);font-size:.9rem;line-height:1.65;margin-top:8px}
+#llVoiceClean .vc-list{margin-top:12px;max-height:33dvh;overflow:auto;overscroll-behavior:contain;padding-inline:4px}
+#llVoiceClean .vc-list>div{padding:11px 0;border-top:1px solid var(--ll-border);gap:7px}
+#llVoiceClean .vc-list>div>div{margin-right:auto;font-size:.92rem}
+#llVoiceClean .vc-list button{min-height:42px;font-size:.9rem;padding:0 10px;border-radius:8px}
+#llVoiceClean .vc-list :is(button:hover,[aria-pressed=true],button:last-child){color:var(--ll-brand);background:var(--ll-soft)}
+#llVoiceClean .vc-list [data-keep=true]{color:var(--ll-muted)}
+#llVoiceClean .vc-list [data-keep=true] button:last-child{background:var(--ll-raised)}
+#llVoiceClean .vc-listen:not(:empty){color:var(--ll-warning);margin-top:8px}
+#llVoiceClean .vc-bar{position:sticky;bottom:0;padding:15px 24px;background:var(--ll-surface);border-top:1px solid var(--ll-border);justify-content:flex-end;flex-wrap:wrap}
+#llVoiceClean .vc-skip{color:var(--ll-muted);min-height:40px;margin-right:auto}
+#llVoiceClean .vc-skip:hover{color:var(--ll-ink)}
+@media(max-width:540px){
+ #llVoiceClean :is(.vc-head,.vc-bar,.vc-content){padding:14px}
+ #llVoiceClean .vc-list>div{flex-wrap:wrap;gap:5px}
+ #llVoiceClean .vc-list>div>div{display:flex;flex-basis:100%;justify-content:space-between;align-items:center}
+ #llVoiceClean .vc-list button{flex:1;padding:0 5px;min-height:44px}
+ #llVoiceClean .vc-bar{gap:8px}
+ #llVoiceClean .vc-bar .btn{padding-inline:11px;height:44px}
+ #llVoiceClean .vc-go{flex-grow:1}
+}

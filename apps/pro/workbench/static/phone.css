@@ -1,0 +1,38 @@
+html{background:#f7f8fa;scroll-padding-top:64px}
+body.phone-app{display:block;margin:0 auto;max-width:900px;background:#f7f8fa;padding-bottom:calc(76px + env(safe-area-inset-bottom));min-height:100dvh}
+.phone-app .phone-bar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:6px 16px;background:white;border-bottom:1px solid #e4e4e7}
+.phone-bar .brand-mark{flex:0 0 30px;width:30px;height:30px}
+.phone-bar .brand-lockup{gap:8px}
+.phone-app .phone-task-link,.phone-recent .split button{background:none;color:#981433;border:0;box-shadow:none;font-size:.9rem;min-height:44px;padding:4px}
+.phone-app main{background:#f7f8fa;padding:16px;min-width:0}
+.phone-app main>header{align-items:center;margin:0 0 16px;gap:8px}
+.phone-app main>header h1{font-size:25px}.phone-app .header-actions .pill,.phone-app #page-subtitle,.phone-app main>footer{display:none}
+.phone-app main input:not([type=checkbox]),.phone-app textarea,.phone-app select{font-size:16px;max-width:100%}
+.phone-app button{touch-action:manipulation}
+.phone-app .phone-dock{position:fixed;inset:auto 0 0;z-index:12;padding:0 8px env(safe-area-inset-bottom);max-width:900px;margin:auto;background:#fff;border:0;border-top:1px solid #dedee3}
+.phone-dock nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.phone-app .phone-dock button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:59px;margin:0;padding:5px;border:0;border-radius:0;background:#fff;box-shadow:none;color:#52525b;font-size:.8rem}
+.phone-dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.phone-app .phone-dock button[aria-current=page],.phone-app .phone-dock button[aria-expanded=true]{color:#ac133b;font-weight:750;background:#fff6f8}
+.phone-app #more-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,600px);max-width:100%;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#more-sheet::backdrop{background:#18181b55}.phone-more-links,.phone-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phone-more-links button{min-height:48px}.phone-home{display:grid;gap:16px}.phone-home h2,#more-sheet h2{margin:0;font-size:19px}
+.phone-find,.phone-recent,.phone-shortcuts button{background:#fff;border:1px solid #dedee3;border-radius:8px;padding:16px}
+.phone-find form{display:flex;gap:8px;margin:14px 0 0}.phone-find input{min-width:0;flex:1}
+.phone-find button{background:#ae1239;color:white;min-height:44px;border:0;border-radius:6px;padding:0 20px}
+.phone-shortcuts button{display:grid;text-align:left;gap:8px;box-shadow:none;color:#18181b}.phone-shortcuts span,.phone-job small{color:#52525b;font-size:14px}.phone-shortcuts strong{font-size:27px}.phone-shortcuts small{font-size:14px}
+.phone-app .phone-job{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;text-align:left;border:0;border-bottom:1px solid #e4e4e7;border-radius:0;box-shadow:none;background:#fff}
+.phone-job span{display:grid;min-width:0;gap:3px}.phone-job strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.phone-job b{flex:none;color:#52525b;font-size:13px}
+.phone-app .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.phone-app [data-action=dc-open-folder],.phone-app [data-action=copy-jobs]{display:none}
+.phone-app :focus-visible{outline:2px solid #ac133b;outline-offset:2px}
+@media(max-width:650px){.phone-app .panel{min-width:0}.phone-app .table-wrap{overflow:auto}.phone-app .table-wrap table{max-width:none}.phone-app main{padding-inline:16px}}
+.phone-app main>header{display:flex;flex-direction:row;justify-content:space-between;text-align:left}
+.phone-app main>header .header-actions{width:auto}
+.phone-app #refresh{font-size:14px;min-height:40px;padding:6px 12px;box-shadow:none}
+.phone-app .works-native-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.phone-app .works-native-search-row>label{min-width:0}
+.phone-app .works-native-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.phone-app .works-native-filters>label{display:grid;gap:4px;min-width:0}
+.phone-app .works-native-filters>label:last-child{grid-column:1/-1}
+.phone-app .works-native-filters :is(input,select),.phone-app .works-native-filters #search-limit{box-sizing:border-box;min-width:0;width:100%;max-width:100%}

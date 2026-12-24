@@ -1,0 +1,82 @@
+
+/* 口播工作区 · 延用创作首页的纸色、留白和橙色交互。 */
+.ko-title{padding:2px 0 20px}
+.ko-title p{font-size:14px;color:var(--llsub);margin-top:6px}
+.ko-form>.note{margin-bottom:16px}
+.ko-layout{display:grid;align-items:start;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr)}
+.ko-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--llpaper);border:1px dashed #c9c4bd;min-height:275px;gap:18px;padding:24px 14px;border-radius:13px;transition:border-color .16s,background .16s}
+.ko-drop.ko-over{background:var(--llwash);border-color:var(--llhot)}
+.ko-drop #ko-preview{width:100%;display:grid;gap:5px;justify-items:center}
+.ko-art{width:150px;aspect-ratio:200/113;border-radius:12px;background:linear-gradient(155deg,#ffe9d9,#ffcca9);margin-bottom:10px;overflow:hidden}
+.ko-art .illustr{width:100%;height:100%;display:block}
+.ko-chooser{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ko-form #ko-info small{display:block;font-size:13px;margin:5px 0 0}
+.ko-form .ko-meta{font-variant-numeric:tabular-nums}
+.ko-form .ko-raw,.ko-review,.ko-screen video{display:block;width:100%;max-height:46vh;max-height:min(46vh,440px);background:#161414;border-radius:10px;object-fit:contain}
+.ko-options .lab{margin-bottom:0}
+.ko-options>.between+textarea{margin-top:-4px;resize:vertical}
+.ko-options :is(.ko-preferences,label) .lab,.ko-options .line .ko-check{margin:0 0 7px}
+.ko-options .ko-duo{grid-template-columns:1fr 1.3fr}
+.ko-options details{border-block:1px solid var(--llline);padding:13px 0}
+.ko-options details>summary,.ko-log>summary,.ko-warnings>summary{cursor:pointer;font-size:13px;font-weight:600}
+.ko-options details>.down,.ko-log .events{margin-top:16px}
+.ko-options .ko-check,.ko-options .line .ko-check{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
+.ko-options .ko-check input{width:16px;height:16px;margin:0;padding:0;accent-color:var(--llink)}
+.ko-options small,.ko-options #ko-hint{color:var(--llsub);font-size:12px;line-height:1.65}
+.ko-options #ko-hint{margin-top:6px}
+.ko-options #ko-output{text-align:center}
+.ko-options .prime{min-height:46px}
+.ko-options .prime:disabled{background:#e9e6e2;border-color:transparent;color:#716a63;opacity:1;box-shadow:none}
+.ko-options .ko-assetlist,.ko-options .ko-used{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ko-options .ko-used{width:100%;padding:9px;background:var(--llpaper);border-radius:9px;font-size:13px}
+.ko-options .ko-used small{display:block}
+.ko-error,.ko-options .ko-error{color:#a4271d;background:#fff0ed}
+.ko-pop{width:min(860px,96vw);max-width:96vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--llplate);color:var(--llink);border:0;border-radius:16px;padding:18px;box-shadow:0 23px 95px #28160730}
+.ko-pop::backdrop{background:#1f180f66}
+.ko-pop .ko-pophead{padding-bottom:14px}
+.ko-pop .ko-search{display:grid;gap:8px;grid-template-columns:145px 1fr auto}
+.ko-pop .ko-choice,.ko-duo{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+.ko-pop .ko-results,.ko-rows{max-height:46vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ko-pop .ko-record{display:block;text-align:left;padding:9px 10px;font-size:13px;width:100%;border-bottom:1px solid var(--llline);border-radius:8px}
+.ko-pop .ko-record:hover,.ko-pop .ko-record.is-picked{background:var(--llwash)}
+.ko-pop .ko-record small{display:block}
+.ko-pop .ko-screen audio{width:100%;display:block}
+.ko-pop .ko-screen video{max-height:32vh}
+.ko-pop .ko-number{display:grid;flex:1 0 95px;font-size:12px;color:var(--llsub);gap:4px}
+.ko-pop .ko-number input{padding:6px 7px}
+.ko-progress #ko-msg{color:var(--llorange);font-weight:580}
+.ko-progress .ko-log{margin-top:10px}
+.ko-sidebar .ko-tabs{padding-bottom:12px;border-bottom:1px solid var(--llline)}
+.ko-sidebar .ko-rows{max-height:430px}
+.ko-sidebar .ko-warnings{background:var(--llwash);padding:8px 12px;color:var(--llorange);border-radius:9px}
+.ko-sidebar .ko-warnings small{display:block;color:inherit;padding-top:4px}
+.ko-sidebar .ko-item{padding:10px 2px;border-bottom:1px solid var(--llline)}
+.ko-sidebar .ko-item .line{margin-top:4px}
+.ko-sidebar .ko-active{font-weight:700;color:var(--llink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--llhot)}
+.ko-sidebar .ko-item p{font-size:13px}
+.ko-sidebar .ko-item .ko-time,.ko-pop .ko-time{font:500 11px/1.8 ui-monospace,monospace}
+.ko-sidebar .ko-item .link{font-size:13px}
+.ko-sidebar #ko-brief{margin-top:0}
+.ko-done #screens:not(.pair) .videoreview{max-height:min(63vh,590px);aspect-ratio:1.38}
+.ko-done #screens.pair .videoreview{aspect-ratio:3/4}
+.ko-done .stageList{margin-top:6px}
+@container studio (max-width:830px){
+ .ko-layout{grid-template-columns:1fr;gap:13px}
+ .ko-drop{min-height:175px;padding:15px 10px}
+ .ko-art{width:110px}
+ .ko-form .ko-raw{max-height:32vh}
+ .ko-pop .ko-choice{grid-template-columns:1fr}
+ .ko-pop .ko-results{max-height:21vh}
+ .ko-done #screens:not(.pair) .videoreview{aspect-ratio:1.1}
+}
+@container studio (max-width:525px){
+ .ko-pop .ko-search{grid-template-columns:1fr auto}
+ .ko-pop .ko-search select{grid-column:1/-1}
+ .ko-layout .ko-chooser{gap:7px}
+ .ko-layout .ko-chooser .btt{padding:8px 10px}
+ .ko-pop{padding:14px}
+}
+
+.ko-options .ko-used label{display:grid;font-size:12px;color:var(--llsub);gap:2px}
+.ko-options .ko-used input{width:82px;padding:6px;font-variant-numeric:tabular-nums}
+.ko-sidebar .ko-uncertain{color:var(--llorange)}

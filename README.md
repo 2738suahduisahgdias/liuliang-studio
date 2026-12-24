@@ -1,8 +1,8 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-catalog-20261224) · [快速开始与适用范围](快速开始.md)
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-workbenches-20261224) · [快速开始与适用范围](快速开始.md)
 
-解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版仅提供公开工作区，插件由本人加载。以下为源码与手动启动说明。
+解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版与品牌洞察自有源码已开放，扩展由本人加载。以下为源码与手动启动说明。
 
 <a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/selected.jpg"><img width="100%" src="docs/catalog/selected.webp" alt="01 照片拼成水母 · 03 网点凝成人像 · 04 笔触重绘长椅 · 05 森林映入人像 · 09 粒子球变螺旋"></picture></a>
 
@@ -57,7 +57,7 @@
 | [刘量 · AI 账号采集与复盘插件](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/capture) | 从获授权的抖音、视频号、小红书和公众号后台导出报表，供 AI 复盘。扩展管理页显示“刘量 · AI 账号采集与复盘插件”。 |
 | [刘量 · AI 素材收藏插件](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/jx/extension) | 将网页标题和链接交给「刘量 · AI 视频素材管理工作台」保存为素材书签。 |
 | [刘量 · AI 市场调研插件](https://github.com/2738suahduisahgdias/LLredenot-rader-free/tree/main/extension) | 连接「刘量 · AI 市场调研工作台（免费版）」，读取小红书搜索结果与公开评论。 |
-| [刘量 · AI 获客跟进插件](https://llmseeding.cn/studio/desk/pro/) | 连接「刘量 · AI 获客雷达工作台（专业版）」，读取笔记评论，执行工作台逐条批准的回复。专业版单独提供。 |
+| [刘量 · AI 获客跟进插件](https://llmseeding.cn/studio/desk/pro/) | 连接「刘量 · AI 获客雷达工作台（专业版）」，读取笔记评论，执行工作台逐条批准的回复。配套执行器位于 apps/pro/workbench/extension。 |
 
 <picture><source media="(max-width: 700px)" srcset="docs/catalog/solutions-m.jpg"><img width="100%" src="docs/catalog/solutions.jpg" alt="解决方案 视频与图文创作 《喵游汴京》 品牌增长 喜纯玉灵膏 门店获客 圣爱中医馆 武成大街馆"></picture>
 

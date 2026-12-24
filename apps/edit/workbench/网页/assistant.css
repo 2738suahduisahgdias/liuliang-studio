@@ -1,0 +1,126 @@
+/* A single task brief, with project status in reading order. */
+body.workshop #top{--measure:1020px;min-height:calc(100svh - 162px);padding-bottom:30px}
+body.workshop main>:is(#startRoom,#recentWork,#queue,#resumeStatus,.deskLinks),body.workshop>footer.wrap{width:min(var(--measure,1020px),89vw);max-width:none;margin-inline:auto}
+#top>[hidden],.deskLinks [hidden],#startRoom [hidden],.benchFold[hidden]{display:none!important}
+#top #startRoom{padding-top:clamp(32px,5.6vh,74px);position:relative}
+.leadLine{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 14px 12px 6px}
+.leadLine img{width:clamp(170px,20vw,250px);height:auto;margin-right:6px;transform:rotate(-3deg)}
+.leadLine .studioName{display:flex;align-items:center;gap:10px;font-weight:580;color:var(--ll-muted);letter-spacing:.075em;font-size:14px;margin:0 0 9px}
+.leadLine .studioName:before{content:'';height:13px;width:20px;background:var(--ll-mark);transform:skewX(-18deg);clip-path:polygon(0 0,25% 0,25% 100%,0 100%,0 0,38% 0,63% 0,63% 100%,38% 100%,38% 0,76% 0,100% 0,100% 100%,76% 100%,76% 0)}
+#startRoom .leadLine #startTitle{font-size:clamp(32px,3.55vw,47px);letter-spacing:-.05em;line-height:1.33;font-weight:700;margin:0}
+#commission{border:1px solid var(--ll-border);border-radius:24px;background:var(--ll-surface);box-shadow:0 12px 36px -12px #502a1214,0 3px 7px #42250806;padding:22px 24px 19px;transition:box-shadow .2s,border-color .2s}
+#commission:focus-within,#commission.over{border-color:var(--ll-mark);box-shadow:0 10px 38px -12px #ec831633,0 0 0 3px color-mix(in srgb,var(--ll-mark) 11%,transparent)}
+html[data-ll-theme] #startRoom #wish{display:block;border:0;background:none;border-radius:0;box-shadow:none;outline:none!important;resize:none;width:100%;padding:0 2px;line-height:1.65;min-height:94px;max-height:260px;font-size:clamp(16px,1.34vw,19px);color:var(--ll-ink);margin:0 0 13px}
+#startRoom #wish::placeholder{color:var(--ll-faint);opacity:.9}
+#commission .sendLine,#attached,.deskLinks,#entryNote,#trySaying{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#commission button,.deskLinks button,#showDrafts,#trySaying button,#response button{display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:550;min-height:38px;background:none;border-radius:10px;border:0;color:var(--ll-muted);padding:6px 10px;white-space:nowrap;transition:background .16s,transform .16s}
+#commission button:disabled{opacity:.65;cursor:default}
+#top #includeMedia,#top #speakToCamera{border-radius:12px;background:var(--ll-raised);color:var(--ll-ink);padding-inline:15px;min-height:42px}
+#top #includeMedia:hover,#top #speakToCamera:hover,.deskLinks button:hover,#commission #autoRule:hover{background:var(--ll-soft);color:var(--ll-brand)}
+#top #autoRule{font-size:14px;font-weight:460}
+#autoRule i:first-child{color:var(--ll-mark)}
+#autoRule i:last-child{width:13px;height:13px;transform:rotate(90deg);transition:transform .2s}
+#autoRule[aria-expanded=true] i:last-child{transform:rotate(-90deg)}
+#commission #sendWish{margin-left:auto;background:var(--ll-action);color:var(--ll-action-ink);border-radius:13px;min-height:46px;gap:12px;padding:0 21px;font-size:16px;font-weight:640;box-shadow:inset 0 -2px 0 #8c4c0814}
+#commission #sendWish:hover:enabled{background:var(--ll-action-hover);transform:translateY(-1px)}
+#commission #sendWish:active:enabled{transform:translateY(1px)}
+#commission #rulesNote{margin-top:18px;padding:16px 2px 0;border-top:1px solid var(--ll-border);font-size:14px;line-height:1.7;color:var(--ll-muted)}
+#rulesNote strong{color:var(--ll-ink);display:block;margin-bottom:5px}
+#rulesNote p{margin:0}
+#rulesNote button,#response button{color:var(--ll-brand);padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+#attached{padding:0 0 15px;max-height:130px;overflow:auto;gap:6px}
+#attached>span{font-size:13px;display:inline-flex;align-items:center;max-width:100%;gap:4px;background:var(--ll-raised);padding-left:10px;border-radius:8px}
+#attached>span span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#commission #attached button{min-height:30px;font-size:18px;padding:2px 9px}
+#entryNote{margin:19px 3px 0;font-size:14px;color:var(--ll-faint);gap:14px 18px}
+#trySaying{gap:9px}
+#trySaying button{border-radius:999px;border:1px solid var(--ll-border);padding:6px 14px;font-size:13px;font-weight:440;min-height:34px;color:var(--ll-muted);background:color-mix(in srgb,var(--ll-surface) 70%,transparent)}
+#trySaying button:hover{background:var(--ll-soft);color:var(--ll-brand);border-color:transparent}
+#accountNote{display:block;color:var(--ll-faint);font-size:12px;line-height:1.6;margin:14px 4px 0}
+#response{font-size:15px;line-height:1.6;margin:15px 3px 0;color:var(--ll-muted)}
+#response[data-kind="error"]{color:var(--ll-danger)}
+#response[data-kind="busy"]:before{content:'';width:13px;height:13px;border:2px solid var(--ll-border);border-top-color:var(--ll-mark);display:inline-block;vertical-align:-2px;border-radius:50%;margin-right:10px;animation:llWorking .9s linear infinite}
+@keyframes llWorking{to{transform:rotate(360deg)}}
+#top #recentWork,#top #queue{padding-top:clamp(32px,5.2vh,62px);margin-top:0}
+#top #queue:not([hidden])+#recentWork{padding-top:27px}
+#top :is(#queue,#recentWork) .sectionHead{margin:0 2px 13px;align-items:center;display:flex;justify-content:space-between}
+#top :is(#queue,#recentWork) h2{font-size:22px;font-weight:640;letter-spacing:-.02em;line-height:1.4}
+#top #showDrafts{gap:3px;padding-right:0;font-weight:450}
+#top #resumeList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--ll-surface);border:1px solid var(--ll-border);border-radius:19px;overflow:hidden}
+#top #resumeList .resumeCut{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 24px;gap:18px;align-items:center;padding:21px 25px;border-radius:0;border:0;background:transparent;box-shadow:none}
+#top #resumeList .resumeCut+.resumeCut{border-top:1px solid var(--ll-border)}
+#top #resumeList .resumeCut:hover{background:color-mix(in srgb,var(--ll-raised) 59%,transparent)}
+#resumeList .resumeGo{grid-column:4;grid-row:1}
+#resumeList .resumeIcon{height:50px;width:50px;border-radius:14px;display:grid;place-items:center;background:#fff0dc;color:#9a4c18}
+#resumeList .resumeIcon svg{width:25px;height:25px}
+#resumeList [data-symbol="voice"]{background:#eee9fc;color:#7053a6}
+#resumeList [data-symbol="camera"]{background:#e5edfd;color:#446b9d}
+#resumeList [data-symbol="compare"]{background:#f9e9ec;color:#934c65}
+#resumeList .resumeText,#resumeList .projectFocus{display:grid;align-content:center;justify-items:start;gap:6px;min-width:0}
+#resumeList .resumeText>*{max-width:100%;white-space:nowrap}
+#resumeList .resumeText strong{font-size:16px;line-height:1.35}
+#resumeList .resumeText small,#resumeList .resumeAction{color:var(--ll-muted);font-weight:430;font-size:13px;max-width:100%;margin:0;line-height:1.5}
+#resumeList .projectState{font-size:14px;font-weight:570;display:inline-flex;align-items:center;gap:8px}
+.projectState:before{display:inline-block;content:'';width:7px;height:7px;background:#8296ca;border-radius:100%}
+.projectState[data-color=warm]:before{background:#eb8e2f}
+.projectState[data-color=update]:before{background:#ab82e2}
+#top .deskLinks{justify-content:center;gap:12px 20px;margin-top:26px}
+.deskLinks button{font-weight:460}
+body.workshop>footer.wrap{justify-content:space-between;min-height:82px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:0}
+body.workshop>footer .machineLink{margin-left:auto}
+@media(max-width:880px){
+ #top #resumeList .resumeCut{grid-template-columns:47px minmax(0,1fr) minmax(0,.85fr) 15px;gap:12px;padding:18px 15px}
+ #resumeList .resumeIcon{width:44px;height:44px}
+ #entryNote{align-items:flex-start;flex-wrap:nowrap}
+ #entryNote>span{flex-shrink:0;margin-top:6px}
+}
+@media(max-width:690px){
+ #top #startRoom{padding-top:26px}
+ .leadLine{padding:0 0 14px;gap:0}
+ .leadLine img{width:22vw;margin:0}
+ #startRoom .leadLine #startTitle{font-size:clamp(23px,6vw,31px)}
+ .leadLine .studioName{font-size:12px;margin-bottom:6px}
+ #commission{padding:15px;border-radius:18px}
+ #commission .sendLine{gap:4px}
+ #top #autoRule,#top #includeMedia,#top #speakToCamera,#commission #sendWish{font-size:13px;gap:4px;padding:0 8px;min-height:39px}
+ #autoRule i:last-child{display:none}
+ #top #resumeList .resumeCut{grid-template-columns:42px minmax(0,1fr) 13px;gap:7px 12px;padding:16px 13px}
+ #resumeList .resumeIcon{width:41px;height:41px;border-radius:11px}
+ #resumeList .resumeGo{grid-column:3;grid-row:1/3}
+ #resumeList .projectFocus{grid-column:2;grid-row:2;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+ #resumeList .projectState{font-size:12px}
+ #resumeList .resumeAction{font-size:12px;white-space:normal}
+ #resumeList .resumeText small{font-size:12px}
+ #entryNote{display:block;margin-top:14px}
+ #entryNote>span{display:none}
+ #trySaying{gap:6px}
+ #trySaying button{font-size:12px;padding-inline:10px;min-height:31px}
+ #top .deskLinks{gap:6px;display:grid;grid-template-columns:1fr 1fr}
+ #top #recentWork{padding-top:27px}
+ #top #recentWork h2{font-size:19px}
+ body.workshop>footer.wrap{gap:11px 15px;padding:12px 0}
+ body.workshop>footer .brand{display:none}
+ body.workshop>footer .machineLink{margin:0}
+}
+@media(max-width:430px){#top #autoRule{order:5;flex-basis:100%;justify-content:start;margin-top:6px;min-height:26px;padding:0 2px}#commission #sendWish{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){#response[data-kind="busy"]:before{animation:none}}
+
+
+#startRoom #recentDraft{display:none!important}
+#tripSelect.surveyOnly :is(.tsRow label,.tsEnd,.tsFail button,.tsOptions button:last-child){display:none!important}
+#tripSelect .recommendation{padding:14px var(--ts-pad);margin:0;max-height:24vh;overflow:auto;font-size:14px;line-height:1.65;flex-shrink:0;overflow-wrap:anywhere}
+#tripSelect .recommendation button{background:var(--ll-soft);color:var(--ll-brand);margin:6px 0 0 7px;border-radius:8px;padding:6px 10px;font-size:13px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-height:850px) and (min-width:800px){
+ #top #startRoom{padding-top:21px}
+ .leadLine img{width:175px}
+ .leadLine .studioName{font-size:13px;margin-bottom:4px}
+ #startRoom .leadLine #startTitle{font-size:35px}
+ #commission{padding:17px 20px 15px;border-radius:19px}
+ html[data-ll-theme] #startRoom #wish{min-height:73px;margin:0 0 7px}
+ #entryNote{margin-top:13px}
+ #accountNote{margin-top:9px}
+ #top #recentWork,#top #queue{padding-top:23px}
+ #top #resumeList .resumeCut{padding-block:14px}
+ #top :is(#queue,#recentWork) .sectionHead{margin-bottom:7px}
+}
+

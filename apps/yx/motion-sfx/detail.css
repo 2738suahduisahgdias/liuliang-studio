@@ -1,0 +1,9 @@
+.sfx-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.sfx-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 0 auto;padding:8px 10px;min-height:39px;border:1px solid var(--ll-border);border-radius:9px;font-size:13px;color:var(--ll-ink);background:var(--ll-surface);text-decoration:none}
+.sfx-actions button:first-child{background:var(--ll-soft);color:var(--ll-brand)}
+.sfx-actions :is(a,button):hover{border-color:var(--ll-brand)}
+.sfx-cue{display:flex;align-items:center;justify-content:space-between;gap:0 15px;flex-wrap:wrap;margin-bottom:6px}
+.sfx-cue span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ll-muted)}
+.sfx-detail section:first-child{padding-top:0}
+.sfx-detail .sfx-cue a{font-family:Menlo,monospace;min-height:28px}
+.sfx-detail p a{display:inline;min-height:0;font-size:inherit}
