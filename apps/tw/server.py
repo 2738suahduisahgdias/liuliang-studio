@@ -17,7 +17,7 @@ sample_dir.mkdir(exist_ok=True)
 def restore():
     with sample.LOCK:
         folder=Path(tempfile.mkdtemp(dir=sample_dir))
-        source=json.loads((WEB.parent/'sample.json').read_text())
+        source=json.loads((WEB.parent/'sample.json').read_text(encoding='utf-8'))
         sample.ST=folder/'studio'
         sample.OUT=folder/'images'
         sample.R=folder/'versions'

@@ -157,7 +157,7 @@ def final(path,folder,project,*,consent,check=None,repair_to=None,**options):
                     sha256=av.reader.digest(Path(path)))
     except ValueError:
         if result.is_file() and not result.is_symlink() and (result.stat().st_mtime_ns,result.stat().st_ino)!=before:
-            r=json.loads(result.read_text())
+            r=json.loads(result.read_text(encoding='utf-8'))
             if r.get('status')=='rejected' and r.get('issues') and r.get('rounds'):
                 last=r['rounds'][-1]
                 digest=av.reader.digest(Path(path))

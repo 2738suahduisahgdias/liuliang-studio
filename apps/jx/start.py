@@ -14,6 +14,11 @@ os.chdir(ROOT)
 parser = argparse.ArgumentParser(description='刘量 · AI 视频素材管理工作台 2.1 本机版')
 parser.add_argument('--videos', type=Path, help='素材目录，默认本应用下的视频文件夹')
 args = parser.parse_args()
+if sys.platform!='darwin' or (not args.videos and ('LL_UV' in os.environ or not (ROOT/'镜寻Demo工程/D05/probe.dylib').exists())):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+    from portable import serve
+    serve('jx')
+    sys.exit(0)
 if sys.platform != 'darwin':
     sys.exit('此版本需要 macOS 的 Vision 和 CoreServices 框架。')
 for file in ('镜寻/.packages', '镜寻/models/model_quantized.onnx',

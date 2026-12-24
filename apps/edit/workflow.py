@@ -68,6 +68,15 @@ def lookup(key):
 def clean_error(e):
  if isinstance(e,sp.CalledProcessError):return '脚本返回错误 '+str(e.returncode)+'，详细原因已保存在任务日志。'
  return str(e).replace(str(WORK),'项目').replace(str(Path.home()),'本机')[:260]
+def stop_tree(proc,force=False):
+ if proc.poll() is not None:return
+ if os.name=='nt':
+  try:
+   sp.run([str(Path(os.environ['SystemRoot'])/'System32/taskkill.exe'),'/PID',str(proc.pid),'/T','/F'],timeout=5,check=True,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+  except (OSError,sp.SubprocessError):
+   if proc.poll() is None:proc.kill()
+ else:os.killpg(proc.pid,signal.SIGKILL if force else signal.SIGTERM)
+
 class Job:
  def __init__(self,d,options=None):
   self.av_consent=False
@@ -90,7 +99,7 @@ class Job:
   with self.lock:
    for p in self.procs.copy():
     if p.poll() is None:
-     try:os.killpg(p.pid,signal.SIGTERM)
+     try:stop_tree(p)
      except OSError:pass
  def cmd(self,tag,*args,output=None):
   self.check()
@@ -98,14 +107,14 @@ class Job:
    log.write((stamp()+' '+tag+' '+json.dumps(list(map(str,args)),ensure_ascii=False)+'\n').encode());log.flush()
    out=(self.d/(output+'.part')).open('wb') if output else log
    try:
-    proc=sp.Popen(list(map(str,args)),cwd=self.d,stdin=sp.DEVNULL,stdout=out,stderr=log,start_new_session=True)
+    proc=sp.Popen(list(map(str,args)),cwd=self.d,stdin=sp.DEVNULL,stdout=out,stderr=log,start_new_session=os.name!='nt',creationflags=sp.CREATE_NEW_PROCESS_GROUP if os.name=='nt' else 0)
     with self.lock:self.procs.add(proc)
     try:
      while proc.poll() is None:
       if self.cancelled.wait(.4):
-       try:os.killpg(proc.pid,signal.SIGTERM);proc.wait(timeout=5)
+       try:stop_tree(proc);proc.wait(timeout=5)
        except (OSError,sp.TimeoutExpired):
-        if proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL)
+        if proc.poll() is None:stop_tree(proc,True)
        self.check()
     finally:
      with self.lock:self.procs.discard(proc)

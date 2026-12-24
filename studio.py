@@ -30,8 +30,8 @@ APPS = {
     'edit': ('刘量 · AI 视频剪辑工作台', 8867, '/', '/', ('刘量 · AI 视频剪辑工作台','刘量剪辑工作室', '刘量 · AI 视频剪辑工作台'), ('start.py',)),
     'tw': ('刘量 · AI 图文运营工作台', 17638, '/', '/health', ('service', 'tuwen-local-01'), ('server.py',)),
     'brand': ('刘量 · AI 品牌洞察工作台', 8794, '/research', '/research', ('刘量 · AI 品牌洞察工作台','品牌雷达', '刘量 · AI 品牌洞察工作台'), ('app.py','--port','8794')),
-    'pro': ('刘量 · AI 获客雷达工作台（专业版）', 8793, '/', '/', ('刘量 · 获客雷达专业版', '刘量AI获客雷达', '刘量 · 雷达'), ()),
-    'red': ('刘量 · AI 市场调研工作台（免费版）', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ('xhs.py','start')),
+    'pro': ('刘量 · AI 获客雷达工作台（专业版）', 18793, '/', '/health', ('app','proPortable'), ('start.py',)),
+    'red': ('刘量 · AI 市场调研工作台（免费版）', 8795, '/', '/health', ('app', 'rednote-agent-workspace'), ('xhs.py','serve')),
     'cutskills': ('刘量 · AI 视频创作技能库', 17867, '/', '/health', ('app','liuliang-cut-skills'), ('start.py',)),
 }
 LOCK = threading.Lock()
@@ -85,6 +85,8 @@ def start(key):
             return
         cmd = command(key)
         if cmd:
+            if os.getenv('LL_UV') and (HOME/'bootstrap.py').is_file():
+                cmd=[sys.executable,'-X','utf8',str(HOME/'bootstrap.py'),'--launch',key]
             STARTED[key] = subprocess.Popen(cmd,cwd=folder(key),stdin=subprocess.DEVNULL)
     for _ in range(24):
         if check(key)=='running':
@@ -93,7 +95,9 @@ def start(key):
 
 def requirements(key):
     import shutil
-    checks={'Python 3.10+':sys.version_info>=(3,10)}
+    if os.environ.get('LL_UV'):
+        return '<section><h2>本机环境</h2><p>按工作台自动准备 Python、Node.js 和媒体工具。失败可关闭服务后双击“修复与诊断 Repair”。诊断仅记录平台、组件状态与错误类型。</p></section>'
+    checks={'Python 3.11+':sys.version_info>=(3,11)}
     keys=[key] if key else [k for k in APPS if folder(k).is_dir()]
     for k in keys:
         root=folder(k)
@@ -116,9 +120,9 @@ def page(key):
     status = check(key) if key else None
     title = APPS[key][0] if key else '刘量 Studio'
     if not key:
-        body = '<p>选择工作台查看运行状态。获客雷达免费版需单独安装，专业版仅供已安装的用户连接。</p>' + ''.join(
-            f'<a href="/app/{k}">{v[0]}</a>' for k,v in APPS.items())
-        body += '<p>刘量 · AI 账号采集与复盘插件在浏览器扩展菜单使用。技能安装后请在对应 AI 客户端调用。</p>'
+        body = '<p>选择工作台查看运行状态。首次启动自动准备基础依赖，请保持联网和终端开启。商业服务和账号需另行授权。</p>' + ''.join(
+            f'<a href="/app/{k}">{v[0]}</a>' for k,v in APPS.items() if folder(k).is_dir())
+        body += '<p>刘量 · AI 账号采集与复盘插件位于 apps/capture。在扩展管理页选择“加载已解压的扩展程序”。</p><a href="https://llmseeding.cn/studio/plugins/">插件安装说明</a><p>AI 接入：安装并登录支持的命令行客户端，或在启动前配置服务商环境变量。运行“修复与诊断”检查登录态与能力等级。正式制作仍须取得视听回执。</p>'
     else:
         info = REMOTE + '/studio/desk/'+key+'/'
         if status == 'running':
@@ -126,7 +130,7 @@ def page(key):
         elif status=='ready':
             running = key in STARTED and STARTED[key].poll() is None
             body = ('<p>正在启动，请查看本机终端输出。</p>' if running else
-                    f'<p>已找到本地源码。请先按对应说明安装所需依赖，再确认启动。</p><form method="post" action="/start/{key}"><input type="hidden" name="confirm" value="{NONCE}"><button>在本机启动 {APPS[key][0]}</button></form>')
+                    f'<p>使用双击入口启动时自动准备依赖。准备完成后会另开工作台。</p><form method="post" action="/start/{key}"><input type="hidden" name="confirm" value="{NONCE}"><button>在本机启动 {APPS[key][0]}</button></form>')
         elif status=='busy':
             body = '<p>没有确认该端口上的应用身份。请检查是否有其他服务占用端口。</p>'
         else:

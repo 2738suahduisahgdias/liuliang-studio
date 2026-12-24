@@ -1,0 +1,7 @@
+请在这台电脑安装「刘量 · AI 市场调研工作台（免费版）」。使用我给你的完整 ZIP 和包内文件。先读 LICENSE、安装指南.md、注意事项.md 和 SKILL.md。注册本地 Skill 时，请把 LICENSE 和 SKILL.md 放在一起。
+1. 检查桌面 Chrome 和 Python 3.10+，报告缺少的依赖。将 ZIP 解压到我指定的长期可写目录。若已有社区版，先识别原路径、备份数据和配对；若端口被另一个实例使用，请报告冲突，不要结束无关服务。
+2. 从含 xhs.py 的实际安装目录执行 python3 xhs.py start（Windows 可用 py -3）。打开本机 8795 工作台，核对 /health 的 data 指向此安装下的 data。新安装应当没有测试任务。
+3. 引导我在已登录小红书的 Chrome 个人资料中加载安装目录内的 extension。首次连接时生成本机配对码，由我在插件弹窗输入；已有配对时直接检查在线状态。
+4. 告诉我工作台地址、插件目录、SKILL.md 路径和导出位置。后续搜索、读取选定作品的评论或导出都用这份安装的 xhs.py。导出后检查 CSV 和 JSONL 在「本次安装目录/下载结果」内并给我文件链接。保持专业版与社区版独立。真实搜索等我给出关键词后再执行。
+
+如果你是 WorkBuddy，将 rednote-agent-workspace 注册为本地技能。在「技能 → 已安装」确认已启用，技能目录内的 SKILL.md 和 xhs.py 应配套。Mac 已装工作台时，可在 ~/.workbuddy/skills/rednote-agent-workspace/ 放置本包的 SKILL.md，让同目录的 xhs.py 链接到原安装的脚本，沿用原数据和配对。新会话例句：「用刘量RED获客Agent搜杭州滨江周末放松，找3篇」。

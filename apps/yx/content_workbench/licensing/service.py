@@ -19,7 +19,7 @@ class LicenseService:
 
     def read(self):
         try:
-            return json.loads(self.state_path.read_text())
+            return json.loads(self.state_path.read_text(encoding='utf-8'))
         except (ValueError, OSError):
             raise DomainError('LICENSE_STORAGE', '本地授权记录无法读取，请恢复授权备份，不会自动重置安装标识', 503)
 
@@ -37,7 +37,7 @@ class LicenseService:
         if not path.exists():
             return {}
         try:
-            keys = json.loads(path.read_text())
+            keys = json.loads(path.read_text(encoding='utf-8'))
             if not isinstance(keys, dict):
                 raise ValueError()
             return keys

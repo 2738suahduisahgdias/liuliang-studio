@@ -1,3 +1,9 @@
+## Windows 与 Mac 双击启动
+
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-desktop-20261224) · [快速开始与适用范围](快速开始.md)
+
+解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版仅提供公开工作区，插件由本人加载。以下为源码与手动启动说明。
+
 <a href="https://2738suahduisahgdias.github.io/liuliang-studio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/catalog/selected.jpg"><img width="100%" src="docs/catalog/selected.webp" alt="01 照片拼成水母 · 03 网点凝成人像 · 04 笔触重绘长椅 · 05 森林映入人像 · 09 粒子球变螺旋"></picture></a>
 
 [下载后打开 examples/index.html，离线查看脱敏实测记录](examples/index.html)

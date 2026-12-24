@@ -8,7 +8,7 @@
   L3 纯文本技术预检草稿：text-only
 也可通过 LL_AV_PROVIDER 手动覆盖。
 """
-import base64, hashlib, json, math, os, re, secrets, selectors, shutil, subprocess as sp
+import base64, hashlib, json, math, os, re, secrets, shutil, subprocess as sp
 import tempfile, threading, time, urllib.error, urllib.request
 from pathlib import Path
 
@@ -122,7 +122,7 @@ def _is_provider_ready(name):
     try:
         if name == 'codex':
             env = dict(HOME=str(home), CODEX_HOME=str(home/'.codex'), LANG='en_US.UTF-8',
-                       PATH=os.environ.get('PATH', '')+':/usr/local/bin:/opt/homebrew/bin')
+                       PATH=os.environ.get('PATH',''),**{k:os.environ[k] for k in ('SystemRoot','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','PATHEXT','COMSPEC') if k in os.environ})
             r = sp.run([str(cli_path), '--no-daemon', 'login', 'status'],
                        stdin=sp.DEVNULL, capture_output=True, text=True, env=env, timeout=5)
             ready = (r.returncode == 0 and 'logged in' in (r.stdout + r.stderr).lower())
@@ -262,7 +262,7 @@ def _cmd(tmp):
 
 def _lines(cmd,tmp,prompt,check):
     env=dict(HOME=str(Path.home()),CODEX_HOME=str(Path.home()/'.codex'),LANG='en_US.UTF-8',
-             PATH=os.environ.get('PATH','')+':/usr/local/bin:/opt/homebrew/bin')
+             PATH=os.environ.get('PATH',''),**{k:os.environ[k] for k in ('SystemRoot','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','PATHEXT','COMSPEC') if k in os.environ})
     deadline=time.monotonic()+360
     try:
         p=sp.Popen(cmd,cwd=tmp,env=env,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE)
@@ -270,15 +270,34 @@ def _lines(cmd,tmp,prompt,check):
         raise _ProviderUnavailable('无法启动 Codex CLI') from exc
     with p:
         try:
-            p.stdin.write(prompt.encode());p.stdin.close()
+            # Concurrent pipe I/O works on Windows and POSIX. Never store media or CLI logs.
+            import queue,threading
+            stream=queue.Queue(maxsize=8)
+            stopping=threading.Event()
+            errors=bytearray()
+            def feed():
+                try:p.stdin.write(prompt.encode());p.stdin.close()
+                except (OSError,ValueError):pass
+            def drain():
+                if p.stderr:
+                    while data:=p.stderr.read1(8192):
+                        errors.extend(data[:max(0,512-len(errors))])
+            def read_pipe():
+                while not stopping.is_set():
+                    try:chunk=p.stdout.read1(65536)
+                    except (OSError,ValueError):chunk=b''
+                    while not stopping.is_set():
+                        try:stream.put(chunk,timeout=.2);break
+                        except queue.Full:continue
+                    if not chunk:return
+            for fn in (drain,read_pipe,feed):threading.Thread(target=fn,daemon=True).start()
             buf=bytearray()
-            with selectors.DefaultSelector() as sel:
-                sel.register(p.stdout,selectors.EVENT_READ)
+            try:
                 while True:
                     if check:check()
                     _check(time.monotonic()<deadline,'视频理解超过六分钟，已中止本窗口，未放行。')
-                    if not sel.select(.3):continue
-                    part=os.read(p.stdout.fileno(),65536)
+                    try:part=stream.get(timeout=.3)
+                    except queue.Empty:continue
                     if not part:break
                     buf.extend(part)
                     _check(len(buf)<64*1024*1024,'单次视频理解回执过大。')
@@ -286,8 +305,10 @@ def _lines(cmd,tmp,prompt,check):
                         stop=buf.index(10)
                         line=buf[:stop];del buf[:stop+1]
                         if line:yield json.loads(line)
+                if buf.strip():yield json.loads(buf)
+            finally:stopping.set()
             if p.wait(timeout=10)!=0:
-                err_txt = (p.stderr.read().decode('utf-8', 'replace') if p.stderr else '')[:160]
+                err_txt = (bytes(errors).decode('utf-8', 'replace') if p.stderr else '')[:160]
                 raise _ProviderUnavailable('Codex 视频理解未就绪或登录/额度异常：' + err_txt)
         finally:
             if p.poll() is None:

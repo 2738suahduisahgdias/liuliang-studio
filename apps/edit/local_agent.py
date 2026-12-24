@@ -123,7 +123,7 @@ def _call_codex_readonly(prompt, schema, timeout, meta):
     if not Path(cli).is_file():
         raise _READER._ProviderUnavailable("未安装 Codex CLI")
     env = {"HOME": str(_HOME), "CODEX_HOME": str(_HOME / ".codex"),
-           "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+           "PATH": os.environ.get("PATH",""), **{k:os.environ[k] for k in ("SystemRoot","TEMP","TMP","USERPROFILE","LOCALAPPDATA","APPDATA","PATHEXT","COMSPEC") if k in os.environ},
            "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8"}
     identity = subprocess.run([str(cli), "--no-daemon", "login", "status"],
                               stdin=subprocess.DEVNULL, capture_output=True,

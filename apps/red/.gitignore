@@ -1,0 +1,13 @@
+data/
+__pycache__/
+._*
+.DS_Store
+
+下载结果/
+
+**/.demo-v1/
+**/local/
+**/video-publish/
+**/personal/
+**/session.json
+**/刘量-共享配置.json

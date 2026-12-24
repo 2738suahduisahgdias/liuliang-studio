@@ -3,11 +3,16 @@ import ast,sys,os,tempfile,shutil,json,webbrowser,threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 base=Path(__file__).resolve().parent
+if len(sys.argv)==1:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+    from portable import serve
+    serve('pro')
+    sys.exit(0)
 original=Path(sys.argv[1]).expanduser().resolve() if len(sys.argv)>1 else base
 if not (original/'release_package.py').is_file():sys.exit('请指定已安装的专业版源码目录，参见 README.md')
 tmp=tempfile.TemporaryDirectory(prefix='ll-pro-')
 root=Path(tmp.name)
-tree=ast.parse((original/'release_package.py').read_text())
+tree=ast.parse((original/'release_package.py').read_text(encoding='utf-8'))
 for node in tree.body:
  if isinstance(node,ast.Assign) and getattr(node.targets[0],'id','')=='APP_FILES':
   for rel in ast.literal_eval(node.value):
@@ -22,7 +27,7 @@ shutil.copyfile(original/'VERSION',root/'VERSION')
 os.chdir(root);sys.path.insert(0,str(root))
 import app
 if Path(app.__file__).parent!=root:sys.exit('未找到独立程序副本')
-rows,drafts=json.loads((base/'sample.json').read_text())
+rows,drafts=json.loads((base/'sample.json').read_text(encoding='utf-8'))
 def reset():
  app.init()
  s=app.read()
@@ -36,7 +41,7 @@ def reset():
  app.init()
 reset()
 page=root/'static/index.html'
-page.write_text(page.read_text().replace('</body>','<script src="/static/ll-guide.js"></script></body>'))
+page.write_text(page.read_text(encoding='utf-8').replace('</body>','<script src="/static/ll-guide.js"></script></body>'))
 (root/'static/ll-guide.js').write_text("""const help=document.createElement('section');help.style.cssText='padding:12px;background:white;color:#222';help.textContent='脱敏空间 · 从评论筛选需求，保存草稿和跟进。正式接入请退出此进程，在原版配置门店、区域、竞品及执行器。';const r=document.createElement('button');r.textContent='恢复演示数据';r.onclick=async()=>{const res=await fetch('/api/sample-reset',{method:'POST',headers:{'X-Workbench':'1'}});if(res.ok)location.reload()};help.append(r);document.body.prepend(help)""")
 class Sandbox(app.Handler):
  def do_POST(self):

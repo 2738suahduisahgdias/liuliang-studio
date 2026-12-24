@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刘量 · AI 市场调研工作台（免费版）</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<header><div class="shell bar"><div class="brand"><i aria-hidden="true">◎</i>刘量 · AI 市场调研工作台（免费版）</div><nav aria-label="主导航"><a href="#tasks">Agent 任务</a><a href="#pro">专业版</a></nav></div></header>
+<div id="ll-seed"></div>
+
+<main class="shell"><p id="error" role="alert" hidden></p><section id="tasks">
+<div class="title"><div><h1>Agent 任务</h1><p>在 Agent 里发起搜索，在这里看进度、回查结果和下载表格。</p></div><button id="connect">插件连接</button></div>
+<section class="panel"><div class="tools"><label>查找任务<input id="q" type="search" placeholder="关键词或作品标题"></label><label>任务状态<select id="status"><option value="">全部状态</option></select></label><span id="stats"></span></div><div id="list" aria-label="任务记录"></div></section>
+<aside class="offer"><div><h2>想把这些评论变成可持续跟进的客户？</h2><p>看专业版如何整理客户、拟评论和私信，并记录下一次跟进。</p></div><a class="button" href="#pro">查看专业版能力 →</a></aside>
+</section>
+<section id="pro" hidden>
+<div class="title"><div><h1>专业版能帮你找客户，也能帮你管客户</h1>
+<p>找出谁在小红书上问价、问地址、想预约。聊过的人记进客户档案，下次打开就知道该找谁、接着聊什么。</p></div></div>
+<section class="service-cards" aria-label="更多平台与企业服务">
+  <article class="service-card contact-card">
+    <div>
+      <h2>多平台获客系统&amp;专业版</h2>
+      <p>加我微信免费获取小红书账号起盘SOP</p>
+      <p class="wechat-id">微信 <strong>liuyangfjnu</strong></p>
+      <button class="contact-copy" id="copy-wechat" type="button">复制微信号</button>
+      <small id="wechat-status" role="status"></small>
+    </div>
+    <img src="/media/wechat.jpg" alt="刘量 Studio 咨询微信二维码" width="160" height="210">
+  </article>
+  <article class="service-card enterprise-card">
+    <h2>企业级获客系统</h2>
+    <p>GoodPace 接棒是我们的企业数字员工平台。需要企业级获客服务，可以在官网了解；已有工作区的同事可直接进入工作台。</p>
+    <a class="enterprise-preview" href="https://www.goodpace.cn/" target="_blank" rel="noopener noreferrer"><img src="/media/goodpace-home.jpg" alt="GoodPace 企业数字员工平台官网首页"></a>
+    <div class="service-links">
+      <a href="https://www.goodpace.cn/" target="_blank" rel="noopener noreferrer">了解 GoodPace 企业服务 ↗</a>
+      <a href="https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard" target="_blank" rel="noopener noreferrer">进入企业工作台 ↗</a>
+    </div>
+  </article>
+</section>
+<section class="needs" aria-labelledby="needs-title">
+  <h2 id="needs-title">帮你找到值得聊的客户</h2>
+  <p class="sub">免费版能搜帖子、读评论、导出结果。专业版还能把不同帖子里的人整理成客户名单，接着跟。</p>
+  <div class="need-list" id="need-list"></div>
+</section>
+<section class="needs" aria-labelledby="manage-title">
+  <h2 id="manage-title">帮你管好聊过的客户</h2>
+  <div class="need-list" id="manage-list"></div>
+</section>
+<div class="hero"><div><span>专业版实机演示 · 虚构数据</span><h2>一条预约咨询，<br>接下来怎么跟？</h2><p>看 21 秒实录，从筛选预约咨询到填写下一次跟进计划。</p></div><video controls preload="none" playsinline poster="/media/03-draft.png" src="/media/radar-tour.mp4" aria-label="专业版实机演示"></video></div>
+
+</section>
+</main><dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close">关闭</button></div><div id="detail"></div></dialog>
+</body></html>

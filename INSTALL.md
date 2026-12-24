@@ -1,8 +1,14 @@
+## Windows 与 Mac 双击启动
+
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-desktop-20261224) · [快速开始与适用范围](快速开始.md)
+
+解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版仅提供公开工作区，插件由本人加载。以下为源码与手动启动说明。
+
 # 刘量 Studio · 安装与使用
 
-主仓库提供六个可启动的工作台和两个浏览器扩展。获客雷达免费版及其扩展在独立仓库维护，专业版及其执行器单独提供。
+主仓库包含免费市场调研工具、发布技能与镜头设计技能的公开源码快照。商业版仅含公开工作区和适配器，执行器随商业授权提供。
 
-[主仓库技能目录](skills/)收录 14 项技能。[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish)独立维护。
+[主仓库技能目录](skills/)列出各项技能。[刘量发布](https://github.com/2738suahduisahgdias/liuliang-publish)独立维护。
 
 ## 在电脑上开始
 
@@ -36,9 +42,9 @@ python3 -B studio.py
 | 完整名称 | 归属与安装入口 |
 | --- | --- |
 | 刘量 · AI 账号采集与复盘插件 | [主仓库独立扩展](apps/capture/)，当前安装名为「刘量 · AI 账号采集与复盘插件」。导出作品与账号数据，AI 复盘由配套工具完成。 |
-| 收藏到镜寻素材库 | [刘量 · AI 视频素材管理工作台](apps/jx/)的[配套扩展](apps/jx/extension/)，将网页标题和链接保存为素材书签。 |
+| 刘量 · AI 素材收藏插件 | [刘量 · AI 视频素材管理工作台](apps/jx/)的[配套扩展](apps/jx/extension/)，将网页标题和链接保存为素材书签。 |
 | 刘量 · AI 市场调研工作台（免费版） | [刘量 · AI 市场调研工作台（免费版）](https://github.com/2738suahduisahgdias/LLredenot-rader-free)的[配套扩展](https://github.com/2738suahduisahgdias/LLredenot-rader-free/tree/main/extension)，配对后读取笔记和公开评论。 |
-| 刘量获客雷达执行器 | [刘量 · AI 获客雷达工作台（专业版）](https://llmseeding.cn/studio/desk/pro/)的配套扩展，随专业版提供。 |
+| 刘量 · AI 获客跟进插件 | [刘量 · AI 获客雷达工作台（专业版）](https://llmseeding.cn/studio/desk/pro/)的配套扩展，随专业版提供。 |
 
 ## 从官网打开
 

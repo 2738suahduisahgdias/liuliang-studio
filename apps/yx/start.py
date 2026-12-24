@@ -65,7 +65,7 @@ def catalog():
     for key in ('lens','shotcraft','effects','engineering'):
         index = VAULT/(key+'.json')
         if index.is_file() and index.resolve()==index:
-            value=json.loads(index.read_text())
+            value=json.loads(index.read_text(encoding='utf-8'))
             if not isinstance(value,list):
                 raise ValueError(f'{index.name} 需要为 JSON 数组')
             data[key]=value
@@ -116,7 +116,7 @@ class App(BaseHTTPRequestHandler):
         if path=='/activation':
             return self.send_data('请联系原授权服务完成激活。'.encode(),'text/plain; charset=utf-8')
         if re.fullmatch('/library/(director|styles|motion|camera-light|engineering|favorites|mix)/?',path):
-            html=(ROOT/'index.html').read_text().replace('<body>', '<body data-online="yes">' if args.online else '<body>')
+            html=(ROOT/'index.html').read_text(encoding='utf-8').replace('<body>', '<body data-online="yes">' if args.online else '<body>')
             html=html.replace('<body', '<body data-space="'+('demo' if demo else 'personal')+'"',1)
             return self.send_data(html.encode(),'text/html; charset=utf-8')
         if path=='/liuliang/catalog.js':
@@ -193,7 +193,7 @@ if __name__=='__main__':
     fx=ROOT/'fx'
     for name in ('gallery.html','catalog.js','effects.js','browse.js'):
         files['/fx/'+name]=(fx/name, 'text/html; charset=utf-8' if name.endswith('.html') else 'text/javascript')
-    for item in json.loads((fx/'index.json').read_text()):
+    for item in json.loads((fx/'index.json').read_text(encoding='utf-8')):
         relative=item.get('file')
         if not relative:continue
         p=fx/relative
