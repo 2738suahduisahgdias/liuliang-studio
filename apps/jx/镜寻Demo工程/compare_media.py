@@ -44,7 +44,7 @@ def candidates(a):
  for v,(p,s,*_) in a.items():groups[int(s.split('/')[-1])].append(v)
  return {v for ids in groups.values() if len(ids)>1 for v in ids}
 def digest():
- os.nice(12)
+ getattr(os,'nice',lambda n:None)(12)
  a=assets();todo=candidates(a);prev=readlog()
  by=collections.defaultdict(list)
  for v in todo:

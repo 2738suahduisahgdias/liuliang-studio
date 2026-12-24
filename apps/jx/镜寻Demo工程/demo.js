@@ -39,7 +39,7 @@ function resourceRows(){
  const list=resourceResults()
  $('#resourceRows').innerHTML='<p>'+compact(list.length)+' 条记录 · 受保护的路径只显示索引信息</p>'+list.slice(0,resourceLimit).map(a=>
  '<article class="jxResource"><div><small>'+esc(a.kind)+' · '+esc(a.drive)+' · '+aiSize(a.size)+'</small><b>'+esc(a.file)+'</b><p>'+esc(a.path)+'</p></div><div class="actions">'+
- (a.lockedPath?'<small>仅索引</small>':btn('预览','resourcePlay:'+a.v,'','line')+btn('访达','jxReveal:'+a.v,'folder','line')+btn('转为普通素材','resourceSet:'+a.v,'','text')+offButton(a.v))+'</div></article>').join('')+
+ (a.lockedPath?'<small>仅索引</small>':btn('预览','resourcePlay:'+a.v,'','line')+btn('文件管理器','jxReveal:'+a.v,'folder','line')+btn('转为普通素材','resourceSet:'+a.v,'','text')+offButton(a.v))+'</div></article>').join('')+
  (list.length>resourceLimit?btn('加载更多','resourceMore','','line'):'')
 }
 // Local writing buffer is separate from the last matched text and its locks.
@@ -1287,17 +1287,17 @@ addEventListener('hashchange',()=>{
 })
 function locateButtons(a){
  if(!live||!a||a.local||!videoMap.has(a.v))return ''
- return '<div class="jxLocate">'+offButton(a.v)+btn('定位素材目录','jxFolder:'+a.v,'folder','text')+btn('在访达中显示','jxReveal:'+a.v,'','text')+(a.v>100000?btn('移入应用与工程资源','resourceSet:'+a.v,'','text'):'')+'</div>'
+ return '<div class="jxLocate">'+offButton(a.v)+btn('定位素材目录','jxFolder:'+a.v,'folder','text')+btn('在文件管理器中显示','jxReveal:'+a.v,'','text')+(a.v>100000?btn('移入应用与工程资源','resourceSet:'+a.v,'','text'):'')+'</div>'
 }
 async function locateSource(cmd,v){
  const a=find(v)
  if(!a)return flash('这条素材已不在库中')
  if(cmd==='jxReveal'){
-  try{await postLocal('/reveal',{v});flash('已在访达中显示原片')}catch(e){flash(e.data?.error||'无法打开访达，请检查原盘')}
+  try{await postLocal('/reveal',{v});flash('已在文件管理器中显示原片')}catch(e){flash(e.data?.error||'无法打开文件管理器，请检查原盘')}
   return
  }
  const abs=parentOf(a),parts=abs.split('/').filter(Boolean)
- const folder='/'+[a.drive,...(abs.startsWith('/Volumes/')?parts.slice(2):parts)].join('/')
+ const folder='/'+[a.drive,...(abs.startsWith('/Volumes/')?parts.slice(2):parts[0]===a.drive?parts.slice(1):parts)].join('/')
  const node=dirLookup.get(folder)
  if(!node?.ids.has(v))return flash('未找到原始目录')
  checkpoint()
@@ -1468,7 +1468,7 @@ async function handle(action){
  case 'runTool':return runTool(x)
  case 'cueAt':return openAsset(textHit({v:a.v,t:i,kind:'定位',body:tm(i)}),i,Math.min(i+4,a.dur),true)
  case 'checkProject':recommend();return checkProject()
- case 'networkHelp':return taskPage('共享素材',block('只读挂载','在访达中挂载网络卷，在服务目录 nas.json 写入卷路径数组并保持挂载。例如 [“/Volumes/Studio”]，请用英文双引号。本地保存说明，暂不支持多机合并。'))
+ case 'networkHelp':return taskPage('共享素材',block('只读挂载','在文件管理器中挂载网络卷，在服务目录 nas.json 写入卷路径数组并保持挂载。例如 [“/Volumes/Studio”]，请用英文双引号。本地保存说明，暂不支持多机合并。'))
  case 'handoff':return handoff()
  case 'sysStatus':return systemStatus()
  case 'retryJobs':return opRequest('retry').then(s=>flash('已重新排队 '+s.count+' 条')).catch(()=>flash('重试失败，请检查服务'))

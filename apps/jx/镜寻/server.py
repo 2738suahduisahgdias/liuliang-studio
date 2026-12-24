@@ -1,6 +1,6 @@
 from core import *
 from search import Search
-import fcntl, mimetypes, re, secrets, webbrowser, traceback
+import jxlock as fcntl, mimetypes, re, secrets, webbrowser, traceback
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 

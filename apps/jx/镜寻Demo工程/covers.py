@@ -2,7 +2,7 @@ from local_catalog import *
 sys.path.insert(0,str(D.parent/'镜寻'))
 import core
 from PIL import Image
-import fcntl
+import jxlock as fcntl
 def cover(r):
  if not safe(r['path'],r['stamp']):return (r['v'],None)
  if r['proxy'] and safe(r['proxy'],r['proxystamp']):

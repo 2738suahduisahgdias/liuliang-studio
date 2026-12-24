@@ -72,11 +72,13 @@ def prepare(key):
  BIN.mkdir(exist_ok=True,parents=True);path(BIN)
  python=sys.executable
  if key in ('edit','yx','jx','cutskills'):
-  folder=CACHE/'python312-video-v1'
+  folder=CACHE/('python312-catalog-v2' if key=='jx' else 'python312-video-v1')
   py=folder/('Scripts/python.exe' if WIN else 'bin/python')
   if not py.exists():run(UV,'venv','--python',sys.executable,folder)
-  run(UV,'pip','install','--python',py,'--only-binary',':all:',*(['--reinstall'] if REPAIR else []),'imageio-ffmpeg==0.6.0','Pillow>=10,<14','numpy>=1.26,<3',*(['opencv-python-headless>=4.9,<5','scipy>=1.12,<2'] if key in ('cutskills','edit') else []),*(['onnxruntime>=1.20,<2','tokenizers>=0.21,<1'] if key=='jx' else []))
+  run(UV,'pip','install','--python',py,'--only-binary',':all:',*(['--reinstall'] if REPAIR else []),'imageio-ffmpeg==0.6.0','Pillow>=10,<14','numpy>=1.26,<3',*(['opencv-python-headless>=4.9,<5','scipy>=1.12,<2'] if key in ('cutskills','edit') else []),*(['onnxruntime>=1.20,<2','tokenizers>=0.21,<1','watchdog>=6,<7','rapidocr-onnxruntime>=1.4,<2','Send2Trash>=1.8.3,<3','pywhispercpp==1.2.0' if TARGET=='darwin-x64' else 'pywhispercpp==1.5.1',*(['pywin32'] if WIN else [])] if key=='jx' else []))
   run(py,'-X','utf8',__file__,'--media',*(['--repair'] if REPAIR else []))
+  if key=='jx':
+   sp.run([str(py),'-X','utf8','-B',str(root/'镜寻Demo工程/models.py')],check=True,timeout=6000)
   python=py
  if key in ('tw','yx'):node(root)
  return python
@@ -97,7 +99,7 @@ def launch(key):
  args=studio.APPS[key][-1]
  print('启动',studio.APPS[key][0],flush=True)
  proc=sp.Popen([python,'-X','utf8','-B',*args],cwd=studio.folder(key))
- for i in range(180):
+ for i in range(1800 if key=='jx' else 180):
   if proc.poll()!=None:raise RuntimeError('服务提前退出，请查看上方信息')
   if studio.check(key)=='running':
    webbrowser.open(studio.address(key));break
@@ -138,5 +140,6 @@ if __name__=='__main__':
  if '--media' in sys.argv:media()
  elif '--launch' in sys.argv:launch(sys.argv[sys.argv.index('--launch')+1])
  elif REPAIR:diagnose(keys)
+ elif os.getenv('JX_PICK_ROOT')=='1' and 'jx' in keys:launch('jx')
  elif len(keys)==1:launch(keys[0])
  else:studio.main()

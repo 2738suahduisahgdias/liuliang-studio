@@ -22,10 +22,10 @@ def load_rules():
 rules=load_rules()
 def excluded(path):
  s=os.path.normpath(os.fspath(path))
- return any(s==root or s.startswith(root+'/') for root in rules)
+ return any(s==root or s.startswith(root+os.sep) for root in rules)
 def app_private(path):
  if excluded(path):return True
- s=os.path.normpath(os.fspath(path)).casefold()+'/'
+ s=os.path.normpath(os.fspath(path)).replace(os.sep,'/').casefold()+'/'
  if '/library/' in s:
   if s.startswith(str(HOME).casefold()+'/library/') or '/users/' in s and '/library/' in s.split('/users/',1)[1] and s.split('/users/',1)[1].split('/',2)[1:2]==['library']:return True
   if any(x in s for x in ('/library/containers/','/library/group containers/','/library/application support/')):return True
@@ -34,7 +34,7 @@ def allowed(path,root):
  """Same exclusions for initial walks and events coming from inside a subtree."""
  try:parts=path.relative_to(root).parts
  except ValueError:return False
- if app_private(path) or (root==HOME and parts and parts[0]=='Applications'):return False
+ if (os.name=="nt" and any(n.lower() in ("appdata","windows","programdata","program files","program files (x86)") for n in parts)) or app_private(path) or (root==HOME and parts and parts[0]=='Applications'):return False
  if root.parent==Path('/Volumes') and parts and parts[0] in ('Windows','Program Files','Program Files (x86)','ProgramData','Recovery','TEMP','Documents and Settings'):return False
  if root.parent==Path('/Volumes') and parts and parts[0] in ('AppSupport','Dependencies','Logs','Temporary'):return False
  if path.is_relative_to(D) or path.is_relative_to(D.parent/'镜寻'):return False
@@ -67,7 +67,7 @@ def scan(root,save=True,*,start=None,emit=None,abort=None):
      if abort and abort():return
      if e.name.startswith('.') or e.name in IGNORE or app_private(e.path):continue
      try:
-      if e.is_symlink():continue
+      if e.is_symlink() or (os.name=='nt' and e.is_dir(follow_symlinks=False) and Path(e.path).is_junction()):continue
       if e.is_dir(follow_symlinks=False):
        q=Path(e.path)
        if allowed(q,root) and not getattr(e.stat(follow_symlinks=False),'st_flags',0)&0x40000000:walk(q)

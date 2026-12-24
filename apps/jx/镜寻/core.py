@@ -193,7 +193,7 @@ def run_index(model,stop=lambda:False,report=lambda s:print(s,flush=True),retry=
     return issues
 
 if __name__=='__main__':
-    import fcntl
+    import jxlock as fcntl
     lock=open(BASE/'.worker','a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     init()

@@ -14,7 +14,7 @@ def afduration(p):
     except Exception:return 0
 def inspect(pair):
     root,p=pair
-    rel=str(p.relative_to(root))
+    rel=p.relative_to(root).as_posix()
     code=int(hashlib.sha256((root.name+'/'+rel).encode()).hexdigest()[:12],16)+100000
     st=p.stat()
     duration=0

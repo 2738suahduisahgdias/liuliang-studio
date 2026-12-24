@@ -459,7 +459,7 @@ function buildDirs(){
  for(const a of base){
   let p=dirRoot
   const abs=parentOf(a),parts=abs.split('/').filter(Boolean)
-  const suffix=abs.startsWith('/Volumes/')?parts.slice(2):parts
+  const suffix=abs.startsWith('/Volumes/')?parts.slice(2):parts[0]===a.drive?parts.slice(1):parts
   for(const name of [a.drive,...suffix]){
    if(!p.children.has(name)){
     const path=(p.path||'')+'/'+name
@@ -476,6 +476,7 @@ function actualDir(node){
  const sample=find(node.ids.values().next().value)
  if(!sample)return ''
  const root=node.path.split('/')[1],suffix=node.path.slice(root.length+1)
+ if(/^[a-z]:$/i.test(root))return root+(suffix||'/')
  return (parentOf(sample).startsWith('/Volumes/')?'/Volumes/'+root:'')+suffix
 }
 function ruleList(){

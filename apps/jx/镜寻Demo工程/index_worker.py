@@ -1,8 +1,8 @@
 """Resumable low-priority shot indexing for the local catalog, no media writes."""
 from local_catalog import *
-import subprocess,fcntl,shutil,select
+import subprocess,shutil,select
 sys.path.insert(0,str(D.parent/'镜寻'))
-import core
+import core,jxlock as fcntl
 from PIL import Image
 from covers import cover
 
@@ -63,7 +63,7 @@ def frame_bytes(pipe,tick):
   buf=bytearray()
   while len(buf)<size:
    if tick:tick()
-   if not select.select([pipe],[],[],1)[0]:continue
+   if os.name!="nt" and not select.select([pipe],[],[],1)[0]:continue
    chunk=os.read(pipe.fileno(),size-len(buf))
    if not chunk:return
    buf.extend(chunk)
@@ -147,7 +147,7 @@ class Priority:
    actor(c,self.model,False,1)
 
 def worker(only=False):
- try:os.nice(12)
+ try:getattr(os,'nice',lambda n:None)(12)
  except PermissionError:pass
  lock=open(D/'D05/index.lock','a')
  try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

@@ -101,10 +101,9 @@ def requirements(key):
     keys=[key] if key else [k for k in APPS if folder(k).is_dir()]
     for k in keys:
         root=folder(k)
-        for dep in {'jx':['python3.12','xcode-select','ffmpeg','ffprobe'],'edit':['ffmpeg','ffprobe'],'yx':['node','npm','ffmpeg'],'tw':['node','npm']}.get(k,[]):
+        for dep in {'jx':['python3.12','ffmpeg','ffprobe'],'edit':['ffmpeg','ffprobe'],'yx':['node','npm','ffmpeg'],'tw':['node','npm']}.get(k,[]):
             checks[dep]=bool(shutil.which(dep))
         if k=='jx':
-            checks['macOS']=sys.platform=='darwin'
             for file in ['镜寻/models/model_quantized.onnx','镜寻Demo工程/D06/models/ggml-base.bin']:
                 checks[file.split('/')[-1]]=(root/file).is_file()
         if k=='tw':
@@ -113,7 +112,7 @@ def requirements(key):
         if k=='cutskills':checks['技能文件']=(HOME/'skills').is_dir()
         if k in ('tw','edit'):
             checks['Kimi Code（发布）']=bool(shutil.which('kimi') or (Path.home()/'.kimi-code/bin/kimi').is_file())
-            checks['刘量发布技能']=any((Path.home()/base/'skills/liuliang-publish/SKILL.md').is_file() for base in ['.agents','.codex'])
+            checks['刘量发布技能']=(HOME/'skills/liuliang-publish/SKILL.md').is_file() or any((Path.home()/base/'skills/liuliang-publish/SKILL.md').is_file() for base in ['.agents','.codex'])
     return '<section><h2>本机依赖检测</h2><p>仅检查文件和命令是否存在，不会安装软件或登录账号。</p>'+''.join('<div>'+html.escape(k)+(' · 已找到' if ok else ' · 未找到，请按 README 配置')+'</div>' for k,ok in checks.items())+'</section>'
 
 def page(key):

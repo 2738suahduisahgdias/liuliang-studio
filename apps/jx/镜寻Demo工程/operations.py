@@ -169,7 +169,8 @@ def perform(op,data):
  if op=='refine':return refine(data['v'],p,a,b)
  if op in ('review','export'):return _release(p,a,b,data,op=='export')
  if op=='ocr':
-  rows=json.loads(subprocess.check_output([str(D/'D07/vision'),p,str(a),str(b),str(max(1,(b-a)/180))],timeout=900))
+  from desktop_media import ocr
+  rows=ocr(p,a,b)
   save(data['v'],'画面文字',rows,a,b)
  elif op=='speech':
   from pywhispercpp.model import Model

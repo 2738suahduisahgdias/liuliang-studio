@@ -1,4 +1,4 @@
-"""Confirmed single-file and exact-copy batch moves to macOS Trash."""
+"""Confirmed single-file and exact-copy batch moves to the system recycle bin."""
 import json, os, secrets, stat, threading, time, subprocess
 from local_catalog import D, OLD, connect, safe
 from compare_media import review, readhash
@@ -22,7 +22,7 @@ def inspect(row, *, reject_links=False):
     if not stat.S_ISREG(s.st_mode) or getattr(s,'st_flags',0)&0x40000000:
         raise Refused('只能移动本地可读的普通视频文件。')
     if reject_links and s.st_nlink!=1:
-        raise Refused('文件包含硬链接，请在访达中核对。')
+        raise Refused('文件包含硬链接，请在文件管理器中核对。')
     return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
 
 def check(v,peer,mode):
@@ -32,7 +32,7 @@ def check(v,peer,mode):
         rows=[c.execute("select * from media where v=? and state='ready'",(i,)).fetchone() for i in (v,peer)]
     identity=[inspect(r) for r in rows]
     if identity[0][:2]==identity[1][:2] or os.lstat(rows[0]['path']).st_nlink!=1:
-        raise Refused('文件包含硬链接，请在访达中核对。')
+        raise Refused('文件包含硬链接，请在文件管理器中核对。')
     report=review()
     if mode=='exact':
         digest=next((h for _,ids,h in report['groups'] if v in ids and peer in ids),None)
@@ -60,12 +60,11 @@ def _move(c,v,path,identity):
     # descriptions, frames and tags for a later Finder put-back.
     changed=c.execute("update media set state='trashed' where v=? and path=? and state='ready'",(v,path))
     if changed.rowcount!=1:raise Refused('文件记录已变化，请刷新后核对。')
-    proc=subprocess.run([str(D/'D07.1/trash_one'),path,*map(str,identity[:4])],
-                        stdin=subprocess.DEVNULL,capture_output=True)
-    if proc.returncode in (2,3,4):
-        raise Refused('无法移到废纸篓。请检查磁盘权限、文件状态或该卷是否支持废纸篓。不会永久删除。')
-    if proc.returncode or os.path.lexists(path):
-        raise Refused('无法确认移动结果，请先在访达检查原路径和废纸篓。')
+    from desktop_media import recycle
+    try:recycle(path,identity)
+    except Exception as exc:raise Refused('无法移到系统回收站。请检查权限和文件状态。') from exc
+    if os.path.lexists(path):
+        raise Refused('无法确认移动结果，请先检查原路径和回收站。')
     c.commit()
 
 def commit(body,watch):
@@ -135,7 +134,7 @@ def _proof(c,v,peer):
     return tuple(proof)
 
 def _error(v,ex):
-    return dict(v=v,error=str(ex) if isinstance(ex,Refused) else '文件核查或移动失败，请检查原路径与废纸篓。')
+    return dict(v=v,error=str(ex) if isinstance(ex,Refused) else '文件核查或移动失败，请检查原路径与回收站。')
 
 def batch_prepare(body):
     pairs=body.get('pairs')
@@ -269,5 +268,5 @@ def handle(h,url,watch):
         else:return h.send({},code=400)
     except Refused as ex:return h.send(dict(error=str(ex)),code=409)
     except ValueError:return h.send({},code=400)
-    except Exception:return h.send(dict(error='操作未能确认，请先在访达核对原路径与废纸篓。'),code=500)
+    except Exception:return h.send(dict(error='操作未能确认，请先在文件管理器核对原路径与回收站。'),code=500)
     return h.send(response)

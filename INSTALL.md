@@ -1,6 +1,6 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-desktop-20261224) · [快速开始与适用范围](快速开始.md)
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-catalog-20261224) · [快速开始与适用范围](快速开始.md)
 
 解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版仅提供公开工作区，插件由本人加载。以下为源码与手动启动说明。
 
@@ -25,7 +25,7 @@ python3 -B studio.py
 | 工具 | 公开的功能 | 安装与运行 |
 | --- | --- | --- |
 | [刘量 · AI 图文运营工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/tw) | 一个选题写成小红书笔记、公众号贴图和长文。开源版支持校稿、排版、生成图卡与分平台打包。 | Python、Node.js 与 sharp。默认 17638 |
-| [刘量 · AI 视频素材管理工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/jx) | 按画面、对白或文案搜索旧素材，从旅行原片挑选镜头，导出带时间码的选片单。 | macOS，先安装原生编译工具与模型。默认 17864 |
+| [刘量 · AI 视频素材管理工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/jx) | 按画面、对白或文案搜索旧素材，从旅行原片挑选镜头，导出带时间码的选片单。 | Windows x64 / macOS，同一套目录索引与选片工作台。默认 17864 |
 | [刘量 · AI 导演与特效工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/yx) | 把创意拆成分镜，预演运镜与光影，挑选特效和动效，导出拍摄执行单。 | 按分目录说明构建。默认 8765 |
 | [刘量 · AI 视频剪辑工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/edit) | 按分镜组接素材，精剪口播、保留原声，逐帧对比版本并标注修改时间码。 | Python、FFmpeg 和项目依赖。默认 8867 |
 | [刘量 · AI 视频创作技能库](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/skills) | 根据口播、旅行、纪实或广告等片型挑选脚本、剪辑和审片技能，组合成制作任务。 | Python 标准库。默认 17867 |

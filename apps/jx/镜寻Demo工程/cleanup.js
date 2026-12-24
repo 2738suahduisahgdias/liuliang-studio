@@ -150,7 +150,7 @@ const cleanReview=(()=>{
    const bar=$('#cbBar'),toggle=$('#cbToggle')
    if(!bar||!toggle)return
    toggle.hidden=isVersion()||!!job
-   toggle.textContent=enabled()?'退出批量':'批量移至 Mac 废纸篓'
+   toggle.textContent=enabled()?'退出批量':'批量移至 系统回收站'
    $('#cleanRoom').classList.toggle('cbActive',enabled())
    bar.hidden=!enabled()
    if(!enabled()){bar.innerHTML='';return}
@@ -160,7 +160,7 @@ const cleanReview=(()=>{
    bar.innerHTML='<div class="cbPick"><label><input type="checkbox" id="cbAll">选全部匹配的可选副本（'+compact(candidates.size)+'）</label>'+
     '<span aria-live="polite">已选 <strong>'+compact(n)+' 份</strong> · '+(n?size(bytes):'0 B')+'</span>'+
     (n?btn('清空选择','cleanBulkClear','','text'):'')+
-    '<button type="button" class="cbReview" data-do="cleanBulkReview" '+(n?'':'disabled')+'>核对并移至 Mac 废纸篓</button></div>'+
+    '<button type="button" class="cbReview" data-do="cleanBulkReview" '+(n?'':'disabled')+'>核对并移至 系统回收站</button></div>'+
     '<p>只选当前筛选范围内的完全重复文件，每组至少保留一份。跳过已标记、已有选片、项目快照、稿件锁定、引用或说明、应用和图库文件。</p>'
    const all=$('#cbAll')
    all.disabled=!candidates.size
@@ -191,7 +191,7 @@ const cleanReview=(()=>{
    if(!guard())return flash('部分文件状态有变化，请核对剩余选择。')
    for(const player of $$('#cleanPair video'))player.pause()
    const pairs=[...choices.entries()]
-   taskPage('核对批量移至 Mac 废纸篓','<div id="cbCheck">正在检查 '+compact(pairs.length)+' 份文件和各组保留项…</div>'+btn('取消','close','','line'),true)
+   taskPage('核对批量移至 系统回收站','<div id="cbCheck">正在检查 '+compact(pairs.length)+' 份文件和各组保留项…</div>'+btn('取消','close','','line'),true)
    const check=$('#cbCheck')
    plan=null
    try{
@@ -214,7 +214,7 @@ const cleanReview=(()=>{
     check.parentElement.innerHTML='<div id="cbPlan"><b>将移走 '+compact(rows.length)+' 份 · '+size(total)+'</b>　保留 '+compact(groupsByKeep.size)+' 份对照文件'+
      errors(skipped)+'<div class="cbPaths">'+[...groupsByKeep].map(([keep,items])=>
       '<section><p><b>保留</b><span>'+esc(keep)+'</span></p>'+items.map(r=>'<p><b>移走</b><span>'+esc(r.path)+'</span></p>').join('')+'</section>').join('')+'</div>'+
-     '<p class="clWarning">请核对备份和外部工程引用。确认后将在后台逐份复验并移到 Mac 废纸篓，关闭网页后仍会继续。清空废纸篓前可在访达放回。</p>'+
+     '<p class="clWarning">请核对备份和外部工程引用。确认后将在后台逐份复验并移到 系统回收站，关闭网页后仍会继续。清空回收站前可在文件管理器放回。</p>'+
      '<label class="clAck"><input type="checkbox" id="cbConsent">我已核对上方的保留和移走路径</label>'+
      '<p id="cbFailure" role="status"></p><div class="clDecision actions">'+btn('取消','close','','line')+
      '<button class="line clTrash" id="cbStart" data-do="cleanBulkStart" disabled>确认移走 '+compact(rows.length)+' 份</button></div></div>'
@@ -338,7 +338,7 @@ const cleanReview=(()=>{
    initialized=true
    refs=videoReferences()
 
-   draw('<div id="cleanRoom"><div class="clTop"><p id="cleanSummary"></p><div class="actions"><button class="line" id="cbToggle" data-do="cleanBulk">批量移至 Mac 废纸篓</button>'+btn('刷新结果','cleanRefresh','time','line')+'</div></div>'+
+   draw('<div id="cleanRoom"><div class="clTop"><p id="cleanSummary"></p><div class="actions"><button class="line" id="cbToggle" data-do="cleanBulk">批量移至 系统回收站</button>'+btn('刷新结果','cleanRefresh','time','line')+'</div></div>'+
    '<div class="clStats"></div><p id="cleanExplain"></p>'+
    '<div class="clFilter"><label>'+icon('search')+input('cleanQuery','搜索文件名或路径',query,'search')+'</label><label><input type="checkbox" id="cleanSame" '+(same?'checked':'')+'>同目录</label><span id="cleanCount"></span></div>'+
    '<div id="cbBar" hidden></div><div id="cbStatus" role="status" hidden></div><div class="clLayout"><section id="cleanList" tabindex="0" role="region" aria-label="视频分组，使用上下键切换"></section><section id="cleanPair"></section></div></div>')
@@ -390,7 +390,7 @@ const cleanReview=(()=>{
  }
  function reset(keep,oldMatch){
   refs=videoReferences()
-  $('#cleanSummary').textContent=comparisonSummary(data)+' · 直接移动硬盘原件到 Mac 废纸篓 · 已校验 '+compact(data.checked)+' / '+compact(data.todo)+' 份同大小文件 · 已排除应用与工程资源 · 结果自动更新'
+  $('#cleanSummary').textContent=comparisonSummary(data)+' · 直接移动硬盘原件到 系统回收站 · 已校验 '+compact(data.checked)+' / '+compact(data.todo)+' 份同大小文件 · 已排除应用与工程资源 · 结果自动更新'
   $('#cleanExplain').textContent=isVersion()?'仅可逐份核对，禁止批量清理。按名称、目录和时长筛选的版本候选，内容可能不同。以下文件不计入上方额外副本统计。':
    !data.extra?'当前没有可计入的额外副本。已排除失效路径、离线文件、硬链接和应用与工程资源。':
    '完全重复的文件共 '+compact(data.groups.length+data.extra)+' 份，每组留 1 份，共留 '+compact(data.groups.length)+' 份，余下 '+compact(data.extra)+' 份。已排除失效路径、离线文件和硬链接。'
@@ -475,7 +475,7 @@ const cleanReview=(()=>{
    '<p>'+(data.times?.[v]?'修改于 '+new Date(data.times[v]).toLocaleString('zh-CN',{hour12:false}):'修改时间未知')+'</p>'+
    '<p class="clPath">'+icon('folder')+esc(pathOf(v))+'</p>'+
    locateButtons(a)+'<div class="clProtect">'+(badge(v)?'<strong>受保护 · '+esc(badge(v))+'</strong>':isVersion()?(ids[0]===v?'修改时间最新':'请对看版本'):'请核对备份用途')+'</div>'+
-   '<div class="clActions"><label class="clMark">标记<jx-choice id="cleanMark'+side+'" aria-label="标记视频 '+('AB'[side])+'">'+opts(['未标记','保留','待核对'],markers[v]||'未标记')+'</jx-choice></label>'+(badge(v)?'':btn('移至 Mac 废纸篓','cleanTrash:'+side,'','line clTrash','删除视频 '+('AB'[side])+'，移至 Mac 废纸篓'))+'</div></div>'
+   '<div class="clActions"><label class="clMark">标记<jx-choice id="cleanMark'+side+'" aria-label="标记视频 '+('AB'[side])+'">'+opts(['未标记','保留','待核对'],markers[v]||'未标记')+'</jx-choice></label>'+(badge(v)?'':btn('移至 系统回收站','cleanTrash:'+side,'','line clTrash','删除视频 '+('AB'[side])+'，移至 系统回收站'))+'</div></div>'
  }
  function timeline(side){
   const d=find(both[side]).dur
@@ -559,7 +559,7 @@ const cleanReview=(()=>{
   const v=both[i],peer=both[1-i],ver=isVersion(),side='AB'[i]
   const request={v,peer,mode}
   confirming=request
-  taskPage('将视频 '+side+' 移至 Mac 废纸篓？','<p id="clCheck">正在核对两份文件…</p>'+btn('取消','close','','line'))
+  taskPage('将视频 '+side+' 移至 系统回收站？','<p id="clCheck">正在核对两份文件…</p>'+btn('取消','close','','line'))
   try{
    const reply=await postLocal('/cleanup-trash',{op:'prepare',...request})
    if(confirming!==request||!$('#clCheck'))return
@@ -569,9 +569,9 @@ const cleanReview=(()=>{
    const file=(lead,f)=>'<div class="clCheckFile"><b>'+lead+' · '+size(f.size)+'</b><p>'+esc(f.path)+'</p></div>'
    $('#clCheck').parentElement.innerHTML=file('将移走 '+side,target)+file('保留在原处 '+'AB'[1-i],other)+
     '<p class="clWarning">'+(ver?'这是疑似历史版本，画面、音频或剪辑可能不同，其他版本不能替代它。':'两份文件内容一致。确认后将重新校验两份文件，仅移动上方这一份。')+
-    (badge(v)?' '+esc(badge(v))+'。':'')+' 移动后可能影响引用此路径的工程。可在访达的废纸篓中放回。</p>'+
+    (badge(v)?' '+esc(badge(v))+'。':'')+' 移动后可能影响引用此路径的工程。可在文件管理器的回收站中放回。</p>'+
     (ver?'<label class="clAck"><input id="clAck" type="checkbox">我已核对版本差异，仍要移走这一份</label>':'')+
-    '<p id="clError" role="status"></p><div class="actions clDecision">'+btn('取消','close','','line')+btn('确认移至 Mac 废纸篓','cleanConfirm','','line clTrash')+'</div>'
+    '<p id="clError" role="status"></p><div class="actions clDecision">'+btn('取消','close','','line')+btn('确认移至 系统回收站','cleanConfirm','','line clTrash')+'</div>'
    const confirm=$('[data-do="cleanConfirm"]')
    if(ver){confirm.disabled=true;$('#clAck').onchange=e=>{confirm.disabled=!e.target.checked}}
    $('.clDecision button').focus()
@@ -584,7 +584,7 @@ const cleanReview=(()=>{
   const why=singleProtection(req.v);if(why){close();confirming=null;renderPair();return flash('已停止清理 · '+why)}
   moving=true
   const msg=$('#clError')
-  msg.textContent=req.mode==='exact'?'正在校验两份文件，较大的视频需要一些时间…':'正在核对文件并移至 Mac 废纸篓…'
+  msg.textContent=req.mode==='exact'?'正在校验两份文件，较大的视频需要一些时间…':'正在核对文件并移至 系统回收站…'
   const hold=e=>e.preventDefault()
   dialog.addEventListener('cancel',hold)
   dialog.querySelectorAll('button,input').forEach(b=>b.disabled=true)
@@ -593,10 +593,10 @@ const cleanReview=(()=>{
    if(result.ok&&result.v===req.v){
     close()
     ingest.remove([req.v])
-    flash('已移至 Mac 废纸篓。需要恢复时，可在访达中放回。')
+    flash('已移至 系统回收站。需要恢复时，可在文件管理器中放回。')
    }
   }catch(e){
-   msg.textContent=e.data?.error||'未收到确认，请检查访达中的原文件和废纸篓。'
+   msg.textContent=e.data?.error||'未收到确认，请检查文件管理器中的原文件和回收站。'
    dialog.querySelectorAll('[data-do="close"]').forEach(b=>b.disabled=false)
   }finally{
    confirming=null;moving=false;dialog.removeEventListener('cancel',hold)

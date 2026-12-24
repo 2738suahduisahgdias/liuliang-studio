@@ -23,25 +23,7 @@ def init():
   CREATE TABLE IF NOT EXISTS history(v INTEGER,body TEXT,rev INTEGER,updated INTEGER,PRIMARY KEY(v,rev));
   CREATE TABLE IF NOT EXISTS control(k TEXT PRIMARY KEY,val TEXT);
   """)
-lib=None
-def probe(path,cover=False):
- global lib
- if lib is None:
-  lib=C.CDLL(str(D/'D05/probe.dylib'))
-  lib.inspect.argtypes=[C.c_char_p,C.c_void_p,C.c_void_p,C.c_void_p]
- data=(C.c_double*6)()
- codec=C.create_string_buffer(40)
- raw=C.create_string_buffer(352*352*3+128) if cover else None
- n=lib.inspect(os.fsencode(path),data,codec,raw)
- dur,w,h,angle,a,b=data
- if angle%180:w,h=h,w
- jpg=None
- if n==1:
-  from PIL import Image
-  im=Image.frombytes('RGB',(int(a),int(b)),raw.raw)
-  if angle:im=im.rotate(angle,expand=True)
-  buf=io.BytesIO();im.save(buf,'JPEG',quality=78);jpg=buf.getvalue()
- return n,round(dur,3),int(w),int(h),codec.value.decode(),jpg
+from desktop_media import probe
 def stamp(p):
  st=os.stat(p);return str(st.st_mtime_ns)+'/'+str(st.st_size)
 def safe(p,st):

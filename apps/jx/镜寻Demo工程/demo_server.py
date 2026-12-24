@@ -122,7 +122,7 @@ class Demo(server.Handler):
    elif str(v) in paths:p,_,stamp=paths[str(v)]
    else:return self.send({},code=404)
    if not lib.safe(p,stamp) or not Path(p).is_file():return self.send({'error':'原盘未连接或原文件已变化'},code=409)
-   result=subprocess.run(['/usr/bin/open','-R',p],timeout=12)
+   result=subprocess.run((['explorer.exe','/select,',p] if os.name=='nt' else ['/usr/bin/open','-R',p]),timeout=12)
    return self.send({'ok':not result.returncode},code=500 if result.returncode else 200)
   if loc.path=='/cleanup-trash':return trash_api.handle(self,URL,ca.watch)
   if loc.path=='/compare':return self.send(ca.audit())
@@ -207,7 +207,7 @@ if __name__=='__main__':
  if '--open' in sys.argv:
   try:
    if json.load(urllib.request.urlopen(URL+'/health',timeout=1))['app']=='jxDemo':
-    subprocess.run(['open',URL]);sys.exit(0)
+    __import__('webbrowser').open(URL);sys.exit(0)
   except Exception:pass
  subprocess.run([sys.executable,'-B','bundle.py','--preview'],cwd=BASE,check=True)
  launch_example(PORT,BASE,'preview.html',['preview.html', 'media/fx0.mp4', 'media/fx1.mp4', 'media/fx2.mp4', 'media/fx3.mp4', 'media/fx4.mp4', 'media/fx5.mp4', 'media/fx6.mp4', 'media/fx7.mp4'])
@@ -219,7 +219,7 @@ if __name__=='__main__':
   srv.socket.close();srv.socket=sock
  else:srv=LocalServer(('127.0.0.1',PORT),Demo)
  print('刘量 · AI 视频素材管理工作台 2.1 本机版',URL,'按 Control + C 退出',flush=True)
- if '--open' in sys.argv:subprocess.Popen(['open',URL])
+ if '--open' in sys.argv:__import__('webbrowser').open(URL)
  lib.folder_rules.setup()
  lib.track_arrivals()
  ca.launch()
@@ -229,4 +229,7 @@ if __name__=='__main__':
  threading.Thread(target=lib.monitor,daemon=True).start()
  try:srv.serve_forever()
  except KeyboardInterrupt:pass
- finally:srv.server_close()
+ finally:
+  srv.server_close()
+  proc=getattr(ca.watch,'stream',None)
+  if proc and proc.poll() is None:proc.terminate()

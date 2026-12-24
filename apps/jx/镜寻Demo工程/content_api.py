@@ -118,7 +118,7 @@ def notify_locked(task):
 watch=auto_scan.Watch(notify)
 def loop(col,wait):
  while True:
-  try:subprocess.run([sys.executable,'-E','-s','-B',str(D/('content_ai.py' if col!='links' else 'content_api.py')),col],cwd=str(D))
+  try:subprocess.run([sys.executable,'-X','utf8','-s','-B',str(D/('content_ai.py' if col!='links' else 'content_api.py')),col],cwd=str(D))
   except OSError:pass
   wake[col].wait(wait);wake[col].clear()
 def launch():
@@ -128,7 +128,7 @@ def launch():
  for col,delay in [('tag',42),('face',95),('links',420)]:
   threading.Thread(target=loop,args=(col,delay),daemon=True).start()
 if __name__=='__main__':
- try:os.nice(14)
+ try:getattr(os,'nice',lambda n:None)(14)
  except PermissionError:pass
  with connect() as c:paused=dict(c.execute('select * from control')).get('paused')=='1'
  if not paused:links()

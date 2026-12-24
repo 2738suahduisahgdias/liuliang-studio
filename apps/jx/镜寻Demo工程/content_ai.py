@@ -1,6 +1,6 @@
 from local_catalog import *
 sys.path.insert(0,str(D.parent/'镜寻'))
-import core,fcntl,hashlib
+import core,hashlib,jxlock as fcntl
 from core import np,ort
 from PIL import Image
 P=D/'D06'
@@ -145,7 +145,7 @@ def batch(c,col,limit):
  if len(rows)<limit:rows.extend(source(False,limit-len(rows)))
  return rows
 def run(col,once=True):
- try:os.nice(15)
+ try:getattr(os,'nice',lambda n:None)(15)
  except PermissionError:pass
  setup()
  lock=open(P/(col+'.lock'),'a')

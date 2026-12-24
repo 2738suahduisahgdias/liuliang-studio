@@ -76,7 +76,7 @@ function setupSpaces(){
 function spaceGuide(){
  const key='ll.guide.v3.jx'+(llDemo?'.example':'.own')
  const steps=llDemo?['演示记录仅保存在本机的独立演示空间。使用「查找素材库动效」检索示例，打开素材，设置入点和出点后加入选片单。']:
-  ['选择本机目录临时预览视频。需要持续索引时，用 start.py --videos 指向自己的素材文件夹。','首次索引请保持硬盘连接，完成后搜索人物动作或镜头。','设置入点和出点，加入选片单后导出研究清单。']
+  ['选择本机目录临时预览视频。持续索引可将素材放入 apps/jx/视频，或关闭工作台后双击 apps/jx 中的「选择素材目录」启动。','首次索引请保持硬盘连接，完成后搜索人物动作或镜头。','设置入点和出点，加入选片单后导出研究清单。']
  taskPage(llDemo?'体验演示数据':'接入我的数据','<section id="ll-steps"></section>')
  const section=$('#ll-steps')
  function draw(step){

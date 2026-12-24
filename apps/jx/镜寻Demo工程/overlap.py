@@ -44,7 +44,7 @@ def load():
  try:return json.loads(RESULT.read_text())
  except (OSError,ValueError):return {}
 def update():
- try:os.nice(13)
+ try:getattr(os,'nice',lambda n:None)(13)
  except PermissionError:pass
  a=assets();pairs=load()
  for group in review()['versions']:

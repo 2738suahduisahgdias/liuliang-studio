@@ -26,13 +26,13 @@ def admit(data,detail=None):
  with connect() as c:
   c.execute('begin immediate')
   rules=inventory.read_rules(c)
-  new=[r for r in new if not any(r[0].startswith(p+'/') for p in rules)]
+  new=[r for r in new if not any(r[0].startswith(p+os.sep) for p in rules)]
   c.executemany("insert into media(path,stamp,proxy,proxystamp,size,dur,w,h,codec,state) values(?,?,?,?,?,?,?,?,?,?) on conflict(path) do update set stamp=excluded.stamp,proxy=excluded.proxy,proxystamp=excluded.proxystamp,size=excluded.size,dur=excluded.dur,w=excluded.w,h=excluded.h,codec=excluded.codec,state=excluded.state where media.state not in ('ready','trashed','missing','excluded','shelved')",new)
   c.commit()
   if detail is not None:detail['paths']=[row[0] for row in new]
   return c.total_changes,changed,bad
 if __name__=='__main__':
- try:os.nice(12)
+ try:getattr(os,'nice',lambda n:None)(12)
  except PermissionError:pass
  if '--batch' in sys.argv:
   result={}

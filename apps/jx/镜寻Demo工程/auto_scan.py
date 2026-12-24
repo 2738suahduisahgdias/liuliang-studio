@@ -1,4 +1,4 @@
-"""macOS local video discovery: initial reconciliation, mount changes, FSEvents."""
+"""Local video discovery with filesystem notifications and periodic reconciliation."""
 import os,sys,time,json,threading,subprocess,queue,re,stat
 from pathlib import Path
 import inventory
@@ -161,7 +161,7 @@ class Watch:
   if not online():return
   with connect() as c:
    choices=resource_choices(c)
-   rows=c.execute("select v,path,stamp from media where state='ready' and substr(path,1,?)=?", (len(str(root))+1,str(root)+'/')).fetchall()
+   rows=c.execute("select v,path,stamp from media where state='ready' and substr(path,1,?)=?", (len(str(root))+1,str(root)+os.sep)).fetchall()
   candidates=[]
   for v,path,stamp in rows:
    p=Path(path)
@@ -242,7 +242,7 @@ class Watch:
   prev=self.stream;self.stream=None;self.state['watch']=False
   try:
    if roots:
-    proc=subprocess.Popen([str(D/'D07/events'),*map(str,roots)],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
+    proc=subprocess.Popen([sys.executable,'-X','utf8','-B',str(D/'desktop_media.py'),*map(str,roots)],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
     self.stream=proc
     ready=threading.Event()
     spawn(self.listen,proc,tuple(roots),ready)
@@ -320,7 +320,7 @@ class Watch:
   if not valid:return
   # Probe out of process; a bad container must not take down the HTTP service.
   data=[x[0] for x in valid.values()]+companions
-  r=subprocess.run([sys.executable,'-B','-E','-s',str(D/'admit.py'),'--batch'],input=json.dumps(data).encode(),capture_output=True,timeout=45+20*len(data))
+  r=subprocess.run([sys.executable,'-B','-X','utf8','-s',str(D/'admit.py'),'--batch'],input=json.dumps(data).encode(),capture_output=True,timeout=45+20*len(data))
   if r.returncode:raise RuntimeError('probe failed')
   result=json.loads(r.stdout)
   added,changed,bad=result['totals']
@@ -347,7 +347,7 @@ class Watch:
    self.next_hash.wait();time.sleep(6);self.next_hash.clear()
    for script in ('compare_media.py','overlap.py'):
     try:
-     proc=subprocess.run([sys.executable,'-E','-s','-B',str(D/script)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,cwd=str(D))
+     proc=subprocess.run([sys.executable,'-X','utf8','-s','-B',str(D/script)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,cwd=str(D))
      if proc.returncode:self.state['errors']+=1
      else:self.reviewed()
     except OSError:self.state['errors']+=1

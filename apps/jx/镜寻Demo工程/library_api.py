@@ -27,8 +27,8 @@ def status(c):
  count=c.execute("select count(*),count(distinct case when vec is not null then v end),sum(t=0) from frames where v not in (select v from media where state in ('trashed','missing','excluded','shelved'))").fetchone()
  return dict(counters,base=len(OLD)-len(folder_rules.legacy()),frames=count[0],analyzed=count[1],covers=count[2] or 0,**dict(c.execute("select k,val from control where k not in ('musicHidden','folderRules') and k not glob 'restore:*' and k not glob 'fp:*' and k not glob 'resource:*'")))
 def media_row(r,choices):
- p=Path(r['path']);drive=p.parts[2] if p.parts[1]=='Volumes' else 'Macintosh HD'
- return [r['v'],p.name,str(p.parent),drive,r['size'],r['dur'],r['w'],r['h'],r['codec'],bool(r['proxy']),resource_kind(r['path'],choices.get(r['v'])),app_private(r['path']),r['added'] if 'added' in r.keys() and r['added'] else int((r['stamp'] or '0').split('/')[0])//1000000]
+ p=Path(r['path']);drive=p.drive or (p.parts[2] if p.parts[1]=='Volumes' else 'Macintosh HD')
+ return [r['v'],p.name,p.parent.as_posix(),drive,r['size'],r['dur'],r['w'],r['h'],r['codec'],bool(r['proxy']),resource_kind(r['path'],choices.get(r['v'])),app_private(r['path']),r['added'] if 'added' in r.keys() and r['added'] else int((r['stamp'] or '0').split('/')[0])//1000000]
 def delta(args):
  import content_api as ca
  v=max(100000,int(args.get('v','100000')))
@@ -190,12 +190,12 @@ def local_vector(i,model):
  return i-500000,model.images([Image.open(io.BytesIO(j)).convert('RGB')])[0]
 wake=threading.Event()
 def monitor():
- import fcntl
+ import jxlock as fcntl
  while True:
   try:
    with open(D/'D05/index.lock','a') as lock:
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-   proc=subprocess.run([sys.executable,'-E','-s','-B',str(D/'index_worker.py')],cwd='/',stdin=subprocess.DEVNULL)
+   proc=subprocess.run([sys.executable,'-X','utf8','-s','-B',str(D/'index_worker.py')],cwd=str(D),stdin=subprocess.DEVNULL)
    if proc.returncode==0:
     with connect() as c:
      if dict(c.execute('select k,val from control')).get('phase')=='当前队列结束':
