@@ -1,5 +1,5 @@
 """镜寻 · 本机声音事件与普通话转录。输出时间一律是原片秒数。
-Apple 模型在独立进程中执行。仅从本地文件读取，模型不可用时不给假结果。
+AudioSet 模型在独立进程中执行。仅从本地文件读取，模型不可用时不给假结果。
 """
 from collections import defaultdict
 import json
@@ -65,10 +65,15 @@ def _run(args, timeout):
 
 
 def _events(path):
+    exe=os.environ.get('LL_EVENT_PYTHON')
+    if exe and __name__!='__main__':
+        return json.loads(_run([exe,'-X','utf8','-B',str(Path(__file__).resolve()),'--ast',str(path)],3600))
     import numpy as np
     from transformers import pipeline
     samples=np.frombuffer(_run([_FF,'-v','error','-i',path,'-ac','1','-ar','16000','-f','f32le','pipe:1'],120),dtype='<f4')
-    tagger=pipeline('audio-classification',model='MIT/ast-finetuned-audioset-10-10-0.4593',device=-1)
+    from huggingface_hub import snapshot_download
+    model=snapshot_download('MIT/ast-finetuned-audioset-10-10-0.4593',revision='f826b80d28226b62986cc218e5cec390b1096902',local_files_only=True)
+    tagger=pipeline('audio-classification',model=model,device=-1,model_kwargs={'use_safetensors':True})
     out=[]
     for i in range(0,len(samples)-15999,8000):
         items=tagger(samples[i:i+16000].copy(),top_k=15)
@@ -200,3 +205,8 @@ def analyze(path, start, duration, transcribe=False):
                     warnings.append('中文转录失败，请检查本地 faster-whisper 环境、模型和原音轨')
     if methods: result['method']=' + '.join(methods)
     return result
+
+if __name__=='__main__':
+    import sys
+    if len(sys.argv)==3 and sys.argv[1]=='--ast':
+        print(json.dumps(_events(sys.argv[2])))

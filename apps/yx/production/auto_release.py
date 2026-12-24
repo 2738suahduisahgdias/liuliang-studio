@@ -375,7 +375,7 @@ def rebuild(job,brief,status,env,run,stage):
     p,t=(read(job/f) for f in ("program.json","timeline.json"))
     previous=read(job/"sound-edits.json") if (job/"sound-edits.json").is_file() else []
     if not (job/"engine").exists():
-        run(["clang++","-std=c++17","-O3","-march=native","-ffast-math",HERE/"auto3d.cpp","-o",job/"engine"],100,"编译日志.txt")
+        run([*( [__import__('os').environ['LL_ZIG'],'c++'] if __import__('os').getenv('LL_ZIG') else ['clang++'] ),"-std=c++17","-O3","-march=native","-ffast-math",HERE/"auto3d.cpp","-o",job/"engine"],100,"编译日志.txt")
     counter=status["iteration"]+1
     error=""
     for attempt in range(3):

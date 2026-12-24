@@ -4,7 +4,7 @@ const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.joi
 const items=JSON.parse(fs.readFileSync(0,'utf8'));
 const allowed=['baidu.com','bdstatic.com','baijiahao.baidu.com','thepaper.cn','news.cn','people.com.cn','chinanews.com.cn','news.qq.com','finance.sina.com.cn','sohu.com','163.com','36kr.com','cctv.com','toutiao.com','toutiaoimg.com','byted-static.com','byteimg.com','bytedance.com','toutiaostatic.com','toutiaoapi.com','snssdk.com','pstatp.com','bytegoofy.com','bytedance.net','bytedapm.com','volccdn.com','ibytedapm.com'];
 (async()=>{
- const br=await chromium.launch({headless:true,executablePath:process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-x64/chrome-headless-shell'});
+ const br=await chromium.launch({headless:true});
  try{
  const ctx=await br.newContext({acceptDownloads:false,serviceWorkers:'block',locale:'zh-CN',timezoneId:'Asia/Shanghai'});
  await ctx.route('**/*',r=>{

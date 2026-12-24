@@ -87,7 +87,7 @@ def assembly_shot(scene, ordinal, beat, fields, colors, parts):
 
 
 def compile_renderer(source, exe):
-    sp.run(['clang++','-O3','-ffast-math','-std=c++17','-Wno-return-type',
+    sp.run([*( [__import__('os').environ['LL_ZIG'],'c++'] if __import__('os').getenv('LL_ZIG') else ['clang++'] ),'-O3','-ffast-math','-std=c++17','-Wno-return-type',
             source,'-framework','CoreGraphics','-framework','CoreText',
             '-framework','CoreFoundation','-o',exe],check=True)
 

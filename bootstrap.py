@@ -16,7 +16,7 @@ os.chdir(ROOT)
 def path(folder):
  os.environ['PATH']=str(folder)+os.pathsep+os.environ.get('PATH','')
 def run(*args,where=ROOT):
- sp.run(list(map(str,args)),cwd=where,check=True,timeout=900)
+ sp.run(list(map(str,args)),cwd=where,check=True,timeout=3600)
 def fetch(url,file,digest):
  print('下载并校验',url.split('/')[-1],flush=True)
  with urllib.request.urlopen(url,timeout=90) as src,file.open('wb') as f:
@@ -24,7 +24,7 @@ def fetch(url,file,digest):
  with file.open('rb') as f:
   actual=base64.b64encode(hashlib.file_digest(f,'sha512').digest()).decode() if digest.startswith('sha512-') else hashlib.file_digest(f,'sha256').hexdigest()
  if actual!=digest.removeprefix('sha512-'):raise ValueError('校验失败，未使用下载内容')
-def node(root):
+def node(root,prefix=None):
  name=next(x for x in SPEC['node'] if x.endswith('-'+('win-x64.zip' if WIN else TARGET+'.tar.gz')))
  folder=CACHE/name.split('.tar.gz')[0].removesuffix('.zip')
  home=folder if WIN else folder/'bin'
@@ -40,6 +40,10 @@ def node(root):
     with tarfile.open(file) as z:z.extractall(tmp,filter='data')
    shutil.copytree(tmp/folder.name,folder,dirs_exist_ok=True)
  path(home)
+ if prefix:
+  run(exe,npm,'install','--prefix',prefix,'--no-audit','--no-fund','--ignore-scripts','--include=optional','@openai/codex@0.180.0',where=prefix)
+  return
+ if root is None:return
  pkg=root/'package.json'; deps=json.loads(pkg.read_text(encoding='utf8'))['dependencies']
  marker=root/'node_modules/.studio-platform'
  stamp=TARGET+hashlib.sha256(pkg.read_bytes()).hexdigest()
@@ -67,7 +71,72 @@ def media():
     with dest.open('wb') as out:shutil.copyfileobj(a.extractfile(member),out)
     dest.chmod(0o755);dest.replace(target)
  for cmd in ['ffmpeg','ffprobe']:sp.run([cmd,'-version'],stdout=sp.DEVNULL,check=True,timeout=20)
+def install_env(name,packages,version='3.12',binary=False):
+ folder=CACHE/name
+ py=folder/('Scripts/python.exe' if WIN else 'bin/python')
+ if not py.is_file():
+  run(UV,'venv','--managed-python','--python',version,folder)
+ cmd=[UV,'pip','install','--python',py]
+ if binary:cmd+=['--only-binary',':all:']
+ if REPAIR:cmd+=['--reinstall']
+ run(*cmd,*packages)
+ return py
+
+def audio_tools(key):
+ print('准备本机音频模型，首次下载可能需要几分钟。',flush=True)
+ os.environ.setdefault('HF_HUB_DISABLE_TELEMETRY','1')
+ os.environ.setdefault('HF_HUB_DOWNLOAD_TIMEOUT','120')
+ torch='2.2.2' if TARGET=='darwin-x64' else ('2.5.1' if key=='tw' else '2.8.0')
+ common=['numpy==1.26.4','torch=='+torch,'torchaudio=='+torch]
+ if key=='tw':
+  exe=install_env('separate311-v1',common+['demucs==4.0.1','setuptools<81'],'3.11')
+  run(exe,'-c',"""import torch,hashlib
+from pathlib import Path
+from demucs.pretrained import get_model
+p=Path(torch.hub.get_dir())/'checkpoints'/'955717e8-8726e21a.th'
+p.parent.mkdir(exist_ok=True,parents=True)
+if not p.exists() or not hashlib.sha256(p.read_bytes()).hexdigest().startswith('8726e21a'):
+ torch.hub.download_url_to_file('https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th',str(p),hash_prefix='8726e21a')
+get_model('htdemucs').cpu().eval()""")
+  os.environ['TW_STEM_PYTHON']=str(exe)
+ else:
+  exe=install_env('events311-v1',common+['transformers==4.46.3','huggingface-hub>=0.26,<1','safetensors>=0.5,<1','scipy>=1.12,<2'],'3.11',True)
+  run(exe,'-c',"""from huggingface_hub import snapshot_download
+from transformers import pipeline
+p=snapshot_download('MIT/ast-finetuned-audioset-10-10-0.4593',revision='f826b80d28226b62986cc218e5cec390b1096902',allow_patterns=['config.json','preprocessor_config.json','model.safetensors'],force_download=__REPAIR__)
+pipeline('audio-classification',model=p,device=-1,model_kwargs={'use_safetensors':True})""".replace('__REPAIR__',str(REPAIR)))
+  os.environ['LL_EVENT_PYTHON']=str(exe)
+
+def kimi_tool(key):
+ if key in ('tw','pro','brand','edit','yx','cutskills','red') and (REPAIR or not shutil.which('kimi')):
+  exe=install_env('kimi312-v1',['kimi-cli==1.52.0'])
+  path(exe.parent)
+def codex_tool():
+ if not shutil.which('codex') or REPAIR:
+  # Install the platform-specific native executable without global npm changes.
+  prefix=CACHE/'codex-0.180.0'
+  def native():
+   return next((p for p in prefix.rglob('codex.exe' if WIN else 'codex') if p.is_file() and p.parent.name=='codex' and 'vendor' in p.parts),None)
+  if not native() or REPAIR:
+   prefix.mkdir(exist_ok=True,parents=True)
+   node(None,prefix)
+  tool=native()
+  if not tool:raise RuntimeError('Codex 可执行文件缺失')
+  path(tool.parent)
+def optional(label,fn,*args):
+ try:fn(*args)
+ except Exception as exc:
+  errors.append(label)
+  print(label,'准备失败',type(exc).__name__,'，对应功能不可用。检查网络后重启或运行修复与诊断。',flush=True)
+errors=[]
+def compiler():
+ exe=install_env('zig312',['ziglang==0.14.1'],binary=True)
+ zig=Path(sp.check_output([exe,'-c','import ziglang;print(ziglang.__path__[0])'],text=True).strip())/('zig.exe' if WIN else 'zig')
+ if not zig.is_file():raise FileNotFoundError('zig')
+ os.environ['LL_ZIG']=str(zig)
+
 def prepare(key):
+ errors.clear()
  root=studio.folder(key)
  BIN.mkdir(exist_ok=True,parents=True);path(BIN)
  python=sys.executable
@@ -76,16 +145,28 @@ def prepare(key):
   py=folder/('Scripts/python.exe' if WIN else 'bin/python')
   if not py.exists():run(UV,'venv','--python',sys.executable,folder)
   extra={
-   'pro':['psutil>=6,<8','qrcode>=8,<9'],
+   'pro':['psutil>=6,<8','qrcode>=8,<9','yt-dlp>=2025.1.1'],
    'tw':['rapidocr-onnxruntime>=1.4,<2','faster-whisper>=1.1,<2'],
    'edit':['faster-whisper>=1.1,<2','mediapipe==0.10.21','numpy<2','onnxruntime>=1.20,<2','tokenizers>=0.21,<1','scipy>=1.12,<2'],
   }.get(key,[])
   run(UV,'pip','install','--python',py,'--only-binary',':all:',*(['--reinstall'] if REPAIR else []),*extra,'imageio-ffmpeg==0.6.0','Pillow>=10,<14','numpy>=1.26,<3',*(['opencv-python-headless>=4.9,<5','scipy>=1.12,<2'] if key in ('cutskills','yx') else []),*(['onnxruntime>=1.20,<2','tokenizers>=0.21,<1','watchdog>=6,<7','rapidocr-onnxruntime>=1.4,<2','Send2Trash>=1.8.3,<3','pywhispercpp==1.2.0' if TARGET=='darwin-x64' else 'pywhispercpp==1.5.1',*(['pywin32'] if WIN else [])] if key=='jx' else []))
-  if key!='pro':run(py,'-X','utf8',__file__,'--media',*(['--repair'] if REPAIR else []))
+  run(py,'-X','utf8',__file__,'--media',*(['--repair'] if REPAIR else []))
   if key=='jx':
    sp.run([str(py),'-X','utf8','-B',str(root/'镜寻Demo工程/models.py')],check=True,timeout=6000)
   python=py
+  path(py.parent)
  if key in ('tw','yx'):node(root)
+ if key=='tw':
+  optional('Chromium',run,'node',root/'node_modules/playwright/cli.js','install','chromium','--only-shell')
+ if key in ('tw','edit'):
+  optional('音轨分离' if key=='tw' else '声音事件识别',audio_tools,key)
+  optional('语音转录',run,python,'-c',"from faster_whisper.utils import download_model;download_model('small')")
+ if key in ('yx','cutskills','edit'):
+  optional('C++ 编译器',compiler)
+ if key in ('cutskills','edit','pro'):optional('Node.js',node,None)
+ optional('Kimi CLI',kimi_tool,key)
+ optional('Codex CLI',codex_tool)
+ if python!=sys.executable:path(python.parent)
  return python
 def reveal(p):
  if WIN:os.startfile(str(p))
@@ -118,7 +199,7 @@ def diagnose(keys):
   if k=='capture':continue
   try:
    py=prepare(k)
-   item={'dependencies':'OK','service':studio.check(k)}
+   item={'dependencies':list(errors) or 'OK','service':studio.check(k)}
    if k in ('edit','yx','jx','cutskills'):
     result=sp.check_output([py,'-X','utf8','-c','import json,ll_av_reader as a;print(json.dumps(a.provider_status()))'],cwd=ROOT/'skills/liuliang-review/scripts' if k=='cutskills' else studio.folder(k)/('镜寻Demo工程' if k=='jx' else '.'),timeout=65)
     status=json.loads(result)

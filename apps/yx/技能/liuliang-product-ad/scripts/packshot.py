@@ -61,7 +61,7 @@ def run():
                'webp' if magic[:4]==b'RIFF' and magic[8:]==b'WEBP' else None)
     if not decoder:
         p.error('Use a PNG, JPEG or WebP file')
-    cc=shutil.which('c++') or shutil.which('clang++')
+    cc=os.getenv('LL_ZIG') or shutil.which('c++') or shutil.which('clang++')
     if not cc or not all(shutil.which(s) for s in ['ffmpeg','ffprobe']):
         p.error('Needs c++ (C++17), ffmpeg and ffprobe on PATH')
     ff=['ffmpeg','-nostdin','-v','error','-n']
@@ -76,7 +76,7 @@ def run():
     with tempfile.TemporaryDirectory(prefix='.pack-',dir=out.parent) as folder:
         root=Path(folder)
         exe,raw,clip=root/'pack',root/'art.rgba',root/'shot.mp4'
-        sp.run([cc,'-O3','-std=c++17','-pthread',str(Path(__file__).with_suffix('.cpp')),
+        sp.run([cc,*(['c++'] if os.getenv('LL_ZIG') else []),'-O3','-std=c++17','-pthread',str(Path(__file__).with_suffix('.cpp')),
                 '-o',str(exe)],check=True)
         sp.run(ff+['-noautorotate','-f',decoder+'_pipe','-i',str(art),
                    '-frames:v','1','-pix_fmt','rgba','-f','rawvideo',str(raw)],check=True)

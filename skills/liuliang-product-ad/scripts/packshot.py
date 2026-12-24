@@ -62,7 +62,7 @@ def run():
                'webp' if magic[:4]==b'RIFF' and magic[8:]==b'WEBP' else None)
     if not decoder:
         p.error('Use a PNG, JPEG or WebP file')
-    cc=shutil.which('c++') or shutil.which('clang++')
+    cc=os.getenv('LL_ZIG') or shutil.which('c++') or shutil.which('clang++')
     if not cc or not all(shutil.which(s) for s in ['ffmpeg','ffprobe']):
         p.error('Needs c++ (C++17), ffmpeg and ffprobe on PATH')
     ff=['ffmpeg','-nostdin','-v','error','-n']
@@ -81,7 +81,7 @@ def run():
     exe=cache_dir/f'pack-{cpp_hash}'
     if not exe.is_file():
         tmp_exe=cache_dir/f'.pack-{os.getpid()}'
-        sp.run([cc,'-O3','-std=c++17','-pthread',str(cpp_src),'-o',str(tmp_exe)],check=True)
+        sp.run([cc,*(['c++'] if os.getenv('LL_ZIG') else []),'-O3','-std=c++17','-pthread',str(cpp_src),'-o',str(tmp_exe)],check=True)
         tmp_exe.replace(exe)
     with tempfile.TemporaryDirectory(prefix='.pack-',dir=out.parent) as folder:
         root=Path(folder)

@@ -227,6 +227,7 @@ def start(brief,*,source=None,video_read=False,extra_review=False):
             "auto_music.py","auto_listen.py","auto_check.py","sfx_match.py","sfx_mix.py",
             "auto_release.py","auto_probe.py","auto_soundcheck.py","production_policy.py","shot_cache.py"))
         for tool in ("node","clang++","ffmpeg","ffprobe"):
+            if tool=='clang++' and os.getenv('LL_ZIG'):continue
             if not shutil.which(tool,path=os.environ.get("PATH","")):
                 raise ValueError(f"本机缺少 {tool}，请先配置三维制作环境。")
     elif skill==AD:

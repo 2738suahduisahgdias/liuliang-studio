@@ -143,7 +143,7 @@ def generate(job,brief,status,env,run,stage):
     save(job/'timeline.json',t)
     save(job/'profile.json',profile)
     stage('code','编写本片的模型、关节、运镜和配乐方案',7)
-    run(["clang++","-std=c++17","-O3","-march=native","-ffast-math",HERE/"auto3d.cpp","-o",job/"engine"],100,"编译日志.txt")
+    run([*( [__import__('os').environ['LL_ZIG'],'c++'] if __import__('os').getenv('LL_ZIG') else ['clang++'] ),"-std=c++17","-O3","-march=native","-ffast-math",HERE/"auto3d.cpp","-o",job/"engine"],100,"编译日志.txt")
     p,u=write(job,brief)
     usage=[u]
     for attempt in range(3):

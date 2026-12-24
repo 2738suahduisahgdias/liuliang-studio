@@ -1,6 +1,6 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-workbenches-20261224) · [快速开始与适用范围](快速开始.md)
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-auto-20261224) · [快速开始与适用范围](快速开始.md)
 
 解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版与品牌洞察自有源码已开放，扩展由本人加载。以下为源码与手动启动说明。
 
