@@ -6,9 +6,10 @@ import json
 import os
 import re
 import subprocess
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import parse_qs, urlsplit, unquote
 from content_workbench.domain.errors import DomainError
 from content_workbench.licensing.service import LicenseService
 
@@ -19,6 +20,146 @@ VAULT = ROOT / '素材'
 TYPES = {'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png',
          '.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm'}
 GROUPS = {'运镜光影':'camera-light','动效设计':'motion','视觉风格':'styles','工程模板':'engineering'}
+
+LIBRARY_CATEGORIES = ('styles', 'motion', 'effects', 'camera-light', 'sounds', 'engineering', 'methods')
+CATEGORY_LABELS = {
+    'styles': '视觉风格',
+    'motion': '动效设计',
+    'effects': '视频特效',
+    'camera-light': '运镜光影',
+    'sounds': '音效',
+    'engineering': '工程模板',
+    'methods': '导演方法',
+}
+CATEGORY_ALIASES = {
+    'styles': 'styles', 'style': 'styles', '视觉风格': 'styles', '风格': 'styles',
+    'motion': 'motion', '动效设计': 'motion', '动效': 'motion',
+    'effects': 'effects', 'effect': 'effects', 'video-effects': 'effects', '视频特效': 'effects', '特效': 'effects',
+    'camera-light': 'camera-light', 'camera': 'camera-light', '运镜光影': 'camera-light', '运镜': 'camera-light', '光影': 'camera-light',
+    'sounds': 'sounds', 'sound': 'sounds', 'sfx': 'sounds', '音效': 'sounds', '声音': 'sounds',
+    'engineering': 'engineering', '工程模板': 'engineering', '工程': 'engineering',
+    'methods': 'methods', 'method': 'methods', 'director': 'methods', '导演方法': 'methods', '导演原则': 'methods', '手法': 'methods',
+}
+
+
+def _normalize_category(raw, fallback='styles'):
+    if isinstance(raw, str):
+        stripped = raw.strip()
+        if stripped in CATEGORY_ALIASES:
+            return CATEGORY_ALIASES[stripped]
+        lowered = stripped.lower()
+        if lowered in CATEGORY_ALIASES:
+            return CATEGORY_ALIASES[lowered]
+    return fallback if fallback in LIBRARY_CATEGORIES else 'styles'
+
+
+def _sanitize_media_path(raw):
+    if not isinstance(raw, str):
+        return ''
+    trimmed = raw.strip()
+    if not trimmed:
+        return ''
+    if (trimmed.startswith('/Volumes/') or trimmed.startswith('/Users/')
+            or re.match(r'^[A-Za-z]:[\\/]', trimmed) or trimmed.startswith('\\\\')):
+        return ''
+    return trimmed.lstrip('/')
+
+
+def _normalize_library_item(raw, default_category='styles', default_source_type='liuliang-builtin'):
+    if not isinstance(raw, dict):
+        return None
+    item_id = str(raw.get('id') or '').strip()
+    if not item_id:
+        return None
+    category = _normalize_category(raw.get('category'), default_category)
+    fields = raw.get('fields') if isinstance(raw.get('fields'), dict) else {}
+    preview = raw.get('preview') if isinstance(raw.get('preview'), dict) else {}
+    poster_url = str(raw.get('posterUrl') or preview.get('posterUrl') or raw.get('imageUrl') or '').strip()
+    preview_url = str(raw.get('previewUrl') or preview.get('previewUrl') or '').strip()
+    raw_kind = str(raw.get('mediaKind') or '').strip().lower()
+    if isinstance(raw.get('hasVideo'), bool):
+        has_video = raw['hasVideo']
+    else:
+        has_video = raw_kind == 'video' or bool(re.search(r'\.(mp4|webm|mov)(\?|$|#)', preview_url, re.I))
+    media_kind = raw_kind or ('video' if has_video else ('audio' if category == 'sounds' else 'image'))
+    raw_media_path = raw.get('mediaPath') or (preview_url if preview_url.startswith('/') else (poster_url if poster_url.startswith('/') else ''))
+    media_path = _sanitize_media_path(raw_media_path)
+    palette_raw = raw.get('palette') if raw.get('palette') is not None else fields.get('palette')
+    if isinstance(palette_raw, list):
+        palette = [str(v).strip() for v in palette_raw if str(v).strip()]
+    elif isinstance(palette_raw, str):
+        palette = list(dict.fromkeys(re.findall(r'#[0-9A-Fa-f]{3,8}\b', palette_raw)))
+    else:
+        palette = []
+    tags_raw = raw.get('tags')
+    tags = []
+    if isinstance(tags_raw, list):
+        for tag in tags_raw:
+            value = str(tag).strip()
+            if value and value not in tags:
+                tags.append(value)
+    elif isinstance(tags_raw, str):
+        for tag in re.split(r'[,\s，、|/]+', tags_raw):
+            value = tag.strip()
+            if value and value not in tags:
+                tags.append(value)
+    source_category = str(raw.get('sourceCategory') or fields.get('styleCategory') or CATEGORY_LABELS[category]).strip()
+    if source_category and source_category not in tags:
+        tags.append(source_category)
+    name = str(raw.get('name') or raw.get('title') or item_id).strip()
+    summary = str(raw.get('summary') or fields.get('visualFeatures') or name).strip()
+    prompt = str(raw.get('prompt') or summary).strip()
+    eng = raw.get('engineering') if isinstance(raw.get('engineering'), dict) else {}
+    return {
+        'id': item_id,
+        'name': name,
+        'category': category,
+        'categoryLabel': CATEGORY_LABELS[category],
+        'sourceType': str(raw.get('sourceType') or default_source_type).strip(),
+        'sourceCategory': source_category,
+        'summary': summary,
+        'prompt': prompt,
+        'palette': palette,
+        'tags': tags[:24],
+        'hasVideo': has_video,
+        'mediaKind': media_kind,
+        'posterUrl': poster_url,
+        'previewUrl': preview_url,
+        'mediaPath': media_path,
+        'license': str(raw.get('license') or eng.get('license') or 'AGPL-3.0').strip(),
+        'sourceUrl': str(raw.get('sourceUrl') or '').strip(),
+    }
+
+
+def _search_library(items, category='', source='', q='', has_video=False, limit=20):
+    cat_norm = _normalize_category(category, '') if category else ''
+    if category and not cat_norm:
+        return []
+    src_norm = source.strip().lower()
+    tokens = [token for token in q.strip().lower().split() if token]
+    matched = []
+    for item in items:
+        if cat_norm and item.get('category') != cat_norm:
+            continue
+        if src_norm and str(item.get('sourceType', '')).lower() != src_norm:
+            continue
+        if has_video and not item.get('hasVideo'):
+            continue
+        if tokens:
+            haystack = ' '.join([
+                str(item.get('id', '')),
+                str(item.get('name', '')),
+                str(item.get('summary', '')),
+                str(item.get('prompt', '')),
+                str(item.get('sourceCategory', '')),
+                ' '.join(str(tag) for tag in (item.get('tags') or [])),
+            ]).lower()
+            if not all(token in haystack for token in tokens):
+                continue
+        matched.append(item)
+    return matched[:limit]
+
+
 
 
 def build():
@@ -69,7 +210,43 @@ def catalog():
             if not isinstance(value,list):
                 raise ValueError(f'{index.name} 需要为 JSON 数组')
             data[key]=value
-    return ('window.__library='+json.dumps(data)+';').encode(), routing
+    merged = []
+    seen_ids = set()
+
+    def _add_item(raw_item, default_cat='styles', default_src='liuliang-builtin'):
+        norm = _normalize_library_item(raw_item, default_cat, default_src)
+        if not norm or norm['id'] in seen_ids:
+            return
+        seen_ids.add(norm['id'])
+        merged.append(norm)
+
+    for idx_path in (WEB / 'library-index.json', ROOT / 'library-index.json'):
+        if idx_path.is_file() and idx_path.resolve() == idx_path:
+            try:
+                loaded = json.loads(idx_path.read_text(encoding='utf8'))
+                if isinstance(loaded, dict) and isinstance(loaded.get('items'), list):
+                    for entry in loaded['items']:
+                        _add_item(entry)
+                    break
+            except (OSError, ValueError):
+                pass
+    for row in items:
+        _add_item(row, row.get('category', 'styles'), 'local-import')
+    for key, default_cat, default_src in (('lens', 'camera-light', 'lieflat-lens'), ('shotcraft', 'motion', 'video-shotcraft'),
+                                         ('effects', 'effects', 'video-effects'), ('engineering', 'engineering', 'engineering')):
+        for entry in data.get(key, []):
+            _add_item(entry, default_cat, default_src)
+
+    by_category = {cat: 0 for cat in LIBRARY_CATEGORIES}
+    for entry in merged:
+        by_category[entry['category']] = by_category.get(entry['category'], 0) + 1
+    unified_index = {
+        'schemaVersion': 1,
+        'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'counts': {'total': len(merged), 'byCategory': by_category},
+        'items': merged,
+    }
+    return ('window.__library='+json.dumps(data)+';').encode(), routing, unified_index
 
 
 import sys,secrets
@@ -139,6 +316,29 @@ class App(BaseHTTPRequestHandler):
             return self.send_data(html.encode(),'text/html; charset=utf-8')
         if path=='/liuliang/catalog.js':
             return self.send_data(b'window.__library={"items":[]};' if demo else catalog_js,'text/javascript')
+        if path=='/api/library/index.json':
+            return self.send_data(library_index_bytes,'application/json; charset=utf-8')
+        if path=='/api/library/search':
+            params=parse_qs(urlsplit(self.path).query)
+            category=(params.get('category') or [''])[0]
+            source=(params.get('source') or [''])[0]
+            q=(params.get('q') or [''])[0]
+            has_video_raw=(params.get('has_video') or [''])[0].strip().lower()
+            has_video=has_video_raw in ('1','true','yes')
+            try:
+                limit=int((params.get('limit') or ['20'])[0])
+            except ValueError:
+                limit=20
+            limit=max(1,min(limit,200))
+            matched=_search_library(library_index['items'],category=category,source=source,q=q,has_video=has_video,limit=limit)
+            payload={'schemaVersion':1,'total':len(matched),'items':matched[:limit]}
+            return self.send_data(json.dumps(payload,ensure_ascii=False).encode('utf-8'),'application/json; charset=utf-8')
+        if path.startswith('/api/library/item/'):
+            item_id=path[len('/api/library/item/'):]
+            item=library_items_by_id.get(item_id)
+            if item is None:
+                return self.send_error(404)
+            return self.send_data(json.dumps(item,ensure_ascii=False).encode('utf-8'),'application/json; charset=utf-8')
         file,mime=files.get(path,(None,None))
         if demo and not path.startswith(('/fx/','/liuliang/')):return self.send_error(403)
         if not file and path.startswith(('/library/','/assets/yingxu-travel-fx/')):
@@ -207,7 +407,9 @@ if __name__=='__main__':
     host='127.0.0.1:'+str(args.port)
     build()
     license_service=LicenseService(LOCAL)
-    catalog_js,files=catalog()
+    catalog_js,files,library_index=catalog()
+    library_index_bytes=json.dumps(library_index,ensure_ascii=False).encode('utf-8')
+    library_items_by_id={item['id']:item for item in library_index['items']}
     fx=ROOT/'fx'
     for name in ('gallery.html','catalog.js','effects.js','browse.js'):
         files['/fx/'+name]=(fx/name, 'text/html; charset=utf-8' if name.endswith('.html') else 'text/javascript')

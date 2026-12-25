@@ -26,6 +26,10 @@ description: 刘量视频导演与独立审片。用于刘量视频的前期创�
 ## 程序检查
 
 在技能目录使用 python3 -B scripts/check_direction.py --example 获取记录字段。制作前运行 python3 -B scripts/check_direction.py preflight 记录.json。受托终审时运行 python3 -B scripts/check_direction.py review 记录.json --media 实际视频 --av-dir 证据目录。获准后可加 --authorize-proxy --project 工程清单.json 实际执行，程序将按动作和转场清单加密核对并校验实际文件。明确无声的作品同时填写“明确无声”为 true、加 --silent-requested，并实测无音轨。审片意见须由实际审片得出，严禁编造记录。
+## 画面选材规则
+
+- 选材先跑 `liuliang-library` 全库检索：`python3 ~/.agents/skills/liuliang-library/scripts/search_library.py --category <分类> --q <关键词> --json`；选中条目再用 `--id <id> --json` 取回完整提示词、色板、预览与许可。索引路径由 `LIULIANG_LIBRARY_INDEX` 或 `--index` 指定，未设置时回退仓库基线索引；逐镜记录真实在册 `id`，禁止凭记忆或只查基线选材。
+
 ## 本地素材库与动效库
 
 - 若工作区或完整包内存在 `apps/yx/fx/index.json`，可运行 `python3 -B ../liuliang-film/scripts/yingxu.py <关键词> --limit 6 --json` 检索本地动效、音效与工程文件（支持 `--library video-shotcraft/audio/cat/projects`）。

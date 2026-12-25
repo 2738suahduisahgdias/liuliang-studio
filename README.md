@@ -50,6 +50,15 @@
 
 [刘量 · AI 视频导演与视听审片技能](skills/liuliang-video-direction/) · [刘量 · AI 全自动多平台内容发布技能](https://github.com/2738suahduisahgdias/liuliang-publish) · [刘量 · AI 镜头与动效设计技能](https://github.com/2738suahduisahgdias/video-shotcraft-catalog)
 
+## 全库统一检索（`liuliang-library`）
+
+视频与图文制作技能可先通过 [刘量 · AI 全库统一检索技能](skills/liuliang-library/) 检索「刘量 · AI 导演与特效工作台」在册的视觉风格、动效设计、视频特效、运镜光影、音效、工程模板与导演方法，支持本地只读 API 与离线索引自动回退；每次构建工作台自动刷新 `apps/yx/library-index.json` 与 `apps/yx/.local/web/library-index.json`：
+
+```sh
+python3 skills/liuliang-library/scripts/search_library.py --limit 5 --json
+python3 skills/liuliang-library/scripts/search_library.py --category 视觉风格 --q 纸面 --json
+```
+
 ## 浏览器插件
 
 | 名称 | 用途 |

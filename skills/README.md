@@ -15,6 +15,14 @@
 | 制作圆罐与纸盒的三维包装镜头，按帧配音效、合成广告 | [刘量 · AI 品牌产品广告片制作技能](liuliang-product-ad/) |
 | 按交付要求做技术预检 | [刘量 · AI 视频剪辑交付预检技能（旧版）](video-edit-review/) |
 | 独立看听，定位返修点 | [刘量 · AI 视频独立审片与返修复审技能](liuliang-review/) |
+| 统一检索在册视觉风格、动效、视频特效、运镜光影、音效、工程模板与导演方法 | [刘量 · AI 全库统一检索技能](liuliang-library/) |
+
+检索示例（优先请求本地工作台只读 API，不可达时自动回退离线索引）：
+
+```sh
+python3 liuliang-library/scripts/search_library.py --category styles --limit 5 --json
+python3 liuliang-library/scripts/search_library.py --id recipe-rack --json
+```
 
 [刘量 · AI 视频创作技能库](../apps/skills/) 提供原文预览、编写任务和逐项下载。
 

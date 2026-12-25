@@ -20,3 +20,5 @@ for(const file of result.outputFiles) {
   const extras=file.path.endsWith('.css') ? ['studio-ui.css','workspace.css'].map(x=>readFileSync(join(root,x),'utf8')).join('\n') : ''
   writeFileSync(file.path,file.text+'\n'+extras)
 }
+import {exportLibraryIndex} from './export-library-index.mjs'
+await exportLibraryIndex()
