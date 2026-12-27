@@ -59,7 +59,7 @@ def ask(folder,spec,prompt,photos=(),online=False):
         raise RuntimeError('联网检索或图像分析失败，请检查本机 Codex 登录、网络及额度。')
     if online and 'web_search' not in res.stdout:
         raise RuntimeError('未检测到联网检索记录，未采用模型记忆。')
-    return json.loads(result.read_text())
+    return json.loads(result.read_text(encoding='utf-8-sig'))
 
 VERSIONS=obj(market=STR,problem=STR,variants=arr(obj(name=STR,generation=STR,date=STR,
     status=dict(type='string',enum=['在售','未开售','停售','未确认']),

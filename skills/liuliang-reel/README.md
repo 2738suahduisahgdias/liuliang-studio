@@ -2,7 +2,7 @@
 
 选择品牌、产品、剧情、旅行或口播拍法，提供新主题、目标时长和可用素材。本地分镜脚本仅需 Python 3.10 及以上。
 
-[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-reel.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-reel) · [技能说明](SKILL.md)
+[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-reel.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-reel) · [技能说明](SKILL.md)
 
 ## 安装
 

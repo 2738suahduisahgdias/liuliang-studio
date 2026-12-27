@@ -11,7 +11,7 @@ MODES={"brand":"品牌广告","product":"产品演示"}
 def get(key):
     if key not in KINDS:
         raise ValueError("未找到这类产品的导演模板。")
-    data=json.loads((BASE/(key+".json")).read_text())
+    data=json.loads((BASE/(key+".json")).read_text(encoding='utf-8-sig'))
     if data["id"]!=key or not all(3<=len(data[k])<=12 for k in ("beats","demoBeats")):
         raise ValueError("产品模板内容不完整。")
     for b in data["beats"]+data["demoBeats"]:

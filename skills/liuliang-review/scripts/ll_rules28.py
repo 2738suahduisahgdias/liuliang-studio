@@ -207,9 +207,9 @@ def check_export(path,data):
     p=Path(path);file=p.parent/'effects-used.json'
     if p.name not in ('横版.mp4','竖版.mp4') or not file.exists():return
     mode='wide' if p.name=='横版.mp4' else 'tall'
-    plan=json.loads((p.parent/'导演预检.json').read_text())[mode]
+    plan=json.loads((p.parent/'导演预检.json').read_text(encoding='utf-8'))[mode]
     pre(plan)
-    proof=json.loads(file.read_text())[mode]
+    proof=json.loads(file.read_text(encoding='utf-8'))[mode]
     need(len(proof)==len(plan['分镜']),'导出镜头表长度不符')
     need(abs(plan['时长']-data['duration'])<.04,'导出与预检时长不符')
     data['ratio']='16:9' if mode=='wide' else '9:16'

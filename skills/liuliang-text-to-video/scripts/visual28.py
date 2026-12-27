@@ -60,9 +60,9 @@ def chapters(plan):
 def inventory(folder):
     import catalog_check
     stats=catalog_check.audit(folder)
-    rows=json.loads((folder/'全量目录.json').read_text())
+    rows=json.loads((folder/'全量目录.json').read_text(encoding='utf-8-sig'))
     index={a['id'] for a in rows}
-    data=json.loads((folder/'engineering.json').read_text())
+    data=json.loads((folder/'engineering.json').read_text(encoding='utf-8-sig'))
     need(len(data['items'])==data['count'],'工程区载入不全')
     return stats,{'motiongit-'+a['id']:a for a in data['items'] if 'motiongit-'+a['id'] in index}
 def entry(x,base,registry,section):
@@ -97,7 +97,7 @@ def entry(x,base,registry,section):
         if role=='result':
             need(section=='output','任务结果仅用于出片展示')
             status=(base/x['statusFile']).resolve(strict=True)
-            r=json.loads(status.read_text())
+            r=json.loads(status.read_text(encoding='utf-8-sig'))
             need(r.get('id')==x['job'] and r.get('state')=='done' and r.get('approved') is True and (status.parent/r['file']).resolve()==src,'未放行或结果不对应')
     rule.block(title+' '+src.name+' '+group)
     return dict(id=k,effect_id=k if role=='effect' else None,source=str(src),sha256=rule.sha(src),title=title,group=group,role=role,job=x.get('job'),source_in=x.get('in',0),speed=x.get('speed',1))

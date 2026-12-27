@@ -23,6 +23,13 @@ def read(key, name):
     return data
 INDEX=json.loads((BASE/'manifest.json').read_text(encoding='utf8'))
 GATE_FILES=('ll_av_gate.py','ll_av_reader.py','ll_av_six.py','ll_rules28.py')
+# These packages provide planning, lookup, modeling or third-party tools.
+# Review-capable packages must still include the entire gate and pass the hash check.
+NON_REVIEW_SKILLS = frozenset({
+    'bb-video', 'liuliang-3d-modeler', 'liuliang-library',
+    'liuliang-product-director', 'liuliang-reel',
+})
+
 def require_gate_manifest(key):
     if any('scripts/'+name not in INDEX.get(key,{}) for name in GATE_FILES):
         raise ValueError('清单缺少视听验收依赖，请核实本机安装包')
@@ -40,7 +47,8 @@ def get(path):
         if path=='/source/'+key:
             return read(key,'SKILL.md'),'text/plain',None
         if path=='/download/'+key:
-            if key not in ("bb-video", "liuliang-3d-modeler"):require_gate_manifest(key)
+            if key not in NON_REVIEW_SKILLS:
+                require_gate_manifest(key)
             b=BytesIO()
             with ZipFile(b,'w',compression=ZIP_DEFLATED) as z:
                 for name in sorted(INDEX[key]):

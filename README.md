@@ -1,6 +1,10 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-modeler-20261227) · [快速开始与适用范围](快速开始.md)
+[Mac 和 Windows 完整包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-full.zip) · [单独下载技能库](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-cutskills.zip)
+
+启动 Studio 后，在「刘量 · AI 视频创作技能库」可选择文案审核、产品导演、样片拍法分析和锁稿配画面。点击「编写任务」复制调用示例，用「下载技能包」导出独立 ZIP。也可直接从解压目录的 `skills` 文件夹将对应子目录复制到 Agent 的技能目录。首次使用按各目录 README.md 配置依赖，正式视频制作另需统一制作入口和授权素材。
+
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-av-20261228) · [快速开始与适用范围](快速开始.md)
 
 解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版与品牌洞察自有源码已开放，扩展由本人加载。以下为源码与手动启动说明。
 
@@ -32,7 +36,7 @@
 
 ## 数字员工 · AI 三维建模师
 
-[独立 Skill 与 Agent 调用说明](skills/liuliang-3d-modeler/) · [下载独立技能](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-modeler-20261227/liuliang-3d-modeler.zip)
+[独立 Skill 与 Agent 调用说明](skills/liuliang-3d-modeler/) · [下载独立技能](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-3d-modeler.zip)
 
 上传产品图，使用腾讯混元生成白模，也可复用 GLB 在本机渲染。交付修整模型、材质静帧和 Blender 工程。在「刘量 · AI 导演与特效工作台」打开「产品建模与材质渲染」，或在「刘量 · AI 视频创作技能库」选择「AI 三维建模师」。云端建模会上传图片并计费。Blender 和第三方材质 Skill 需另装，商用前请核实第三方许可。
 
@@ -42,10 +46,10 @@
 
 | 岗位与技能 | 独立下载 |
 | --- | --- |
-| [文案审核员 · 文案审核](skills/liuliang-copy-review/) | [liuliang-copy-review.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-copy-review.zip) |
-| [产品导演 · 产品卖点与分镜设计](skills/liuliang-product-director/) | [liuliang-product-director.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-product-director.zip) |
-| [视频导演 · 样片拍法分析](skills/liuliang-reel/) | [liuliang-reel.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-reel.zip) |
-| [动效设计师 · 锁稿配画面](skills/liuliang-text-to-video/) | [liuliang-text-to-video.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-text-to-video.zip) |
+| [文案审核员 · 文案审核](skills/liuliang-copy-review/) | [liuliang-copy-review.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-copy-review.zip) |
+| [产品导演 · 产品卖点与分镜设计](skills/liuliang-product-director/) | [liuliang-product-director.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-product-director.zip) |
+| [视频导演 · 样片拍法分析](skills/liuliang-reel/) | [liuliang-reel.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-reel.zip) |
+| [动效设计师 · 锁稿配画面](skills/liuliang-text-to-video/) | [liuliang-text-to-video.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-text-to-video.zip) |
 
 | 名称 | 用途 |
 | --- | --- |

@@ -193,7 +193,7 @@ def request_enabled():
     return getattr(_REQUEST, 'enabled', False)
 def latest(folder):
     try:
-        return json.loads((Path(folder)/'视频理解.json').read_text())
+        return json.loads((Path(folder)/'视频理解.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
 def require(report):

@@ -120,3 +120,9 @@ nav button.active:hover{background:var(--ll-soft)}
 .llhistory .lh-panels:has(.lh-pick:nth-child(2) input:checked) .lh-1{display:grid}
 .llhistory .lh-panels:has(.lh-pick:nth-child(3) input:checked) .lh-2{display:grid}
 .llhistory .lh-panels:has(.lh-pick:nth-child(4) input:checked) .lh-3{display:grid}
+
+/* Keep the selected task in view beside the longer skills list. */
+#guide canvas[hidden], .tabs button[hidden]{display:none}
+@media(min-width:761px){
+ main>aside>nav{max-height:62vh;overflow-y:auto;scrollbar-gutter:stable}
+}

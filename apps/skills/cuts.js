@@ -13,6 +13,62 @@ const tasks={
  'bb-video':['BB Video · 纯代码视频画风技能（第三方 · MIT）','画风 · 纯代码成片','用代码画出讲解片和宣传片','上游开源技能，49 种画风；每帧由代码绘制，在 Chrome 里逐帧出图，音效与配乐由代码合成，ffmpeg 合成 MP4。',['先选一个画风，读对应的 STYLE.md，再写画面和分镜。','讲解片先写 brief.md，再按配音逐词时间轴排画面；宣传片按拍点排画面与配乐。','用 --check 检查越界、阅读时间和画面文字来源，再渲染并核对成片。'],'请用 BB Video 技能，选一个适合的画风，把这个主题做成一条纯代码视频。先给出画风选择理由和分镜，再生成工程、画面和声音。渲染后检查，并说明配音、配乐和音效的来源。'],
  'liuliang-3d-modeler':['AI 三维建模师','数字员工 · 三维产品资产','用一张产品图制作三维模型','将照片交给腾讯混元生成白模，或提供已有 GLB 在本机渲染。交付三维模型、静帧和 Blender 工程。',['准备单张产品照，有白模时同时提供 GLB。','安装 Blender 和栗子老师的材质 Skill。云端建模还需要 TokenHub 账号和积分。','核对模型轮廓、比例与材质。工作台可复用已有白模换材质。'],'请根据这张产品图制作三维模型，按原图还原材质，交付 GLB、渲染图和 Blender 工程。'],
 }
+const roleInputs={
+  "liuliang-copy-review": "原稿文件或待审文字",
+  "liuliang-product-director": "产品图、品牌和型号",
+  "liuliang-reel": "参考片与新主题",
+  "liuliang-text-to-video": "定稿、本人原声和素材目录"
+}
+Object.assign(tasks,{
+  "liuliang-copy-review": [
+    "文案审核",
+    "数字员工 · 文案审核员",
+    "逐句解释这段文案哪里值得改",
+    "把待审稿、目标受众和发布场景放在一起，分开判断类型与实际表现。",
+    [
+      "保留原稿，指出开头吸引观众的具体句子。",
+      "找出故事里出乎意料的变化，核对事实依据。",
+      "检查结尾的行动指令，按原句列出建议。"
+    ],
+    "请分开评估情绪钩子、反常识故事和具体指令，逐项引用原句，给出类型优先级、原稿等级和修改建议，保留原稿。"
+  ],
+  "liuliang-product-director": [
+    "产品导演",
+    "数字员工 · 产品导演",
+    "把卖点设计成能拍出来的动作",
+    "依据实物图和产品资料，安排场景、灯光和机位。离线模板支持 10 个品类，联网调研另需授权。",
+    [
+      "准备品牌、型号与可核对的官方资料。",
+      "为每项卖点确定动作、观察角度和镜头落点。",
+      "列出拍摄顺序和还需确认的结构细节。"
+    ],
+    "依据这款茶壶的实物图和我提供的规格，设计 30 秒产品分镜。写出每镜的动作、机位、光线与卖点依据，把看不清的结构列为待核实项。"
+  ],
+  "liuliang-reel": [
+    "样片拍法分析",
+    "数字员工 · 视频导演",
+    "为新主题重排样片的镜头节奏",
+    "在品牌、产品、剧情、旅行、口播五类规则中选择适合的拍法，为新素材设计分镜。",
+    [
+      "确定新主题、片长和可用素材。",
+      "分析样片的镜头运动、动作和声音衔接。",
+      "根据原片内容重排每段时长，列出需要补拍的镜头。"
+    ],
+    "用产品演示的拍法，为这把茶壶编排 30 秒横版分镜，依次展示握持、开盖和出水。按镜头列动作、景别、声音和剪点。"
+  ],
+  "liuliang-text-to-video": [
+    "锁稿配画面",
+    "数字员工 · 动效设计师",
+    "按定稿和本人原声逐句选镜",
+    "保留原文和自然停顿，先整理录音单，再依照实际配音时长编排画面。",
+    [
+      "准备定稿、原声和本次有权使用的在册素材。",
+      "逐句标出画面动作、素材编号、入出点与声音落点。",
+      "输出导演表与缺口清单，交给统一视频制作入口。"
+    ],
+    "保持定稿原文和自然停顿，逐句匹配在册画面。输出横版导演表，列出镜头动作、素材编号、声音落点与缺失素材。"
+  ]
+})
 let current='',counts={},version=0
 const compact=matchMedia('(max-width:560px)')
 compact.addEventListener('change',()=>{if(current)draw()})
@@ -67,7 +123,7 @@ function drawProduct(g,dark,stacked){
 }
 function draw(){
  const c=$('canvas')
- c.hidden=current==='liuliang-3d-modeler'
+ c.hidden=current==='liuliang-3d-modeler'||!!roleInputs[current]
  if(c.hidden)return
  const product=current==='liuliang-product-ad'
  const stacked=product&&compact.matches
@@ -121,12 +177,15 @@ async function select(k){
  if(projectLink.href.startsWith('blob:'))URL.revokeObjectURL(projectLink.href)
  projectLink.href=URL.createObjectURL(new Blob([$('#sixModel').textContent],{type:'application/json'}))
  const modeling=k==='liuliang-3d-modeler'
- $('[data-tab=six]').hidden=modeling
- $('[data-tab=guide]').textContent=modeling?'建模方法':'剪辑方法'
- $('#clip').placeholder=modeling?'产品照片或白模所在目录':'例如  周末旅行原片'
- $('#brief').parentElement.firstChild.textContent=modeling?'建模要求':'剪辑要求'
- $('#copy').textContent=modeling?'复制建模任务':'复制剪辑任务'
- $('#brief').value=modeling?brief:brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
+ const planned=!!roleInputs[k]
+ const taskName=planned?'任务':modeling?'建模':'剪辑'
+ $('[data-tab=six]').hidden=modeling||planned
+ $('[data-tab=guide]').textContent=planned?'使用方法':modeling?'建模方法':'剪辑方法'
+ $('#clip').parentElement.firstChild.textContent=planned?'任务资料':'素材名称或项目目录'
+ $('#clip').placeholder=planned?roleInputs[k]:modeling?'产品照片或白模所在目录':'例如  周末旅行原片'
+ $('#brief').parentElement.firstChild.textContent=taskName+'要求'
+ $('#copy').textContent=planned?'复制调用指令':'复制'+taskName+'任务'
+ $('#brief').value=(modeling||planned)?brief:brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
  if(llDemo){
   const kind=k==='liuliang-vlog'?'旅行':k==='liuliang-koubo-edit'?'真人口播':''
   const saved=JSON.parse(localStorage.getItem(llKey+'.tasks')||'{}')[k]
@@ -144,6 +203,10 @@ async function select(k){
  $('#source').scrollTop=0
  for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.key===k);b.setAttribute('aria-pressed',b.dataset.key===k)}
  const active=$('nav button.active'),nav=active.parentElement
+ if(nav.scrollHeight>nav.clientHeight){
+  const rect=active.getBoundingClientRect(),bounds=nav.getBoundingClientRect()
+  if(rect.top<bounds.top||rect.bottom>bounds.bottom)nav.scrollTop+=rect.top-bounds.top-(bounds.height-rect.height)/2
+ }
  if(nav.scrollWidth>nav.clientWidth){
   const rect=active.getBoundingClientRect(),bounds=nav.getBoundingClientRect()
   if(rect.left<bounds.left||rect.right>bounds.right)nav.scrollLeft+=rect.left-bounds.left-(bounds.width-rect.width)/2
@@ -183,7 +246,7 @@ if(llDemo){
 }
 async function boot(){
  counts=await (await fetch('/skills')).json()
- const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-3d-modeler','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])
+ const ids=['liuliang-koubo',...Object.keys(roleInputs),'liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-3d-modeler','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])
  $('#legacy').hidden=!ids.includes('video-edit-review')
  ids.forEach((id,i)=>{
   const b=document.createElement('button')

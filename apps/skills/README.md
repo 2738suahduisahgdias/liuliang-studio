@@ -1,5 +1,9 @@
 # 刘量 · AI 视频创作技能库
 
+[Mac 和 Windows 完整包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-full.zip) · [单独下载技能库](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-cutskills.zip)
+
+启动 Studio 后，在「刘量 · AI 视频创作技能库」可选择文案审核、产品导演、样片拍法分析和锁稿配画面。点击「编写任务」复制调用示例，用「下载技能包」导出独立 ZIP。也可直接从解压目录的 `skills` 文件夹将对应子目录复制到 Agent 的技能目录。首次使用按各目录 README.md 配置依赖，正式视频制作另需统一制作入口和授权素材。
+
 这套本地剪辑技能库读取本仓库 `skills` 下的剪辑技能，按口播、旅行、纪实、电影、产品广告和审片任务选用。每个条目都可以看操作方法、查看原始 SKILL.md、编写任务并导出完整技能包。时间线图为剪辑思路示意。AI 执行和视频渲染由安装了相应技能的客户端负责。
 
 网页技能目录使用 Python 3.10 或更新版本，无需第三方依赖。在仓库根目录运行 `python3 -B apps/skills/start.py --open`，浏览器会打开 [本机技能库](http://127.0.0.1:17867/)。也可以先运行仓库根目录下的 `studio.py`，在本机页面中选择「刘量 · AI 视频创作技能库」并点击启动。按 Ctrl+C 关闭。

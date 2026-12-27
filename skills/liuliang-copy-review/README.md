@@ -2,7 +2,7 @@
 
 提供待审原稿、受众和发布场景。纯文本审核可直接使用，无需安装视频工具。
 
-[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-copy-review.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-copy-review) · [技能说明](SKILL.md)
+[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-copy-review.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-copy-review) · [技能说明](SKILL.md)
 
 ## 安装
 

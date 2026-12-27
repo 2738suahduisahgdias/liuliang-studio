@@ -2,7 +2,7 @@
 
 提供定稿、本人原声和在册素材。录音单需 Python 3.10 及以上和 NumPy，时间轴分析另需 FFmpeg 与 FFprobe。
 
-[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-text-to-video.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-text-to-video) · [技能说明](SKILL.md)
+[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-text-to-video.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-text-to-video) · [技能说明](SKILL.md)
 
 ## 安装
 

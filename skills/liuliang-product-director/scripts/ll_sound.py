@@ -4,7 +4,7 @@ from pathlib import Path
 import os
 ROOT=Path(os.getenv('LIULIANG_MOTION_SFX_ROOT') or Path.home()/'.liuliang'/'motion-sfx').expanduser()
 def load(root):
- def get(f):return json.loads((root/(f+'.json')).read_text())
+ def get(f):return json.loads((root/(f+'.json')).read_text(encoding='utf-8-sig'))
  kit=get('sounds');meta={x['id']:x for x in kit['sounds']};out={};errors=[]
  for row in get('index')+get('local'):
   key=row['id'];inf=meta.get(key,row);path=root/'wav'/(key+'.wav')

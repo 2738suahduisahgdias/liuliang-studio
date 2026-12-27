@@ -2,7 +2,7 @@
 
 提供品牌、型号和实物图。离线分镜工具使用 Python 3.10 及以上。联网调研另需 Pillow 和已登录的 Codex CLI。
 
-[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-product-director.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-product-director) · [技能说明](SKILL.md)
+[独立下载](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-av-20261228/liuliang-product-director.zip) · [官网岗位页](https://llmseeding.cn/studio/employees/#liuliang-product-director) · [技能说明](SKILL.md)
 
 ## 安装
 
