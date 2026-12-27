@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量产品导演"
+  short_description: "凭品牌和型号查找官网资料、分析商品图，按实物设计逐镜拍法与证据"
+  default_prompt: "请用 $liuliang-product-director 联网核对品牌、型号、商品图和参数，按实际产品设计分镜，注明每镜依据与待核实项，只输出导演方案。"

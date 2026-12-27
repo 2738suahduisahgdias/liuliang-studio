@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量文生视频"
+  short_description: "把口播文案逐句匹配授权素材，按原声与音乐节拍编排分镜"
+  default_prompt: "使用 $liuliang-text-to-video 为这篇定稿按本人原声和音乐节拍匹配在册镜头，先输出横版导演表和素材缺口。"

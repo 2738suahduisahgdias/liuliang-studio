@@ -38,6 +38,15 @@
 
 ## 开源技能
 
+[数字员工目录](https://llmseeding.cn/studio/employees/) · [安装与调用示例](skills/README.md)
+
+| 岗位与技能 | 独立下载 |
+| --- | --- |
+| [文案审核员 · 文案审核](skills/liuliang-copy-review/) | [liuliang-copy-review.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-copy-review.zip) |
+| [产品导演 · 产品卖点与分镜设计](skills/liuliang-product-director/) | [liuliang-product-director.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-product-director.zip) |
+| [视频导演 · 样片拍法分析](skills/liuliang-reel/) | [liuliang-reel.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-reel.zip) |
+| [动效设计师 · 锁稿配画面](skills/liuliang-text-to-video/) | [liuliang-text-to-video.zip](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-skills-20261228/liuliang-text-to-video.zip) |
+
 | 名称 | 用途 |
 | --- | --- |
 | [刘量 · AI 微信 Claw 选题接收与归档技能](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/skills/wechat-topic-inbox) | 在微信把链接、想法或图片发给已配对的 Claw，原消息在「刘量 · AI 图文运营工作台」待分类。开源桥接脚本负责接收和去重，需自备授权消息源。 |

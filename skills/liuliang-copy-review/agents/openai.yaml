@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量文案审核"
+  short_description: "只审情绪钩子、反常识故事和具体指令，分开标注类型优先级与文案等级"
+  default_prompt: "用 $liuliang-copy-review 审核这篇文案，每项分别标出类型优先级和原稿等级，引用原句解释分级理由。"

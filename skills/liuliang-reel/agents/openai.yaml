@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘量样片拍法"
+  short_description: "按刘量原作拆解镜头，为新产品或主题重排摄影、动效和声音"
+  default_prompt: "请用 $liuliang-reel 沿用我选中样片的拍法，先判断新主体的形态、动作和已有素材，再按片长重排分镜，说明摄影、动效与声音如何落到每一镜。"
