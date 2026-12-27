@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 三维建模师"
+  short_description: "从产品照片生成三维白模，按需求渲染材质并交付可编辑的 Blender 工程"
+  default_prompt: "请用 $liuliang-3d-modeler 把这张产品图做成三维模型，按原图还原材质，给我渲染图和工程。"

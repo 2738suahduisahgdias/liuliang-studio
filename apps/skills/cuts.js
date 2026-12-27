@@ -10,7 +10,8 @@ const tasks={
  'video-edit-review':['刘量 · AI 视频剪辑交付预检技能（旧版）','交付 · 预检','交片前先查漏项','按交付清单核对文件、时长和音画规格，疑问留给人工复核。',['对照约定，列出需要交付的版本和素材。','核对轨道、画幅、字幕和时长，定位待检查片段。','区分可直接验证的结果与需要人工回看的判断。'],'请先预检交付规格和声画轨道，再整理需要逐帧检查的时间段。保留原片。'],
  'project-vlog-editor':['刘量 · AI 项目纪实视频剪辑技能','叙事 · 纪实','用现场镜头讲清项目过程','保留现场证据和关键进度，让观众看清发生了什么。',['按阶段梳理素材和真实发生顺序。','优先保留关键变化和参与者的现场反应。','复核事实、时间顺序与说明文字。'],'按项目推进过程编排一版纪实剪辑，列出素材缺口和时间码。'],
  'liuliang-video-direction':['刘量 · AI 视频导演与视听审片技能','选镜 · 视听验收','找出动作没落稳、声音突然变响的那一秒','对照本次文件的画面和原声，按时码列出要重剪的片段。文件变化后重新验收。',['检查选段中主体动作、环境声和台词。','在剪口前后加密复看，核对动作与声音的落点。','核验整片的画面和声音是否有遗漏，保留本版审片记录。'],'请按原速审片，逐项指出具体时码、实际所见所听和修正建议。只审片，不发布。'],
- 'bb-video':['BB Video · 纯代码视频画风技能（第三方 · MIT）','画风 · 纯代码成片','用代码画出讲解片和宣传片','上游开源技能，49 种画风；每帧由代码绘制，在 Chrome 里逐帧出图，音效与配乐由代码合成，ffmpeg 合成 MP4。',['先选一个画风，读对应的 STYLE.md，再写画面和分镜。','讲解片先写 brief.md，再按配音逐词时间轴排画面；宣传片按拍点排画面与配乐。','用 --check 检查越界、阅读时间和画面文字来源，再渲染并核对成片。'],'请用 BB Video 技能，选一个适合的画风，把这个主题做成一条纯代码视频。先给出画风选择理由和分镜，再生成工程、画面和声音。渲染后检查，并说明配音、配乐和音效的来源。']
+ 'bb-video':['BB Video · 纯代码视频画风技能（第三方 · MIT）','画风 · 纯代码成片','用代码画出讲解片和宣传片','上游开源技能，49 种画风；每帧由代码绘制，在 Chrome 里逐帧出图，音效与配乐由代码合成，ffmpeg 合成 MP4。',['先选一个画风，读对应的 STYLE.md，再写画面和分镜。','讲解片先写 brief.md，再按配音逐词时间轴排画面；宣传片按拍点排画面与配乐。','用 --check 检查越界、阅读时间和画面文字来源，再渲染并核对成片。'],'请用 BB Video 技能，选一个适合的画风，把这个主题做成一条纯代码视频。先给出画风选择理由和分镜，再生成工程、画面和声音。渲染后检查，并说明配音、配乐和音效的来源。'],
+ 'liuliang-3d-modeler':['AI 三维建模师','数字员工 · 三维产品资产','用一张产品图制作三维模型','将照片交给腾讯混元生成白模，或提供已有 GLB 在本机渲染。交付三维模型、静帧和 Blender 工程。',['准备单张产品照，有白模时同时提供 GLB。','安装 Blender 和栗子老师的材质 Skill。云端建模还需要 TokenHub 账号和积分。','核对模型轮廓、比例与材质。工作台可复用已有白模换材质。'],'请根据这张产品图制作三维模型，按原图还原材质，交付 GLB、渲染图和 Blender 工程。'],
 }
 let current='',counts={},version=0
 const compact=matchMedia('(max-width:560px)')
@@ -66,6 +67,8 @@ function drawProduct(g,dark,stacked){
 }
 function draw(){
  const c=$('canvas')
+ c.hidden=current==='liuliang-3d-modeler'
+ if(c.hidden)return
  const product=current==='liuliang-product-ad'
  const stacked=product&&compact.matches
  c.width=stacked?736:1440
@@ -117,7 +120,13 @@ async function select(k){
  const projectLink=$('#sixBlank')
  if(projectLink.href.startsWith('blob:'))URL.revokeObjectURL(projectLink.href)
  projectLink.href=URL.createObjectURL(new Blob([$('#sixModel').textContent],{type:'application/json'}))
- $('#brief').value=brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
+ const modeling=k==='liuliang-3d-modeler'
+ $('[data-tab=six]').hidden=modeling
+ $('[data-tab=guide]').textContent=modeling?'建模方法':'剪辑方法'
+ $('#clip').placeholder=modeling?'产品照片或白模所在目录':'例如  周末旅行原片'
+ $('#brief').parentElement.firstChild.textContent=modeling?'建模要求':'剪辑要求'
+ $('#copy').textContent=modeling?'复制建模任务':'复制剪辑任务'
+ $('#brief').value=modeling?brief:brief+'\n先核实本次授权。选段查原片画面和声音，正式交片提交项目清单和实际分轨，执行独立盲审、目标复核、局部复看、跨段检查。返修后对照并复审。证据不完整时仅留未审稿，不发布。'
  if(llDemo){
   const kind=k==='liuliang-vlog'?'旅行':k==='liuliang-koubo-edit'?'真人口播':''
   const saved=JSON.parse(localStorage.getItem(llKey+'.tasks')||'{}')[k]
@@ -174,11 +183,11 @@ if(llDemo){
 }
 async function boot(){
  counts=await (await fetch('/skills')).json()
- const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])
+ const ids=['liuliang-koubo','liuliang-koubo-edit','liuliang-vlog','project-vlog-editor','liuliang-film','liuliang-product-ad','liuliang-3d-modeler','liuliang-review','liuliang-video-direction','video-edit-review'].filter(id=>counts[id])
  $('#legacy').hidden=!ids.includes('video-edit-review')
  ids.forEach((id,i)=>{
   const b=document.createElement('button')
-  b.dataset.key=id;b.innerHTML='<small>0'+(i+1)+'</small>'+tasks[id][0]
+  b.dataset.key=id;b.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+tasks[id][0]
   b.onclick=()=>{history.replaceState(null,'','#'+id);select(id)}
   if(id==='video-edit-review'){
    b.textContent='旧版剪辑预检'

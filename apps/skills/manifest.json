@@ -614,5 +614,17 @@
     "README.md": "928664e978cf019fff37b15a5ceb157167da35a1ccb44f886de04668fcf2652f",
     "SKILL.md": "92768afd7a292bdf38cd7cbc1c8ae2b85acf7225dd9290ac894b1ccb17b37f79",
     "scripts/search_library.py": "ba2bd3017a91744ef49ad575fe001dc32e0619241edb31c861f7b442fce262b5"
+  },
+  "liuliang-3d-modeler": {
+    "LICENSE": "d6dbc47835d6c89e687e9752740c64d9c3fe03b8f90fa70e4d785c9ae4128c95",
+    "README.md": "9c2f29ada4883490f7bc5421678aebe40fdab5c31e2274500f0f68046addaa19",
+    "SKILL.md": "8dc35108fb0d77d1bfeff052cb11a9810231f7780ea36ac9f2b0eb6257ca5255",
+    "agents/openai.yaml": "93caade83a643473cd1f3462a28b9172e29f1d160d20e95076476ba9a4199458",
+    "scripts/engine/hy3d.py": "2266d4ce458ef67408696cf3c01a14c4124a83de3ea663cc1c747f130d2eab04",
+    "scripts/engine/hy3d_photo.py": "3f8a762c5b31ba1e3964c6feabe4bdeabe963be56663aac61daa6254c897b4bf",
+    "scripts/engine/hy3d_render.py": "523fa837f4b3055e4168e02102919108ca7a50e07c854a58c1bc5aa8f60d83c5",
+    "scripts/engine/hy3d_shape.py": "9a3eaf21baef95b8ee10a56f5c09b0d0c35c8858429e784cacdbf42966e1a072",
+    "scripts/engine/model_runtime.py": "b3d82129c04a373b1889995ed9f7c4dcf2e8b9bab7467ca323942e217154a867",
+    "scripts/model.py": "d432c6fdb68d55ef570c52696c3c0ef4d3b00db362a97c6867dad15e112d1e06"
   }
 }

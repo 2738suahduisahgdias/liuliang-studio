@@ -21,7 +21,7 @@ def read(key, name):
     if hashlib.sha256(data).hexdigest()!=INDEX[key][name]:
         raise ValueError('本地文件已更改，请使用原始版本或在检查后重建清单')
     return data
-INDEX=json.loads((BASE/'manifest.json').read_text())
+INDEX=json.loads((BASE/'manifest.json').read_text(encoding='utf8'))
 GATE_FILES=('ll_av_gate.py','ll_av_reader.py','ll_av_six.py','ll_rules28.py')
 def require_gate_manifest(key):
     if any('scripts/'+name not in INDEX.get(key,{}) for name in GATE_FILES):
@@ -40,7 +40,7 @@ def get(path):
         if path=='/source/'+key:
             return read(key,'SKILL.md'),'text/plain',None
         if path=='/download/'+key:
-            if key != "bb-video":require_gate_manifest(key)
+            if key not in ("bb-video", "liuliang-3d-modeler"):require_gate_manifest(key)
             b=BytesIO()
             with ZipFile(b,'w',compression=ZIP_DEFLATED) as z:
                 for name in sorted(INDEX[key]):

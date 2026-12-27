@@ -356,6 +356,14 @@ def handle(h, app, port):
         return send(h, 403, {"error":"仅接受本机同源请求。"})
     try:
         session = app.V2.authenticate(h, write=write)
+        if path == ROOT+"/hy3d" or path.startswith(ROOT+"/hy3d/"):
+            engine = Path(__file__).resolve().parents[3]/"skills/liuliang-3d-modeler/scripts/engine"
+            if not (engine/"hy3d.py").is_file():
+                return send(h, 503, {"error":"请在 Studio 的 skills 目录安装 AI 三维建模师。"})
+            if str(engine) not in sys.path:
+                sys.path.insert(0, str(engine))
+            import hy3d
+            return hy3d.handle(h, path, app.V2.csrf(session), send)
         if write and path == ROOT+"/travel-check":
             import travel_review
             return travel_review.handle(h, port, OUTPUT.parent/".av-travel", app.V2.csrf(session))

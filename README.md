@@ -1,6 +1,6 @@
 ## Windows 与 Mac 双击启动
 
-[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-auto-20261224) · [快速开始与适用范围](快速开始.md)
+[下载发行包](https://github.com/2738suahduisahgdias/liuliang-studio/releases/tag/studio-modeler-20261227) · [快速开始与适用范围](快速开始.md)
 
 解压后 Windows x64 双击「启动 Studio.cmd」，Mac 双击「启动 Studio.command」。首次运行联网准备依赖。专业版与品牌洞察自有源码已开放，扩展由本人加载。以下为源码与手动启动说明。
 
@@ -29,6 +29,12 @@
 | [刘量 · AI 品牌洞察工作台](https://github.com/2738suahduisahgdias/liuliang-studio/tree/main/apps/brand) | 导入品牌与竞品的评论，比较讨论量、顾客顾虑和产品反馈，追溯原话找选题。 |
 | [刘量 · AI 市场调研工作台（免费版）](https://github.com/2738suahduisahgdias/LLredenot-rader-free) | 按商圈或关键词检索小红书公开笔记，整理评论与回复，去重并导出带来源的调研记录。 |
 | [刘量 · AI 获客雷达工作台（专业版）](https://llmseeding.cn/studio/desk/pro/) | 在商机地图查看商圈与竞店，筛选需求、拟写回复，经顾客同意后记录客户档案和跟进进度。 |
+
+## 数字员工 · AI 三维建模师
+
+[独立 Skill 与 Agent 调用说明](skills/liuliang-3d-modeler/) · [下载独立技能](https://github.com/2738suahduisahgdias/liuliang-studio/releases/download/studio-modeler-20261227/liuliang-3d-modeler.zip)
+
+上传产品图，使用腾讯混元生成白模，也可复用 GLB 在本机渲染。交付修整模型、材质静帧和 Blender 工程。在「刘量 · AI 导演与特效工作台」打开「产品建模与材质渲染」，或在「刘量 · AI 视频创作技能库」选择「AI 三维建模师」。云端建模会上传图片并计费。Blender 和第三方材质 Skill 需另装，商用前请核实第三方许可。
 
 ## 开源技能
 

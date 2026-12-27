@@ -8,6 +8,7 @@ import {methodCards,methodMap,routeSection,titleOf,personal,placements,inShot,ur
 import {MethodDemo} from './MethodDemo'
 import {MethodCover} from './MethodIndex'
 import {studies,caseOrder} from './directorCases'
+import {Product3D} from './Product3D'
 import {Workflow} from './Workflow'
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, Pause, Play, RotateCcw, Search, Star, X } from "lucide-react";
@@ -643,7 +644,7 @@ export default function Gallery(){
     <LibraryHeader category={current} mixCount={selectedIds.length} projectCount={stats.mine||0}/>
     <main hidden={inline||directing&&!!modalItem} className="ll-wrap library-page">
       {directing&&desk.msg&&<p role="status">{desk.msg}</p>}
-      {workflow?<Workflow/>:directing&&<DirectorDesk view={sub==='desk'||paramsFx.has('film')?'desk':'templates'} d={desk} items={libraryItems} busy={!!detail} open={item=>void openDetail(item)}/>}
+      {directing&&sub==='hy3d'?<Product3D/>:workflow?<Workflow/>:directing&&<DirectorDesk view={sub==='desk'||paramsFx.has('film')?'desk':'templates'} d={desk} items={libraryItems} busy={!!detail} open={item=>void openDetail(item)}/>}
       {catalog&&<div className="lb-layout">
         <LibrarySidebar category={current} counts={stats} link={linkedSection}/>
         <div className="lb-body">

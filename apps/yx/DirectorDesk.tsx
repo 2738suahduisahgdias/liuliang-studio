@@ -326,6 +326,7 @@ export function DirectorDesk({d,items,open,view='desk'}:{view?:'desk'|'templates
       </nav>
       <div className="desk-section-title">
         <Link to="/library/all?type=methods"><BookOpen size={15}/>导演方法<ArrowUpRight size={14}/></Link>
+        <Link to="/library/director?view=hy3d">产品建模与材质渲染<ArrowUpRight size={14}/></Link>
         <Link to="/library/director?view=workflow"><ScanEye size={15}/>广告技能流程</Link>
       </div>
     </div>
